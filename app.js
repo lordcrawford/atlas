@@ -44,6 +44,71 @@
     }
     return n;
   }
+
+  // A dropdown drawn in the site's own style in place of the browser's menu. The real <select> stays in the page
+  // (hidden) and keeps the value, so the code around it reads and listens to it as before. Phones and tablets keep
+  // the system picker, which suits touch better.
+  function dropdown(select) {
+    if (matchMedia("(pointer: coarse)").matches) return select;
+    const btn = el("button", { type: "button", "aria-haspopup": "listbox", "aria-expanded": "false" });
+    const list = el("div", { class: "dd-list", role: "listbox", hidden: true, tabindex: "-1" });
+    const wrap = el("div", { class: "dd" }, select, btn, list);
+    select.classList.add("dd-native"); select.tabIndex = -1; select.setAttribute("aria-hidden", "true");
+    const sync = () => {
+      const o = select.options[select.selectedIndex];
+      btn.className = select.className.replace("dd-native", "").trim() + " dd-btn";
+      btn.textContent = o ? o.textContent : "";
+      btn.setAttribute("aria-label", `${select.getAttribute("aria-label") || "Choose"}: ${btn.textContent}`);
+    };
+    const items = () => [...list.children];
+    const close = (focus) => {
+      if (list.hidden) return;
+      list.hidden = true; btn.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", outside, true);
+      if (focus) btn.focus();
+    };
+    const outside = (e) => { if (!wrap.contains(e.target)) close(false); };
+    const choose = (i) => {
+      if (select.selectedIndex !== i) { select.selectedIndex = i; select.dispatchEvent(new Event("change", { bubbles: true })); }
+      sync(); close(true);
+    };
+    const open = () => {
+      list.replaceChildren(...[...select.options].map((o, i) =>
+        el("button", { type: "button", class: "dd-item", role: "option", "aria-selected": String(i === select.selectedIndex), tabindex: "-1", onclick: () => choose(i) }, o.textContent)));
+      list.hidden = false; btn.setAttribute("aria-expanded", "true");
+      // Open upwards when there is more room above than below.
+      const r = btn.getBoundingClientRect();
+      list.classList.toggle("is-up", innerHeight - r.bottom < 220 && r.top > innerHeight - r.bottom);
+      document.addEventListener("pointerdown", outside, true);
+      const cur = items()[Math.max(0, select.selectedIndex)];
+      if (cur) { cur.focus({ preventScroll: true }); list.scrollTop = cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2; }
+    };
+    btn.addEventListener("click", () => (list.hidden ? open() : close(true)));
+    btn.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (list.hidden) open(); } });
+    let typed = "", typedAt = 0;
+    list.addEventListener("keydown", (e) => {
+      const all = items(), at = all.indexOf(document.activeElement);
+      const go = (i) => { e.preventDefault(); const t = all[Math.max(0, Math.min(all.length - 1, i))]; if (t) t.focus(); };
+      if (e.key === "ArrowDown") go(at + 1);
+      else if (e.key === "ArrowUp") go(at - 1);
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(all.length - 1);
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === "Tab") close(false);
+      else if (e.key.length === 1 && /\S/.test(e.key)) {
+        // Typing a few letters jumps to the first option that starts with them (flags and symbols are skipped).
+        typed = Date.now() - typedAt > 700 ? e.key : typed + e.key; typedAt = Date.now();
+        const hit = all.findIndex((b) => b.textContent.replace(/^[^\p{L}\p{N}]+/u, "").toLowerCase().startsWith(typed.toLowerCase()));
+        if (hit >= 0) go(hit);
+      }
+    });
+    // Options or the chosen value can be changed by the code around it; keep the button's text in step.
+    new MutationObserver(sync).observe(select, { childList: true, subtree: true, attributes: true, attributeFilter: ["class", "selected"] });
+    select.addEventListener("change", sync);
+    sync();
+    queueMicrotask(sync);
+    return wrap;
+  }
   function s(tag, attrs, ...kids) {
     const n = document.createElementNS(SVGNS, tag);
     for (const [k, v] of Object.entries(attrs || {})) {
@@ -1369,12 +1434,13 @@
       more.replaceChildren(...(shown.length > shownCount + 1 ? [el("button", { class: "show-more", type: "button", onclick: () => { shownCount += PAGE; draw(true); } }, `Show ${Math.min(PAGE, shown.length - shownCount - 1)} more of ${shown.length - shownCount - 1}`)] : []));
     };
     select.addEventListener("change", () => { nation = select.value; draw(); });
+    const selectDD = dropdown(select), levelDD = dropdown(levelSel);
     levelSel.addEventListener("change", () => { level = levelSel.value; draw(); });
     draw();
     view.replaceChildren(
       pageHead("News"),
       el("div", { class: "filter-bar nw-region" }, el("span", { class: "filter-label" }, "Region"), regionFilter(() => draw())),
-      el("div", { class: "nw-controls" }, sortSeg, select, levelSel, count),
+      el("div", { class: "nw-controls" }, sortSeg, selectDD, levelDD, count),
       themeRow, grid, more);
   }
 
@@ -1490,8 +1556,8 @@
     const byCid = new Map(all.map((c) => [c.id, c]));
     // A link to one agreement (#collab/<id>) opens it with the tour paused.
     const linked = byCid.has(initialId);
-    const st = { q: "", year: "", country: "", region: "", kind: "", sel: linked ? initialId : all[0] && all[0].id, playing: false, hold: false };
-    const filtersOn = () => !!(st.q.trim() || st.year || st.country || st.region || st.kind);
+    const st = { q: "", from: "", to: "", country: "", region: "", kind: "", sel: linked ? initialId : all[0] && all[0].id, playing: false, hold: false };
+    const filtersOn = () => !!(st.q.trim() || st.from || st.to || st.country || st.region || st.kind);
     const regionsOf = (c) => collabParties(c).map((k) => byId(k)).filter(Boolean).map((n) => n.group);
     const counts = new Map();
     all.forEach((c) => collabParties(c).forEach((k) => counts.set(k, (counts.get(k) || 0) + 1)));
@@ -1502,7 +1568,9 @@
     const exactKey = () => { const q = norm(st.q); return q ? [...counts.keys()].find((k) => names(k).includes(q)) || null : null; };
     const shownList = () => {
       let base = all;
-      if (st.year) base = base.filter((c) => c.date.slice(0, 4) === st.year);
+      // Month range, both ends included. An agreement dated only by year counts for the whole of that year.
+      if (st.from) base = base.filter((c) => (c.date.length === 4 ? `${c.date}-12` : c.date.slice(0, 7)) >= st.from);
+      if (st.to) base = base.filter((c) => (c.date.length === 4 ? `${c.date}-01` : c.date.slice(0, 7)) <= st.to);
       if (st.country) base = base.filter((c) => collabParties(c).includes(st.country));
       if (st.region) base = base.filter((c) => regionsOf(c).includes(st.region));
       if (st.kind) base = base.filter((c) => c.kind === st.kind);
@@ -1768,7 +1836,15 @@
 
     // ---- filters: year, country, region and type, above the map and list
     const filters = el("div", { class: "cx-filters", role: "group", "aria-label": "Filter agreements" });
-    const YEARS = [...new Set(all.map((c) => c.date.slice(0, 4)))].sort().reverse();
+    // Every month from the earliest agreement to the latest, newest first, for the From and To pickers.
+    const MONTHS = (() => {
+      const ms = all.map((c) => (c.date.length === 4 ? `${c.date}-01` : c.date.slice(0, 7))).sort(), out = [];
+      let [y, m] = ms[ms.length - 1].split("-").map(Number);
+      const [y0, m0] = ms[0].split("-").map(Number);
+      while (y > y0 || (y === y0 && m >= m0)) { out.push(`${y}-${String(m).padStart(2, "0")}`); if (--m === 0) { m = 12; y--; } }
+      return out;
+    })();
+    const monthName = (ym) => fmtDate(ym);
     const COUNTRIES = [...counts.keys()].map((k) => ({ k, p: party(k), n: counts.get(k) })).filter((d) => d.p).sort((a, b) => a.p.name.localeCompare(b.p.name));
     const REGIONS = ["Europe", "Middle East", "Asia-Pacific", "Africa", "Americas"].filter((g) => all.some((c) => regionsOf(c).includes(g)));
     const drawFilters = () => {
@@ -1779,14 +1855,14 @@
         node.value = value;
         node.classList.toggle("is-set", !!value);
         node.addEventListener("change", () => { st[key] = node.value; pause(); refresh(true); drawFilters(); });
-        return node;
+        return dropdown(node);
       };
       filters.replaceChildren(
-        sel("All years", "year", YEARS.map((y) => [y, y]), st.year),
+        sel("From any month", "from", MONTHS.filter((m) => !st.to || m <= st.to).map((m) => [m, `From ${monthName(m)}`]), st.from),
+        sel("To any month", "to", MONTHS.filter((m) => !st.from || m >= st.from).map((m) => [m, `To ${monthName(m)}`]), st.to),
         sel("All countries", "country", COUNTRIES.map((d) => [d.k, `${d.p.flag} ${d.p.name} (${d.n})`]), st.country),
         sel("All regions", "region", REGIONS.map((g) => [g, g]), st.region),
-        sel("All types", "kind", [["bilateral", "Between two countries"], ["group", "Group agreements"]], st.kind),
-        ...(filtersOn() ? [el("button", { type: "button", class: "cx-clear", onclick: () => { st.q = st.year = st.country = st.region = st.kind = ""; search.value = ""; refresh(true); drawFilters(); } }, "Clear")] : []));
+        ...(filtersOn() ? [el("button", { type: "button", class: "cx-clear", onclick: () => { st.q = st.from = st.to = st.country = st.region = st.kind = ""; search.value = ""; refresh(true); drawFilters(); } }, "Clear")] : []));
     };
     drawFilters();
     function refresh(reselect) {
@@ -2069,7 +2145,7 @@
     const trap = el("input", { type: "checkbox", name: "botcheck", class: "ct-trap", tabindex: "-1", "aria-hidden": "true" });
     const status = el("p", { class: "acct-err", role: "status", hidden: true });
     const submit = el("button", { class: "acct-btn primary", type: "submit" }, "Send");
-    const form = el("form", { class: "ct-form" }, field("Your email", email), field("About", topic), field("Message", msg), trap, status, submit);
+    const form = el("form", { class: "ct-form" }, field("Your email", email), field("About", dropdown(topic)), field("Message", msg), trap, status, submit);
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const show = (t, ok) => { status.textContent = t; status.hidden = false; status.classList.toggle("ok", !!ok); };
@@ -2777,7 +2853,7 @@
         el("button", { class: "acct-btn" + (!Backup.supported ? " primary" : ""), type: "button", onclick: () => { downloadBackup(); drawBackupPanel(); } }, "Download a copy"),
         el("button", { class: "acct-btn", type: "button", onclick: () => fileInput.click() }, "Restore from a file"), fileInput),
       snaps.length ? el("div", { class: "bk-snaps" },
-        el("span", { class: "small" }, "Or bring back an earlier version saved in this browser:"), snapSelect,
+        el("span", { class: "small" }, "Or bring back an earlier version saved in this browser:"), dropdown(snapSelect),
         el("button", { class: "acct-btn small", type: "button", onclick: () => afterRestore(Store.importData(snaps[+snapSelect.value].data)) }, "Restore")) : null,
       msg].filter(Boolean));
   }
