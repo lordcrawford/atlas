@@ -829,3 +829,19 @@ a.acct-open { text-decoration: none; }
 .dd-item { display: block; width: 100%; text-align: left; font: inherit; font-size: 13px; font-weight: 550; color: var(--ink); background: none; border: 0; border-radius: 0; padding: 7px 14px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .dd-item:hover, .dd-item:focus-visible, .dd-item:focus { background: var(--surface-2); outline: none; }
 .dd-item[aria-selected="true"] { color: var(--accent-ink); font-weight: 720; box-shadow: inset 3px 0 0 var(--accent); }
+.dd-list.is-right { left: auto; right: 0; }
+/* month picker */
+.mp { width: 252px; min-width: 0; max-width: 92vw; padding: var(--s3); overflow: visible; max-height: none; }
+.mp-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--s2); }
+.mp-year { font-weight: 760; font-size: 14px; outline: none; }
+.mp-step { width: 36px; height: 36px; font: inherit; font-size: 18px; line-height: 1; color: var(--ink); background: none; border: 1px solid var(--border); border-radius: 0; cursor: pointer; }
+.mp-step:disabled { color: var(--muted); opacity: .4; cursor: default; }
+.mp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.mp-month { height: 40px; font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: var(--page); border: 1px solid var(--border); border-radius: 0; cursor: pointer; }
+.mp-month:hover:not(:disabled), .mp-step:hover:not(:disabled) { border-color: var(--axis); background: var(--surface-2); }
+.mp-month[aria-pressed="true"] { background: var(--ink); color: var(--page); border-color: var(--ink); }
+.mp-month:disabled { color: var(--muted); opacity: .35; cursor: default; }
+.mp-any { margin-top: var(--s2); width: 100%; height: 36px; font: inherit; font-size: 12.5px; font-weight: 650; color: var(--link); background: none; border: 0; cursor: pointer; }
+/* phones: menus are easier to hit, and all five tabs fit without scrolling */
+@media (max-width: 720px) { .dd-item { padding: 11px 14px; font-size: 15px; } .dd-btn { font-size: 14px !important; } }
+@media (max-width: 430px) { .tabs { justify-content: space-between; } .tab { padding: 0 7px; font-size: 12.5px; } }

@@ -46,10 +46,8 @@
   }
 
   // A dropdown drawn in the site's own style in place of the browser's menu. The real <select> stays in the page
-  // (hidden) and keeps the value, so the code around it reads and listens to it as before. Phones and tablets keep
-  // the system picker, which suits touch better.
+  // (hidden) and keeps the value, so the code around it reads and listens to it as before.
   function dropdown(select) {
-    if (matchMedia("(pointer: coarse)").matches) return select;
     const btn = el("button", { type: "button", "aria-haspopup": "listbox", "aria-expanded": "false" });
     const list = el("div", { class: "dd-list", role: "listbox", hidden: true, tabindex: "-1" });
     const wrap = el("div", { class: "dd" }, select, btn, list);
@@ -79,6 +77,7 @@
       // Open upwards when there is more room above than below.
       const r = btn.getBoundingClientRect();
       list.classList.toggle("is-up", innerHeight - r.bottom < 220 && r.top > innerHeight - r.bottom);
+      list.classList.toggle("is-right", r.left + r.width / 2 > innerWidth / 2); // keep the menu on screen in a right-hand column
       document.addEventListener("pointerdown", outside, true);
       const cur = items()[Math.max(0, select.selectedIndex)];
       if (cur) { cur.focus({ preventScroll: true }); list.scrollTop = cur.offsetTop - list.clientHeight / 2 + cur.offsetHeight / 2; }
@@ -107,6 +106,40 @@
     select.addEventListener("change", sync);
     sync();
     queueMicrotask(sync);
+    return wrap;
+  }
+
+  // A month picker: a button that opens one year at a time as a grid of twelve months. `min` and `max` are
+  // "YYYY-MM" bounds; months outside them are greyed out. Choosing "Any month" clears the value.
+  function monthPicker({ label, value, min, max, onChange }) {
+    const NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+    const btn = el("button", { type: "button", class: "select cx-filter dd-btn" + (value ? " is-set" : ""), "aria-haspopup": "dialog", "aria-expanded": "false" },
+      value ? `${label} ${NAMES[+value.slice(5) - 1]} ${value.slice(0, 4)}` : `${label}: any`);
+    const pop = el("div", { class: "dd-list mp", role: "dialog", "aria-label": `${label} month`, hidden: true });
+    const wrap = el("div", { class: "dd" }, btn, pop);
+    let year = +(value || max).slice(0, 4);
+    const close = (focus) => { if (pop.hidden) return; pop.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("pointerdown", outside, true); if (focus) btn.focus(); };
+    const outside = (e) => { if (!wrap.contains(e.target)) close(false); };
+    const draw = () => {
+      const y0 = +min.slice(0, 4), y1 = +max.slice(0, 4);
+      const step = (d, lab) => el("button", { type: "button", class: "mp-step", "aria-label": lab, disabled: year + d < y0 || year + d > y1 || null, onclick: () => { year += d; draw(); pop.querySelector(".mp-year").focus(); } }, d < 0 ? "‹" : "›");
+      pop.replaceChildren(
+        el("div", { class: "mp-head" }, step(-1, "Earlier year"), el("span", { class: "mp-year", tabindex: "-1", "aria-live": "polite" }, String(year)), step(1, "Later year")),
+        el("div", { class: "mp-grid" }, NAMES.map((n, i) => {
+          const ym = `${year}-${String(i + 1).padStart(2, "0")}`;
+          return el("button", { type: "button", class: "mp-month", "aria-pressed": String(ym === value), disabled: ym < min || ym > max || null, onclick: () => { close(true); onChange(ym); } }, n);
+        })),
+        el("button", { type: "button", class: "mp-any", onclick: () => { close(true); onChange(""); } }, "Any month"));
+    };
+    btn.addEventListener("click", () => {
+      if (!pop.hidden) return close(true);
+      year = +(value || max).slice(0, 4); draw();
+      pop.hidden = false; btn.setAttribute("aria-expanded", "true");
+      const r = btn.getBoundingClientRect();
+      pop.classList.toggle("is-right", r.left + r.width / 2 > innerWidth / 2);
+      document.addEventListener("pointerdown", outside, true);
+    });
+    pop.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); } });
     return wrap;
   }
   function s(tag, attrs, ...kids) {
@@ -803,7 +836,7 @@
     let unit = 1;
     const sizeUnit = () => {
       const shown = isFull() ? Math.min(window.innerWidth, (window.innerHeight * W) / h) : svg.getBoundingClientRect().width;
-      unit = shown ? Math.max(0.4, Math.min(2.2, W / shown)) : 1;
+      unit = shown ? Math.max(0.4, Math.min(2.2, W / shown)) * (shown < 480 ? 0.88 : 1) : 1; // names a little smaller on phone-width maps
       stage.style.setProperty("--u", unit.toFixed(3));
     };
     window.addEventListener("resize", () => { if (isFull() && svg.isConnected) { if (flat) sizeFrame(); sizeUnit(); invalidate(); } });
@@ -1836,15 +1869,9 @@
 
     // ---- filters: year, country, region and type, above the map and list
     const filters = el("div", { class: "cx-filters", role: "group", "aria-label": "Filter agreements" });
-    // Every month from the earliest agreement to the latest, newest first, for the From and To pickers.
-    const MONTHS = (() => {
-      const ms = all.map((c) => (c.date.length === 4 ? `${c.date}-01` : c.date.slice(0, 7))).sort(), out = [];
-      let [y, m] = ms[ms.length - 1].split("-").map(Number);
-      const [y0, m0] = ms[0].split("-").map(Number);
-      while (y > y0 || (y === y0 && m >= m0)) { out.push(`${y}-${String(m).padStart(2, "0")}`); if (--m === 0) { m = 12; y--; } }
-      return out;
-    })();
-    const monthName = (ym) => fmtDate(ym);
+    // The earliest and latest months with an agreement bound the From and To pickers.
+    const MS = all.map((c) => (c.date.length === 4 ? `${c.date}-01` : c.date.slice(0, 7))).sort();
+    const FIRST = MS[0], LAST = MS[MS.length - 1];
     const COUNTRIES = [...counts.keys()].map((k) => ({ k, p: party(k), n: counts.get(k) })).filter((d) => d.p).sort((a, b) => a.p.name.localeCompare(b.p.name));
     const REGIONS = ["Europe", "Middle East", "Asia-Pacific", "Africa", "Americas"].filter((g) => all.some((c) => regionsOf(c).includes(g)));
     const drawFilters = () => {
@@ -1857,9 +1884,10 @@
         node.addEventListener("change", () => { st[key] = node.value; pause(); refresh(true); drawFilters(); });
         return dropdown(node);
       };
+      const month = (label, key, min, max) => monthPicker({ label, value: st[key], min, max, onChange: (v) => { st[key] = v; pause(); refresh(true); drawFilters(); } });
       filters.replaceChildren(
-        sel("From any month", "from", MONTHS.filter((m) => !st.to || m <= st.to).map((m) => [m, `From ${monthName(m)}`]), st.from),
-        sel("To any month", "to", MONTHS.filter((m) => !st.from || m >= st.from).map((m) => [m, `To ${monthName(m)}`]), st.to),
+        month("From", "from", FIRST, st.to || LAST),
+        month("To", "to", st.from || FIRST, LAST),
         sel("All countries", "country", COUNTRIES.map((d) => [d.k, `${d.p.flag} ${d.p.name} (${d.n})`]), st.country),
         sel("All regions", "region", REGIONS.map((g) => [g, g]), st.region),
         ...(filtersOn() ? [el("button", { type: "button", class: "cx-clear", onclick: () => { st.q = st.from = st.to = st.country = st.region = st.kind = ""; search.value = ""; refresh(true); drawFilters(); } }, "Clear")] : []));
