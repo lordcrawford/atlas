@@ -5,7 +5,6 @@
 (function () {
   const A = (window.ATLAS = window.ATLAS || {});
   A.images = {
-    "https://technode.global/2026/11/18/singapore-launches-initiatives-to-support-national-ai-missions-for-financial-services/": "https://technode.global/wp-content/uploads/2026/10/MAS-Singapore-scaled.jpg",
     "https://greekcitytimes.com/2026/11/22/ai-labour-bill/": "https://greekcitytimes.com/wp-content/uploads/2026/11/platform-delivery-scooter-athens.jpg",
     "https://www.dnews.gr/eidhseis/news-in-english/624004/greece-moves-to-rein-in-ai-driven-workplace-decisions-strengthen-gig-worker-rights": "https://www.dnews.gr/media/k2/items/cache/54208b5a444e49da6a2ab9a1d26f44fc_L.jpg?t=20261122_050802",
     "https://en.parapolitika.gr/politics/315399/new-ai-rules-at-work-what-changes-for-gig-workers-on-digital-platforms/": "https://en.parapolitika.gr/wp-content/uploads/2026/11/kerameos-texniti-noimosini.jpg",
@@ -13,7 +12,6 @@
     "https://www.freepressjournal.in/tech/fiji-moves-to-regulate-ai-in-public-services-with-new-policy-competency-governance-frameworks": "https://media.assettype.com/freepressjournal/2026-05-29/81vrqa9r/AI-AI.jpg",
     "https://www.diariolibre.com/politica/gobierno/2026/11/04/gobierno-dominicano-establece-controles-sobre-inteligencia-artificial/3711173": "https://resources.diariolibre.com/images/2024/12/13/designer-using-transparent-digital-tablet-screen-futuristic-technology--1-focus-0-0-1200-675_wam.jpg",
     "https://www.infobae.com/republica-dominicana/2026/11/04/republica-dominicana-regula-el-uso-de-inteligencia-artificial-en-los-servicios-publicos/": "https://www.infobae.com/resizer/v2/ZRAMCEHZLNFSTMDHGO5XBVVIYU.jpg?auth=6e78b1924ee4a98f008b4b7babe323feaee33784ee6903139390d54bf6bd4fe6&smart=true&width=1200&height=630&quality=85",
-    "https://jamaica-star.com/article/news/20261115/ai-infrastructure-facilities-may-be-coming-jamaica-0": "https://jamaica-star.com/sites/default/files/styles/250px/public/articles/images/whatsapp_image_2026-11-15_at_3.00.22_pm.jpeg?itok=2TBfL0Od",
     "https://www.caribbeannationalweekly.com/posts/holness-announces-plans-to-bring-artificial-intelligence-infrastructure-to-jamaica": "https://mspuvrxvxla8izul.public.blob.vercel-storage.com/Andrew-Holness-17.jpg",
     "https://www.thenationalnews.com/future/technology/2026/11/16/uae-san-francisco-declaration-pax-silica/": "https://www.thenationalnews.com/resizer/v2/546JB75VRVCTNF5DE44OG7RHKE.jpg?auth=3359c13f3e60f008b62fceeadad45b9531fab93f7464e24433b6a260f212b13d&smart=true&width=1200&height=630",
     "https://www.thenationalnews.com/news/uae/2026/11/22/uae-to-train-1-million-ai-coders-in-dominican-republic-under-digital-drive/": "https://www.thenationalnews.com/resizer/v2/DTU34LGPNJEOBF6RUP6JJFELNM.jpg?auth=33fe878299b33688dfafd27161e2c525cf4713f608efb1661e9368244ac42c09&smart=true&width=1200&height=630",
@@ -91,7 +89,6 @@
     "https://nation.sc/articles/31810/cabinet-backs-national-artificial-intelligence-framework-for-education": "https://nation.sc/uploads/articles/2026-08/31810_bkcnB1Bzx.jpg",
     "https://news-tunisia.tunisienumerique.com/libya-launches-its-ai-strategy-to-develop-digital-infrastructure/": "https://news-tunisia.tunisienumerique.com/wp-content/uploads/2026/06/IA-Libye-1000x600.jpg",
     "https://news.broadcastmediaafrica.com/2026/05/11/botswana-partners-with-huawei-for-ai-and-rural-connectivity-solutions/": "https://news.broadcastmediaafrica.com/wp-content/uploads/2024/07/Telecom-Large-300x300-1.png",
-    "https://news.microsoft.com/source/emea/2026/09/new-microsoft-data-ai-adoption-continues-to-rise-switzerland-remains-well-above-the-global-average/": "https://news.microsoft.com/source/emea/wp-content/uploads/2026/09/AI_DIFFUSION_16X9.png",
     "https://news.sap.com/2025/11/sap-unesco-launch-ai-assisted-disaster-risk-management-system-solomon-islands/": "https://news.sap.com/wp-content/blogs.dir/1/files/2025/11/19/301582_GettyImages-1498492982_medium_uncropped_F.jpg",
     "https://newsbook.com.mt/en/openai-signs-deal-with-malta-to-give-every-citizen-free-chatgpt-plus-for-one-year/": "https://cdn.newsbook.com.mt/wp-content/uploads/2026/05/16154524/openaai-chatgpt.jpg",
     "https://newsroompanama.com/2026/09/23/what-do-the-ai-giants-see-in-panama-google-meta-nvidia-microsoft-anthropic/": "https://newsroompanama.com/wp-content/uploads/2026/09/Google-Meta-Nvidia-Microsoft-and-Anthropic-What-do-the-AI-\u200b\u200bgiants-see-in-Panama.jpg",
@@ -119,8 +116,6 @@
     "https://techafricanews.com/2026/05/04/cape-verde-launches-national-data-and-ai-strategies-to-modernize-public-administration/": "https://techafricanews.com/wp-content/uploads/2026/05/Cape-Verde-1.png",
     "https://techafricanews.com/2026/05/22/tunisian-customs-integrates-artificial-intelligence-into-national-screening-system/": "https://techafricanews.com/wp-content/uploads/2026/01/AI-14.png",
     "https://techcabal.com/2026/04/23/mauritius-new-ai-strategy-sets-a-new-bar-ethics-before-execution/": "https://c76c7bbc41.mjedge.net/wp-content/uploads/tc/2026/04/President-Dharambeer.jpg",
-    "https://technode.global/2026/02/12/singapore-to-set-up-national-ai-council-budget-2026/": "https://technode.global/wp-content/uploads/2026/02/Lawrence-Wong.jpeg",
-    "https://technode.global/2026/09/23/mas-flags-risks-from-potential-ai-investment-pullback/": "https://technode.global/wp-content/uploads/2025/07/Screenshot-2025-07-17-124546.png",
     "https://techreviewafrica.com/news/2604/liberia-embarks-on-ambitious-ai-journey-with-national-challenge-launch": "https://techreviewafrica.com/assets/images/news/2025/08/07/6894d5593c3f91754584409.jpg",
     "https://techreviewafrica.com/news/5859/rwanda-moves-to-establish-national-artificial-intelligence-agency-in-major-digital-economy-push": "https://techreviewafrica.com/assets/images/news/2026/06/09/6a275da59e7e61780964773.jpg",
     "https://techreviewafrica.com/news/6221/rwanda-ict-minister-paula-ingabire-co-chairs-africa-ai-council-meeting": "https://techreviewafrica.com/assets/images/news/2026/07/08/6a4e3e5a2943e1783512666.jpg",
@@ -155,9 +150,9 @@
     "https://www.dailypost.vu/news/connectivity-resilience-and-ai-governance-vanuatus-message-to-pacific-ict-ministers/article_85aeeb09-45be-5f22-96ca-16f665455b0b.html": "https://bloximages.chicago2.vip.townnews.com/dailypost.vu/content/tncms/assets/v3/editorial/a/f5/af53be81-b380-5e42-95f4-b8e12153e065/6a710d34e93e8.image.jpg?crop=1579%2C829%2C10%2C0&resize=1200%2C630&order=crop%2Cresize",
     "https://www.dawan.africa/news/djibouti-to-hold-first-national-forum-on-artificial-intelligence": "https://www.dawan.africa/news-image?url=https%3A%2F%2Futfs.io%2Ff%2Fv9D9ylrdiyZgY3pyDZ7VcfSm73TO6Fe1xDi204K8vtNakplR",
     "https://www.digitalbusiness.africa/burundi-la-strategie-nationale-de-lintelligence-artificielle-validee-axes-et-objectifs/": "https://www.digitalbusiness.africa/wp-content/uploads/2026/04/20260422_124842-scaled.jpg",
-    "https://www.ecofinagency.com/news-digital/0906-56294-mauritania-expands-digital-development-program-to-include-ai-with-world-bank-support": "https://www.ecofinagency.com/media/k2/items/cache/dcd41d34b9b6039c5571ac9b9ea1cbcc_S.jpg",
-    "https://www.ecofinagency.com/news-digital/1105-55470-congo-builds-ai-strategy-around-its-most-spoken-languages": "https://www.ecofinagency.com/media/k2/items/cache/bb9afc53317288b9db91cbb099b93dc7_S.jpg",
-    "https://www.ecofinagency.com/news-digital/3004-55172-cape-verde-starts-work-on-national-data-and-ai-strategies-for-public-sector": "https://www.ecofinagency.com/media/k2/items/cache/bc5814a92788790deea4545fdff358be_S.jpg",
+    "https://www.ecofinagency.com/news-digital/0906-56294-mauritania-expands-digital-development-program-to-include-ai-with-world-bank-support": "https://www.ecofinagency.com/media/k2/items/cache/dcd41d34b9b6039c5571ac9b9ea1cbcc_XL.jpg",
+    "https://www.ecofinagency.com/news-digital/1105-55470-congo-builds-ai-strategy-around-its-most-spoken-languages": "https://www.ecofinagency.com/media/k2/items/cache/bb9afc53317288b9db91cbb099b93dc7_XL.jpg",
+    "https://www.ecofinagency.com/news-digital/3004-55172-cape-verde-starts-work-on-national-data-and-ai-strategies-for-public-sector": "https://www.ecofinagency.com/media/k2/items/cache/bc5814a92788790deea4545fdff358be_XL.jpg",
     "https://www.elheraldo.hn/honduras/gobierno-bid-impulsan-herramienta-inteligencia-artificial-modernizar-estado-EB31036064": "https://www.elheraldo.hn/binrepository/1200x900/0c0/1200d630/none/45933/DDBC/1240930-2026-06-10t150115-192_14664025_20260610151030.jpg",
     "https://www.elobservador.com.uy/ciencia-y-tecnologia/uruguay-crea-microsoft-un-laboratorio-ia-aplicar-tecnologia-salud-ambiente-y-gestion-publica-n6037166": "https://media.elobservador.com.uy/p/3487f8d06ee57ee82955b8f713ddab84/adjuntos/362/imagenes/100/723/0100723600/1200x675/smart/sanchez_ia.jpeg",
     "https://www.elysee.fr/en/emmanuel-macron/2026/11/09/paris-call-for-ai-safety-and-security": "https://www.elysee.fr/cdn-cgi/image/format=auto%2Cquality=100%2Cwidth=800%2Cheight=420%2Ctrim=28%3B0%3B28%3B0%2Cfit=cover/images/default/0001/20/c1aa9557e1b203fc132426cef38b73d0b9db8917.jpg",
@@ -233,6 +228,5 @@
     "https://www.wearetech.africa/en/fils-uk/news/tech/gabon-launches-14-million-tier-iii-data-center-in-digital-sovereignty-push": "https://www.wearetech.africa/media/k2/items/cache/d37d121665feccdfb73f59aadc055257_M.jpg",
     "https://www.worldbank.org/en/region/lac/brief/accelerator-lac": "https://www.worldbank.org/en/brief/2026/06/02/media_1ff37131fd2da2f4a56349a270a76247f5101a025.avif?width=1200&format=pjpg&optimize=medium",
     "https://www.yahoo.com/news/world/articles/macron-pushes-tighter-ai-safety-234846865.html": "https://s.yimg.com/lo/mysterio/api/9dd4b7ff4f14018c00afd444d8c3bbd34c147df7646a3cfb288d8f47792fbd57/lightyear_networkapi/resizefill_w1200%3Bquality_80%3Bformat_jpg/https%3A%2F%2Fmedia.zenfs.com%2Fen%2Fdpa_international_526%2F479ad016aec4855b441338278fd22b83.jpg",
-    "https://www.zawya.com/en/press-release/africa-press-releases/president-herminies-vision-for-artificial-intelligence-takes-root-in-seychelles-classrooms-416492": "https://www.africa-newsroom.com/files/large/6932f83a1126d4b",
   };
 })();

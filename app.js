@@ -76,7 +76,10 @@
       list.hidden = false; btn.setAttribute("aria-expanded", "true");
       // Open upwards when there is more room above than below.
       const r = btn.getBoundingClientRect();
-      list.classList.toggle("is-up", innerHeight - r.bottom < 220 && r.top > innerHeight - r.bottom);
+      // Room below the button and above it (under the sticky header); the menu never runs past either.
+      const { below, above } = room(r), up = below < 200 && above > below;
+      list.classList.toggle("is-up", up);
+      list.style.maxHeight = Math.max(120, Math.min(340, up ? above : below)) + "px";
       list.classList.toggle("is-right", r.left + r.width / 2 > innerWidth / 2); // keep the menu on screen in a right-hand column
       document.addEventListener("pointerdown", outside, true);
       const cur = items()[Math.max(0, select.selectedIndex)];
@@ -94,6 +97,7 @@
       else if (e.key === "End") go(all.length - 1);
       else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
       else if (e.key === "Tab") close(false);
+      else if (e.key === " " && typed && Date.now() - typedAt < 700) { e.preventDefault(); typed += " "; typedAt = Date.now(); }
       else if (e.key.length === 1 && /\S/.test(e.key)) {
         // Typing a few letters jumps to the first option that starts with them (flags and symbols are skipped).
         typed = Date.now() - typedAt > 700 ? e.key : typed + e.key; typedAt = Date.now();
@@ -109,6 +113,11 @@
     return wrap;
   }
 
+  // Space on screen below an element and above it, under the sticky header.
+  function room(r) {
+    const top = document.querySelector(".globe-stage.is-max, .globe-stage:fullscreen") ? 0 : (document.querySelector(".topbar") || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom;
+    return { below: innerHeight - r.bottom - 10, above: r.top - Math.max(0, top) - 10 };
+  }
   // A month picker: a button that opens one year at a time as a grid of twelve months. `min` and `max` are
   // "YYYY-MM" bounds; months outside them are greyed out. Choosing "Any month" clears the value.
   function monthPicker({ label, value, min, max, onChange }) {
@@ -137,9 +146,26 @@
       pop.hidden = false; btn.setAttribute("aria-expanded", "true");
       const r = btn.getBoundingClientRect();
       pop.classList.toggle("is-right", r.left + r.width / 2 > innerWidth / 2);
+      const { below, above } = room(r), h = pop.offsetHeight;
+      const up = below < h && above > below;
+      pop.classList.toggle("is-up", up);
+      // On a short screen neither side may fit: bring the picker back into view.
+      if ((up ? above : below) < h) requestAnimationFrame(() => pop.scrollIntoView({ block: "nearest" }));
       document.addEventListener("pointerdown", outside, true);
+      const cur = pop.querySelector('.mp-month[aria-pressed="true"]') || pop.querySelector(".mp-month:not(:disabled)");
+      if (cur) cur.focus({ preventScroll: true });
     });
-    pop.addEventListener("keydown", (e) => { if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); } });
+    const esc = (e) => { if (e.key === "Escape" && !pop.hidden) { e.preventDefault(); e.stopPropagation(); close(true); } };
+    btn.addEventListener("keydown", esc);
+    pop.addEventListener("keydown", (e) => {
+      esc(e);
+      // Arrow keys move around the month grid.
+      const ms = [...pop.querySelectorAll(".mp-month")], at = ms.indexOf(document.activeElement);
+      const d = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: 4, ArrowUp: -4 }[e.key];
+      if (at < 0 || !d) return;
+      e.preventDefault();
+      for (let i = at + d; i >= 0 && i < ms.length; i += d) if (!ms[i].disabled) { ms[i].focus(); break; }
+    });
     return wrap;
   }
   function s(tag, attrs, ...kids) {
@@ -635,7 +661,7 @@
     };
     // Face a set of places and zoom until they fill the frame.
     // `snap` shows the whole globe instead of a mild zoom: a fit below that zoom lands at k = 1.
-    const fitPoints = (pts, { ms = 900, maxK: cap = maxK, padPx = 60, snap = 0 } = {}) => {
+    const fitPoints = (pts, { ms = 900, maxK: cap = maxK, padPx = 60, snap = 0, lead = null } = {}) => {
       let c = pts.length > 1 ? d3.geoCentroid({ type: "MultiPoint", coordinates: pts }) : pts[0];
       if (!isFinite(c[0]) || !isFinite(c[1])) c = pts[0];
       if (flat) {
@@ -653,6 +679,8 @@
       const room = Math.min(W, H) / 2 - padPx;
       let k = far > 1.2 ? 1 : Math.min(cap, room / (R0 * Math.max(Math.sin(far), 0.02)));
       if (k < snap) k = 1;
+      // Too spread to see at once: face the lead place (an agreement's host) rather than an empty middle.
+      if (far > 1.2 && lead) c = lead;
       flyTo({ lon: c[0], lat: c[1], k: Math.max(1, k) }, ms);
     };
     // Slow idle turn that shows the globe has a far side. Pauses under the pointer and ends at the first interaction.
@@ -1104,6 +1132,8 @@
       // A picture that fails to load (moved, or blocked from other sites) falls back to the flag plate.
       // The picture links to the page it came from, so no separate credit line is shown.
       pic.addEventListener("error", () => pic.remove());
+      // A thumbnail too small for the slot would show blurry; the flag plate looks better.
+      pic.addEventListener("load", () => { if (pic.naturalWidth && pic.naturalWidth < (lead ? 480 : 300)) pic.remove(); });
       media.append(pic);
     }
     // Grid cards show the first few lines so a row of cards stays level; "Read more" opens the rest and the note.
@@ -1176,7 +1206,8 @@
       if (qq) {
         const hits = N.filter((n) => inRegion(n) && score(n, qq) < 3).sort((x, y) => score(x, qq) - score(y, qq) || x.name.localeCompare(y.name));
         lists.replaceChildren(hits.length ? el("div", { class: "nav-group finder-hits" }, hits.map((n) => el("a", { href: `#${n.id}`, class: "nav-item" }, `${n.flag} ${n.name}`, el("span", { class: "muted small" }, ` · ${n.region}`))))
-          : el("p", { class: "muted small" }, "No country matches."));
+          : el("p", { class: "muted small" }, state.region !== "All" ? `No country in ${state.region} matches. ` : "No country matches.",
+            state.region !== "All" ? el("button", { type: "button", class: "linklike", onclick: () => { const all = [...view.querySelectorAll(".chip-btn")].find((c) => c.textContent.startsWith("All nations")); if (all) all.click(); else state.region = "All"; drawFinder(); search.focus(); } }, "Search all regions") : null));
         return;
       }
       lists.replaceChildren(...GROUPS.map((g) => {
@@ -1444,7 +1475,7 @@
     const themeRow = el("div", { class: "nw-themes" }), count = el("span", { class: "nw-count" });
     const select = el("select", { class: "select", "aria-label": "Filter by nation" });
     const levelSel = el("select", { class: "select", "aria-label": "Filter by number of sources" },
-      [["all", "Any number of sources"], ...["verified", "corroborated", "single"].map((k) => [k, LEVELS[k].label])].map(([k, lab]) => el("option", { value: k }, lab)));
+      [["all", "Sources: any"], ...["verified", "corroborated", "single"].map((k) => [k, LEVELS[k].label])].map(([k, lab]) => el("option", { value: k }, lab)));
     const draw = (keepCount) => {
       if (!keepCount) shownCount = PAGE;
       const opts = [["all", state.region === "All" ? "All nations" : `All nations in ${state.region}`], ...N.filter(inRegion).sort((a, b) => a.name.localeCompare(b.name)).map((n) => [n.id, `${n.flag} ${n.name}`])];
@@ -1464,7 +1495,12 @@
       // The first item is the lead story; the rest fill the grid a page at a time.
       const used = new Set();
       grid.replaceChildren(...(shown.length ? shown.slice(0, shownCount + 1).map(({ x, n, why }, i) => newsCard(x, n, { why, lead: i === 0, used })) : [el("p", { class: "muted" }, "No items match these filters.")]));
-      more.replaceChildren(...(shown.length > shownCount + 1 ? [el("button", { class: "show-more", type: "button", onclick: () => { shownCount += PAGE; draw(true); } }, `Show ${Math.min(PAGE, shown.length - shownCount - 1)} more of ${shown.length - shownCount - 1}`)] : []));
+      more.replaceChildren(...(shown.length > shownCount + 1 ? [el("button", { class: "show-more", type: "button", onclick: () => {
+        const at = shownCount + 1; shownCount += PAGE; draw(true);
+        // Keyboard focus moves to the first new card instead of falling back to the page.
+        const t = grid.children[at] && grid.children[at].querySelector(".nw-title");
+        if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
+      } }, `Show ${Math.min(PAGE, shown.length - shownCount - 1)} more of ${shown.length - shownCount - 1}`)] : []));
     };
     select.addEventListener("change", () => { nation = select.value; draw(); });
     const selectDD = dropdown(select), levelDD = dropdown(levelSel);
@@ -1749,7 +1785,8 @@
     const fit = (c, ms = 1800) => {
       if (!globe || !c) return;
       const pts = partiesOf(c).map((p) => p.geo);
-      globe.fitPoints(pts, { ms, maxK: pts.length > 1 ? 3.4 : 2.6, padPx: sq ? 56 : 100, snap: 2 });
+      const hub = c.kind !== "bilateral" && party(c.hub);
+      globe.fitPoints(pts, { ms, maxK: pts.length > 1 ? 3.4 : 2.6, padPx: sq ? 56 : 100, snap: 2, lead: hub && hub.geo ? hub.geo : null });
     };
 
     // ---- tour controls (over the map) and the detail panel
@@ -1808,7 +1845,7 @@
     const drawList = () => {
       const list = shownList();
       const k = exactKey();
-      status.textContent = !filtersOn() ? "" : k ? `${list.length} involving ${party(k).name}` : st.q.trim() ? `${list.length} matching “${st.q.trim()}”` : `${list.length} of ${all.length} agreements`;
+      status.textContent = !filtersOn() ? "" : k || st.country ? `${list.length} involving ${party(k || st.country).name}` : st.q.trim() ? `${list.length} matching “${st.q.trim()}”` : `${list.length} of ${all.length} agreements`;
       let year = null;
       const out = [];
       for (const c of list) {
@@ -1878,6 +1915,9 @@
     const COUNTRIES = [...counts.keys()].map((k) => ({ k, p: party(k), n: counts.get(k) })).filter((d) => d.p).sort((a, b) => a.p.name.localeCompare(b.p.name));
     const REGIONS = ["Europe", "Middle East", "Asia-Pacific", "Africa", "Americas"].filter((g) => all.some((c) => regionsOf(c).includes(g)));
     const drawFilters = () => {
+      // The filters are rebuilt on every change; put keyboard focus back on the same one afterwards.
+      const had = [...filters.querySelectorAll(".dd")].findIndex((d) => d.contains(document.activeElement));
+      queueMicrotask(() => { if (had >= 0) { const b = filters.querySelectorAll(".dd")[had]; if (b) b.querySelector(".dd-btn").focus(); } });
       const sel = (label, key, options, value) => {
         const node = el("select", { class: "select cx-filter", "aria-label": label },
           el("option", { value: "" }, label),
@@ -1893,7 +1933,7 @@
         month("To", "to", st.from || FIRST, LAST),
         sel("All countries", "country", COUNTRIES.map((d) => [d.k, `${d.p.flag} ${d.p.name} (${d.n})`]), st.country),
         sel("All regions", "region", REGIONS.map((g) => [g, g]), st.region),
-        ...(filtersOn() ? [el("button", { type: "button", class: "cx-clear", onclick: () => { st.q = st.from = st.to = st.country = st.region = st.kind = ""; search.value = ""; refresh(true); drawFilters(); } }, "Clear")] : []));
+        ...(filtersOn() ? [el("button", { type: "button", class: "cx-clear", onclick: () => { st.q = st.from = st.to = st.country = st.region = st.kind = ""; search.value = ""; refresh(true); drawFilters(); search.focus(); } }, "Clear")] : []));
     };
     drawFilters();
     function refresh(reselect) {
@@ -1986,7 +2026,7 @@
 
       finding(3, "The smaller and poorer the state, the more its AI policy is written elsewhere, or not at all.",
         el("p", {}, "Nations that lead with their own strategy or rules are larger and richer, and rank higher on government AI readiness, than those that are aligning with outside frameworks. Those with no AI policy yet are the smallest and poorest."),
-        table(["Approach", "Nations", "Median population", "Median GDP per capita", "Median readiness rank"], sizeRows, [1, 2, 3, 4]),
+        el("div", { class: "fd-scroll" }, table(["Approach", "Nations", "Median population", "Median GDP per capita", "Median readiness rank"], sizeRows, [1, 2, 3, 4])),
         el("p", { class: "muted small fd-src" }, "Population and GDP per capita: World Bank. Readiness rank: Oxford Insights 2025, of ", String(OXFORD_TOTAL), " governments; unranked nations are left out of that median. ", sourceChips([S.wbPop, S.wbGdp, S.oxford]))),
 
       finding(4, "Owning compute is for the rich. The rest share it or bring in a partner.",
@@ -2063,7 +2103,7 @@
       el("p", {}, "Items confirmed by two or more sources come before single-source items in every sort. \u201CRelevance\u201D adds three equal signals read from each item's text, sources and date: how much its theme is trending in the last 60 days, its likely impact (laws, strategies, money, new bodies, compute, agreements) and its insight (data, rankings, figures, caveats). Each card says why it ranked. There is no click or popularity data."),
 
       el("h2", {}, "Audit log"),
-      el("p", {}, `Every cited page has been re-fetched and every claim re-checked six times since launch. The full record is in the project's METHODOLOGY.md.`),
+      el("p", {}, `Every cited page has been re-fetched and every claim re-checked ${audits.filter((a) => /audit/i.test(a[1])).length} times since launch. The full record is in the project's METHODOLOGY.md.`),
       el("details", { class: "fd-evidence method-log" }, el("summary", {}, "Show the audits"),
         el("ul", {}, audits.map(([d, what]) => li(el("strong", {}, d), " · ", what)))),
 
@@ -2181,6 +2221,7 @@
       e.preventDefault();
       const show = (t, ok) => { status.textContent = t; status.hidden = false; status.classList.toggle("ok", !!ok); };
       if (!W3F_KEY) return show("The contact form isn't set up yet.");
+      if (!msg.value.trim()) { msg.focus(); return show("Write a message first."); }
       const cap = sendCap("contact", 3);
       if (!cap.ok) return show("You've sent the most messages allowed in a day. Please try again tomorrow.");
       submit.disabled = true; submit.textContent = "Sending…";
@@ -2201,6 +2242,9 @@
     });
     legalPage("Contact", form);
     view.querySelector(".legal-date").remove();
+    if (W3F_KEY && !sendCap("contact", 3).ok) { // say so before anyone writes a message that can't go
+      status.textContent = "You've sent the most messages allowed in a day. Please try again tomorrow."; status.hidden = false; submit.disabled = true;
+    }
   }
 
   // ---------------------------------------------------------------- profiles, saved items and review marks
@@ -2675,18 +2719,20 @@
   // Header account control: "Sign in", or the profile name with a small menu.
   const accountEl = document.getElementById("account");
   let acctCleanup = null;
+  // Distinct items saved, flagged or noted: one item saved and flagged counts once.
+  const listCount = (d) => new Set([...Object.keys(d.saved).filter((k) => !d.saved[k].removed), ...Object.keys(d.marks).filter((k) => d.marks[k].status || d.marks[k].note)]).size;
   function renderAccount() {
     if (acctCleanup) { acctCleanup(); acctCleanup = null; }
     if (!Store.user() || Store.isGuest()) {
       const g = Store.isGuest() ? Store.data() : null;
-      const count = g ? Object.values(g.saved).filter((v) => !v.removed).length + Object.values(g.marks).filter((m) => m.status || m.note).length : 0;
+      const count = g ? listCount(g) : 0;
       accountEl.replaceChildren(...[
         count ? el("a", { class: "acct-open", href: "#saved" }, `Saved (${count})`) : null,
         ownerMode() ? el("button", { class: "acct-open", type: "button", onclick: () => accountDialog(null, "signin") }, "Sign in") : null].filter(Boolean));
       return;
     }
     const d = Store.data();
-    const n = Object.values(d.saved).filter((v) => !v.removed).length + Object.values(d.marks).filter((m) => m.status || m.note).length;
+    const n = listCount(d);
     const cst = ACCOUNTS_ON && Store.isCloud() ? Cloud.status() : null;
     const syncLine = cst ? { ok: ["is-ok", "Saved to your account"], syncing: ["is-ok", "Saving to your account…"], error: ["is-warn", "Couldn't reach your account: retry"], off: ["is-warn", "Not connected to your account"] }[cst] : null;
     const bst = Backup.supported ? Backup.status() : (unbackedChanges() ? "download" : "ok-dl");
@@ -2701,7 +2747,8 @@
     const btn = el("button", { class: "acct-open is-in", type: "button", "aria-expanded": "false", "aria-haspopup": "true", onclick: () => (panel.hidden ? open() : close()) },
       el("span", { class: "acct-avatar", "aria-hidden": "true" }, Store.displayName().slice(0, 1).toUpperCase()), Store.displayName());
     const outside = (e) => { if (!accountEl.contains(e.target)) close(); };
-    function open() { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); document.addEventListener("pointerdown", outside); }
+    function open() { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); document.addEventListener("pointerdown", outside); const f = panel.querySelector(".nav-item"); if (f) f.focus(); }
+    panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); btn.focus(); } });
     function close() { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("pointerdown", outside); }
     acctCleanup = close;
     accountEl.replaceChildren(btn, panel);
@@ -2742,12 +2789,13 @@
       if (editing) {
         // Flagging something as suspicious asks for the reason straight away.
         const sus = !!m && m.status === "sus";
-        const report = sus && !ownerMode() && !!W3F_KEY; // a visitor's reason is emailed to the site
+        const report = sus && !ownerMode() && !!W3F_KEY && sendCap("flag", 5).ok; // a visitor's reason is emailed to the site, up to the daily cap
         const ask = sus ? el("label", { class: "ia-ask", for: `iaNote-${slug(key)}` }, "Why does this seem suspicious?", report ? el("span", { class: "ia-ask-sub" }, "Your reason will be emailed to the site host, with the item it is about. No name or email address is attached.") : null) : null;
         const ta = el("textarea", { class: "ia-note-input", id: `iaNote-${slug(key)}`, rows: "3", placeholder: sus ? "Wrong date, dead link, weak source…" : "Your note", "aria-label": sus ? "Why does this seem suspicious?" : "Note" });
         ta.value = (m && m.note) || "";
         const done = (keep) => {
           const text = ta.value.trim(), changed = text !== ((m && m.note) || "");
+          if (keep && report && !text) { ta.focus(); ta.placeholder = "Add a reason to send it"; return; }
           if (keep) Store.setMark(key, { note: text }, snap);
           const cap = sendCap("flag", 5);
           if (keep && report && text && changed && !cap.ok) sent = "Saved in this browser. Today's limit for emails to the host has been reached.";
@@ -2941,6 +2989,8 @@
     if (keepScroll !== true) scrollTo(0, 0);
     trackPage(key, !!n);
   }
+  // Pages are rebuilt on every visit, so the browser's remembered scroll position would land somewhere arbitrary.
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   // Vercel Web Analytics ignores "#" addresses, so each page change is reported by hand (once per page, not per redraw).
   // Country pages and agreements are grouped under one route each. The script only loads on the deployed site.
   let trackedPage = null;
