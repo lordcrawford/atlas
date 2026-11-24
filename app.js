@@ -1638,6 +1638,9 @@
       for (const kind of ["bilateral", "group"]) for (const out of [false, true]) lineLayer.append(faint[kind + out] = s("path", { class: `collab-line ${kind}${out ? " is-out" : ""}` }));
       const segs = [];
       let hoverSeg = null; // the route under the pointer keeps its hit shape current while the map moves
+      // The hover highlight is its own thin line: the hit shape stays wide so routes are easy to point at.
+      const hoverLine = s("path", { class: "collab-hover" });
+      lineLayer.append(hoverLine);
       for (const c of all) {
         const pairs = c.kind === "bilateral" ? [[c.a, c.b]] : c.members.map((m) => [c.hub, m]);
         for (const [k1, k2] of pairs) {
@@ -1645,10 +1648,10 @@
           if (!a || !b) continue;
           const hit = s("path", { class: "collab-hit", "data-id": c.id });
           hit.addEventListener("pointermove", (e) => { if (!globe.svg.classList.contains("is-dragging")) showTip(e, [el("div", { class: "tv" }, c.short || c.title), el("div", { class: "tl" }, partiesOf(c).map((p) => p.name).join(c.kind === "bilateral" ? " ⟷ " : ", ")), el("div", { class: "tl small", style: "margin-top:4px" }, "Click for details")]); });
-          hit.addEventListener("pointerleave", () => { hideTip(); if (hoverSeg && hoverSeg.hit === hit) hoverSeg = null; });
+          hit.addEventListener("pointerleave", () => { hideTip(); if (hoverSeg && hoverSeg.hit === hit) { hoverSeg = null; hoverLine.setAttribute("d", ""); } });
           hitLayer.append(hit);
           const seg = { c, hit, d: "", out: false, samples: globe.arcSamples(a.geo, b.geo, c.kind === "bilateral" ? 1 : 0.75) };
-          hit.addEventListener("pointerenter", () => { hoverSeg = seg; });
+          hit.addEventListener("pointerenter", () => { hoverSeg = seg; hoverLine.setAttribute("d", seg.d); });
           segs.push(seg);
         }
       }
@@ -1671,7 +1674,7 @@
         for (const sg of segs) { sg.d = globe.arcPath(sg.samples); merged[sg.c.kind + sg.out] += sg.d; }
         for (const k in merged) faint[k].setAttribute("d", merged[k]);
         for (const o of onLines) { o.glow.setAttribute("d", o.seg.d); o.line.setAttribute("d", o.seg.d); }
-        if (hoverSeg) hoverSeg.hit.setAttribute("d", hoverSeg.d);
+        if (hoverSeg) { hoverSeg.hit.setAttribute("d", hoverSeg.d); hoverLine.setAttribute("d", hoverSeg.d); }
         const u = globe.unit();
         for (const d of dots) {
           const p = globe.point(d.p.geo), on = p.z > 0.02;

@@ -596,8 +596,8 @@ a.cx-row { text-decoration: none; color: var(--ink); }
 .collab-line.is-on.group { stroke-width: 2.4; stroke-dasharray: 6 5; }
 .collab-glow { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; opacity: .18; pointer-events: none; }
 .collab-glow.group { stroke-width: 6; opacity: .1; }
-.collab-hit { fill: none; stroke: transparent; stroke-width: 12; stroke-linecap: round; cursor: pointer; transition: stroke .15s; }
-.collab-hit:hover { stroke: var(--accent); opacity: .3; }
+.collab-hit { fill: none; stroke: transparent; stroke-width: 12; stroke-linecap: round; cursor: pointer; }
+.collab-hover { fill: none; stroke: var(--accent); stroke-width: calc(2.5px * var(--u, 1)); stroke-linecap: round; opacity: .55; pointer-events: none; }
 .collab-dot { cursor: pointer; }
 .collab-dot circle { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
 .collab-dot.is-outside circle { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.4; }
