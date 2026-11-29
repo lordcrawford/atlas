@@ -226,6 +226,7 @@ main.wrap { padding-top: var(--s6); padding-bottom: var(--s8); outline: none; mi
 .hero h1 { margin-bottom: var(--s4); }
 .hero-figure { font-size: 55px; font-weight: 800; line-height: 1; letter-spacing: -0.035em; }
 .hero-cap { color: var(--ink-2); margin-top: var(--s2); font-size: 13.5px; }
+.method .hero-cap { max-width: none; }
 .levelbar { display: flex; height: 10px; border-radius: 0; overflow: hidden; gap: 2px; margin-top: var(--s4); background: var(--surface); }
 .levelbar span { display: block; height: 100%; }
 .legend { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); margin-top: var(--s3); font-size: 12.5px; color: var(--ink-2); align-items: center; }
