@@ -1989,7 +1989,10 @@
           el("div", { class: "nchips" }, list.map((n) => nchip(n, evidenceHref(n, key), extra && extra(n))))) : null;
       }));
     const onMap = (key) => el("button", { type: "button", class: "table-toggle", onclick: () => { state.colorBy = key; location.hash = "nations"; } }, `Show ${fieldOf(key).label.toLowerCase()} on the map →`);
-    const finding = (i, claim, ...body) => el("section", { class: "card fd" }, el("div", { class: "fd-num" }, String(i)), el("div", { class: "fd-body" }, el("h2", {}, claim), body));
+    const finding = (i, claim, ...body) => el("section", { class: "fd", id: `finding-${i}` }, el("div", { class: "fd-num" }, String(i)), el("div", { class: "fd-body" }, el("h2", {}, claim), body));
+    // A large figure, or two side by side, in place of a paragraph's lead.
+    const big = (n, of, cap) => el("p", { class: "fd-big" }, el("span", { class: "fd-big-n" }, String(n), of ? el("span", { class: "fd-big-of" }, ` of ${of}`) : null), el("span", { class: "fd-big-cap" }, cap));
+    const pair = (...xs) => el("div", { class: "fd-pair" }, xs.map(([n, cap]) => el("div", {}, el("span", { class: "fd-big-n" }, n), el("span", { class: "fd-big-cap" }, cap))));
 
     // 3: size and income by approach
     const gdp = (n) => (n.stats.gdpPerCapita ? n.stats.gdpPerCapita.v : null), pop = (n) => (n.stats.population ? n.stats.population.v : null);
@@ -2014,10 +2017,11 @@
 
     view.replaceChildren(el("article", { class: "findings" },
       pageHead("Findings"),
-      el("p", { class: "note fd-note" }, "Each nation is coded on four questions: what leads its AI policy, where its rules come from, where its compute comes from, and which outside power it is tied to. The codes are editorial readings of the sourced facts, the rules are in ", el("a", { href: "#method" }, "Method"), ", and every count below is recalculated from the data. “None on record” means this site has no sourced fact, which is not proof that nothing exists.", SCOPE.pending.length ? ` So far the site covers ${N.length} countries: all ${N.filter((n) => !isLarge(n)).length} with fewer than 15 million people and the ${N.filter(isLarge).length} largest of the rest. ${SCOPE.pending.length} more are still to be added, so these findings lean towards smaller states for now.` : ""),
+      el("p", { class: "fd-note" }, "Each nation is coded on four questions: what leads its AI policy, where its rules come from, where its compute comes from, and which outside power it is tied to. The codes are editorial readings of the sourced facts, the rules are in ", el("a", { href: "#method" }, "Method"), ", and every count below is recalculated from the data. “None on record” means this site has no sourced fact, which is not proof that nothing exists.", SCOPE.pending.length ? ` So far the site covers ${N.length} countries: all ${N.filter((n) => !isLarge(n)).length} with fewer than 15 million people and the ${N.filter(isLarge).length} largest of the rest. ${SCOPE.pending.length} more are still to be added, so these findings lean towards smaller states for now.` : ""),
 
       finding(1, "Few countries outside the frontier write their own AI rules.",
-        el("p", {}, `${cnt("route", "own")} of ${total} have an AI law or bill of their own. ${cnt("route", "eu")} take the EU AI Act as members of the EU or the EEA, ${cnt("route", "regional")} sit under a regional body's framework or a treaty, and ${cnt("route", "none")} have no AI rules on record. For most of them the question is which outside rulebook to live under, not what to write.`),
+        big(cnt("route", "own"), total, "have an AI law or bill of their own"),
+        el("p", {}, `Of the rest, ${cnt("route", "eu")} take the EU AI Act as members of the EU or the EEA, ${cnt("route", "regional")} sit under a regional body's framework or a treaty, and ${cnt("route", "none")} have no AI rules on record. For most of them the question is which outside rulebook to live under, not what to write.`),
         shareBar("route", N), el("div", { class: "fd-foot" }, onMap("route")), evidence("route")),
 
       finding(2, "Most lead with a strategy, not a law.",
@@ -2030,7 +2034,8 @@
         el("p", { class: "muted small fd-src" }, "Population and GDP per capita: World Bank. Readiness rank: Oxford Insights 2025, of ", String(OXFORD_TOTAL), " governments; unranked nations are left out of that median. ", sourceChips([S.wbPop, S.wbGdp, S.oxford]))),
 
       finding(4, "Owning compute is for the rich. The rest share it or bring in a partner.",
-        el("p", {}, `${hasCompute.length} nations have an AI computing facility or plan on record. ${cnt("compute", "shared")} share one${allIn("shared", "Europe") ? ", all of them in Europe, through EuroHPC AI Factories or a consortium supercomputer" : ""}. ${cnt("compute", "own")} have a national facility of their own (median GDP per capita ${medGdp("own")}), and ${cnt("compute", "foreign")} rely on a foreign company, government or donor (median ${medGdp("foreign")}).`),
+        pair([medGdp("own"), "median GDP per head where the nation owns its facility"], [medGdp("foreign"), "where a foreign company, government or donor supplies it"]),
+        el("p", {}, `${hasCompute.length} nations have an AI computing facility or plan on record. ${cnt("compute", "shared")} share one${allIn("shared", "Europe") ? ", all of them in Europe, through EuroHPC AI Factories or a consortium supercomputer" : ""}. ${cnt("compute", "own")} have a national facility of their own, and ${cnt("compute", "foreign")} rely on a foreign company, government or donor.`),
         shareBar("compute", hasCompute),
         el("p", { class: "muted small fd-src" }, `The other ${total - hasCompute.length} have nothing on record. That partly reflects gaps in this site's facts, so read this finding as a pattern among the ${hasCompute.length}, not a census.`),
         el("div", { class: "fd-foot" }, onMap("compute")), evidence("compute", { skip: ["none"], extra: (n) => (gdp(n) ? `$${compact(gdp(n))}` : null) })),
