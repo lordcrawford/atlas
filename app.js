@@ -1549,7 +1549,8 @@
     const what = c.kind === "bilateral" ? c.short : c.members.length ? `${countriesIn(c)} countries shown` : `Group hosted by ${ps[0].name}`;
     return [
       el("span", { class: "cx-flags", "aria-hidden": "true" }, show.map((p) => el("span", {}, p.flag)), extra ? el("span", { class: "cx-more" }, `+${extra}`) : null),
-      el("span", { class: "cx-row-text" }, el("span", { class: "cx-who" }, who), el("span", { class: "cx-what" }, what)),
+      // The Collaborations list shows the title alone; a nation's page adds what the agreement is.
+      el("span", { class: "cx-row-text" }, el("span", { class: "cx-who" }, who), from ? el("span", { class: "cx-what" }, what) : null),
       el("span", { class: "cx-date" }, monthYear(c.date))];
   }
 
