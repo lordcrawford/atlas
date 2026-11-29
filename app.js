@@ -113,6 +113,67 @@
     return wrap;
   }
 
+  // A menu where several options can be ticked. `options` is [[value, text]]; the first row ("All …") clears the
+  // ticks. The menu stays open while ticking, and the button reads "All …", the one chosen, or "n chosen".
+  function multiDropdown({ label, plural, options, values, onChange }) {
+    let chosen = new Set(values);
+    const btn = el("button", { type: "button", class: "select cx-filter dd-btn", "aria-haspopup": "listbox", "aria-expanded": "false" });
+    const list = el("div", { class: "dd-list dd-multi", role: "listbox", "aria-multiselectable": "true", "aria-label": label, hidden: true });
+    const wrap = el("div", { class: "dd" }, btn, list);
+    const textOf = (v) => (options.find(([o]) => o === v) || [, v])[1];
+    const sync = () => {
+      btn.textContent = !chosen.size ? label : chosen.size === 1 ? textOf([...chosen][0]).replace(/\s*\(\d+\)$/, "").replace(/^[^\p{L}\p{N}]+/u, "") : `${chosen.size} ${plural}`;
+      btn.classList.toggle("is-set", chosen.size > 0);
+      btn.setAttribute("aria-label", `${label}: ${chosen.size ? [...chosen].map(textOf).join(", ") : "all"}`);
+      for (const b of list.children) { const on = b.dataset.v ? chosen.has(b.dataset.v) : !chosen.size; b.setAttribute("aria-selected", String(on)); }
+    };
+    const toggle = (v) => {
+      if (!v) chosen.clear(); else if (chosen.has(v)) chosen.delete(v); else chosen.add(v);
+      sync(); onChange([...chosen]);
+    };
+    list.append(...[["", label], ...options].map(([v, text]) =>
+      el("button", { type: "button", class: "dd-item", role: "option", tabindex: "-1", "data-v": v, onclick: () => toggle(v) }, el("span", { class: "dd-check", "aria-hidden": "true" }), text)));
+    const items = () => [...list.children];
+    const close = (focus) => {
+      if (list.hidden) return;
+      list.hidden = true; btn.setAttribute("aria-expanded", "false");
+      document.removeEventListener("pointerdown", outside, true);
+      if (focus) btn.focus();
+    };
+    const outside = (e) => { if (!wrap.contains(e.target)) close(false); };
+    const open = () => {
+      list.hidden = false; btn.setAttribute("aria-expanded", "true");
+      const r = btn.getBoundingClientRect(), { below, above } = room(r), up = below < 200 && above > below;
+      list.classList.toggle("is-up", up);
+      list.style.maxHeight = Math.max(120, Math.min(340, up ? above : below)) + "px";
+      list.classList.toggle("is-right", r.left + r.width / 2 > innerWidth / 2);
+      document.addEventListener("pointerdown", outside, true);
+      const first = items().find((b) => b.getAttribute("aria-selected") === "true") || items()[0];
+      if (first) { first.focus({ preventScroll: true }); list.scrollTop = first.offsetTop - list.clientHeight / 2; }
+    };
+    btn.addEventListener("click", () => (list.hidden ? open() : close(true)));
+    btn.addEventListener("keydown", (e) => { if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); if (list.hidden) open(); } else if (e.key === "Escape") close(true); });
+    let typed = "", typedAt = 0;
+    list.addEventListener("keydown", (e) => {
+      const all = items(), at = all.indexOf(document.activeElement);
+      const go = (i) => { e.preventDefault(); const t = all[Math.max(0, Math.min(all.length - 1, i))]; if (t) t.focus(); };
+      if (e.key === "ArrowDown") go(at + 1);
+      else if (e.key === "ArrowUp") go(at - 1);
+      else if (e.key === "Home") go(0);
+      else if (e.key === "End") go(all.length - 1);
+      else if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); close(true); }
+      else if (e.key === "Tab") close(false);
+      else if (e.key === " " && typed && Date.now() - typedAt < 700) { e.preventDefault(); typed += " "; typedAt = Date.now(); }
+      else if (e.key.length === 1 && /\S/.test(e.key)) {
+        typed = Date.now() - typedAt > 700 ? e.key : typed + e.key; typedAt = Date.now();
+        const hit = all.findIndex((b) => b.textContent.replace(/^[^\p{L}\p{N}]+/u, "").toLowerCase().startsWith(typed.toLowerCase()));
+        if (hit >= 0) go(hit);
+      }
+    });
+    sync();
+    return wrap;
+  }
+
   // Space on screen below an element and above it, under the sticky header.
   function room(r) {
     const top = document.querySelector(".globe-stage.is-max, .globe-stage:fullscreen") ? 0 : (document.querySelector(".topbar") || { getBoundingClientRect: () => ({ bottom: 0 }) }).getBoundingClientRect().bottom;
@@ -120,13 +181,13 @@
   }
   // A month picker: a button that opens one year at a time as a grid of twelve months. `min` and `max` are
   // "YYYY-MM" bounds; months outside them are greyed out. Choosing "Any month" clears the value.
-  function monthPicker({ label, value, min, max, onChange }) {
+  function monthPicker({ label, value, min, max, onChange, idle }) {
     const NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const btn = el("button", { type: "button", class: "select cx-filter dd-btn" + (value ? " is-set" : ""), "aria-haspopup": "dialog", "aria-expanded": "false" },
-      value ? `${label} ${NAMES[+value.slice(5) - 1]} ${value.slice(0, 4)}` : `${label}: any`);
+      value ? `${label} ${NAMES[+value.slice(5) - 1]} ${value.slice(0, 4)}` : idle ? `${label} ${NAMES[+idle.slice(5) - 1]} ${idle.slice(0, 4)}` : `${label}: any`);
     const pop = el("div", { class: "dd-list mp", role: "dialog", "aria-label": `${label} month`, hidden: true });
     const wrap = el("div", { class: "dd" }, btn, pop);
-    let year = +(value || max).slice(0, 4);
+    let year = +(value || idle || max).slice(0, 4);
     const close = (focus) => { if (pop.hidden) return; pop.hidden = true; btn.setAttribute("aria-expanded", "false"); document.removeEventListener("pointerdown", outside, true); if (focus) btn.focus(); };
     const outside = (e) => { if (!wrap.contains(e.target)) close(false); };
     const draw = () => {
@@ -142,7 +203,7 @@
     };
     btn.addEventListener("click", () => {
       if (!pop.hidden) return close(true);
-      year = +(value || max).slice(0, 4); draw();
+      year = +(value || idle || max).slice(0, 4); draw();
       pop.hidden = false; btn.setAttribute("aria-expanded", "true");
       const r = btn.getBoundingClientRect();
       pop.classList.toggle("is-right", r.left + r.width / 2 > innerWidth / 2);
@@ -1124,17 +1185,17 @@
   // A news item as a card: picture (or a plate with the flag when no source has one), who and when, headline,
   // summary, sources and the save / review buttons. `lead` lays it out wide for the top story.
   function newsCard(item, n, { why, lead, showCountry = true, used } = {}) {
-    const img = newsImage(item, used), to = (img ? img.src : item.sources[0]).u;
-    const media = el("a", { class: "nw-media", href: to, target: "_blank", rel: "noopener noreferrer", tabindex: "-1", "aria-hidden": "true" },
-      el("span", { class: "nw-plate" }, el("span", {}, n.flag)));
+    // Items without a picture are set as plain text, with no placeholder box.
+    const img = newsImage(item, used);
+    let picBox = null;
     if (img) {
       const pic = el("img", { src: img.url, alt: "", loading: lead ? "eager" : "lazy", decoding: "async", referrerpolicy: "no-referrer" });
-      // A picture that fails to load (moved, or blocked from other sites) falls back to the flag plate.
       // The picture links to the page it came from, so no separate credit line is shown.
-      pic.addEventListener("error", () => pic.remove());
-      // A thumbnail too small for the slot would show blurry; the flag plate looks better.
-      pic.addEventListener("load", () => { if (pic.naturalWidth && pic.naturalWidth < (lead ? 480 : 300)) pic.remove(); });
-      media.append(pic);
+      picBox = el("div", { class: "nw-pic" }, el("a", { class: "nw-media", href: img.src.u, target: "_blank", rel: "noopener noreferrer", tabindex: "-1", "aria-hidden": "true" }, pic));
+      // A picture that fails to load, or a thumbnail too small to show sharply, is dropped and the item reads as text.
+      const drop = () => { picBox.remove(); card.classList.add("no-pic"); };
+      pic.addEventListener("error", drop);
+      pic.addEventListener("load", () => { if (pic.naturalWidth && pic.naturalWidth < (lead ? 480 : 300)) drop(); });
     }
     // Grid cards show the first few lines so a row of cards stays level; "Read more" opens the rest and the note.
     const long = !lead && (item.summary.length > 190 || !!item.note);
@@ -1152,7 +1213,41 @@
       why && why.length ? el("p", { class: "news-why" }, why.join(" · ")) : null,
       note, more,
       el("div", { class: "nw-foot" }, el("div", { class: "fact-meta" }, badge(item.level, item.sources.length), sourceChips(item.sources)), itemActions(newsKey(item, n), newsSnap(item, n))));
-    return el("article", { class: "nw-card" + (lead ? " nw-lead" : "") }, el("div", { class: "nw-pic" }, media), text);
+    const card = el("article", { class: "nw-card" + (lead ? " nw-lead" : "") + (picBox ? "" : " no-pic") }, picBox, text);
+    return card;
+  }
+  // Lays news cards out like a newspaper page: rows of uneven widths on a 12-column grid. Items with pictures take
+  // the wider spots; runs of text-only items are stacked in a column as briefs. Order is kept within a few places.
+  function newsPaper(cards) {
+    // A text-only item gathers up to two more from the next few items into one column of briefs.
+    const slots = [], rest = [...cards], plain = (c) => c.classList.contains("no-pic");
+    while (rest.length) {
+      const c = rest.shift();
+      if (!plain(c)) { slots.push({ pic: true, cards: [c] }); continue; }
+      const run = [c];
+      for (let j = 0; j < rest.length && j < 6 && run.length < 3; j++) if (plain(rest[j])) { run.push(rest.splice(j, 1)[0]); j--; }
+      slots.push({ pic: false, cards: run });
+    }
+    const block = (slot, size) => el("div", { class: `nw-slot nw-${size}` + (slot.pic ? "" : " nw-briefs") }, slot.cards);
+    const out = [], ROWS = ["feature", "trio", "duo", "feature-r", "trio"];
+    let r = 0;
+    while (slots.length) {
+      const kind = ROWS[r++ % ROWS.length];
+      if (kind.startsWith("feature")) {
+        const pi = slots.slice(0, 5).findIndex((x) => x.pic), ti = slots.slice(0, 5).findIndex((x) => !x.pic);
+        if (pi >= 0 && ti >= 0) {
+          const [a, b] = [slots[pi], slots[ti]];
+          slots.splice(Math.max(pi, ti), 1); slots.splice(Math.min(pi, ti), 1);
+          const big = block(a, "w8 nw-big"), side = block(b, "w4");
+          out.push(...(kind === "feature" ? [big, side] : [side, big]));
+          continue;
+        }
+      }
+      const take = slots.splice(0, kind === "duo" ? 2 : 3);
+      const w = take.length === 1 ? "w12" : take.length === 2 ? "w6" : "w4";
+      out.push(...take.map((x) => block(x, w)));
+    }
+    return out;
   }
   function sectionHead(title, sub) {
     return el("div", { class: "section-head" }, el("h2", {}, title), sub ? el("p", {}, sub) : null);
@@ -1188,6 +1283,8 @@
   // ---------------------------------------------------------------- views
   // One page for every country: a finder, the map, the comparison table, and how well sourced it all is.
   function renderNations() {
+    // The Nations page has no region filter, so it always shows every nation.
+    state.region = "All";
 
     // Finder: type a name or region; Enter opens the first match. With nothing typed, every country is listed by region.
     const search = el("input", { type: "search", class: "dir-search nations-search", placeholder: `Search ${N.length} countries…`, "aria-label": "Search countries" });
@@ -1236,7 +1333,6 @@
       body.replaceChildren(...[
         el("section", { class: "section" },
           el("div", { class: "card" }, shadeRow,
-            el("div", { class: "filter-bar map-region" }, el("span", { class: "filter-label" }, "Region"), regionFilter(drawBody)),
             mapSlot,
             )),
         dataSources(),
@@ -1468,22 +1564,18 @@
   function renderNews() {
     const items = N.flatMap((n) => n.news.filter(isRecent).map((x) => ({ x, n })));
     const PAGE = 18;
-    let nation = "all", level = "all", theme = null, shownCount = PAGE;
+    let level = "all", theme = null, shownCount = PAGE, cards = [];
     if (!NEWS_SORTS.some(([k]) => k === state.newsSort)) state.newsSort = "newest";
-    const grid = el("div", { class: "nw-grid" }), more = el("div", { class: "nw-more" });
+    const grid = el("div", { class: "nw-grid nw-paper" }), more = el("div", { class: "nw-more" });
     const sortSeg = el("div", { class: "seg", role: "group", "aria-label": "Sort the news" });
     const themeRow = el("div", { class: "nw-themes" }), count = el("span", { class: "nw-count" });
-    const select = el("select", { class: "select", "aria-label": "Filter by nation" });
     const levelSel = el("select", { class: "select", "aria-label": "Filter by number of sources" },
       [["all", "Sources: any"], ...["verified", "corroborated", "single"].map((k) => [k, LEVELS[k].label])].map(([k, lab]) => el("option", { value: k }, lab)));
     const draw = (keepCount) => {
       if (!keepCount) shownCount = PAGE;
-      const opts = [["all", state.region === "All" ? "All nations" : `All nations in ${state.region}`], ...N.filter(inRegion).sort((a, b) => a.name.localeCompare(b.name)).map((n) => [n.id, `${n.flag} ${n.name}`])];
-      if (!opts.some(([k]) => k === nation)) nation = "all";
-      select.replaceChildren(...opts.map(([k, lab]) => el("option", { value: k, selected: k === nation }, lab)));
       sortSeg.replaceChildren(...NEWS_SORTS.map(([k, lab]) =>
         el("button", { class: "seg-btn", type: "button", "aria-pressed": String(state.newsSort === k), onclick: () => { state.newsSort = k; theme = null; draw(); } }, lab)));
-      const pool = items.filter(({ x, n }) => inRegion(n) && (nation === "all" || n.id === nation) && (level === "all" || x.level === level));
+      const pool = items.filter(({ x, n }) => inRegion(n) && (level === "all" || x.level === level));
       const ranked = rankNews(pool, state.newsSort);
       const themeRe = theme ? NEWS_THEMES.find(([name]) => name === theme)[1] : null;
       const themed = themeRe ? ranked.list.filter(({ x }) => themeRe.test(`${x.title}. ${x.summary}`)) : ranked.list;
@@ -1494,22 +1586,22 @@
       count.textContent = `${shown.length} ${shown.length === 1 ? "item" : "items"}`;
       // The first item is the lead story; the rest fill the grid a page at a time.
       const used = new Set();
-      grid.replaceChildren(...(shown.length ? shown.slice(0, shownCount + 1).map(({ x, n, why }, i) => newsCard(x, n, { why, lead: i === 0, used })) : [el("p", { class: "muted" }, "No items match these filters.")]));
+      cards = shown.slice(0, shownCount + 1).map(({ x, n, why }, i) => newsCard(x, n, { why, lead: i === 0, used }));
+      grid.replaceChildren(...(shown.length ? [cards[0], ...newsPaper(cards.slice(1))] : [el("p", { class: "muted" }, "No items match these filters.")]));
       more.replaceChildren(...(shown.length > shownCount + 1 ? [el("button", { class: "show-more", type: "button", onclick: () => {
         const at = shownCount + 1; shownCount += PAGE; draw(true);
         // Keyboard focus moves to the first new card instead of falling back to the page.
-        const t = grid.children[at] && grid.children[at].querySelector(".nw-title");
+        const t = cards[at] && cards[at].querySelector(".nw-title");
         if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
       } }, `Show ${Math.min(PAGE, shown.length - shownCount - 1)} more of ${shown.length - shownCount - 1}`)] : []));
     };
-    select.addEventListener("change", () => { nation = select.value; draw(); });
-    const selectDD = dropdown(select), levelDD = dropdown(levelSel);
+    const levelDD = dropdown(levelSel);
     levelSel.addEventListener("change", () => { level = levelSel.value; draw(); });
     draw();
     view.replaceChildren(
       pageHead("News"),
       el("div", { class: "filter-bar nw-region" }, el("span", { class: "filter-label" }, "Region"), regionFilter(() => draw())),
-      el("div", { class: "nw-controls" }, sortSeg, selectDD, levelDD, count),
+      el("div", { class: "nw-controls" }, sortSeg, levelDD, count),
       themeRow, grid, more);
   }
 
@@ -1626,8 +1718,8 @@
     const byCid = new Map(all.map((c) => [c.id, c]));
     // A link to one agreement (#collab/<id>) opens it with the tour paused.
     const linked = byCid.has(initialId);
-    const st = { q: "", from: "", to: "", country: "", region: "", kind: "", sel: linked ? initialId : all[0] && all[0].id, playing: false, hold: false };
-    const filtersOn = () => !!(st.q.trim() || st.from || st.to || st.country || st.region || st.kind);
+    const st = { q: "", from: "", to: "", countries: [], regions: [], kind: "", sel: linked ? initialId : all[0] && all[0].id, playing: false, hold: false };
+    const filtersOn = () => !!(st.q.trim() || st.from || st.to || st.countries.length || st.regions.length || st.kind);
     const regionsOf = (c) => collabParties(c).map((k) => byId(k)).filter(Boolean).map((n) => n.group);
     const counts = new Map();
     all.forEach((c) => collabParties(c).forEach((k) => counts.set(k, (counts.get(k) || 0) + 1)));
@@ -1641,8 +1733,9 @@
       // Month range, both ends included. An agreement dated only by year counts for the whole of that year.
       if (st.from) base = base.filter((c) => (c.date.length === 4 ? `${c.date}-12` : c.date.slice(0, 7)) >= st.from);
       if (st.to) base = base.filter((c) => (c.date.length === 4 ? `${c.date}-01` : c.date.slice(0, 7)) <= st.to);
-      if (st.country) base = base.filter((c) => collabParties(c).includes(st.country));
-      if (st.region) base = base.filter((c) => regionsOf(c).includes(st.region));
+      // Several countries or regions: agreements involving any of them.
+      if (st.countries.length) base = base.filter((c) => collabParties(c).some((k) => st.countries.includes(k)));
+      if (st.regions.length) base = base.filter((c) => regionsOf(c).some((g) => st.regions.includes(g)));
       if (st.kind) base = base.filter((c) => c.kind === st.kind);
       const q = norm(st.q);
       if (!q) return base;
@@ -1846,7 +1939,7 @@
     const drawList = () => {
       const list = shownList();
       const k = exactKey();
-      status.textContent = !filtersOn() ? "" : k || st.country ? `${list.length} involving ${party(k || st.country).name}` : st.q.trim() ? `${list.length} matching “${st.q.trim()}”` : `${list.length} of ${all.length} agreements`;
+      status.textContent = !filtersOn() ? "" : k || st.countries.length === 1 ? `${list.length} involving ${party(k || st.countries[0]).name}` : st.q.trim() ? `${list.length} matching “${st.q.trim()}”` : `${list.length} of ${all.length} agreements`;
       let year = null;
       const out = [];
       for (const c of list) {
@@ -1906,7 +1999,7 @@
       drawTour(); syncUrl();
     }
     function pause() { if (!st.playing) return; st.playing = false; clearInterval(timer); drawTour(); syncUrl(); }
-    function selectCountry(k) { st.country = k || ""; st.q = ""; search.value = ""; pause(); refresh(true); drawFilters(); }
+    function selectCountry(k) { st.countries = k ? [k] : []; st.q = ""; search.value = ""; pause(); refresh(true); drawFilters(); }
 
     // ---- filters: year, country, region and type, above the map and list
     const filters = el("div", { class: "cx-filters", role: "group", "aria-label": "Filter agreements" });
@@ -1919,22 +2012,18 @@
       // The filters are rebuilt on every change; put keyboard focus back on the same one afterwards.
       const had = [...filters.querySelectorAll(".dd")].findIndex((d) => d.contains(document.activeElement));
       queueMicrotask(() => { if (had >= 0) { const b = filters.querySelectorAll(".dd")[had]; if (b) b.querySelector(".dd-btn").focus(); } });
-      const sel = (label, key, options, value) => {
-        const node = el("select", { class: "select cx-filter", "aria-label": label },
-          el("option", { value: "" }, label),
-          ...options.map(([v, text]) => el("option", { value: v }, text)));
-        node.value = value;
-        node.classList.toggle("is-set", !!value);
-        node.addEventListener("change", () => { st[key] = node.value; pause(); refresh(true); drawFilters(); });
-        return dropdown(node);
-      };
-      const month = (label, key, min, max) => monthPicker({ label, value: st[key], min, max, onChange: (v) => { st[key] = v; pause(); refresh(true); drawFilters(); } });
+      // Ticking several keeps the menu open; the list and map update underneath it without a rebuild.
+      const multi = (label, plural, key, options) => multiDropdown({ label, plural, options, values: st[key], onChange: (v) => { st[key] = v; pause(); refresh(true); syncClear(); } });
+      const month = (label, key, min, max, idle) => monthPicker({ label, value: st[key], min, max, idle, onChange: (v) => { st[key] = v; pause(); refresh(true); drawFilters(); } });
+      const clear = el("button", { type: "button", class: "cx-clear", onclick: () => { st.q = st.from = st.to = st.kind = ""; st.countries = []; st.regions = []; search.value = ""; refresh(true); drawFilters(); search.focus(); } }, "Clear");
+      const syncClear = () => { clear.hidden = !filtersOn(); };
       filters.replaceChildren(
-        month("From", "from", FIRST, st.to || LAST),
-        month("To", "to", st.from || FIRST, LAST),
-        sel("All countries", "country", COUNTRIES.map((d) => [d.k, `${d.p.flag} ${d.p.name} (${d.n})`]), st.country),
-        sel("All regions", "region", REGIONS.map((g) => [g, g]), st.region),
-        ...(filtersOn() ? [el("button", { type: "button", class: "cx-clear", onclick: () => { st.q = st.from = st.to = st.country = st.region = st.kind = ""; search.value = ""; refresh(true); drawFilters(); search.focus(); } }, "Clear")] : []));
+        month("From", "from", FIRST, st.to || LAST, FIRST),
+        month("To", "to", st.from || FIRST, LAST, LAST),
+        multi("All countries", "countries", "countries", COUNTRIES.map((d) => [d.k, `${d.p.flag} ${d.p.name} (${d.n})`])),
+        multi("All regions", "regions", "regions", REGIONS.map((g) => [g, g])),
+        clear);
+      syncClear();
     };
     drawFilters();
     function refresh(reselect) {
