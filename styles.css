@@ -939,8 +939,8 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
   padding: 8px; background: var(--postit); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 10px 22px rgba(10, 30, 70, .14);
 }
 .cx-detail .ia:has(.ia-note-input), .cx-detail .ia:has(.ia-note) { width: min(360px, 100%); }
-.cx-detail .ia .ia-btn { background-color: var(--postit-ink); }
-.cx-detail .ia .ia-btn:hover { background-color: color-mix(in srgb, var(--ink) 12%, transparent); }
+.cx-detail .ia .ia-btn:not([aria-pressed="true"]) { background-color: var(--surface); }
+.cx-detail .ia .ia-btn:not([aria-pressed="true"]):hover { background-color: color-mix(in srgb, var(--ink) 7%, var(--surface)); }
 .cx-detail .ia .ia-note-input { background: color-mix(in srgb, var(--surface) 70%, var(--postit)); }
 
 /* Multi-select menus: a tick box beside each option; the chosen ones stay plain weight. */
