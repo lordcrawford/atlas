@@ -199,7 +199,7 @@ main.wrap { padding-top: var(--s6); padding-bottom: var(--s8); outline: none; mi
 .page-head { max-width: 880px; margin-bottom: var(--s6); }
 .page-head h1 { margin-bottom: var(--s4); }
 /* Page titles are modest: the tab already names the page. */
-.page-head h1 { font-weight: 680; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.015em; }
+.page-head h1 { font-weight: 720; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.015em; }
 .lede, .summary { font-size: 17.5px; line-height: 1.55; color: var(--ink-2); max-width: 66ch; font-weight: 500; }
 .summary { margin-top: var(--s5); color: var(--ink); }
 .summary + .muted { margin-top: var(--s2); }
