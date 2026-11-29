@@ -1446,17 +1446,15 @@
     // Unranked nations sort after the ranked ones, alphabetically.
     const ranked = [...N].sort((a, b) => byRank(a, b) || a.name.localeCompare(b.name));
     const pos = ranked.indexOf(n);
-    const nRanked = N.filter((x) => x.oxford).length;
     view.replaceChildren(
       el("section", { class: "country-top" },
+        // Name, stance and summary share one left edge, beside the locator map.
         el("div", { class: "country-head" },
-          el("span", { class: "flag", "aria-hidden": "true" }, n.flag),
-          el("div", {}, el("span", { class: "kicker" }, n.region), el("h1", {}, n.name), el("p", { class: "stance" }, n.stance),
-            el("p", { class: "muted small", style: "margin-top:6px" }, n.oxford ? `#${pos + 1} of the ${nRanked} nations here in the Oxford Insights readiness index` : "Not in the Oxford Insights readiness index"))),
+          el("span", { class: "kicker" }, n.region), el("h1", {}, n.name), el("p", { class: "stance" }, n.stance),
+          el("p", { class: "summary" }, n.summary),
+          el("p", { class: "muted small country-synth" }, "This summary is an editorial synthesis of the sourced facts below.")),
         locatorMap(n)),
-      el("p", { class: "summary" }, n.summary),
-      el("p", { class: "muted small", style: "margin-top:6px" }, "This summary is an editorial synthesis of the sourced facts below."),
-      el("section", { class: "section" }, tiles),
+      el("section", { class: "section country-tiles" }, tiles),
       ...modelCard(n),
       keyDocuments(n),
       ...(n.oxford ? [el("section", { class: "section" },

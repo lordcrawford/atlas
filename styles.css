@@ -1022,3 +1022,14 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 /* News: region chips and the sort/sources row sit close together. */
 .nw-region { margin-bottom: var(--s2); }
 .nw-controls { padding-top: var(--s2); }
+/* Country page header: one left edge, lighter name, tighter rhythm. */
+.country-top { align-items: flex-start; gap: var(--s6) var(--s7); flex-wrap: nowrap; }
+.country-head { display: block; flex: 1 1 auto; }
+.country-head h1 { font-weight: 650; letter-spacing: -0.02em; margin: 4px 0 var(--s3); }
+.country-head .stance { max-width: 52ch; }
+.country-head .country-rank { margin-top: var(--s2); }
+.country-head .summary { margin-top: var(--s5); max-width: 68ch; }
+.country-head .country-synth { margin-top: var(--s2); }
+.country-top .locator { flex: none; }
+.country-tiles { margin-top: var(--s6); }
+@media (max-width: 760px) { .country-top { flex-wrap: wrap; } }
