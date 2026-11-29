@@ -199,7 +199,7 @@ main.wrap { padding-top: var(--s7); padding-bottom: var(--s8); outline: none; mi
 .page-head { max-width: 880px; margin-bottom: var(--s6); }
 .page-head h1 { margin-bottom: var(--s4); }
 /* Page titles are modest: the tab already names the page. */
-.page-head h1 { font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.015em; }
+.page-head h1 { font-weight: 680; font-size: clamp(20px, 2.4vw, 26px); letter-spacing: -0.015em; }
 .lede, .summary { font-size: 17.5px; line-height: 1.55; color: var(--ink-2); max-width: 66ch; font-weight: 500; }
 .summary { margin-top: var(--s5); color: var(--ink); }
 .summary + .muted { margin-top: var(--s2); }
@@ -923,17 +923,3 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 .dd-item[aria-selected="true"] { box-shadow: none; }
 /* the active-tab underline sits just under the word, not at the bottom of the header row */
 .tab::after { bottom: auto; top: calc(50% + 0.95em); }
-/* headings follow --font-head when the font preview sets one; otherwise they use the body font as before */
-h1, h2, h3, .brand-name { font-family: var(--font-head, var(--font)); }
-/* big figures follow --font-num when set, otherwise the heading font; table figures follow --font-num or the text font */
-.tile .v, .hero-figure, .fd-num { font-family: var(--font-num, var(--font-head, var(--font))); }
-table.data td.num { font-family: var(--font-num, var(--font)); }
-/* owner-only font preview panel (#fonts) */
-.fontlab { position: fixed; left: 50%; bottom: var(--s4); transform: translateX(-50%); z-index: 70; display: flex; align-items: center; gap: var(--s2);
-  padding: var(--s2) var(--s3); background: var(--surface); box-shadow: var(--shadow-lift); font-size: 12.5px; max-width: calc(100vw - 2 * var(--s3)); }
-.fontlab-h { font-weight: 720; white-space: nowrap; }
-.fontlab .dd { width: 330px; max-width: 56vw; }
-.fontlab-step, .fontlab-done { height: 34px; min-width: 34px; font: inherit; font-weight: 650; color: var(--ink); background: var(--surface-2); border: 0; cursor: pointer; padding: 0 var(--s3); }
-.fontlab-step { font-size: 17px; padding: 0; }
-.fontlab-step:hover, .fontlab-done:hover { background: color-mix(in srgb, var(--ink) 9%, var(--surface-2)); }
-@media (max-width: 560px) { .fontlab-h { display: none; } .fontlab { bottom: var(--s2); } }
