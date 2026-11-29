@@ -352,9 +352,10 @@
     return btn;
   }
   function table(head, rows, numCols = []) {
-    return el("table", { class: "data" },
+    // Wide tables scroll inside their own box on a phone instead of running off the page.
+    return el("div", { class: "table-scroll" }, el("table", { class: "data" },
       el("thead", {}, el("tr", {}, head.map((h, i) => el("th", { class: numCols.includes(i) ? "num" : null }, h)))),
-      el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c, i) => el("td", { class: numCols.includes(i) ? "num" : null }, c ?? "—"))))));
+      el("tbody", {}, rows.map((r) => el("tr", {}, r.map((c, i) => el("td", { class: numCols.includes(i) ? "num" : null }, c ?? "—")))))));
   }
 
   // ---------------------------------------------------------------- color

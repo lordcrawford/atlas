@@ -1396,3 +1396,15 @@ svg.globe.off-globe:not(.is-dragging) { cursor: default; }
 :root[data-theme="light"] { --muted: #6a675f; }
 .copy-link { font-size: inherit; color: var(--muted); }
 .copy-link:hover { color: var(--link); }
+/* Phones: smaller map controls tucked into the corners. Touch screens pinch to zoom, so + and − are dropped there. */
+@media (max-width: 640px) {
+  .zoom-ctrl { top: 0; right: 0; }
+  .zoom-ctrl button { width: 30px; height: 30px; }
+  .zoom-ctrl button svg { width: 14px; height: 14px; }
+  .map-mode { left: 0; bottom: 0; }
+  .map-mode .seg-btn { height: 28px; min-width: 32px; padding: 0 8px; font-size: 11px; }
+}
+@media (max-width: 640px) and (pointer: coarse) {
+  .zoom-ctrl button[aria-label="Zoom in"], .zoom-ctrl button[aria-label="Zoom out"] { display: none; }
+}
+.table-scroll { overflow-x: auto; max-width: 100%; }
