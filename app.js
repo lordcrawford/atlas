@@ -1877,7 +1877,7 @@
         dotLayer.append(g);
         return { ...d, n, g, circle, text, lit: false, named: false, out: false };
       });
-      let onLines = [], filled = [];
+      let onLines = [], filled = [], hitAt = 0;
       globe.onSettle(() => { for (const sg of segs) sg.hit.setAttribute("d", sg.d); });
       globe.onDraw(() => {
         const merged = { bilateralfalse: "", bilateraltrue: "", groupfalse: "", grouptrue: "" };
@@ -1885,6 +1885,10 @@
         for (const k in merged) faint[k].setAttribute("d", merged[k]);
         for (const o of onLines) { o.glow.setAttribute("d", o.seg.d); o.line.setAttribute("d", o.seg.d); }
         if (hoverSeg) { hoverSeg.hit.setAttribute("d", hoverSeg.d); hoverLine.setAttribute("d", hoverSeg.d); }
+        // The invisible hover targets normally catch up when the map settles; during the slow idle turn it never does,
+        // so they are refreshed a few times a second as well, keeping routes hoverable while the globe moves.
+        const now = performance.now();
+        if (now - hitAt > 150) { hitAt = now; for (const sg of segs) sg.hit.setAttribute("d", sg.d); }
         const u = globe.unit();
         for (const d of dots) {
           const p = globe.point(d.p.geo), on = p.z > 0.02;
