@@ -2310,7 +2310,8 @@
           return s("circle", { class: "sv-ring", cx: p.x, cy: p.y, r: 7 * globe.unit() });
         }).filter(Boolean));
       });
-      globe.spin(1.5);
+      // The timeline opens on the flat map, so the whole world's changes are in view at once.
+      globe.setMode("flat");
     } else card.append(el("p", { class: "muted" }, "Map libraries failed to load."));
 
     const dateEl = el("div", { class: "sv-date" }), counts = el("div", { class: "sv-counts" }), feed = el("ol", { class: "sv-feed" });
