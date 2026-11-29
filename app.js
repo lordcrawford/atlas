@@ -1294,6 +1294,8 @@
   // ---------------------------------------------------------------- views
   // One page for every country: a finder, the map, the comparison table, and how well sourced it all is.
   function renderNations() {
+    // The map is not shaded by bloc.
+    if (state.colorBy === "bloc") state.colorBy = "rank";
     // The Nations page has no region filter, so it always shows every nation.
     state.region = "All";
 
@@ -1336,7 +1338,7 @@
       const mapSlot = el("div", {}), shadeRow = el("div", { class: "filters shade-by", role: "group", "aria-label": "Shade the map by" });
       const drawMap = () => {
         hideTip();
-        shadeRow.replaceChildren(el("span", { class: "filter-label" }, "Shade by"), ...[["rank", "Readiness rank"], ...MODEL_FIELDS.map((f) => [f.key, f.label])].map(([k, t]) =>
+        shadeRow.replaceChildren(el("span", { class: "filter-label" }, "Shade by"), ...[["rank", "Readiness rank"], ...MODEL_FIELDS.filter((f) => f.key !== "bloc").map((f) => [f.key, f.label])].map(([k, t]) =>
           el("button", { class: "chip-btn small", type: "button", "aria-pressed": String(state.colorBy === k), onclick: () => { state.colorBy = k; drawMap(); } }, t)));
         mapSlot.replaceChildren(worldMap());
       };
@@ -2146,7 +2148,7 @@
         el("p", {}, `${inAny.length} of ${total} are party to at least one AI agreement between governments, but only ${inPair.length} have a two-country deal; the other ${inAny.length - inPair.length} appear only in groups such as CARICOM, the Pacific Islands Forum or the Council of Europe convention. On ties to the big powers, ${cnt("bloc", "eu")} are tied to Europe, ${cnt("bloc", "us")} to the United States and ${cnt("bloc", "cn")} to China. ${multi.length ? `Only ${multi.length} are tied to more than one: ${multi.join(", ")}.` : ""}`),
         shareBar("bloc", N.filter((n) => codeOf(n, "bloc").v !== "none")),
         el("p", { class: "muted small fd-src" }, `The other ${cnt("bloc", "none")} have no such tie on record. Deals with other partners, such as the Gulf states, India, Japan or South Korea, are on the `, el("a", { href: "#collab" }, "Collaborations"), " page."),
-        el("div", { class: "fd-foot" }, onMap("bloc")), evidence("bloc", { skip: ["none"] }))));
+        evidence("bloc", { skip: ["none"] }))));
   }
 
   function renderMethod() {
