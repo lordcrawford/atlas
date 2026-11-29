@@ -681,21 +681,21 @@
         const [l, p] = rotate(g), lr = l / DEG, pr = p / DEG, cp = Math.cos(pr);
         return [cp * Math.sin(lr), Math.sin(pr), cp * Math.cos(lr)];
       });
-      // A route that passes behind the globe is drawn only on the near side, sinking to the surface at the edge, so
-      // it reads as going round the globe rather than stopping in mid-air.
-      const away = samples.globe.some(({ g }) => { const [l, p] = rotate(g); return Math.cos(p / DEG) * Math.cos(l / DEG) < 0; });
+      // Everything eases with depth rather than switching, so routes move smoothly while the globe turns: a route
+      // keeps its height and bow while it faces the viewer and sinks to the surface as it reaches the edge, where
+      // it passes out of sight round the globe.
       const ex = ends[1][0] - ends[0][0], ey = ends[1][1] - ends[0][1], chord = Math.hypot(ex, ey) || 1;
       let nx = -ey / chord, ny = ex / chord;
       if (ny < 0) { nx = -nx; ny = -ny; } // bow upwards on screen
-      const bow = away ? 0 : Math.min(0.12, 0.1 * chord);
+      const ease = (z) => Math.min(1, Math.max(0, z * 2.5));
+      const bow = Math.min(0.12, 0.1 * chord) * ease(Math.min(ends[0][2], ends[1][2]) + 0.2);
       const last = samples.globe.length - 1;
       samples.globe.forEach(({ g, up }, i) => {
         const [l, p] = rotate(g), lr = l / DEG, pr = p / DEG, cp = Math.cos(pr), z = cp * Math.cos(lr);
-        const u = away ? Math.min(1 + (up - 1) * Math.min(1, Math.max(0, z) * 2), 1 / Math.sqrt(Math.max(1e-6, 1 - z * z))) : up;
-        const lift = bow * Math.sin((Math.PI * i) / last);
-        const x0 = cp * Math.sin(lr) * u, y0 = Math.sin(pr) * u, x = x0 + nx * lift, y = y0 + ny * lift;
-        if (z >= 0) { d += `${pen ? "L" : "M"}${(cx + R * x).toFixed(1)},${(gy - R * y).toFixed(1)}`; pen = true; }
-        else pen = false;
+        if (z < 0) { pen = false; return; }
+        const k = ease(z), u = 1 + (up - 1) * k, lift = bow * k * Math.sin((Math.PI * i) / last);
+        const x = cp * Math.sin(lr) * u + nx * lift, y = Math.sin(pr) * u + ny * lift;
+        d += `${pen ? "L" : "M"}${(cx + R * x).toFixed(1)},${(gy - R * y).toFixed(1)}`; pen = true;
       });
       return d;
     };
