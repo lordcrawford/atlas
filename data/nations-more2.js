@@ -11,7 +11,7 @@
       id: "se", name: "Sweden", flag: "🇸🇪", region: "Northern Europe (EU)", group: "Europe", geo: [18.07, 59.33], isoN: "752",
       stance: "Commission-led catch-up: a 2026 strategy aiming for the global top ten, with PTS proposed to lead AI Act supervision",
       summary:
-        "Sweden had a short AI 'national approach' from 2018 but was widely seen as falling behind. A government AI Commission delivered a roadmap of 75 proposals, and in February 2026 the government published a national AI strategy that aims to put Sweden among the world's top ten AI nations. In October 2025 a government inquiry proposed AI Act legislation with the telecoms regulator PTS as the main market-surveillance authority.",
+        "Sweden had a short AI 'national approach' from 2018 but was widely seen as falling behind. A government AI Commission delivered a roadmap of 75 proposals, and in February 2026 the government published a national AI strategy that aims to put Sweden among the world's top ten AI nations. In October 2025 a government inquiry proposed AI Act legislation with the telecoms regulator PTS as the main market-surveillance authority; in June 2026, pending that law, the government named PTS and four other agencies as its AI Act authorities by decision until the end of 2026.",
       glance: { firstStrategy: "2018", latestStrategy: "2026 (National AI Strategy)", newestBody: "PTS proposed as main AI Act authority", newestBodyDate: "2025-10-06" },
       stats: { population: { v: 10596620, year: 2025 }, gdpPerCapita: { v: 63133, year: 2025 }, internet: { v: 95.8, year: 2025 } },
       oxford: { rank: 23, scores: [89.04, 67.49, 81.52, 73.81, 57.03, 61.17] },
@@ -22,7 +22,7 @@
           text: "Sweden's first AI policy, the 'National approach to artificial intelligence', was published in May 2018. It covers education, research, innovation and use, and frameworks and infrastructure.",
           level: "corroborated",
           sources: [
-            S("Government of Sweden - National approach to AI (2018, PDF via OECD.AI)", "https://wp.oecd.ai/app/uploads/2021/12/Sweden_National_Approach_to_Artificial_Intelligence_2018.pdf"),
+            S("Ministry of Enterprise and Innovation - National approach to artificial intelligence (PDF, May 2018; Internet Archive copy, the file has since been removed)", "https://web.archive.org/web/20220901061718/https://www.government.se/4a7451/contentassets/fe2ba005fb49433587574c513a837fac/national-approach-to-artificial-intelligence.pdf"),
             S("EC AI Watch - Sweden AI strategy report (Internet Archive copy; the page has since been removed)", "https://web.archive.org/web/20261001043717/https://ai-watch.ec.europa.eu/countries/sweden/sweden-ai-strategy-report_en"),
           ],
         },
@@ -52,7 +52,7 @@
             S("Bird & Bird - AI Regulatory Horizon Tracker: Sweden", "https://www.twobirds.com/en/capabilities/artificial-intelligence/ai-legal-services/ai-regulatory-horizon-tracker/sweden"),
             S("Snellman - Sweden proposes national AI legislation to supplement the EU AI Act", "https://digitalcompliance.snellman.com/sweden-proposes-national-ai-legislation-to-supplement-the-eu-ai-act/"),
           ],
-          note: "This is an interim arrangement pending national legislation.",
+          note: "The proposal still needs a government bill and a Riksdag vote. In the meantime the government designated the authorities by decision on 4 June 2026, until 31 December 2026 (see the June 2026 entry).",
         },
       ],
       news: [
@@ -97,12 +97,6 @@
         },
       ],
       news: [
-        {
-          date: "2026", title: "AI Act authority designation still pending",
-          summary: "Austria relies on RTR's Service Desk for guidance while the formal market-surveillance setup is worked out.",
-          level: "single",
-          sources: [ S("VLO Law Firm - AI Regulation in Austria 2026", "https://vlolawfirm.com/trackers/ai-regulation-austria")],
-        },
       ],
     },
 
@@ -122,7 +116,6 @@
           text: "Portugal's national AI strategy, 'AI Portugal 2030', was published in 2019 as part of the INCoDe.2030 digital-skills initiative.",
           level: "corroborated",
           sources: [
-            S("AI Portugal 2030 (PDF via OECD.AI)", "https://wp.oecd.ai/app/uploads/2021/12/Portugal_AI_Portugal_2030_2019-2030.pdf"),
             S("EU Digital Skills & Jobs - AI Portugal 2030", "https://digital-skills-jobs.europa.eu/en/initiatives/national-strategies/portugal-national-artificial-intelligence-strategy-ai-portugal-2030"),
             S("Portugal Digital - Estratégia Nacional de Inteligência Artificial", "https://digital.gov.pt/en/estrategia-digital/plano-de-acao-para-a-transicao-digital/estrategias-para-a-transicao-digital/estrategia-nacional-de-inteligencia-artificial"),
           ],
@@ -307,8 +300,8 @@
           text: "Before the appointment, Diella worked from January 2025 as a virtual assistant on the e-Albania government services platform.",
           level: "corroborated",
           sources: [
-            S("Gulf News", "https://gulfnews.com/world/europe/albania-appoints-worlds-first-ai-generated-minister-to-combat-corruption-1.500266826"),
-            S("bne IntelliNews", "https://www.intellinews.com/albania-names-world-s-first-ai-generated-minister-as-rama-unveils-fourth-term-cabinet-400806/"),
+            S("Gulf News - Albania appoints world's first AI-generated minister to combat corruption (12 Sep 2025)", "https://gulfnews.com/world/europe/albania-appoints-worlds-first-ai-generated-minister-to-combat-corruption-1.500266826"),
+            S("bne IntelliNews - Albania names world's first AI-generated minister as Rama unveils fourth-term cabinet", "https://www.intellinews.com/albania-names-world-s-first-ai-generated-minister-as-rama-unveils-fourth-term-cabinet-400806/"),
           ],
         },
       ],
@@ -318,8 +311,8 @@
           summary: "The move was presented as an anti-corruption measure, an area the EU has repeatedly flagged in Albania's accession reviews.",
           level: "verified",
           sources: [
-            S("Gulf News", "https://gulfnews.com/world/europe/albania-appoints-worlds-first-ai-generated-minister-to-combat-corruption-1.500266826"),
-            S("bne IntelliNews", "https://www.intellinews.com/albania-names-world-s-first-ai-generated-minister-as-rama-unveils-fourth-term-cabinet-400806/"),
+            S("Gulf News - Albania appoints world's first AI-generated minister to combat corruption (12 Sep 2025)", "https://gulfnews.com/world/europe/albania-appoints-worlds-first-ai-generated-minister-to-combat-corruption-1.500266826"),
+            S("bne IntelliNews - Albania names world's first AI-generated minister as Rama unveils fourth-term cabinet", "https://www.intellinews.com/albania-names-world-s-first-ai-generated-minister-as-rama-unveils-fourth-term-cabinet-400806/"),
             S("Espreso Global", "https://global.espreso.tv/russia-ukraine-war-albania-appoints-worlds-first-ai-minister"),
           ],
         },
@@ -437,7 +430,7 @@
           text: "Kuwait has no dedicated AI law or AI regulator. AI is covered by existing rules such as CITRA's Data Privacy Protection Regulation.",
           level: "single",
           sources: [
-            S("GLA & Company", "https://www.glaco.com/blog/kuwaits-ai-revolution-law-cloud-and-cybersecurity-at-the-core-of-digital-transformation/"),
+            S("GLA & Company - Kuwait's AI Revolution: Law, Cloud, and Cybersecurity at the Core of Digital Transformation (29 Oct 2025)", "https://www.glaco.com/blog/kuwaits-ai-revolution-law-cloud-and-cybersecurity-at-the-core-of-digital-transformation/"),
           ],
         },
       ],
@@ -555,10 +548,9 @@
         {
           topic: "Regulation", date: "2025-04-11",
           text: "AITI issued a voluntary, risk-based Guide on AI Governance and Ethics for Brunei Darussalam in April 2025, drawing on the ASEAN Guide on AI Governance and Ethics.",
-          level: "verified",
+          level: "corroborated",
           sources: [
             S("AITI - Guide on AI Governance and Ethics for Brunei Darussalam", "https://www.aiti.gov.bn/news/2025/guide-on-artificial-intelligence-governance-and-ethics-for-brunei-darussalam/"),
-            S("OECD.AI - Brunei Guide on AI Governance and Ethics", "https://oecd.ai/en/dashboards/policy-initiatives/guide-on-artificial-intelligence-ai-governance-and-ethics-for-brunei-darussalam"),
             S("US-ASEAN Business Council - Brunei releases voluntary AI guidelines", "https://www.usasean.org/article/brunei-releases-voluntary-ai-guidelines-enhance-responsibility-and-trust"),
           ],
         },
@@ -796,9 +788,9 @@
     // ------------------------------------------------------------------ PANAMA
     {
       id: "pa", name: "Panama", flag: "🇵🇦", region: "Central America", group: "Americas", geo: [-79.52, 8.98], isoN: "591",
-      stance: "Strategy approved and a first AI bill through the legislature in 2026",
+      stance: "Strategy approved in 2026; a first AI bill passed the legislature but was returned with a partial veto",
       summary:
-        "Panama's Cabinet approved a National AI Strategy on 11 August 2026. In the same month the National Assembly passed a bill on 'adaptive governance' of AI, which was awaiting the President's signature.",
+        "Panama's Cabinet approved a National AI Strategy on 11 August 2026. In the same month the National Assembly passed a bill on 'adaptive governance' of AI. On 28 September President José Raúl Mulino returned it to the Assembly with a partial objection instead of signing it.",
       glance: { firstStrategy: "2026", latestStrategy: "2026 (approved by Cabinet)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 4571189, year: 2025 }, gdpPerCapita: { v: 19790, year: 2025 }, internet: { v: 72.8, year: 2024 } },
       oxford: { rank: 102, scores: [23.0, 53.03, 41.75, 61.33, 20.84, 30.73] },
@@ -894,8 +886,8 @@
           summary: "The ICT minister signed at the Pax Silica summit, committing to innovation-friendly regulation and infrastructure.",
           level: "corroborated",
           sources: [
-            S("MITIC", "https://mitic.gov.py/paraguay-fortalece-su-posicionamiento-internacional-en-inteligencia-artificial-con-adhesion-a-declaracion-estrategica-en-washington/"),
-            S("La Nación (Paraguay)", "https://www.lanacion.com.py/negocios/2026/06/26/paraguay-se-adhiere-a-pacto-para-impulsar-el-desarrollo-responsable-de-la-inteligencia-artificial/"),
+            S("MITIC - Paraguay fortalece su posicionamiento internacional en inteligencia artificial con adhesión a declaración estratégica en Washington", "https://mitic.gov.py/paraguay-fortalece-su-posicionamiento-internacional-en-inteligencia-artificial-con-adhesion-a-declaracion-estrategica-en-washington/"),
+            S("La Nación (Paraguay) - Paraguay se adhiere a pacto para impulsar el desarrollo responsable de la inteligencia artificial (26 Jun 2026)", "https://www.lanacion.com.py/negocios/2026/06/26/paraguay-se-adhiere-a-pacto-para-impulsar-el-desarrollo-responsable-de-la-inteligencia-artificial/"),
           ],
         },
       ],
@@ -915,11 +907,10 @@
         {
           topic: "Strategy & readiness", date: "2023-10-11",
           text: "President Luis Abinader launched the National AI Strategy (ENIA) on 11 October 2023, led by OGTIC as a priority project of the National Innovation Policy 2030.",
-          level: "verified",
+          level: "corroborated",
           sources: [
             S("Presidencia - Abinader encabeza lanzamiento de Estrategia Nacional de IA", "https://presidencia.gob.do/noticias/presidente-luis-abinader-encabeza-lanzamiento-de-estrategia-nacional-de-inteligencia"),
             S("OGTIC - Presidente Luis Abinader lanza la Estrategia Nacional de IA", "https://ogtic.gob.do/presidente-luis-abinader-lanza-la-estrategia-nacional-de-ia/"),
-            S("OECD.AI - National AI Strategy (ENIA)", "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-enia"),
           ],
         },
         {

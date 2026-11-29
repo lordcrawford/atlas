@@ -86,7 +86,7 @@
       sv: { posture: ["regulate","On 26 February 2025 the Legi"], route: ["own","On 26 February 2025 the Legi"], compute: ["foreign","In April 2025 El Salvador si"], bloc: ["none"] }, // El Salvador
       pa: { posture: ["regulate","In August 2026 the National ","Panama's Cabinet Council app"], route: ["own","In August 2026 the National "], compute: ["none"], bloc: ["none"] }, // Panama
       py: { posture: ["adopt","In May 2026 Paraguay and Tai"], route: ["none"], compute: ["foreign","In May 2026 Paraguay and Tai","@py-tw"], bloc: ["us","@pax-silica"] }, // Paraguay
-      do: { posture: ["adopt","President Luis Abinader laun","In September 2026 the govern"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Dominican Republic
+      do: { posture: ["adopt","President Luis Abinader laun","In September 2026 the govern"], route: ["own","President Luis Abinader sign"], compute: ["none"], bloc: ["none"] }, // Dominican Republic
       be: { posture: ["adopt","On 16 September 2026 the fed","Belgium's first national AI "], route: ["eu","#eu"], compute: ["none"], bloc: ["eu","#eu"] }, // Belgium
       cz: { posture: ["adopt","In July 2024 the government ","In October 2025 the EuroHPC "], route: ["eu","#eu"], compute: ["shared","In October 2025 the EuroHPC ","@lumi"], bloc: ["eu","#eu"] }, // Czechia
       hu: { posture: ["regulate","Hungary implemented the EU A"], route: ["eu","#eu"], compute: ["none"], bloc: ["eu","#eu"] }, // Hungary

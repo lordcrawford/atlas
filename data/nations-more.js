@@ -97,7 +97,6 @@ window.ATLAS.nations.push(
           { t: "Finlex - Act 1377/2025 on the supervision of certain AI systems (official text, Finnish, published 29 Dec 2025)", u: "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf" },
           { t: "Bird & Bird - AI Regulatory Horizon Tracker: Finland", u: "https://www.twobirds.com/en/capabilities/artificial-intelligence/ai-legal-services/ai-regulatory-horizon-tracker/finland" },
           { t: "Hannes Snellman - Government proposal on implementing the AI Act", u: "https://www.hannessnellman.com/news-and-views/blog/draft-government-proposal-on-the-implementation-of-eus-ai-act-published/" },
-          { t: "VLO Law Firm - AI Regulation in Finland 2026", u: "https://vlolawfirm.com/trackers/ai-regulation-finland" },
         ],
       },
       {
@@ -138,8 +137,8 @@ window.ATLAS.nations.push(
         summary: "Finland now has a working AI Act enforcement system: Traficom coordinates, more than half a dozen sector supervisors share the work, and a sanctions board can fine up to the EU maximums.",
         level: "corroborated",
         sources: [
+          { t: "Finlex - Act 1377/2025 on the supervision of certain AI systems (official text, Finnish, published 29 Dec 2025)", u: "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf" },
           { t: "Bird & Bird", u: "https://www.twobirds.com/en/capabilities/artificial-intelligence/ai-legal-services/ai-regulatory-horizon-tracker/finland" },
-          { t: "VLO Law Firm", u: "https://vlolawfirm.com/trackers/ai-regulation-finland" },
         ],
       },
     ],
@@ -150,7 +149,7 @@ window.ATLAS.nations.push(
     id: "no", name: "Norway", flag: "🇳🇴", region: "Northern Europe (EEA)", group: "Europe", geo: [10.75, 59.91], isoN: "578",
     stance: "High usage, research-funded, cautious on rules; implementing the EU AI Act via the EEA",
     summary:
-      "Norway published a national AI strategy in 2020 and a 2024 digitalisation strategy that aims to make it the world's most digitalised country by 2030. It has committed at least NOK 1 billion to AI research. It is outside the EU but set to follow the EU AI Act through the EEA, and is still passing its own AI Act law, with Nkom as coordinator. Its Gen-AI use (46%) is among the highest in Europe.",
+      "Norway published a national AI strategy in 2020 and a 2024 digitalisation strategy that aims to make it the world's most digitalised country by 2030. It has committed at least NOK 1 billion to AI research. It is outside the EU but set to follow the EU AI Act through the EEA; its own AI Act law, with Nkom as coordinator, has slipped, and the minister aims to put it to the Storting in spring 2027. Its Gen-AI use (46%) is among the highest in Europe.",
     glance: { firstStrategy: "2020", latestStrategy: "2024 (Digitalisation strategy to 2030)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 5610870, year: 2025 }, gdpPerCapita: { v: 94594, year: 2025 }, internet: { v: 99, year: 2024 } },
     oxford: { rank: 10, scores: [88.0, 65.67, 94.02, 84.17, 60.57, 77.5] },
@@ -161,7 +160,7 @@ window.ATLAS.nations.push(
         text: "Norway's National Strategy for Artificial Intelligence was presented on 14 January 2020 by the Ministry of Local Government and Modernisation, with a foreword by Digitalisation Minister Nikolai Astrup.",
         level: "verified",
         sources: [
-          { t: "National Strategy for AI (2020), English PDF via OECD.AI", u: "https://wp.oecd.ai/app/uploads/2021/12/Norway_National_Strategy_for_Artificial_Intelligence_2020.pdf" },
+          { t: "Ministry of Local Government and Modernisation - National Strategy for Artificial Intelligence (PDF, Jan 2020)", u: "https://www.regjeringen.no/contentassets/1febbbb2c4fd4b7d92c67ddd353b6ae8/en-gb/pdfs/ki-strategi_en.pdf" },
           { t: "Telenor - Telenor sets a good example on AI upskilling", u: "https://www.telenor.com/media/newsroom/telenor-sets-a-good-example-on-ai-upskilling/" },
           { t: "EC AI Watch - Norway AI strategy report (Internet Archive copy; the page has since been removed)", u: "https://web.archive.org/web/20260515045056/https://ai-watch.ec.europa.eu/countries/norway/norway-ai-strategy-report_en" },
         ],
@@ -191,7 +190,7 @@ window.ATLAS.nations.push(
         sources: [
           { t: "Haavind - Artificial Intelligence Act (Tech Insight)", u: "https://haavind.no/techinsight/tech-insight/artificial-intelligence-act/" },
         ],
-        note: "Sources give different dates for entry into force, ranging from summer 2026 to not before August 2027.",
+        note: "Sources gave different dates for entry into force, from summer 2026 to not before August 2027. In August 2026 the minister said the bill would go to the Storting in spring 2027 at the earliest (see the August 2026 entry).",
       },
     ],
     news: [
@@ -271,7 +270,7 @@ window.ATLAS.nations.push(
     id: "lu", name: "Luxembourg", flag: "🇱🇺", region: "Western Europe (EU)", group: "Europe", geo: [6.13, 49.61], isoN: "442",
     stance: "Sovereignty-first: national AI factory on EuroHPC compute, data-protection authority as AI regulator",
     summary:
-      "Luxembourg's May 2025 strategy, 'Accelerating digital sovereignty 2030', pairs AI with data and quantum. At its centre is a national AI Factory built around the MeluXina-AI supercomputer, co-funded with the EU. Its AI Act bill would make the data-protection authority (CNPD) the main AI regulator, but parliament has not yet adopted it.",
+      "Luxembourg's May 2025 strategy, 'Accelerating digital sovereignty 2030', pairs AI with data and quantum. At its centre is a national AI Factory built around the MeluXina-AI supercomputer, co-funded with the EU. Its AI Act bill would make the data-protection authority (CNPD) the main AI regulator; the Council of State gave its opinion in July 2026, with one formal objection, and parliament has not yet adopted it.",
     glance: { firstStrategy: "2019", latestStrategy: "2025 (Accelerating digital sovereignty 2030)", newestBody: "Luxembourg AI Factory", newestBodyDate: "2026" },
     stats: { population: { v: 686970, year: 2025 }, gdpPerCapita: { v: 147252, year: 2025 }, internet: { v: 99.1, year: 2025 } },
     oxford: { rank: 33, scores: [81.0, 57.65, 81.52, 75.46, 46.26, 66.54] },
@@ -282,7 +281,7 @@ window.ATLAS.nations.push(
         text: "Luxembourg's first national AI strategy, 'Artificial Intelligence: a strategic vision for Luxembourg', was presented on 24 May 2019 by Prime Minister Xavier Bettel and Deputy PM Étienne Schneider. It called itself a 'living document' to be updated over time.",
         level: "corroborated",
         sources: [
-          { t: "Digital Luxembourg - Government defines its strategic vision for AI", u: "https://digital-luxembourg.public.lu/news/national-ai-vision-prioritizes-people" },
+          { t: "Digital Luxembourg - Luxembourg's government defines its strategy vision for artificial intelligence (24 May 2019; Internet Archive copy, the page has since been removed)", u: "https://web.archive.org/web/20200825142835/https://digital-luxembourg.public.lu/news/national-ai-vision-prioritizes-people" },
           { t: "Chronicle.lu - AI, digitisation strategies unveiled", u: "https://chronicle.lu/category/innovation/29342-ai-digitisation-strategies-unveiled" },
         ],
       },
@@ -294,7 +293,6 @@ window.ATLAS.nations.push(
           { t: "Gouvernement.lu - Luxembourg's AI Strategy (PDF)", u: "https://gouvernement.lu/dam-assets/images-documents/actualites/2025/05/16-strategies-ai-donnees-quantum/2024115332-ministere-etat-strategy-ai-en-bat-acc-ua.pdf" },
           { t: "EU Digital Skills & Jobs - Luxembourg AI Strategy 2030", u: "https://digital-skills-jobs.europa.eu/en/initiatives/national-strategies/luxembourg-artificial-intelligence-strategy-2030" },
           { t: "Chambers - Artificial Intelligence 2026: Luxembourg", u: "https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/luxembourg/trends-and-developments" },
-          { t: "20more.lu - MeluXina AI access guide 2026", u: "https://20more.lu/en/blog/luxembourg-ai-factory-meluxina-sme-access-guide-2026/" },
         ],
       },
       {
@@ -322,13 +320,13 @@ window.ATLAS.nations.push(
     ],
     news: [
       {
-        date: "2026", title: "MeluXina-AI and the Luxembourg AI Factory come online",
-        summary: "The factory offers compute, expertise and regulatory guidance to start-ups, SMEs and researchers. Half of MeluXina-AI's capacity is reportedly reserved for national use.",
-        level: "corroborated",
+        date: "2026", title: "Luxembourg AI Factory opens ahead of MeluXina-AI",
+        summary: "The Luxembourg AI Factory offers compute, expertise and regulatory guidance to start-ups, SMEs and researchers. Its AI-optimised supercomputer, MeluXina-AI, is scheduled to go live in 2026; until then businesses use the existing MeluXina supercomputer.",
+        level: "single",
         sources: [
-          { t: "Luxembourg AI Factory", u: "https://aifactory.lu/about/meluxina-ai" },
-          { t: "20more.lu - MeluXina AI access guide 2026", u: "https://20more.lu/en/blog/luxembourg-ai-factory-meluxina-sme-access-guide-2026/" },
+          { t: "Luxembourg AI Factory - MeluXina-AI: AI-optimised computing power", u: "https://aifactory.lu/about/meluxina-ai" },
         ],
+        note: "Rewritten on 29 November 2026. This item said MeluXina-AI had come online and that half its capacity was reserved for national use; the AI Factory's own page still says it is scheduled to go live in 2026, and the other source was a consultancy's blog, which this site does not use.",
       },
     ],
   },
@@ -951,10 +949,9 @@ window.ATLAS.nations.push(
     facts: [
       {
         topic: "Strategy & readiness", date: "2018",
-        text: "Mauritius was an early African mover, with an AI strategy published in 2018. It covered six sectors (agriculture, health, FinTech, transport, manufacturing, ocean economy) and proposed a Mauritius AI Council. The OECD judges its follow-through limited.",
-        level: "verified",
+        text: "Mauritius was an early African mover, with an AI strategy published in 2018. It covered six sectors (agriculture, health, FinTech, transport, manufacturing, ocean economy) and proposed a Mauritius AI Council.",
+        level: "corroborated",
         sources: [
-          { t: "OECD.AI - Mauritius AI Strategy", u: "https://oecd.ai/en/dashboards/policy-initiatives/mauritius-artificial-intelligence-ai-strategy-7829" },
           { t: "Commonwealth TradeCCA - Mauritius AI Strategy", u: "https://tradecca.thecommonwealth.org/policy-repository/mauritius-artificial-intelligence-ai-strategy/" },
           { t: "Research ICT Africa - Decoding Mauritius' National AI Strategy", u: "https://researchictafrica.net/research/decoding-mauritius-national-ai-strategy-through-a-just-ai-lens/" },
         ],
@@ -1028,10 +1025,9 @@ window.ATLAS.nations.push(
       {
         topic: "Strategy & readiness", date: "2023-01-18",
         text: "On 18 January 2023 the Council of Ministers adopted the National Strategy for AI and Big Data 2023–2027 (SNIAM): four programmes and 123 actions, budgeted at about 4.68 billion CFA francs.",
-        level: "verified",
+        level: "corroborated",
         sources: [
           { t: "Ecofin - Benin approves a national AI strategy", u: "https://www.ecofinagency.com/telecom/2401-44198-benin-approves-a-national-artificial-intelligence-strategy" },
-          { t: "OECD.AI - National AI and Big Data Strategy 2023–2027", u: "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-and-big-data-strategy-2023-2027" },
           { t: "Government of Benin - National AI and Big Data Strategy 2023–2027 (PDF, served by ASIN)", u: "https://asin.bj/doc/13/download" },
         ],
         note: "Budget conversions vary (about US$7.8M).",
@@ -1079,7 +1075,6 @@ window.ATLAS.nations.push(
           { t: "Delfino - MICITT lanza primera política pública sobre IA", u: "https://delfino.cr/2024/10/micitt-lanza-primera-politica-publica-sobre-uso-y-desarrollo-de-inteligencia-artificial" },
           { t: "Semanario Universidad - Gobierno lanza estrategia nacional sobre IA", u: "https://semanariouniversidad.com/pais/gobierno-lanza-estrategia-nacional-sobre-inteligencia-artificial/" },
           { t: "El Mundo CR - MICITT presentó Estrategia Nacional de IA", u: "https://elmundo.cr/costa-rica/micitt-presento-estrategia-nacional-de-inteligencia-artificial/" },
-          { t: "OECD.AI - National AI Strategy (NAIS)", u: "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-nais-2489" },
         ],
       },
       {
@@ -1116,7 +1111,7 @@ window.ATLAS.nations.push(
     id: "jm", name: "Jamaica", flag: "🇯🇲", region: "Caribbean", group: "Americas", geo: [-76.79, 18.01], isoN: "388",
     stance: "Task-force-driven: UNESCO readiness assessment done, national AI policy being drafted",
     summary:
-      "Jamaica set up a National AI Task Force in 2023, reconstituted it in February 2026 with 23 members, and promised a draft national AI policy by November 2026. It was the top-ranked Caribbean country in Oxford's 2025 index (99th, up from 122nd). UNESCO's readiness assessment found no AI law, no AI procurement rules and no AI regulator yet.",
+      "Jamaica set up a National AI Task Force in 2023, reconstituted it in February 2026 with 23 members, and promised a draft national AI policy by November 2026; in mid-October the task force chair said the policy was still being drafted, with public consultations to follow. It was the top-ranked Caribbean country in Oxford's 2025 index (99th, up from 122nd). UNESCO's readiness assessment found no AI law, no AI procurement rules and no AI regulator yet.",
     glance: { firstStrategy: "2026 (draft due)", latestStrategy: "—", newestBody: "National AI Task Force (reconstituted)", newestBodyDate: "2026-02-19" },
     stats: { population: { v: 2837077, year: 2025 }, gdpPerCapita: { v: 8003, year: 2025 }, internet: { v: 90.1, year: 2024 } },
     oxford: { rank: 99, scores: [50.0, 41.13, 64.5, 34.6, 17.41, 55.94] },
