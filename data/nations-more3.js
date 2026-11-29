@@ -72,10 +72,10 @@
     // ------------------------------------------------------------------ CZECHIA
     {
       id: "cz", name: "Czechia", flag: "🇨🇿", region: "Central Europe (EU)", group: "Europe", geo: [14.42, 50.08], isoN: "203",
-      stance: "Strategy-led: NAIS 2030 since 2024 and an AI Factory in Ostrava, with its AI Act law still before Parliament",
+      stance: "Strategy-led: NAIS 2030 since 2024 and an AI Factory in Ostrava, with its AI Act law approved by the government but not yet by Parliament",
       summary:
-        "Czechia published its first National AI Strategy in May 2019 and replaced it with NAIS 2030 in July 2024. A minimal draft law to implement the EU AI Act would make the Czech Telecommunication Office (ČTÚ) the main market-surveillance authority; it still needs Parliament's approval. In October 2025 the EU selected a Czech AI Factory, led from Ostrava, which launched in May 2026.",
-      glance: { firstStrategy: "2019", latestStrategy: "2024 (NAIS 2030)", newestBody: "ČTÚ proposed as lead AI Act authority", newestBodyDate: "2025" },
+        "Czechia published its first National AI Strategy in May 2019 and replaced it with NAIS 2030 in July 2024. On 9 November 2026 the government approved its bill implementing the EU AI Act, which makes the Czech Telecommunication Office (ČTÚ) the main market-surveillance authority, and set up a Government Council for AI; the bill still needs Parliament's approval. In October 2025 the EU selected a Czech AI Factory, led from Ostrava, which launched in May 2026.",
+      glance: { firstStrategy: "2019", latestStrategy: "2024 (NAIS 2030)", newestBody: "Government Council for AI", newestBodyDate: "2026-11-09" },
       stats: { population: { v: 10886878, year: 2025 }, gdpPerCapita: { v: 35917, year: 2025 }, internet: { v: 87.7, year: 2024 } },
       oxford: { rank: 32, scores: [81.0, 58.61, 74.14, 69.33, 54.04, 67.74] },
       msAdoption: { h1_2025: 26.0, h2_2025: 27.8, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -94,6 +94,7 @@
           topic: "Regulation", date: "2025",
           text: "A minimal draft act implementing the EU AI Act would make the Czech Telecommunication Office (ČTÚ) the main market-surveillance authority and single point of contact, with the data protection office and the central bank in their fields. Adoption was expected in 2026.",
           level: "corroborated",
+          note: "The government approved the bill on 9 November 2026; it had not reached the Chamber of Deputies by 19 November (see the November 2026 entry).",
           sources: [
             S("CMS - AI regulation scanner: Czech Republic", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/czech-republic"),
             S("Dostupný advokát - The Czech draft law on AI", "https://dostupnyadvokat.cz/en/blog/the-czech-draft-law-on-artificial-intelligence-ai-what-will-it-bring-and-how-to-prepare-for-it"),
@@ -120,7 +121,8 @@
         {
           date: "2026-05-12", title: "Czech AI Factory launches in Ostrava",
           summary: "The EuroHPC-selected AI Factory, led by VSB – Technical University of Ostrava, opened to offer AI services and supercomputing capacity.",
-          level: "corroborated",
+          level: "single",
+          note: "Both pages are from the Czech Technical University (CIIRC is one of its institutes), so they count as one source.",
           sources: [
             S("CIIRC CTU", "https://www.ciirc.cvut.cz/en/czech-ai-factory-launches-czech-republic-offers-its-own-ai-services-and-supercomputing-capacity/"),
             S("CTU news", "https://aktualne.cvut.cz/en/press-reports/20260513-czech-ai-factory-launches-czechia-introduces-its-own-ai-services-and"),
@@ -377,7 +379,7 @@
           level: "verified",
           sources: [
             S("ai.gov.rs - Serbia adopts AI strategy 2025–2030", "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php"),
-            S("Western Balkans Info Hub", "https://westernbalkans-infohub.eu/news/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-2025-2030/"),
+            S("Western Balkans Info Hub - Serbia Adopts Strategy for the Development of Artificial Intelligence for the Period 2025–2030 (1 Dec 2025)", "https://westernbalkans-infohub.eu/news/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-2025-2030/"),
             S("TerraLex - Serbia AI guide", "https://www.terralex.org/insights-cross-border-guides/terralex-ai-guide/serbia-ai-guide"),
           ],
         },
@@ -389,7 +391,7 @@
           level: "corroborated",
           sources: [
             S("ai.gov.rs", "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php"),
-            S("Western Balkans Info Hub", "https://westernbalkans-infohub.eu/news/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-2025-2030/"),
+            S("Western Balkans Info Hub - Serbia Adopts Strategy for the Development of Artificial Intelligence for the Period 2025–2030 (1 Dec 2025)", "https://westernbalkans-infohub.eu/news/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-2025-2030/"),
           ],
         },
       ],
@@ -975,12 +977,12 @@
         },
         {
           topic: "Strategy & readiness", date: "2024",
-          text: "The Ministry of Digital Transformation, Innovation and Modernisation of the Administration drew up a National AI Strategy in 2024. OECD.AI lists it as covering 2024–2029 with five priorities: skills, research and innovation, data governance, ethical AI and uses in sectors such as health, education and agriculture.",
+          text: "The Ministry of Digital Transformation, Innovation and Modernisation of the Administration drew up a National AI Strategy in 2024. The ministry's text, titled for 2025–2029, sets 6 strategic priorities, 16 objectives and 38 measures: AI and data-science skills, research and innovation, regional and international cooperation, data governance, digital infrastructure and AI ethics, with projects in health, education, agriculture, fishing, transport, energy and defence.",
           level: "single",
           sources: [
-            S("OECD.AI - National AI Strategy of Mauritania 2024–2029", "https://oecd.ai/en/dashboards/policy-initiatives/national-artificial-intelligence-strategy-of-mauritania-2024-2029"),
+            S("Ministry of Digital Transformation, Innovation and Modernization of Administration - The National Artificial Intelligence Strategy of Mauritania 2025–2029 (PDF, Jul 2024)", "https://mtnima.gov.mr/wp-content/uploads/2024/07/THE-NATIONAL-ARTIFICIAL-INTELLIGENCE-STRATEGY-OF-MAURITANIA-26-07-2024.pdf"),
           ],
-          note: "A May 2024 draft was titled 2025–2029 and listed six priorities.",
+          note: "Rewritten on 29 November 2026 from the ministry's own file, which replaces an OECD.AI database entry. The file's timeline runs from a concept note in March 2024 to a consultation workshop on 4 July 2024; no formal adoption date is given.",
         },
       ],
       news: [

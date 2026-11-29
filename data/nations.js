@@ -1,5 +1,5 @@
 // Archipelago dataset: AI policy & governance in six small nations.
-// Research cut-off: 22 November 2026 (news search 17 to 22 November); see METHODOLOGY.md for the audit log.
+// Research cut-off: 22 November 2026 (news search 17 to 22 November); status checks of pending bills to 29 November 2026 (ninth audit). See METHODOLOGY.md for the audit log.
 //
 // Verification levels (see METHODOLOGY.md):
 //   "verified"     - 3+ independent sources agree on the claim
@@ -118,7 +118,7 @@ window.ATLAS = {
           sources: [
             { t: "IMDA - Singapore launches AI Verify Foundation", u: "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2023/singapore-launches-ai-verify-foundation" },
             { t: "PDPC - Launch of AI Verify Foundation", u: "https://www.pdpc.gov.sg/news-and-events/announcements/2023/06/launch-of-ai-verify-foundation-to-shape-the-future-of-ai-standards-through-collaboration" },
-            { t: "AAP / Cision release (7 Jun 2023)", u: "https://www.aap.com.au/aapreleases/cision20230607ae22224" },
+            { t: "AAP (Cision release) - Singapore launches AI Verify Foundation to shape the future of international AI standards through collaboration (7 Jun 2023)", u: "https://www.aap.com.au/aapreleases/cision20230607ae22224" },
           ],
           note: "PDPC's copy of the announcement is dated 6 June. IMDA's own release and the AAP wire both say 7 June.",
         },
@@ -219,7 +219,6 @@ window.ATLAS = {
             { t: "The Edge Malaysia - Singapore sees first data breach linked to AI use (citing The Straits Times)", u: "https://theedgemalaysia.com/node/820012" },
             { t: "eSecurity Planet - Singapore reports first AI-related data breach", u: "https://www.esecurityplanet.com/threats/news-singapore-ai-data-breach-95000-emails-apac/" },
             { t: "Mothership - Bee Cheng Hiang members data breach", u: "https://mothership.sg/2026/10/bee-cheng-hiang-members-data-breach-ai/" },
-            { t: "OECD.AI Incidents Monitor entry", u: "https://oecd.ai/en/incidents/2026-09-30-1509" },
           ],
           note: "Reported totals range from \"more than 95,000\" to 95,364.",
         },
@@ -503,7 +502,7 @@ window.ATLAS = {
           sources: [
             { t: "Economy Middle East - Microsoft invests $1.5 billion in Abu Dhabi's G42", u: "https://economymiddleeast.com/news/microsoft-invests-1-5-billion-in-abu-dhabis-g42-to-accelerate-ai-development-global-expansion" },
             { t: "CairoScene - Microsoft invests $1.5 billion in Abu Dhabi's AI group G42", u: "https://cairoscene.com:443/Business/Microsoft-Invests-1-5-Billion-in-Abu-Dhabi-s-AI-Group-G42" },
-            { t: "Kyodo / PR Wire release", u: "https://kyodonewsprwire.jp/release/202404169534" },
+            { t: "Kyodo News PR Wire (G42 release) - Microsoft Invests $1.5 Billion in Abu Dhabi's G42 to Accelerate AI Development and Global Expansion (16 Apr 2024)", u: "https://kyodonewsprwire.jp/release/202404169534" },
             { t: "BreakingNews.ie - Microsoft invests $1.5bn in UAE-based AI firm G42", u: "https://breakingnews.ie/business/microsoft-invests-1-2bn-in-uae-based-ai-firm-g42-1614166.html" },
           ],
         },
@@ -564,7 +563,7 @@ window.ATLAS = {
             { t: "Dubai Media Office - Mohammed bin Rashid approves establishing AI and Data Authority (14 Jun 2026)", u: "https://mediaoffice.ae/en/news/2026/june/14-06/mohammed-bin-rashid-approves-establishing-artificial-intelligence-and-data-authority" },
             { t: "Gulf Today - Sheikh Mohammed approves establishing AI and Data Authority", u: "https://www.gulftoday.ae/news/2026/06/14/sheikh-mohammed-approves-establishing-artificial-intelligence-and-data-authority" },
             { t: "Morgan Lewis - UAE establishes federal authority for AI and data", u: "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data" },
-            { t: "Global Government Forum", u: "https://www.globalgovernmentforum.com/uae-creates-dedicated-artificial-intelligence-and-data-authority-to-build-government-of-the-future/" },
+            { t: "Global Government Forum - UAE creates dedicated artificial intelligence and data authority to 'build government of the future'", u: "https://www.globalgovernmentforum.com/uae-creates-dedicated-artificial-intelligence-and-data-authority-to-build-government-of-the-future/" },
           ],
           note: "Khaleej Times dates it 15 June. Official releases say 14 June. The name appears as both 'AI and Data Authority' and 'Federal Authority for AI and Data'.",
         },
@@ -660,7 +659,7 @@ window.ATLAS = {
           text: "The policy's priorities include AI skills and literacy, compute infrastructure, a national data strategy, trustworthy public-sector adoption, private-sector growth, and research. ICT Minister Paula Ingabire has said 70% of the policy focuses on skills.",
           level: "single",
           sources: [
-            { t: "KT Press (Ingabire: 70% on skills)", u: "https://www.ktpress.rw/2026/06/rwandas-ai-ambition-takes-shape-as-cabinet-approves-new-agency/" },
+            { t: "KT Press - Rwanda's AI Ambition Takes Shape as Cabinet Approves New Agency (8 Jun 2026)", u: "https://www.ktpress.rw/2026/06/rwandas-ai-ambition-takes-shape-as-cabinet-approves-new-agency/" },
           ],
         },
         {
@@ -832,7 +831,7 @@ window.ATLAS = {
           level: "verified",
           sources: [
             { t: "MIEM (gub.uy) - Government and Microsoft launch AI for Good lab", u: "https://www.gub.uy/ministerio-industria-energia-mineria/comunicacion/noticias/gobierno-microsoft-lanzan-laboratorio-ia-para-bien" },
-            { t: "El Observador (12 Mar 2026)", u: "https://www.elobservador.com.uy/ciencia-y-tecnologia/uruguay-crea-microsoft-un-laboratorio-ia-aplicar-tecnologia-salud-ambiente-y-gestion-publica-n6037166" },
+            { t: "El Observador - Uruguay crea con Microsoft un laboratorio de IA para aplicar tecnología en salud, ambiente y gestión pública (12 Mar 2026)", u: "https://www.elobservador.com.uy/ciencia-y-tecnologia/uruguay-crea-microsoft-un-laboratorio-ia-aplicar-tecnologia-salud-ambiente-y-gestion-publica-n6037166" },
             { t: "Montevideo Portal - Uruguay, LATU and Microsoft launch regional AI for Good lab", u: "https://www.montevideo.com.uy/Noticias/Uruguay-LATU-y-Microsoft-lanzaron-el-primer-laboratorio-regional-de-IA-para-el-bien--uc955637" },
           ],
         },
@@ -930,18 +929,18 @@ window.ATLAS = {
           level: "corroborated",
           sources: [
             { t: "Mondaq - Malta launches national AI strategy", u: "https://www.mondaq.com/technology/855144/malta-launches-national-artificial-intelligence-strategy" },
-            { t: "OECD.AI - The Ultimate AI Launchpad", u: "https://oecd.ai/en/dashboards/policy-initiatives/the-ultimate-ai-launchpad-a-strategy-and-vision-for-artificial-intelligence-in-malta-2030-2591" },
+            { t: "Malta.AI - Malta: The Ultimate AI Launchpad, A Strategy and Vision for Artificial Intelligence in Malta 2030 (PDF, Oct 2019; Internet Archive copy, the file has since been removed)", u: "https://web.archive.org/web/20250716023102/https://malta.ai/wp-content/uploads/2019/11/Malta_The_Ultimate_AI_Launchpad_vFinal.pdf" },
           ],
-          note: "Progress figures differ by method. The OECD reports 54.2% of initiatives implemented and 25% in progress, while the MDIA and the PM say about 80% were executed.",
         },
         {
           topic: "Regulation",
           date: "2019+",
-          text: "Malta runs a voluntary AI certification programme (the AI ITA scheme), administered by the Malta Digital Innovation Authority (MDIA). It predates the EU AI Act.",
+          text: "Malta's 2019 AI strategy set up what it called the world's first national AI certification programme, voluntary at least at first, with guidelines to be published by the Malta Digital Innovation Authority (MDIA). It predates the EU AI Act.",
           level: "single",
           sources: [
-            { t: "OECD.AI - Malta Digital Innovation Authority", u: "https://oecd.ai/en/dashboards/policy-initiatives/malta-digital-innovation-authority-7991" },
+            { t: "Malta.AI - Malta: The Ultimate AI Launchpad, A Strategy and Vision for Artificial Intelligence in Malta 2030 (PDF, Oct 2019; Internet Archive copy, the file has since been removed)", u: "https://web.archive.org/web/20250716023102/https://malta.ai/wp-content/uploads/2019/11/Malta_The_Ultimate_AI_Launchpad_vFinal.pdf" },
           ],
+          note: "Rewritten on 29 November 2026: the only source was an OECD.AI database entry, which this site no longer cites. The strategy itself describes the programme; no readable MDIA page on the scheme's current state was found.",
         },
         {
           topic: "Regulation",
@@ -973,7 +972,7 @@ window.ATLAS = {
           level: "corroborated",
           sources: [
             { t: "BusinessNow - Malta launches updated national AI strategy at Techxpo 2025", u: "https://businessnow.mt/malta-launches-updated-national-ai-strategy-during-cabinet-meeting-at-techxpo-2025" },
-            { t: "Newsbook ('€100 million budget pledge for digitalisation')", u: "https://newsbook.com.mt/en/openai-signs-deal-with-malta-to-give-every-citizen-free-chatgpt-plus-for-one-year/" },
+            { t: "Newsbook - OpenAI signs deal with Malta to give every citizen free ChatGPT Plus for one year (16 May 2026)", u: "https://newsbook.com.mt/en/openai-signs-deal-with-malta-to-give-every-citizen-free-chatgpt-plus-for-one-year/" },
           ],
           note: "Sources describe it as an 'AI fund' or as a digitalisation pledge. The Malta Chamber criticised the limited transparency on allocations.",
         },

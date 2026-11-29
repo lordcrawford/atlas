@@ -84,10 +84,10 @@
     // ------------------------------------------------------------------ INDONESIA
     {
       id: "id", name: "Indonesia", flag: "🇮🇩", region: "Southeast Asia", group: "Asia-Pacific", geo: [106.85, -6.21], isoN: "360",
-      stance: "Roadmap stage: a national AI roadmap white paper to 2045, building on a 2020 strategy",
+      stance: "Roadmap stage: an AI roadmap and an AI ethics regulation drafted as presidential regulations, awaiting signature",
       summary:
-        "Indonesia's first framework was a National AI Strategy for 2020 to 2045. In August 2025 the Ministry of Communication and Digital Affairs put out a White Paper on the National AI Roadmap for public consultation, drafted by a task force from government, universities, industry, civil society and the media. It sets out plans for the AI ecosystem, development priorities and financing.",
-      glance: { firstStrategy: "2020 (National AI Strategy 2020–2045)", latestStrategy: "2025 (AI Roadmap white paper, in consultation)", newestBody: "—", newestBodyDate: "" },
+        "Indonesia's first framework was a National AI Strategy for 2020 to 2045. In August 2025 the Ministry of Communication and Digital Affairs put out a White Paper on the National AI Roadmap for public consultation, drafted by a task force from government, universities, industry, civil society and the media. It sets out plans for the AI ecosystem, development priorities and financing. The roadmap and a risk-based AI ethics regulation have since been drafted as presidential regulations; in September 2026 the ministry said both needed only the President's signature, and the ethics regulation was still unsigned at the end of October.",
+      glance: { firstStrategy: "2020 (National AI Strategy 2020–2045)", latestStrategy: "2025 (AI Roadmap white paper; presidential regulation awaiting signature)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 285721236, year: 2025 }, gdpPerCapita: { v: 5060, year: 2025 }, internet: { v: 72.8, year: 2024 } },
       oxford: { rank: 46, scores: [77.0, 60.28, 61.25, 73.77, 44.09, 58.27] },
       msAdoption: { h1_2025: 11.7, h2_2025: 12.7, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -164,7 +164,7 @@
       id: "ng", name: "Nigeria", flag: "🇳🇬", region: "West Africa", group: "Africa", geo: [7.49, 9.06], isoN: "566",
       stance: "Strategy launched, law on the way: a national AI strategy and a digital-economy bill that would regulate higher-risk AI",
       summary:
-        "Nigeria launched its National AI Strategy in April 2025, two months after the Federal Executive Council approved a National AI Trust of experts and ministers. In January 2026 a National Digital Economy and E-Governance Bill was before the National Assembly; it would put higher-risk AI systems under stricter scrutiny and give regulators powers over algorithms and platforms.",
+        "Nigeria launched its National AI Strategy in April 2025, two months after the Federal Executive Council approved a National AI Trust of experts and ministers. A National Digital Economy and E-Governance Bill, before the National Assembly since early 2026, would put higher-risk AI systems under stricter scrutiny and give regulators powers over algorithms and platforms; in late October 2026 the Senate committee chair said it had reached third reading and should pass by the end of the year.",
       glance: { firstStrategy: "2025 (National AI Strategy)", latestStrategy: "2025 (National AI Strategy)", newestBody: "National AI Trust", newestBodyDate: "2025-02-04" },
       stats: { population: { v: 237527782, year: 2025 }, gdpPerCapita: { v: 1224, year: 2025 }, internet: { v: 41.2, year: 2024 } },
       oxford: { rank: 70, scores: [80.5, 39.1, 78.13, 47.46, 39.45, 42.66] },
@@ -177,7 +177,7 @@
           sources: [
             S("BusinessDay - Nigeria set to pass AI law, among first in Africa to regulate sector", "https://businessday.ng/technology/article/nigeria-set-to-pass-ai-law-among-first-in-africa-to-regulate-sector/"),
           ],
-          note: "Whether the bill has passed since was not confirmed when this was checked on 5 November 2026.",
+          note: "It missed the March target. On 27 October 2026 the Senate committee chair said it had reached third reading (see the October 2026 entry); no passage or presidential assent had been reported when this was checked on 29 November 2026.",
         },
         {
           topic: "Strategy & readiness", date: "2025-04-15",
@@ -213,7 +213,7 @@
       id: "br", name: "Brazil", flag: "🇧🇷", region: "South America", group: "Americas", geo: [-47.88, -15.79], isoN: "076",
       stance: "A funded national AI plan aimed at home-grown compute, with an AI law passed by the Senate and waiting in the lower house",
       summary:
-        "Brazil is moving on two tracks. The Brazilian Artificial Intelligence Plan for 2024 to 2028 foresees R$23 billion of investment and aims to put the country among the top five for AI computing capacity. In parallel, the Senate approved a bill to regulate AI in December 2024; a year later the Chamber of Deputies had still not voted on it.",
+        "Brazil is moving on two tracks. The Brazilian Artificial Intelligence Plan for 2024 to 2028 foresees R$23 billion of investment and aims to put the country among the top five for AI computing capacity. In parallel, the Senate approved a bill to regulate AI in December 2024; in late November 2026 it was still awaiting the rapporteur's report in a Chamber of Deputies committee.",
       glance: { firstStrategy: "2024 (Brazilian AI Plan 2024–2028)", latestStrategy: "2025 (final version of the plan)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 212812405, year: 2025 }, gdpPerCapita: { v: 10713, year: 2025 }, internet: { v: 84.5, year: 2024 } },
       oxford: { rank: 22, scores: [88.0, 65.5, 78.18, 94.78, 46.57, 67.88] },

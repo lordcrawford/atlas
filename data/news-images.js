@@ -5,6 +5,8 @@
 (function () {
   const A = (window.ATLAS = window.ATLAS || {});
   A.images = {
+    "https://www.ceska-justice.cz/2026/11/cesky-zakon-ai-pravo-digitalizace/": "https://www.ceska-justice.cz/app/uploads/2026/11/055-z927426-scaled-e1795509449155.jpg",
+    "https://www.panamaamerica.com.pa/sociedad/presidente-mulino-objeta-ocho-proyectos-de-ley-en-solo-dos-dias-1267051": "https://www.panamaamerica.com.pa/sites/default/files/styles/meta_seo/public/imagenes/49157956.jpg?itok=g4BDRp2C",
     "https://greekcitytimes.com/2026/11/22/ai-labour-bill/": "https://greekcitytimes.com/wp-content/uploads/2026/11/platform-delivery-scooter-athens.jpg",
     "https://www.dnews.gr/eidhseis/news-in-english/624004/greece-moves-to-rein-in-ai-driven-workplace-decisions-strengthen-gig-worker-rights": "https://www.dnews.gr/media/k2/items/cache/54208b5a444e49da6a2ab9a1d26f44fc_L.jpg?t=20261122_050802",
     "https://en.parapolitika.gr/politics/315399/new-ai-rules-at-work-what-changes-for-gig-workers-on-digital-platforms/": "https://en.parapolitika.gr/wp-content/uploads/2026/11/kerameos-texniti-noimosini.jpg",
@@ -18,7 +20,6 @@
     "https://hoy.com.do/el-pais/rd-firma-acuerdos-capacitar-inteligencia-artificial-acelerar-digitalizacion-educativa_1109365.html": "https://imagenes.hoy.com.do/files/og_thumbnail/files/fp/uploads/2026/11/20/6b0089962d6ce.r_d.360-640-16666.jpeg",
     "https://dominicantoday.com/the-dominican-republic-signs-agreements-to-provide-training-in-artificial-intelligence-and-accelerate-educational-digitization/": "https://dominicantoday.com/wp-content/uploads/2026/11/6b0089962d6ce.r_d.360-640-16667-580x410.webp",
     "https://www.zawya.com/en/press-release/companies-news/firebird-opens-the-regions-largest-ai-factory-and-announces-global-expansion-425771": "https://media.zawya.com/prod/images/gm_preview/e97d49bbb8f6-dsdd.jpg",
-    "https://20more.lu/en/blog/luxembourg-ai-factory-meluxina-sme-access-guide-2026/": "https://20more.lu/blog/covers/luxembourg-ai-factory-meluxina-sme-access-guide-2026.webp",
     "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php": "https://ai.gov.rs/static/en/0/279/img_279.png",
     "https://aifactory.lu/about/meluxina-ai": "https://stlxipuhot.blob.core.windows.net/staging/sharedmedia/ai/images-with-background/l-aif-website-(1).png",
     "https://akipress.com/news:921519": "https://cdn-1.aki.kg/cdn-st-0/qiO/S/F/en-921519.1790588004.b.jpg",
@@ -96,7 +97,6 @@
     "https://noticiassin.com/pais/nacional/2026/09/10/gobierno-lanza-rd-inteligente-con-meta-de-capacitar-a-un-millon-de-dominicanos-en-inteligencia-artificial-2114297/": "https://multimedia.noticiassin.com/wp-content/uploads/2026/09/borrador-automatico-20260910-222133-TNBE-1200x675.jpg",
     "https://nowgrenada.com/2026/06/grenada-pm-calls-for-faster-digital-transformation-across-caricom/": "https://nowgrenada.com/wp-content/uploads/2014/10/data.jpg",
     "https://oecd.ai/en/about/about-gpai": "https://wp.oecd.ai/app/uploads/2023/09/World-map-oecd-ai-symbol-1200x630.png",
-    "https://oecd.ai/en/incidents/2026-09-30-1509": "https://img.oecd.ai/hands-typing-ai-data-charts-1440x811.webp",
     "https://openai.com/global-affairs/openai-for-greece/": "https://images.ctfassets.net/kftzwdyauwt9/4qTh1T0davtHMj3Zm3Tq0Q/feb650e9b75c8813f8e649861054e40b/Greek_hero_card_A.png?w=1600&h=900&fit=fill",
     "https://openai.com/index/malta-chatgpt-plus-partnership": "https://images.ctfassets.net/kftzwdyauwt9/25iIHzkpMZU6D9guaSf5JD/fdbc74ef48943e248e832d406c68695c/SEO_Card__2_.png?w=1600&h=900&fit=fill",
     "https://petra.gov.jo/en/news/klstrai-jordans-first-ai-compute-platform-hosted-operational-at-aqaba-digital-hub": "https://petra.gov.jo//storage/media/2026/09/15/db0489b1-9f86-483e-852f-5edf0b4ba350.jpg",

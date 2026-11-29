@@ -151,14 +151,16 @@
   addNews("cy", {
     date: "2026-11-10", title: "Council of Ministers approves the National AI Strategy 2032",
     summary: "The strategy drafted by the National AI Taskforce was approved on 10 November. It aims to make Cyprus a trusted AI hub in the Eastern Mediterranean, targets 75% enterprise AI adoption by 2030 (from 9.3% in 2025) and at least 3,000 AI professionals by 2032, asks ministries to publish their own AI strategies by the end of 2027, and leans on EuroHPC, the AI Factories and the Pharos-CY supercomputer. Funding for its measures is left to a later action plan.",
-    level: "verified",
+    level: "corroborated",
     sources: cyStrategy,
+    note: "The two Cyprus Mail reports count as one source.",
   });
   addFacts("cy", {
     topic: "Strategy & readiness", date: "2026-11-10",
     text: "On 10 November 2026 the Council of Ministers approved the National AI Strategy 2032, which targets 75% enterprise AI adoption by 2030 and at least 3,000 AI professionals by 2032 and asks each ministry to publish an institutional AI strategy by the end of 2027. The strategy does not cost its measures; funding is left to a later action plan.",
-    level: "verified",
+    level: "corroborated",
     sources: cyStrategy,
+    note: "The two Cyprus Mail reports count as one source.",
   });
   const cy = nation("cy");
   if (cy) cy.glance.latestStrategy = "2026 (National AI Strategy 2032, approved 10 Nov 2026)";
