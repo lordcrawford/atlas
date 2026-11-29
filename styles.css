@@ -1342,3 +1342,6 @@ svg.globe.off-globe:not(.is-dragging) { cursor: default; }
 .map-legend > span:not(.lg-item):not(.ramp-key) { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; }
 .cp-basis { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; }
 .cp-basis a.src { display: inline; max-width: none; white-space: normal; background: none; padding: 0; font-size: 12.5px; font-weight: 500; color: var(--accent); }
+/* QA: small muted text reaches 4.5:1 on the light page and cards (was 3.7:1); dark mode unchanged */
+@media (prefers-color-scheme: light) { :root:where(:not([data-theme="dark"])) { --muted: #6a675f; } }
+:root[data-theme="light"] { --muted: #6a675f; }
