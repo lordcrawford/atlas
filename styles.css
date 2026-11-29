@@ -768,6 +768,7 @@ a.cpill:hover { border-color: var(--accent); color: var(--ink); }
   main.wrap { padding-top: var(--s6); padding-bottom: var(--s7); }
   .section { margin-top: var(--s7); }
   .card { padding: var(--s4); }
+  .cx-detail { --pad: var(--s4); padding: var(--pad); }
   .lede, .summary { font-size: 15.5px; }
   .hero-figure { font-size: 42.5px; }
   .map-legend .ramp-key { white-space: normal; }
@@ -930,12 +931,12 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 /* phones: the date sits on a small line just above the agreement title, so the title gets the full width */
 @media (max-width: 560px) { .cx-detail-top { flex-direction: column-reverse; gap: 2px; } .cx-detail-date { padding-top: 0; } }
 /* the save / vetted / flag buttons on an agreement sit like a note stuck over the panel's lower right corner */
-:root { --postit: #f8ecb0; --postit-ink: rgba(60, 48, 10, .07); }
-:root[data-theme="dark"] { --postit: #3b3622; --postit-ink: rgba(255, 240, 190, .08); }
-@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --postit: #3b3622; --postit-ink: rgba(255, 240, 190, .08); } }
+:root { --postit: #cfe0f7; --postit-ink: rgba(10, 40, 90, .08); }
+:root[data-theme="dark"] { --postit: #1f3150; --postit-ink: rgba(190, 215, 255, .09); }
+@media (prefers-color-scheme: dark) { :root:where(:not([data-theme="light"])) { --postit: #1f3150; --postit-ink: rgba(190, 215, 255, .09); } }
 .cx-detail .ia {
   width: max-content; max-width: min(360px, 100%); margin: var(--s5) calc(-1 * var(--pad)) calc(-1 * var(--pad) - 14px) auto;
-  padding: 8px; background: var(--postit); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 10px 22px rgba(40, 30, 0, .14); transform: rotate(-1.5deg); transform-origin: 100% 100%;
+  padding: 8px; background: var(--postit); box-shadow: 0 1px 2px rgba(0, 0, 0, .08), 0 10px 22px rgba(10, 30, 70, .14);
 }
 .cx-detail .ia:has(.ia-note-input), .cx-detail .ia:has(.ia-note) { width: min(360px, 100%); }
 .cx-detail .ia .ia-btn { background-color: var(--postit-ink); }
