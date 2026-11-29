@@ -2956,6 +2956,56 @@
       el("a", { class: "tab", href: "#findings", "aria-current": key === "findings" ? "page" : null }, "Findings"),
       el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null }, "Method"));
   }
+  // ---------------------------------------------------------------- font preview (owner only, #fonts)
+  // Tries other typefaces on the live pages. The fonts are self-hosted in vendor/fonts/try and their CSS is
+  // only loaded while the preview is on; nothing changes for anyone else. Each option is [name, body, headings].
+  const K_FONTLAB = "atlas-fontlab", K_FONTPICK = "atlas-fontpick";
+  const FONT_OPTIONS = [
+    ["Raleway (current)", "Raleway", null],
+    ["Instrument Sans", "Instrument Sans", null], ["IBM Plex Sans", "IBM Plex Sans", null], ["Public Sans", "Public Sans", null],
+    ["Libre Franklin", "Libre Franklin", null], ["Bricolage Grotesque", "Bricolage Grotesque", null], ["Newsreader", "Newsreader", null],
+    ["Schibsted Grotesk", "Schibsted Grotesk", null], ["Hanken Grotesk", "Hanken Grotesk", null], ["Archivo", "Archivo", null],
+    ["Work Sans", "Work Sans", null], ["Source Serif 4", "Source Serif 4", null], ["Literata", "Literata", null],
+    ["Fraunces + Libre Franklin", "Libre Franklin", "Fraunces"], ["Instrument Serif + Instrument Sans", "Instrument Sans", "Instrument Serif"],
+    ["IBM Plex Serif + Plex Sans", "IBM Plex Sans", "IBM Plex Serif"], ["Newsreader + Raleway", "Raleway", "Newsreader"],
+    ["Syne", "Syne", null], ["Familjen Grotesk", "Familjen Grotesk", null], ["Atkinson Hyperlegible", "Atkinson Hyperlegible", null],
+    ["JetBrains Mono", "JetBrains Mono", null], ["Bitter", "Bitter", null], ["EB Garamond", "EB Garamond", null],
+    ["Barlow Condensed + Barlow", "Barlow", "Barlow Condensed"], ["Unbounded + Work Sans", "Work Sans", "Unbounded"],
+    ["Bodoni Moda + Karla", "Karla", "Bodoni Moda"], ["Young Serif + Space Grotesk", "Space Grotesk", "Young Serif"],
+  ];
+  let fontPanel = null;
+  function fontLab() {
+    let on = false, pick = 0;
+    try { on = localStorage.getItem(K_FONTLAB) === "1" && ownerMode(); pick = +localStorage.getItem(K_FONTPICK) || 0; } catch {}
+    const root = document.documentElement;
+    const apply = (i) => {
+      const [, body, head] = FONT_OPTIONS[i];
+      root.style.setProperty("--font", `"${body}", ui-sans-serif, system-ui, sans-serif`);
+      if (head) root.style.setProperty("--font-head", `"${head}", "${body}", serif`); else root.style.removeProperty("--font-head");
+      try { localStorage.setItem(K_FONTPICK, String(i)); } catch {}
+    };
+    if (!on) {
+      if (fontPanel) { fontPanel.remove(); fontPanel = null; }
+      root.style.removeProperty("--font"); root.style.removeProperty("--font-head");
+      return;
+    }
+    if (!document.getElementById("fontlab-css")) document.head.append(el("link", { id: "fontlab-css", rel: "stylesheet", href: "vendor/fonts/try/fonts.css?v=1" }));
+    pick = Math.max(0, Math.min(FONT_OPTIONS.length - 1, pick));
+    apply(pick);
+    if (fontPanel) return;
+    const sel = el("select", { class: "select", "aria-label": "Font" }, FONT_OPTIONS.map(([name], i) => el("option", { value: String(i) }, `${i + 1}. ${name}`)));
+    sel.value = String(pick);
+    sel.addEventListener("change", () => apply(+sel.value));
+    const step = (d) => { sel.value = String((+sel.value + d + FONT_OPTIONS.length) % FONT_OPTIONS.length); sel.dispatchEvent(new Event("change")); };
+    fontPanel = el("div", { class: "fontlab", role: "region", "aria-label": "Font preview" },
+      el("span", { class: "fontlab-h" }, "Font preview"),
+      el("button", { type: "button", class: "fontlab-step", "aria-label": "Previous font", onclick: () => step(-1) }, "‹"),
+      dropdown(sel),
+      el("button", { type: "button", class: "fontlab-step", "aria-label": "Next font", onclick: () => step(1) }, "›"),
+      el("button", { type: "button", class: "fontlab-done", onclick: () => { try { localStorage.removeItem(K_FONTLAB); } catch {} fontLab(); } }, "Done"));
+    document.body.append(fontPanel);
+  }
+
   function route(keepScroll) {
     if (document.documentElement.classList.contains("is-locked")) return;
     hideTip();
@@ -2975,6 +3025,13 @@
       history.replaceState(null, "", location.pathname + "#collab");
       renderTabs("collab"); renderAccount(); renderCollab(""); document.title = "Archipelago";
       if (!Store.user() || Store.isGuest()) accountDialog(null, "signin");
+    }
+    // The owner's font preview: a panel for trying other typefaces across the site, in this browser only.
+    else if (key === "fonts") {
+      try { localStorage.setItem(K_OWNER, "1"); localStorage.setItem(K_FONTLAB, "1"); } catch {}
+      history.replaceState(null, "", location.pathname + "#collab");
+      renderTabs("collab"); renderAccount(); renderCollab(""); document.title = "Archipelago";
+      fontLab();
     }
     else if (key === "privacy") { renderPrivacy(); document.title = "Privacy Policy — Archipelago"; }
     else if (key === "terms") { renderTerms(); document.title = "Terms of Service — Archipelago"; }
@@ -3013,6 +3070,7 @@
   addEventListener("scroll", hideTip, { passive: true });
   window.atlasGate.ready(() => {
     addEventListener("hashchange", () => route());
+    fontLab();
     renderAccount();
     route();
     Backup.init();
