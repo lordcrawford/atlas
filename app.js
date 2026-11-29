@@ -2224,10 +2224,255 @@
 
     view.replaceChildren(
       pageHead("Collaborations", "AI policy agreements"),
+      collabViews(""),
       filters,
       el("section", { class: "cx" },
         el("div", { class: "cx-side card" }, el("div", { class: "cx-side-in" }, search, status, rows)),
         stage));
+  }
+
+  // ---------------------------------------------------------------- collaborations: other views
+  // The Collaborations tab has three views: the agreements themselves, how AI policy spread over time, and who
+  // each country depends on. They share one switch under the page title.
+  const COLLAB_VIEWS = [["", "Agreements"], ["spread", "Spread"], ["dependencies", "Dependencies"]];
+  const collabViews = (current) => el("nav", { class: "cx-views", "aria-label": "Collaborations views" },
+    COLLAB_VIEWS.map(([k, lab]) => el("a", { class: "cx-view", href: k ? `#collab/${k}` : "#collab", "aria-current": k === current ? "page" : null }, lab)));
+  // A code's sources, each once; a membership with no source of its own shows its line, an agreement links to it.
+  function basisList(c) {
+    const seen = new Set(), items = [];
+    for (const b of c.basis) {
+      if (b.kind === "agreement") { items.push(el("li", {}, el("a", { href: b.href }, b.text))); continue; }
+      (b.sources || []).filter((x) => x && x.u && !seen.has(x.u)).forEach((x) => { seen.add(x.u); items.push(el("li", {}, el("a", { class: "src", href: x.u, target: "_blank", rel: "noopener noreferrer" }, x.t || domain(x.u), " ↗"))); });
+      if (!(b.sources || []).length && b.text) items.push(el("li", {}, b.text));
+    }
+    return items.length ? el("ul", { class: "dv-basis" }, items) : null;
+  }
+  const monthKey = (d) => (d.length === 4 ? `${d}-06` : d.slice(0, 7));
+  const monthLabel = (k) => fmtDate(k);
+  const GULF = new Set(["ae", "sa", "qa", "bh", "kw", "om"]);
+  // Who an agreement ties a country to, in words, for the timeline's list.
+  const partnerKind = (c) => {
+    const ks = collabParties(c);
+    if (ks.some((k) => GULF.has(k))) return "Gulf partnership";
+    if (ks.includes("us")) return "With the United States";
+    if (ks.some((k) => k === "cn" || k === "waico")) return "With China";
+    if (ks.includes("coe")) return "Council of Europe treaty";
+    return c.kind === "group" ? "Group agreement" : "Agreement";
+  };
+
+  // ---- Spread: the globe through time. Countries take colour as they adopt a national AI strategy, come under
+  // the EU AI Act, or join the African Union's continental strategy; agreements are drawn as they are signed.
+  function renderSpread() {
+    const end = monthKey(D.meta.asOf), months = [];
+    for (let y = 2017, m = 1; `${y}-${String(m).padStart(2, "0")}` <= end; m === 12 ? (y++, m = 1) : m++) months.push(`${y}-${String(m).padStart(2, "0")}`);
+    const yearOf = (t) => { const m = /\b(19|20)\d\d\b/.exec(t || ""); return m ? m[0] : null; };
+    const hasRef = (n, ref) => Object.values(MODEL.codes[n.id] || {}).some((xs) => (xs || []).includes(ref));
+    const KINDS = {
+      strategy: { label: "National AI strategy", color: "var(--cat-2)", gloss: "Placed at the start of the year it was adopted" },
+      eu: { label: "EU AI Act applies", color: "var(--cat-1)", gloss: "In force for EU members from August 2024" },
+      au: { label: "African Union strategy", color: "var(--cat-3)", gloss: "Endorsed for AU members in July 2024" },
+    };
+    // When each country first took each colour.
+    const marks = N.map((n) => {
+      const y = yearOf(n.glance && n.glance.firstStrategy);
+      return { n, strategy: y ? `${y}-01` : null, eu: codeOf(n, "route").v === "eu" ? "2024-08" : null, au: hasRef(n, "#au") ? "2024-07" : null };
+    });
+    const colourAt = (mk, m) => (mk.eu && mk.eu <= m ? "eu" : mk.strategy && mk.strategy <= m ? "strategy" : mk.au && mk.au <= m ? "au" : null);
+    const deals = [...(D.collaborations || [])].map((c) => ({ c, m: monthKey(c.date) })).sort((a, b) => a.m.localeCompare(b.m));
+    const events = [
+      ...marks.filter((x) => x.strategy).map((x) => ({ m: x.strategy, kind: "strategy", text: `${x.n.name}: national AI strategy`, href: `#${x.n.id}` })),
+      ...deals.map(({ c, m }) => ({ m, kind: "deal", text: c.short || c.title, sub: partnerKind(c), href: `#collab/${c.id}` })),
+      { m: "2024-07", kind: "au", text: "African Union endorses its Continental AI Strategy", href: "#findings" },
+      { m: "2024-08", kind: "eu", text: "EU AI Act enters into force", href: "#findings" },
+    ].sort((a, b) => a.m.localeCompare(b.m));
+
+    let i = months.length - 1, playing = false, timer = 0;
+    const sq = narrowScreen(), W = sq ? 440 : 900, H = sq ? 440 : 640;
+    const START = { lon: 20, lat: 18, k: 1 };
+    const globe = createGlobe({ W, H, pad: sq ? 40 : 56, maxK: 8, cls: "spread-map", view0: START, onUser: () => { stop(); },
+      fills: (f) => { const mk = marks.find((x) => x.n.isoN === f.id); return mk ? { id: mk.n.id } : null; },
+      label: "Globe of national AI strategies and agreements over time" });
+    const card = el("div", { class: "card sv-map" });
+    const lineOld = s("path", { class: "sv-line" }), lineNew = s("path", { class: "sv-line is-new" }), rings = s("g", {});
+    const segs = [];
+    if (globe) {
+      card.append(globe.node);
+      globe.over.append(lineOld, lineNew); globe.top.append(rings);
+      for (const { c, m } of deals) {
+        const pairs = c.kind === "bilateral" ? [[c.a, c.b]] : c.members.map((x) => [c.hub, x]);
+        for (const [k1, k2] of pairs) { const a = party(k1), b = party(k2); if (a && b) segs.push({ m, samples: globe.arcSamples(a.geo, b.geo, c.kind === "bilateral" ? 1 : 0.75) }); }
+      }
+      globe.onDraw(() => {
+        const m = months[i], recent = months[Math.max(0, i - 5)];
+        let dOld = "", dNew = "";
+        for (const sg of segs) { if (sg.m > m) continue; const d = globe.arcPath(sg.samples); if (sg.m >= recent) dNew += d; else dOld += d; }
+        lineOld.setAttribute("d", dOld); lineNew.setAttribute("d", dNew);
+        // A ring round each country that changed colour in the last three months.
+        const from = months[Math.max(0, i - 2)];
+        rings.replaceChildren(...marks.filter((mk) => ["strategy", "eu", "au"].some((k) => mk[k] && mk[k] >= from && mk[k] <= m)).map((mk) => {
+          const p = globe.point(mk.n.geo); if (p.z <= 0.02) return null;
+          return s("circle", { class: "sv-ring", cx: p.x, cy: p.y, r: 7 * globe.unit() });
+        }).filter(Boolean));
+      });
+      globe.spin(1.5);
+    } else card.append(el("p", { class: "muted" }, "Map libraries failed to load."));
+
+    const dateEl = el("div", { class: "sv-date" }), counts = el("div", { class: "sv-counts" }), feed = el("ol", { class: "sv-feed" });
+    const slider = el("input", { type: "range", class: "sv-slider", min: 0, max: months.length - 1, value: i, "aria-label": "Month" });
+    const playBtn = el("button", { type: "button", class: "sv-play" });
+    const paint = () => {
+      const m = months[i];
+      slider.value = i;
+      dateEl.textContent = monthLabel(m);
+      playBtn.textContent = playing ? "Pause" : i === months.length - 1 ? "Play from 2017" : "Play";
+      if (globe) for (const mk of marks) { const k = colourAt(mk, m); globe.setFill(mk.n.isoN, k ? KINDS[k].color : null); }
+      const nStrat = marks.filter((mk) => mk.strategy && mk.strategy <= m).length, nDeals = deals.filter((d) => d.m <= m).length;
+      counts.replaceChildren(
+        el("div", {}, el("b", {}, nStrat), el("span", {}, nStrat === 1 ? "national strategy" : "national strategies")),
+        el("div", {}, el("b", {}, nDeals), el("span", {}, nDeals === 1 ? "agreement" : "agreements")));
+      const upTo = events.filter((e) => e.m <= m).slice(-8).reverse();
+      feed.replaceChildren(...upTo.map((e) => el("li", { class: `sv-ev is-${e.kind}` },
+        el("time", {}, monthLabel(e.m)), el("a", { href: e.href }, e.text), e.sub ? el("span", { class: "sv-sub" }, e.sub) : null)));
+      if (globe) globe.invalidate();
+    };
+    const stop = () => { playing = false; clearInterval(timer); paint(); };
+    const play = () => {
+      if (i >= months.length - 1) i = 0;
+      playing = true;
+      clearInterval(timer);
+      timer = setInterval(() => { if (!card.isConnected) return clearInterval(timer); if (i >= months.length - 1) return stop(); i++; paint(); }, 140);
+      paint();
+    };
+    playBtn.addEventListener("click", () => (playing ? stop() : play()));
+    slider.addEventListener("input", () => { if (playing) { playing = false; clearInterval(timer); } i = +slider.value; paint(); });
+    const key = el("div", { class: "sv-key" }, Object.values(KINDS).map((k) => el("div", { class: "sv-key-i" }, swatch(k.color), el("span", {}, el("span", { class: "lg-label" }, k.label), el("span", { class: "lg-gloss" }, k.gloss)))),
+      el("div", { class: "sv-key-i" }, el("i", { class: "sv-key-line" }), el("span", {}, el("span", { class: "lg-label" }, "Agreement"), el("span", { class: "lg-gloss" }, "Darker in its first six months"))));
+    paint();
+    view.replaceChildren(
+      pageHead("Collaborations", "How AI policy spread"),
+      collabViews("spread"),
+      el("section", { class: "sv" },
+        el("div", { class: "sv-main" }, card,
+          el("div", { class: "sv-controls" }, playBtn, slider, el("span", { class: "sv-ends" }, `${monthLabel(months[0])} – ${monthLabel(end)}`))),
+        el("aside", { class: "sv-side" }, dateEl, counts, key, el("h2", { class: "sv-h" }, "Latest by this date"), feed)));
+  }
+
+  // ---- Dependencies: which outside power each country is tied to on AI, and where its computing power comes from.
+  function renderDeps(selId) {
+    let sel = byId(selId) ? selId : null, show = "";
+    const bloc = fieldOf("bloc"), comp = fieldOf("compute");
+    const coded = N.filter((n) => MODEL.codes[n.id]);
+    const sq = narrowScreen(), W = sq ? 440 : 900, H = sq ? 440 : 640;
+    const START = { lon: 20, lat: 18, k: 1 };
+    const isoMap = new Map(coded.filter((n) => n.isoN).map((n) => [n.isoN, n]));
+    const globe = createGlobe({ W, H, pad: sq ? 40 : 56, maxK: 10, cls: "deps-map", view0: START,
+      fills: (f) => { const n = isoMap.get(f.id); return n ? { id: n.id, fill: codeOf(n, "bloc").color } : null; },
+      label: "Globe of countries coloured by the outside power they are tied to on AI" });
+    const card = el("div", { class: "card sv-map" });
+    const linkLayer = s("g", {}), dotLayer = s("g", {});
+    let links = [];
+    const marks = coded.map((n) => {
+      const v = codeOf(n, "compute").v;
+      const c = v === "none" ? null : s("circle", { class: `dv-dot is-${v}` });
+      if (c) dotLayer.append(c);
+      return { n, c, v };
+    });
+    if (globe) {
+      card.append(globe.node);
+      globe.over.append(linkLayer); globe.top.append(dotLayer);
+      globe.onDraw(() => {
+        const u = globe.unit();
+        for (const mk of marks) {
+          if (!mk.c) continue;
+          const p = globe.point(mk.n.geo), on = p.z > 0.02 && (!show || codeOf(mk.n, "bloc").v === show);
+          mk.c.style.display = on ? "" : "none";
+          if (on) { mk.c.setAttribute("cx", p.x); mk.c.setAttribute("cy", p.y); mk.c.setAttribute("r", (mk.n.id === sel ? 5.5 : 3.6) * u); }
+        }
+        for (const l of links) l.node.setAttribute("d", globe.arcPath(l.samples));
+      });
+      globe.svg.addEventListener("pointermove", (e) => {
+        if (globe.svg.classList.contains("is-dragging")) return;
+        const r = globe.svg.getBoundingClientRect(), k = globe.featureAt(((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * globe.H);
+        globe.setOutline(k || sel); globe.svg.style.cursor = k ? "pointer" : "";
+        const n = k && byId(k);
+        if (n) showTip(e, [el("div", { class: "tv" }, n.name), el("div", { class: "tl" }, `${codeOf(n, "bloc").label} · compute: ${codeOf(n, "compute").label.toLowerCase()}`)]); else hideTip();
+      });
+      globe.svg.addEventListener("pointerleave", () => { globe.setOutline(sel); hideTip(); });
+      globe.svg.addEventListener("click", (e) => {
+        if (globe.wasDrag()) return;
+        const r = globe.svg.getBoundingClientRect(), k = globe.featureAt(((e.clientX - r.left) / r.width) * W, ((e.clientY - r.top) / r.height) * globe.H);
+        if (k) pick(k);
+      });
+    } else card.append(el("p", { class: "muted" }, "Map libraries failed to load."));
+
+    const side = el("aside", { class: "sv-side dv-side" });
+    // The partners behind a country's ties: the other parties to the agreements its codes rest on.
+    const partnersOf = (n) => {
+      const ids = new Set([...codeOf(n, "bloc").basis, ...codeOf(n, "compute").basis].filter((b) => b.kind === "agreement").map((b) => b.href.split("/")[1]));
+      return (D.collaborations || []).filter((c) => ids.has(c.id));
+    };
+    const pick = (id) => {
+      sel = id === sel ? null : id;
+      history.replaceState(null, "", sel ? `#collab/dependencies/${sel}` : "#collab/dependencies");
+      linkLayer.replaceChildren(); links = [];
+      const n = sel && byId(sel);
+      if (n && globe) {
+        for (const c of partnersOf(n)) for (const k of collabParties(c)) {
+          if (k === n.id) continue;
+          if (c.kind === "group" && k !== c.hub) continue;
+          const p = party(k); if (!p) continue;
+          const node = s("path", { class: "dv-link" }); linkLayer.append(node);
+          links.push({ node, samples: globe.arcSamples(n.geo, p.geo, 1) });
+        }
+        globe.flyTo({ lon: n.geo[0], lat: Math.max(-30, Math.min(45, n.geo[1])), k: 1 }, 700);
+      }
+      if (globe) globe.setOutline(sel);
+      drawSide();
+      if (globe) globe.invalidate();
+    };
+    const chipRow = el("div", { class: "filters dv-show", role: "group", "aria-label": "Show countries tied to" });
+    const drawChips = () => chipRow.replaceChildren(...[["", "All"], ...bloc.values.map((v) => [v.v, v.label])].map(([v, lab]) =>
+      el("button", { type: "button", class: "chip-btn small", "aria-pressed": String(show === v), onclick: () => { show = v; drawChips(); if (globe) { for (const n of coded) if (n.isoN) globe.setFill(n.isoN, !show || codeOf(n, "bloc").v === show ? codeOf(n, "bloc").color : null); globe.invalidate(); } } }, lab)));
+    drawChips();
+    const crossTab = () => {
+      const cols = bloc.values, rows = comp.values;
+      return el("table", { class: "data dv-x" },
+        el("thead", {}, el("tr", {}, el("th", {}, ""), cols.map((c) => el("th", { title: c.def }, c.label)))),
+        el("tbody", {}, rows.map((r) => el("tr", {}, el("th", { title: r.def }, r.label),
+          cols.map((c) => { const k = coded.filter((n) => codeOf(n, "compute").v === r.v && codeOf(n, "bloc").v === c.v).length; return el("td", {}, k || "·"); })))));
+    };
+    const drawSide = () => {
+      const n = sel && byId(sel);
+      if (!n) {
+        side.replaceChildren(
+          el("h2", { class: "sv-h" }, "Tied to"), shareBar("bloc", coded),
+          el("h2", { class: "sv-h" }, "Computing power"), shareBar("compute", coded),
+          el("h2", { class: "sv-h" }, "Both together"), crossTab(),
+          el("p", { class: "muted small dv-note" }, "Click a country for what its ties rest on. Cloud, model and training dependencies are not coded yet; “none on record” means no sourced fact here, not proof of none."));
+        return;
+      }
+      const b = codeOf(n, "bloc"), c = codeOf(n, "compute");
+      const partners = partnersOf(n);
+      side.replaceChildren(...[
+        el("button", { type: "button", class: "linklike dv-back", onclick: () => pick(sel) }, "← All countries"),
+        el("h2", { class: "dv-name" }, el("a", { href: `#${n.id}` }, n.name)),
+        el("div", { class: "dv-row" }, el("div", { class: "gm-label" }, "Tied to"), codeChip(b), el("p", { class: "gm-gloss" }, MODEL_GLOSS.bloc[b.v]), basisList(b)),
+        el("div", { class: "dv-row" }, el("div", { class: "gm-label" }, "Computing power"), codeChip(c), el("p", { class: "gm-gloss" }, MODEL_GLOSS.compute[c.v]), basisList(c)),
+        partners.length ? el("div", { class: "dv-row" }, el("div", { class: "gm-label" }, "Agreements behind these ties"),
+          el("ul", { class: "dv-basis" }, partners.map((p) => el("li", {}, el("a", { href: `#collab/${p.id}` }, p.short || p.title), el("span", { class: "muted" }, ` · ${monthYear(p.date)}`))))) : null].filter(Boolean));
+    };
+    const key = el("div", { class: "sv-key dv-key" },
+      el("div", { class: "sv-key-i" }, el("i", { class: "dv-k is-own" }), el("span", {}, el("span", { class: "lg-label" }, "National compute"), el("span", { class: "lg-gloss" }, MODEL_GLOSS.compute.own))),
+      el("div", { class: "sv-key-i" }, el("i", { class: "dv-k is-shared" }), el("span", {}, el("span", { class: "lg-label" }, "Shared"), el("span", { class: "lg-gloss" }, MODEL_GLOSS.compute.shared))),
+      el("div", { class: "sv-key-i" }, el("i", { class: "dv-k is-foreign" }), el("span", {}, el("span", { class: "lg-label" }, "Foreign partner"), el("span", { class: "lg-gloss" }, MODEL_GLOSS.compute.foreign))));
+    drawSide();
+    if (sel) requestAnimationFrame(() => { const id = sel; sel = null; pick(id); });
+    view.replaceChildren(
+      pageHead("Collaborations", "Who countries depend on for AI"),
+      collabViews("dependencies"),
+      el("section", { class: "sv" },
+        el("div", { class: "sv-main" }, chipRow, card, key),
+        side));
   }
 
   // ---------------------------------------------------------------- findings (#findings)
@@ -3245,6 +3490,8 @@
     else if (key === "privacy") { renderPrivacy(); document.title = "Privacy Policy — Archipelago"; }
     else if (key === "terms") { renderTerms(); document.title = "Terms of Service — Archipelago"; }
     else if (key === "contact") { renderContact(); document.title = "Contact — Archipelago"; }
+    else if (key === "collab/spread") { renderSpread(); document.title = "How AI policy spread — Archipelago"; }
+    else if (head === "collab" && sub === "dependencies") { renderDeps(key.split("/")[2]); document.title = "AI dependencies — Archipelago"; }
     // Collaborations is the landing page, and unknown addresses fall back to it.
     else { renderCollab(key.startsWith("collab/") ? key.slice(7) : ""); document.title = "Archipelago"; }
     if (keepScroll !== true) scrollTo(0, 0);
