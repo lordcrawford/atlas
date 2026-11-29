@@ -3059,11 +3059,11 @@
     const isNations = !!current || key === "nations" || key === "overview";
     const isCollab = key === "collab" || (!isNations && !["news", "findings", "method", "privacy", "terms", "contact"].includes(key) && !(key === "saved" && (Store.user() || ownerMode())));
     tabsEl.replaceChildren(
-      el("a", { class: "tab", href: "#collab", "aria-current": isCollab ? "page" : null }, "Collaborations"),
-      el("a", { class: "tab", href: "#news", "aria-current": key === "news" ? "page" : null }, "News"),
-      el("a", { class: "tab", href: "#nations", "aria-current": isNations ? "page" : null }, "Nations"),
-      el("a", { class: "tab", href: "#findings", "aria-current": key === "findings" ? "page" : null }, "Findings"),
-      el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null }, "Method"));
+      el("a", { class: "tab", href: "#collab", "aria-current": isCollab ? "page" : null, "data-label": "Collaborations" }, "Collaborations"),
+      el("a", { class: "tab", href: "#news", "aria-current": key === "news" ? "page" : null, "data-label": "News" }, "News"),
+      el("a", { class: "tab", href: "#nations", "aria-current": isNations ? "page" : null, "data-label": "Nations" }, "Nations"),
+      el("a", { class: "tab", href: "#findings", "aria-current": key === "findings" ? "page" : null, "data-label": "Findings" }, "Findings"),
+      el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null, "data-label": "Method" }, "Method"));
   }
   function route(keepScroll) {
     if (document.documentElement.classList.contains("is-locked")) return;
