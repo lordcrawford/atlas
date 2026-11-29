@@ -1015,3 +1015,4 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 /* Tabs keep their width when one turns bold: a hidden bold copy of the label reserves the space. */
 .tab { flex-direction: column; justify-content: center; }
 .tab::before { content: attr(data-label); font-weight: 720; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; user-select: none; }
+.cx-detail[hidden] { display: none; }

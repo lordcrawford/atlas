@@ -752,7 +752,7 @@
       if (far > 1.2 && lead) c = lead;
       flyTo({ lon: c[0], lat: c[1], k: Math.max(1, k) }, ms);
     };
-    // Slow idle turn that shows the globe has a far side. Pauses under the pointer and ends at the first interaction.
+    // Slow idle turn that shows the globe has a far side. It keeps going until the first interaction.
     const spin = (degPerSec = 3) => {
       if (reducedMotion() || flat) return;
       stopMotion(); spinning = true;
@@ -761,7 +761,7 @@
         if (!spinning || flat || !svg.isConnected) return;
         const dt = Math.min(60, now - last); last = now;
         // The turn eases in from rest and eases to a halt under the pointer, rather than switching on and off.
-        const want = hover ? 0 : degPerSec;
+        const want = degPerSec;
         spd += (want - spd) * (1 - Math.exp(-dt / 400));
         if (Math.abs(spd) > 0.01) { view.lon += (spd * dt) / 1000; clampView(); draw(); }
         anim = requestAnimationFrame(step);
@@ -1003,7 +1003,7 @@
     const regional = state.region !== "All";
     // "Home" is the whole world (the globe facing Europe and Africa), or the chosen region filling the frame.
     const goHome = (g, ms) => (regional ? g.fitPoints(shown.map((n) => n.geo), { ms, padPx: sq ? 44 : 80, maxK: 6 }) : g.flyTo(HOME, ms));
-    const globe = createGlobe({ W, H, maxK: 14, view0: state.mapView || HOME, home: (g) => goHome(g, 600),
+    const globe = createGlobe({ W, H, maxK: 14, view0: state.mapView || HOME, home: (g) => goHome(g, 600), onUser: () => { state.globeTouched = true; },
       label: `Map of the ${shown.length} nations, coloured by ${field ? field.label.toLowerCase() : metric.label}.`,
       fills: (f) => { const n = isoMap.get(f.id); return n && inRegion(n) ? { fill: colorFor(n), id: n.id } : null; } });
     if (!globe) {
@@ -1073,10 +1073,12 @@
     globe.svg.addEventListener("pointerleave", () => { setHover(null); hideTip(); });
     globe.svg.addEventListener("click", (e) => { if (globe.wasDrag()) return; const n = pick(e); if (n) location.hash = n.id; });
 
-    // First visit: face home and turn slowly. Same region as last time: leave the view alone. New region: fly to it.
-    if (!state.mapView) { goHome(globe, 0); if (!regional) globe.spin(3); }
+    // First visit: face home. Same region as last time: leave the view alone. New region: fly to it.
+    // Until the globe is first dragged, zoomed or clicked, it turns slowly.
+    if (!state.mapView) goHome(globe, 0);
     else if (state.mapRegion === state.region) globe.draw();
     else { globe.draw(); goHome(globe, 900); }
+    if (!state.globeTouched && !regional && (!state.mapRegion || state.mapRegion === state.region)) globe.spin(1.5);
 
     const legend = el("div", { class: "legend map-legend" },
       field
@@ -1737,7 +1739,7 @@
     const byCid = new Map(all.map((c) => [c.id, c]));
     // A link to one agreement (#collab/<id>) opens it with the tour paused.
     const linked = byCid.has(initialId);
-    const st = { q: "", from: "", to: "", countries: [], regions: [], kind: "", sel: linked ? initialId : all[0] && all[0].id, playing: false, hold: false };
+    const st = { q: "", from: "", to: "", countries: [], regions: [], kind: "", sel: linked ? initialId : null, playing: false, hold: false };
     const filtersOn = () => !!(st.q.trim() || st.from || st.to || st.countries.length || st.regions.length || st.kind);
     const regionsOf = (c) => collabParties(c).map((k) => byId(k)).filter(Boolean).map((n) => n.group);
     const counts = new Map();
@@ -1932,12 +1934,14 @@
         btn("Previous agreement", "‹", () => { step(-1); pause(); }),
         btn(st.playing ? "Pause the tour" : "Play the tour", st.playing ? "❚❚" : "▶", () => { st.playing ? pause() : play(); }),
         btn("Next agreement", "›", () => { step(1); pause(); }),
-        el("span", { class: "cx-count" }, list.length ? `${i + 1} of ${list.length}` : "0 shown"),
+        el("span", { class: "cx-count" }, !list.length ? "0 shown" : i < 0 ? `${list.length} agreements` : `${i + 1} of ${list.length}`),
         ...(st.playing ? [el("span", { class: "cx-progress", "aria-hidden": "true" }, el("i", { style: `animation-duration:${TOUR_MS}ms` }))] : []));
     };
     const drawDetail = () => {
       const c = byCid.get(st.sel);
       drawFullInfo(c);
+      // Nothing is selected until the visitor picks an agreement; the panel stays out of the way until then.
+      detail.hidden = !c && shownList().length > 0;
       if (!c) { detail.replaceChildren(el("p", { class: "muted" }, "No agreements match the search.")); return; }
       detail.replaceChildren(
         el("div", { class: "cx-detail-top" },
@@ -2045,11 +2049,12 @@
       syncClear();
     };
     drawFilters();
-    function refresh(reselect) {
+    function refresh() {
       const list = shownList();
       drawList();
-      if (reselect || !list.some((c) => c.id === st.sel)) { st.sel = list.length ? list[0].id : null; update(); fit(byCid.get(st.sel)); }
-      else update();
+      // Filtering keeps the chosen agreement if it is still listed; otherwise nothing is selected.
+      if (st.sel && !list.some((c) => c.id === st.sel)) st.sel = null;
+      update();
       if (st.playing) play();
     }
     search.addEventListener("input", () => { st.q = search.value; refresh(true); drawFilters(); });
@@ -2062,7 +2067,9 @@
     drawList();
     update(false);
     fit(byCid.get(st.sel), 0);
-    // The map waits on the first agreement; nothing cycles unless asked.
+    // The map turns slowly until the visitor first touches it or picks an agreement (any move stops the turn).
+    if (globe && !st.playing) globe.spin(1.5);
+    // Nothing is selected and nothing cycles unless asked.
     if (linked) requestAnimationFrame(() => markRow(true));
 
     view.replaceChildren(
