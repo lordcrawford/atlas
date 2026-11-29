@@ -427,6 +427,11 @@
     if (!window.WORLD_TOPO || !window.topojson || !window.d3) return null;
     const fc = topojson.feature(WORLD_TOPO, WORLD_TOPO.objects.countries);
     fc.features = fc.features.filter((f) => f.id !== "010"); // drop Antarctica
+    // Small states the 110m map leaves out, and island states it draws without some of their islands, from the 50m map.
+    const finer = new Map((window.WORLD_SMALL || []).map((f) => [f.id, f]));
+    fc.features = fc.features.map((f) => finer.get(f.id) || f);
+    const have = new Set(fc.features.map((f) => f.id));
+    for (const f of finer.values()) if (!have.has(f.id)) fc.features.push(f);
     // Natural Earth gives Kosovo no ISO number; match it by the code used in data/ (XKX).
     for (const f of fc.features) if (f.id == null && f.properties && f.properties.name === "Kosovo") f.id = "XKX";
     // A bounding circle per country (centre and angular radius), so the globe can skip countries on its far side.
