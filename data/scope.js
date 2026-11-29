@@ -18,6 +18,6 @@
       ["United Kingdom", "1 notable AI model in 2025"],
     ],
     exception: { id: "sg", name: "Singapore", why: "The AI Index credits Singapore with one notable AI model in 2025. It is kept on the site as a named exception to the rule." },
-    pending: ["Bangladesh","Russia","Ethiopia","Mexico","Japan","Egypt","Philippines","DR Congo","Vietnam","Iran","Türkiye","Germany","Thailand","Tanzania","South Africa","Italy","Kenya","Myanmar","Yemen","Angola","Ukraine","Morocco","Uzbekistan","Saudi Arabia","Poland","Malaysia","Mozambique","Ghana","Mali","Burkina Faso","Malawi","Zambia","Sri Lanka","Chad","Kazakhstan","Chile","Somalia","Romania","Senegal","Guatemala","Ecuador","Netherlands","Cambodia","Zimbabwe","Guinea"],
+    pending: ["Bangladesh","Russia","Ethiopia","Mexico","Japan","Egypt","Philippines","DR Congo","Vietnam","Iran","Türkiye","Germany","Thailand","Tanzania","South Africa","Italy","Kenya","Myanmar","Yemen","Angola","Somalia","Romania","Senegal","Guatemala","Ecuador","Netherlands","Cambodia","Zimbabwe","Guinea"],
   };
 })();
