@@ -1830,8 +1830,8 @@
       if (!c) { detail.replaceChildren(el("p", { class: "muted" }, "No agreements match the search.")); return; }
       detail.replaceChildren(
         el("div", { class: "cx-detail-top" },
-                    el("span", { class: "muted small" }, fmtDate(c.date))),
-        el("h2", { class: "cx-title" }, c.title),
+          el("h2", { class: "cx-title" }, c.title),
+          el("span", { class: "muted small cx-detail-date" }, fmtDate(c.date))),
         partiesRow(c),
         el("p", { class: "ink2 cx-text" }, c.text),
         el("div", { class: "fact-meta" }, badge(c.level, c.sources.length), sourceChips(c.sources)),
