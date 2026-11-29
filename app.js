@@ -413,31 +413,6 @@
         groups.map((g) => el("span", { style: `flex:${g.n};background:${g.color}`, title: `${g.label}: ${g.n}` }))),
       el("div", { class: "legend" }, groups.map((g) => el("span", { title: g.def }, swatch(g.color), `${g.label}: ${g.n}`))));
   }
-  // The card on a nation's page: each field, its value, the rule behind the value, and the facts it rests on.
-  // The coded governance model as an "at a glance" strip: one column per question, the answer and what it means in
-  // a line. The full rule shows on hover, and "Why" opens the facts it rests on. Bloc is left out, as on the map.
-  function modelCard(n) {
-    if (!MODEL.codes[n.id]) return [];
-    const cell = (f) => {
-      const c = codeOf(n, f.key), gloss = (MODEL_GLOSS[f.key] || {})[c.v];
-      const basis = c.basis.length ? el("ul", { class: "gm-basis", hidden: true }, c.basis.map((b) => el("li", {},
-        b.kind === "fact" ? el("a", { href: b.href }, b.text.length > 110 ? `${b.text.slice(0, 108).replace(/\s+\S*$/, "")}…` : b.text)
-          : b.kind === "agreement" ? el("a", { href: b.href }, `Agreement: ${b.text}`)
-          : el("span", {}, b.text, b.source ? [" ", el("a", { class: "src", href: b.source.u, target: "_blank", rel: "noopener noreferrer", title: b.source.t }, domain(b.source.u), " ↗")] : null)))) : null;
-      const why = basis ? el("button", { type: "button", class: "gm-why", "aria-expanded": "false", onclick: () => {
-        basis.hidden = !basis.hidden; why.setAttribute("aria-expanded", String(!basis.hidden)); why.textContent = basis.hidden ? "Why" : "Hide";
-      } }, "Why") : null;
-      return el("div", { class: "gm-cell", title: c.def },
-        el("div", { class: "gm-label" }, f.label),
-        el("div", { class: "gm-chip" }, codeChip(c)),
-        gloss ? el("p", { class: "gm-gloss" }, gloss) : null,
-        why, basis);
-    };
-    return [el("section", { class: "section" },
-      sectionHead("At a glance"),
-      el("div", { class: "gm-strip" }, MODEL_FIELDS.filter((f) => f.key !== "bloc").map(cell)))];
-  }
-
   // ---------------------------------------------------------------- map
   let WORLD = null;
   function worldFeatures() {
@@ -1123,9 +1098,9 @@
     PILLARS.forEach((p, i) => {
       const v = n.oxford.scores[i];
       const y = T + i * rowH + (rowH - barH) / 2;
-      const w = Math.max(x(v) - x(0), 8), r = 4;
+      const w = Math.max(x(v) - x(0), 2);
       svg.append(s("text", { x: 0, y: y + barH / 2 + 4, class: "t-ink" }, p));
-      svg.append(s("path", { d: `M${x(0)},${y} h${w - r} a${r},${r} 0 0 1 ${r},${r} v${barH - 2 * r} a${r},${r} 0 0 1 -${r},${r} h-${w - r} Z`, fill: "var(--series-1)" }));
+      svg.append(s("rect", { x: x(0), y, width: w, height: barH, fill: "var(--series-1)" }));
       svg.append(s("line", { x1: x(med[i]), x2: x(med[i]), y1: y - 4, y2: y + barH + 4, stroke: "var(--ink)", "stroke-width": 2, "stroke-linecap": "round" }));
       svg.append(s("text", { x: Math.max(x(v), x(med[i])) + 8, y: y + barH / 2 + 4, class: "t-ink", style: "font-variant-numeric:tabular-nums" }, v.toFixed(1)));
       const hit = s("rect", { x: x(0), y: y - 6, width: plotW + 40, height: barH + 12, class: "hit" });
@@ -1167,15 +1142,6 @@
   }
 
   // ---------------------------------------------------------------- shared blocks
-  function factItem(f, older, id) {
-    return el("article", { class: "fact" + (older ? " is-older" : ""), id },
-      el("div", { class: "fact-date" }, fmtDate(f.date)),
-      el("div", {},
-        f.topic ? el("span", { class: "fact-topic" }, f.topic) : null,
-        el("p", { class: "fact-text" }, f.text),
-        el("div", { class: "fact-meta" }, badge(f.level, f.sources.length), sourceChips(f.sources)),
-        f.note ? el("p", { class: "note" }, f.note) : null));
-  }
   const allClaims = () => N.flatMap((n) => [...n.facts, ...n.news]);
   // Newest first. Undated-precision items ("2025") sort as the start of that year.
   const byDateDesc = (a, b) => (dateValue(b.date) ?? 0) - (dateValue(a.date) ?? 0);
@@ -1409,106 +1375,186 @@
           link("World Bank data", "https://data.worldbank.org/"))));
   }
 
+  // ---- a nation's page, set as a briefing: the standfirst, where it stands, a dated record of what has happened
+  // (facts and news in one timeline), and beside it the figures and documents a reader checks against.
+  const EXT = { target: "_blank", rel: "noopener noreferrer" };
+  // A section title on a nation page sits under a short rule in ink.
+  const cpHead = (title, aside) => el("header", { class: "cp-h" }, el("h2", {}, title), aside ? el("p", {}, aside) : null);
+  const railHead = (title) => el("h2", { class: "cp-rh" }, title);
+  // A source line: how many independent sources agree, then each source as a plain link.
+  const cpSources = (x) => el("div", { class: "cp-src" }, badge(x.level, x.sources.length), sourceChips(x.sources));
+  const cpNote = (text) => (text ? el("p", { class: "cp-note" }, el("span", {}, "Note "), text) : null);
+
+  // Where it stands: the coded governance model as three short verdicts. The full rule shows on hover, and "Why"
+  // opens the facts and agreements each verdict rests on. Bloc is left out, as on the map.
+  function standing(n) {
+    if (!MODEL.codes[n.id]) return null;
+    const cell = (f) => {
+      const c = codeOf(n, f.key), gloss = (MODEL_GLOSS[f.key] || {})[c.v];
+      const basis = c.basis.length ? el("ul", { class: "cp-basis", hidden: true }, c.basis.map((b) => el("li", {},
+        b.kind === "fact" ? el("a", { href: b.href }, b.text.length > 110 ? `${b.text.slice(0, 108).replace(/\s+\S*$/, "")}…` : b.text)
+          : b.kind === "agreement" ? el("a", { href: b.href }, `Agreement: ${b.text}`)
+          : el("span", {}, b.text, b.source ? [" ", el("a", { class: "src", href: b.source.u, ...EXT, title: b.source.t }, domain(b.source.u), " ↗")] : null)))) : null;
+      const why = basis ? el("button", { type: "button", class: "cp-why", "aria-expanded": "false", onclick: () => {
+        basis.hidden = !basis.hidden; why.setAttribute("aria-expanded", String(!basis.hidden)); why.textContent = basis.hidden ? "Why" : "Hide";
+      } }, "Why") : null;
+      return el("div", { class: "cp-st" },
+        el("dt", {}, f.label),
+        el("dd", {},
+          el("span", { class: "cp-st-v", title: c.def }, swatch(c.color), c.label),
+          gloss ? el("span", { class: "cp-st-g" }, gloss) : null,
+          why, basis));
+    };
+    return el("section", { class: "cp-stands", "aria-labelledby": "cp-stands-h" },
+      el("h2", { class: "cp-rh", id: "cp-stands-h" }, "Where it stands"),
+      el("dl", { class: "cp-st-grid" }, MODEL_FIELDS.filter((f) => f.key !== "bloc").map(cell)));
+  }
+
+  // The figures box: one line per figure, each with its year and the source it comes from.
+  function figure(label, value, sub, src) {
+    return el("div", { class: "cp-fig" + (value === "—" ? " is-na" : "") },
+      el("dt", {}, label),
+      el("dd", { class: "cp-fig-v" }, value),
+      el("dd", { class: "cp-fig-s" }, sub, " · ", el("a", { href: src.u, ...EXT, title: src.t }, domain(src.u), " ↗")));
+  }
+  function figures(n) {
+    const ms = n.msAdoption, st = n.stats;
+    const wb = "Not reported by the World Bank";
+    return el("dl", { class: "cp-figs" },
+      st.population ? figure("Population", compact(st.population.v), `${fmtInt(st.population.v)} in ${st.population.year}`, st.population.src || S.wbPop) : figure("Population", "—", wb, S.wbPop),
+      st.gdpPerCapita ? figure("GDP per capita", `$${fmtInt(st.gdpPerCapita.v)}`, `Current US$, ${st.gdpPerCapita.year}`, S.wbGdp) : figure("GDP per capita", "—", wb, S.wbGdp),
+      st.internet ? figure("Internet users", `${st.internet.v.toFixed(1)}%`, `Of population, ${st.internet.year}`, S.wbNet) : figure("Internet users", "—", wb, S.wbNet),
+      n.oxford ? figure("AI readiness", `#${n.oxford.rank}`, `Of ${OXFORD_TOTAL}, Oxford Insights 2025`, S.oxford) : figure("AI readiness", "—", "Not in the Oxford Insights index", S.oxford),
+      ms
+        ? figure("Uses generative AI", `${(ms.q2_2026 ?? ms.h2_2025).toFixed(1)}%`,
+          ms.regional ? `${ms.regionLabel || "West Africa"} regional estimate, H2 2025` : ms.q2_2026 ? `Working-age, Q2 2026, world #${ms.rankLatest}` : "Working-age, H2 2025",
+          ms.q2_2026 && !ms.regional ? S.msQ2 : S.msH2)
+        : figure("Uses generative AI", "—", "Not reported separately by Microsoft", S.msH2));
+  }
+
   // Up to two key documents per nation (strategies, laws, official guidance), from data/documents.js.
   function keyDocuments(n) {
     const docs = (D.docs || {})[n.id] || [];
-    const body = docs.length
-      ? el("div", { class: "kd-list" }, docs.map((d) => el("div", { class: "kd" },
-          el("span", { class: "kd-kind" }, d.kind),
-          el("a", { class: "kd-title", href: d.u, target: "_blank", rel: "noopener noreferrer" }, d.t, " ↗"),
-          el("span", { class: "kd-meta" }, [d.by, d.year].filter(Boolean).join(" · ")),
-          d.note ? el("span", { class: "kd-note" }, d.note) : null,
-          // Where the file is published, so readers can see its context.
-          d.from ? el("span", { class: "kd-from" }, "From: ", el("a", { href: d.from.u, target: "_blank", rel: "noopener noreferrer" }, d.from.t, " ↗")) : null,
-          itemActions(docKey(d, n), docSnap(d, n)))))
-      : null;
-    // Nothing listed: the section is left out rather than shown empty.
-    if (!body) return null;
-    return el("section", { class: "section" },
-      sectionHead("Key documents"),
-      el("div", { class: "card" }, body));
+    // Nothing listed: the block is left out rather than shown empty.
+    if (!docs.length) return null;
+    return el("section", { class: "cp-docs" },
+      railHead(docs.length > 1 ? "Key documents" : "Key document"),
+      docs.map((d) => el("article", { class: "cp-doc" },
+        el("p", { class: "cp-doc-k" }, [d.kind, d.year].filter(Boolean).join(", ")),
+        el("a", { class: "cp-doc-t", href: d.u, ...EXT }, d.t, " ↗"),
+        d.by ? el("p", { class: "cp-doc-by" }, d.by) : null,
+        d.note ? el("p", { class: "cp-doc-note" }, d.note) : null,
+        // Where the file is published, so readers can see its context.
+        d.from ? el("p", { class: "cp-doc-from" }, "From ", el("a", { href: d.from.u, ...EXT }, d.from.t, " ↗")) : null,
+        itemActions(docKey(d, n), docSnap(d, n)))));
   }
-  // `focus` is the part of the address after the nation, e.g. "f3" in #sg/f3: open on that fact and mark it.
-  function renderNation(n, focus) {
-    const topics = ["All", ...TOPICS.filter((t) => n.facts.some((f) => f.topic === t)), ...new Set(n.facts.map((f) => f.topic).filter((t) => !TOPICS.includes(t)))];
-    let active = "All";
-    const list = el("div", { class: "facts" });
-    const target = /^f\d+$/.test(focus || "") ? n.facts[+focus.slice(1)] : null;
-    let showOlder = !!target && !isRecent(target);
-    const item = (older) => (f) => factItem(f, older, `fact-${n.facts.indexOf(f)}`);
-    const drawFacts = () => {
-      const pool = n.facts.filter((f) => active === "All" || f.topic === active).sort(byDateDesc);
-      const recent = pool.filter(isRecent), older = pool.filter((f) => !isRecent(f));
-      const kids = recent.map(item(false));
-      if (!recent.length) kids.push(el("p", { class: "muted empty" }, "No developments since 2024 in this topic."));
+
+  // The day and month of a date, the year being shown by the group it sits in.
+  const dayMonth = (d) => (/^\d{4}$/.test(d) ? "" : fmtDate(d).replace(/\s?\d{4}$/, ""));
+  function factEntry(f, i) {
+    return el("article", { class: "cp-item cp-fact", id: `fact-${i}` },
+      f.topic ? el("p", { class: "cp-kind" }, f.topic) : null,
+      el("p", { class: "cp-text" }, f.text),
+      cpNote(f.note),
+      el("div", { class: "cp-foot" }, cpSources(f)));
+  }
+  function newsEntry(item, n, used) {
+    const img = newsImage(item, used);
+    let pic = null;
+    const art = el("article", { class: "cp-item cp-news" });
+    if (img) {
+      const im = el("img", { src: img.url, alt: "", loading: "lazy", decoding: "async", referrerpolicy: "no-referrer" });
+      // The picture links to the page it came from. One that fails to load, or is too small to show sharply, is dropped.
+      pic = el("a", { class: "cp-pic", href: img.src.u, ...EXT, tabindex: "-1", "aria-hidden": "true" }, im);
+      const drop = () => { pic.remove(); art.classList.remove("has-pic"); };
+      im.addEventListener("error", drop);
+      im.addEventListener("load", () => { if (im.naturalWidth && im.naturalWidth < 200) drop(); });
+      art.classList.add("has-pic");
+    }
+    art.append(
+      el("div", { class: "cp-news-text" },
+        el("p", { class: "cp-kind is-news" }, "In the news"),
+        // The headline opens the article itself (the first source listed).
+        el("h4", { class: "cp-hl" }, el("a", { href: item.sources[0].u, ...EXT }, item.title)),
+        el("p", { class: "cp-sum" }, item.summary),
+        cpNote(item.note),
+        el("div", { class: "cp-foot" }, cpSources(item), itemActions(newsKey(item, n), newsSnap(item, n)))));
+    if (pic) art.append(pic);
+    return art;
+  }
+  // Facts and news in one dated record, newest first, grouped by year; entries on the same date share one date.
+  // Topic filters narrow it; anything before 2024 waits behind "Earlier background".
+  function timeline(n, target) {
+    const entries = [...n.facts.map((x, i) => ({ x, i, topic: x.topic })), ...n.news.map((x) => ({ x, news: true, topic: "News" }))];
+    const topics = ["All", ...TOPICS.filter((t) => n.facts.some((f) => f.topic === t)), ...new Set(n.facts.map((f) => f.topic).filter((t) => t && !TOPICS.includes(t))), ...(n.news.length ? ["News"] : [])];
+    let active = "All", showOlder = !!target && !isRecent(target);
+    const list = el("div", { class: "cp-tl" });
+    const years = (pool) => {
+      const used = new Set(), out = [];
+      let yr = null, ol = null, ev = null, last = null;
+      for (const e of pool) {
+        const y = e.x.date.slice(0, 4);
+        if (y !== yr) { yr = y; ol = el("ol", { class: "cp-evs" }); out.push(el("section", { class: "cp-year" }, el("h3", { class: "cp-yr" }, y), ol)); last = null; }
+        if (e.x.date !== last) { last = e.x.date; ev = el("div", { class: "cp-ev-body" }); ol.append(el("li", { class: "cp-ev" }, el("time", { datetime: e.x.date }, dayMonth(e.x.date)), ev)); }
+        ev.append(e.news ? newsEntry(e.x, n, used) : factEntry(e.x, e.i));
+      }
+      return out;
+    };
+    const draw = () => {
+      const pool = entries.filter((e) => active === "All" || e.topic === active).sort((a, b) => byDateDesc(a.x, b.x) || (a.news ? 1 : 0) - (b.news ? 1 : 0));
+      const recent = pool.filter((e) => isRecent(e.x)), older = pool.filter((e) => !isRecent(e.x));
+      const kids = years(recent);
+      if (!recent.length) kids.push(el("p", { class: "cp-empty" }, `Nothing on record since 2024${active === "All" ? "" : " in this topic"}.`));
       if (older.length) {
-        kids.push(el("div", { class: "older-toggle" },
-          el("button", { type: "button", class: "table-toggle", "aria-expanded": String(showOlder), onclick: () => { showOlder = !showOlder; drawFacts(); } },
-            showOlder ? "Hide earlier background" : `Show earlier background (${older.length} before 2024)`)));
-        if (showOlder) kids.push(...older.map(item(true)));
+        kids.push(el("button", { type: "button", class: "cp-older", "aria-expanded": String(showOlder), onclick: () => { showOlder = !showOlder; draw(); } },
+          showOlder ? "Hide earlier background" : `Earlier background: ${older.length} ${older.length === 1 ? "entry" : "entries"} before 2024`));
+        if (showOlder) kids.push(el("div", { class: "cp-earlier" }, years(older)));
       }
       list.replaceChildren(...kids);
     };
-    const filterRow = el("div", { class: "filters topic-filter", role: "group", "aria-label": "Filter facts by topic" });
-    const drawFilters = () => filterRow.replaceChildren(...topics.map((t) =>
-      el("button", { class: "chip-btn", type: "button", "aria-pressed": String(t === active), onclick: () => { active = t; drawFilters(); drawFacts(); } },
-        `${t} · ${t === "All" ? n.facts.length : n.facts.filter((f) => f.topic === t).length}`)));
-    drawFilters(); drawFacts();
+    const filterRow = topics.length > 2 ? el("div", { class: "cp-filter", role: "group", "aria-label": "Show entries by topic" }) : null;
+    const drawFilters = () => filterRow && filterRow.replaceChildren(...topics.map((t) =>
+      el("button", { type: "button", "aria-pressed": String(t === active), onclick: () => { active = t; drawFilters(); draw(); } },
+        t, el("span", {}, String(t === "All" ? entries.length : entries.filter((e) => e.topic === t).length)))));
+    drawFilters(); draw();
+    return el("section", { class: "cp-record" },
+      cpHead("What has happened", `${n.facts.length} sourced ${n.facts.length === 1 ? "fact" : "facts"}${n.news.length ? ` and ${n.news.length} news ${n.news.length === 1 ? "report" : "reports"}` : ""}, newest first`),
+      filterRow, list);
+  }
 
-    const ms = n.msAdoption, st = n.stats;
-    const tiles = el("div", { class: "tiles" },
-      st.population ? tile("Population", compact(st.population.v), `${fmtInt(st.population.v)} (${st.population.year})`, st.population.src || S.wbPop) : tile("Population", "—", "Not reported by the World Bank", S.wbPop),
-      st.gdpPerCapita ? tile("GDP per capita", `$${fmtInt(st.gdpPerCapita.v)}`, `current US$, ${st.gdpPerCapita.year}`, S.wbGdp) : tile("GDP per capita", "—", "Not reported by the World Bank", S.wbGdp),
-      st.internet ? tile("Internet users", `${st.internet.v.toFixed(1)}%`, `of population, ${st.internet.year}`, S.wbNet) : tile("Internet users", "—", "Not reported by the World Bank", S.wbNet),
-      n.oxford ? tile("AI readiness rank", `#${n.oxford.rank}`, `of ${OXFORD_TOTAL} · Oxford Insights 2025`, S.oxford) : tile("AI readiness rank", "—", "Not in the Oxford Insights index", S.oxford),
-      ms
-        ? tile("Uses generative AI", `${(ms.q2_2026 ?? ms.h2_2025).toFixed(1)}%`, ms.q2_2026 ? `working-age, Q2 2026 · world #${ms.rankLatest}` : "working-age, H2 2025", ms.q2_2026 ? S.msQ2 : S.msH2)
-        : tile("Uses generative AI", "—", "Not reported separately by Microsoft", S.msH2));
-    if (ms && ms.regional) tiles.lastChild.querySelector(".s").textContent = `${ms.regionLabel || "West Africa"} regional estimate, H2 2025`;
-
+  // `focus` is the part of the address after the nation, e.g. "f3" in #sg/f3: open on that fact and mark it.
+  function renderNation(n, focus) {
+    const target = /^f\d+$/.test(focus || "") ? n.facts[+focus.slice(1)] : null;
     // Unranked nations sort after the ranked ones, alphabetically.
     const ranked = [...N].sort((a, b) => byRank(a, b) || a.name.localeCompare(b.name));
     const pos = ranked.indexOf(n);
-    view.replaceChildren(
-      el("section", { class: "country-top" },
-        // Name, stance and summary share one left edge, beside the locator map.
-        el("div", { class: "country-head" },
-          el("span", { class: "kicker" }, n.region), el("h1", {}, n.name),
-          el("p", { class: "summary" }, n.summary),
-          el("p", { class: "muted small country-synth" }, "This summary is an editorial synthesis of the sourced facts below.")),
+    const docs = keyDocuments(n);
+    view.replaceChildren(el("article", { class: "cp" },
+      el("header", { class: "cp-head" },
+        el("div", { class: "cp-head-text" },
+          el("p", { class: "cp-region" }, n.region),
+          el("h1", {}, n.name),
+          el("p", { class: "cp-stand" }, n.summary),
+          el("p", { class: "cp-synth" }, "This summary is an editorial synthesis of the sourced facts below.")),
         locatorMap(n)),
-      el("section", { class: "section country-tiles" }, tiles),
-      // Most digestible first: the answers, the documents, what has happened, then partners and the index detail.
-      ...modelCard(n),
-      keyDocuments(n),
-      el("section", { class: "section" },
-        sectionHead("Policy & governance facts"),
-        filterRow,
-        el("div", { class: "card" }, list)),
-      ...(() => {
-        const items = [...n.news].filter(isRecent).sort(byDateDesc);
-        const used = new Set();
-        return items.length ? [el("section", { class: "section" }, sectionHead("Recent news"), el("div", { class: "nw-list" }, items.map((x) => newsCard(x, n, { showCountry: false, used }))))] : [];
-      })(),
+      standing(n),
+      el("div", { class: "cp-body" + (docs ? "" : " no-docs") },
+        // In the page's order the figures and documents come first, so on a phone they sit above the record.
+        el("aside", { class: "cp-rail", "aria-label": "Figures and documents" },
+          el("section", {}, railHead("In figures"), figures(n)),
+          docs),
+        el("div", { class: "cp-main" }, timeline(n, target))),
       ...nationPartners(n),
-      ...(n.oxford ? [el("section", { class: "section" },
-        sectionHead("Readiness profile", "Oxford Insights 2025, against the median of nations here."),
-        el("div", { class: "card" }, pillarBars(n)))] : []),
-      el("nav", { class: "section pager", "aria-label": "Neighbouring nations by rank" },
-        pos > 0 ? el("a", { href: `#${ranked[pos - 1].id}` }, `← ${ranked[pos - 1].flag} ${ranked[pos - 1].name}`) : el("span", {}),
-        pos < ranked.length - 1 ? el("a", { href: `#${ranked[pos + 1].id}` }, `${ranked[pos + 1].flag} ${ranked[pos + 1].name} →`) : el("span", {})),
-    );
+      ...(n.oxford ? [el("section", { class: "cp-sec" },
+        cpHead("Readiness profile", "Oxford Insights 2025 pillar scores, against the median of nations here"),
+        pillarBars(n))] : []),
+      el("nav", { class: "cp-pager", "aria-label": "Neighbouring nations by readiness rank" },
+        pos > 0 ? el("a", { href: `#${ranked[pos - 1].id}`, rel: "prev" }, el("span", {}, "Ranked above"), `← ${ranked[pos - 1].name}`) : el("span", {}),
+        pos < ranked.length - 1 ? el("a", { href: `#${ranked[pos + 1].id}`, rel: "next" }, el("span", {}, "Ranked below"), `${ranked[pos + 1].name} →`) : el("span", {}))));
     if (target) requestAnimationFrame(() => {
       const node = document.getElementById(`fact-${n.facts.indexOf(target)}`);
       if (node) { node.classList.add("is-target"); node.scrollIntoView({ block: "center" }); }
     });
-  }
-  function tile(label, value, sub, src) {
-    return el("div", { class: "tile" },
-      el("div", { class: "l" }, label),
-      el("div", { class: "v" }, value),
-      el("div", { class: "s" }, sub),
-      el("div", { style: "margin-top:8px" }, el("a", { class: "src", href: src.u, target: "_blank", rel: "noopener noreferrer", title: src.t }, domain(src.u), " ↗")));
   }
 
   // ---- news ranking. There is no click or engagement data, so the relevance sorts read each item's own text,
@@ -1769,12 +1815,13 @@
     if (!list.length) return [];
     const links = collabLinks(n, list);
     const twoWay = [...new Map(list.filter((c) => c.kind === "bilateral").map((c) => { const k = c.a === n.id ? c.b : c.a; return [k, party(k)]; })).values()].filter(Boolean);
-    return [el("section", { class: "section" },
-      sectionHead("AI partners"),
-      el("div", { class: "card np" },
+    return [el("section", { class: "cp-sec" },
+      cpHead("AI partners", `${list.length} ${list.length === 1 ? "agreement" : "agreements"} on record`),
+      el("div", { class: "np" },
         partnerMap(n, links),
         el("div", { class: "np-side" },
-          twoWay.length ? el("div", { class: "np-block" }, el("div", { class: "np-label" }, "Two-country partners"), el("div", { class: "cparties" }, twoWay.map((p) => pill(p)))) : null,
+          twoWay.length ? el("div", { class: "np-block" }, el("div", { class: "np-label" }, "Two-country partners"), el("p", { class: "np-names" }, twoWay.flatMap((p, i) => [i ? ", " : null,
+            p.nation ? el("a", { href: `#${p.key}` }, p.name) : el("span", { title: `${p.name} (not one of the nations on this site)` }, p.name)]))) : null,
           el("div", { class: "np-block" }, el("div", { class: "np-label" }, "Agreements"),
             expandable((k) => el("div", { class: "np-rows" }, list.slice(0, k).map((c) => el("a", { class: "cx-row", href: `#collab/${c.id}` }, ...collabRowParts(c, n.id)))),
               list.length, { limit: 5, hint: "agreements, newest first", noun: "agreements" })),
