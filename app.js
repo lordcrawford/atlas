@@ -1708,6 +1708,7 @@
     const items = N.flatMap((n) => n.news.filter(isRecent).map((x) => ({ x, n })));
     const PAGE = 18;
     let level = "verified", theme = null, shownCount = PAGE, cards = [], railN = 4, used = new Set(), shownList = [], flow = {};
+    const noLead = new Set();
     const layout = () => { flow = {}; grid.replaceChildren(...newsPaper(cards[0], cards.slice(1), railN, flow)); };
     if (!NEWS_SORTS.some(([k]) => k === state.newsSort)) state.newsSort = "newest";
     const grid = el("div", { class: "nw-grid nw-paper" }), more = el("div", { class: "nw-more" });
@@ -1728,8 +1729,12 @@
       themeRow.replaceChildren(...(ranked.themes.length ? [el("span", { class: "filter-label" }, "Hot in the last 60 days"),
         ...ranked.themes.map((t) => el("button", { class: "chip-btn small", type: "button", "aria-pressed": String(theme === t.name), onclick: () => { theme = theme === t.name ? null : t.name; draw(); } }, `${t.name} · ${t.n}`))] : []));
       // The first item is the lead story; the rest fill the grid a page at a time.
+      // The lead is the best-ranked story with a picture among the top ten, so the top of the page is never a bare
+      // headline beside a tall column. Pictures that failed to load are skipped.
+      const li = shown.slice(0, 10).findIndex(({ x }) => !noLead.has(x) && newsImage(x));
+      if (li > 0) shown.unshift(...shown.splice(li, 1));
       used = new Set(); shownList = shown;
-      cards = shown.slice(0, shownCount + 1).map(({ x, n, why }, i) => newsCard(x, n, { why, lead: i === 0, used, paper: true }));
+      cards = shown.slice(0, shownCount + 1).map(({ x, n }, i) => newsCard(x, n, { lead: i === 0, used, paper: true }));
       railN = 4;
       if (shown.length) layout(); else grid.replaceChildren(el("p", { class: "muted" }, "No items match these filters."));
       fitSoon();
@@ -1740,7 +1745,7 @@
       const left = shownList.length - shownCount - 1;
       more.replaceChildren(...(left > 0 ? [el("button", { class: "show-more", type: "button", onclick: () => {
         const at = shownCount + 1; shownCount += PAGE;
-        const fresh = shownList.slice(at, shownCount + 1).map(({ x, n, why }) => newsCard(x, n, { why, used, paper: true }));
+        const fresh = shownList.slice(at, shownCount + 1).map(({ x, n }) => newsCard(x, n, { used, paper: true }));
         cards.push(...fresh);
         grid.append(...newsRows(fresh, flow));
         drawMore();
@@ -1755,7 +1760,12 @@
     grid.addEventListener("nw-nopic", () => {
       clearTimeout(relayout);
       // Only the first page is set again; once more has been shown, a story that loses its picture stays where it is.
-      relayout = setTimeout(() => { if (shownCount === PAGE && cards.length && grid.contains(cards[0])) { layout(); fitRail(); } }, 120);
+      relayout = setTimeout(() => {
+        if (shownCount !== PAGE || !cards.length || !grid.contains(cards[0])) return;
+        // A lead that lost its picture gives its place to the next story with one.
+        if (cards[0].classList.contains("no-pic") && shownList[0]) { noLead.add(shownList[0].x); draw(true); return; }
+        layout(); fitRail();
+      }, 120);
     });
     // Beside the lead, the "In brief" column takes as many briefs as fit down to the lead's foot, so both columns end together.
     const fitRail = () => {
