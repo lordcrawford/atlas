@@ -375,6 +375,13 @@
   const MODEL_FIELDS = MODEL.fields.map((f) => ({ ...f, values: f.values.map(([v, label, def], i, all) => ({ v, label, def,
     color: i === all.length - 1 ? "var(--na)" : i < 3 ? `var(--cat-${i + 1})` : "var(--cat-mix)" })) }));
   const fieldOf = (key) => MODEL_FIELDS.find((f) => f.key === key);
+  // One-line meanings shown under each map key, so the shading reads without opening the method page.
+  const MODEL_GLOSS = {
+    posture: { regulate: "A binding AI law leads its policy", adopt: "Strategy and investment lead; rules are voluntary", align: "Follows a treaty, regional body or the EU; nothing of its own yet", absent: "Nothing on record" },
+    route: { own: "Its own AI law, in force or in progress", eu: "Applies as an EU or EEA member", regional: "Through a regional framework or treaty", none: "No AI rules on record" },
+    compute: { own: "A state-backed facility at home", shared: "Joins a shared supercomputer", foreign: "Built or paid for by a foreign partner", none: "No facility or plan on record" },
+    bloc: { eu: "EU member or EU-aligned", us: "An AI agreement with the US", cn: "An AI agreement with China", multi: "Ties to two or more of these", none: "No such tie on record" },
+  };
   const CODES = new Map();
   // A nation's code for one field: its value (label, rule, colour) and what it rests on. A basis entry is the
   // start of a fact on the nation's page, "@id" for an agreement, or "#key" for a membership in MODEL.refs.
@@ -1073,7 +1080,8 @@
 
     const legend = el("div", { class: "legend map-legend" },
       field
-        ? field.values.map((val) => { const k = shown.filter((n) => codeOf(n, field.key).v === val.v).length; return k ? el("span", { title: val.def }, swatch(val.color), `${val.label} · ${k}`) : null; })
+        ? field.values.map((val) => { const k = shown.filter((n) => codeOf(n, field.key).v === val.v).length; const gloss = (MODEL_GLOSS[field.key] || {})[val.v];
+            return k ? el("span", { class: "lg-item", title: val.def }, swatch(val.color), el("span", {}, el("span", { class: "lg-label" }, `${val.label} · ${k}`), gloss ? el("span", { class: "lg-gloss" }, gloss) : null)) : null; })
         : [el("span", { class: "ramp-key" },
             `${metric.loLabel} ${metric.lo}`,
             el("span", { class: "ramp" }, [0.05, 0.3, 0.55, 0.8, 1].map((t) => el("i", { style: `background:${rampAt(t)}` }))),
