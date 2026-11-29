@@ -11,7 +11,7 @@ window.ATLAS.docs = {
     { t: "Model AI Governance Framework for Agentic AI (v1.5)", kind: "Guidance", year: "2026", by: "IMDA", u: "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf", from: { t: "IMDA: Artificial Intelligence in Singapore", u: "https://www.imda.gov.sg/about-imda/emerging-technologies-and-research/artificial-intelligence" } },
   ],
   ee: [
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   ae: [
     { t: "UAE National Strategy for Artificial Intelligence 2031", kind: "Strategy", year: "2018", by: "UAE Government", u: "https://ai.gov.ae/wp-content/uploads/2021/07/UAE-National-Strategy-for-Artificial-Intelligence-2031.pdf", from: { t: "UAE Artificial Intelligence Office", u: "https://ai.gov.ae/" } },
@@ -24,23 +24,23 @@ window.ATLAS.docs = {
     { t: "Estrategia Nacional de Inteligencia Artificial 2024–2030", kind: "Strategy", year: "2024", by: "AGESIC", u: "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/publicaciones/estrategia-nacional-inteligencia-artificial-2024-2030", note: "Published as a set of web pages, not a single file. In Spanish." },
   ],
   mt: [
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   dk: [
     { t: "Strategic Approach to Artificial Intelligence", kind: "Strategy", year: "2024", by: "Ministry of Digital Affairs", u: "https://www.english.digmin.dk/Media/638719220318136690/Stategic%20Approach%20to%20Artificial%20Intelligence.pdf", from: { t: "Danish Ministry of Digital Affairs", u: "https://www.english.digmin.dk/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   fi: [
     { t: "Finland's Age of Artificial Intelligence", kind: "Strategy", year: "2017", by: "Ministry of Economic Affairs and Employment", u: "https://julkaisut.valtioneuvosto.fi/bitstream/handle/10024/160391/TEMrap_47_2017_verkkojulkaisu.pdf", from: { t: "Finnish Government publications repository", u: "https://julkaisut.valtioneuvosto.fi/handle/10024/160391" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   no: [
-    { t: "National Strategy for Artificial Intelligence", kind: "Strategy", year: "2020", by: "Ministry of Local Government and Modernisation (copy hosted by OECD.AI)", u: "https://wp.oecd.ai/app/uploads/2021/12/Norway_National_Strategy_for_Artificial_Intelligence_2020.pdf", from: { t: "OECD.AI (hosts the government's file)", u: "https://wp.oecd.ai/" } },
+    { t: "National Strategy for Artificial Intelligence", kind: "Strategy", year: "2020", by: "Ministry of Local Government and Modernisation", u: "https://www.regjeringen.no/contentassets/1febbbb2c4fd4b7d92c67ddd353b6ae8/en-gb/pdfs/ki-strategi_en.pdf", from: { t: "Regjeringen: National Strategy for Artificial Intelligence", u: "https://www.regjeringen.no/en/dokumenter/nasjonal-strategi-for-kunstig-intelligens/id2685594/" } },
     { t: "The Digital Norway of the Future: National Digitalisation Strategy 2024–2030", kind: "Strategy", year: "2024", by: "Ministry of Digitalisation and Public Governance", u: "https://www.regjeringen.no/contentassets/c499c3b6c93740bd989c43d886f65924/en-gb/pdfs/digitaliseringsstrategi_eng.pdf", from: { t: "Regjeringen: The Digital Norway of the Future", u: "https://www.regjeringen.no/en/documents/the-digital-norway-of-the-future/id3054645/" } },
   ],
   ie: [
     { t: "National AI Strategy: AI – Here for Good, Refresh 2024", kind: "Strategy", year: "2024", by: "Department of Enterprise, Trade and Employment", u: "https://enterprise.gov.ie/en/publications/publication-files/national-ai-strategy-refresh-2024.pdf", from: { t: "DETE: National AI Strategy Refresh 2024", u: "https://enterprise.gov.ie/en/publications/national-ai-strategy-refresh-2024.html" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   lu: [
     { t: "Luxembourg's AI Strategy", kind: "Strategy", year: "2025", by: "Government of Luxembourg", u: "https://gouvernement.lu/dam-assets/images-documents/actualites/2025/05/16-strategies-ai-donnees-quantum/2024115332-ministere-etat-strategy-ai-en-bat-acc-ua.pdf", from: { t: "Government of Luxembourg", u: "https://gouvernement.lu/" } },
@@ -51,14 +51,14 @@ window.ATLAS.docs = {
   ],
   lt: [
     { t: "National AI Strategic Guidelines 2026–2035", kind: "Strategy", year: "2026", by: "Ministry of the Economy and Innovation", u: "https://eimin.lrv.lt/public/canonical/1780915035/6723/National%20Artificial%20Intelligence%20Strategic%20Guidelines%20of%20Lithuania%20for%202026%E2%80%932035_.pdf", from: { t: "Lithuanian Ministry of the Economy and Innovation", u: "https://eimin.lrv.lt/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   si: [
     { t: "National Programme for AI", kind: "Strategy", year: "2025", by: "Government of Slovenia", u: "https://www.gov.si/assets/ministrstva/MDP/National_Programme_for_AI_2025.pdf", from: { t: "Government of Slovenia", u: "https://www.gov.si/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   cy: [
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   ch: [
     { t: "Overview of artificial intelligence regulation (report to the Federal Council)", kind: "Policy", year: "2025", by: "Federal Office of Communications (OFCOM)", u: "https://www.bakom.admin.ch/dam/en/sd-web/MKUEgci9oDRD/Auslegeordnung%20zur%20Regulierung%20von%20%20k%C3%BCnstlicher%20Intelligenz_def.pdf", from: { t: "OFCOM: Artificial intelligence", u: "https://www.bakom.admin.ch/en/artificial-intelligence" } },
@@ -91,22 +91,22 @@ window.ATLAS.docs = {
   ],
   se: [
     { t: "Sweden's AI Strategy", kind: "Strategy", year: "2026", by: "Government Offices of Sweden", u: "https://government.se/contentassets/4e6b2d34f81048d688c35c831065395f/swedens-ai-strategy.pdf", from: { t: "Government.se: Sweden's AI Strategy", u: "https://www.government.se/information-material/2026/02/swedens-ai-strategy/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   at: [
     { t: "Artificial Intelligence Mission Austria 2030 (AIM AT 2030)", kind: "Strategy", year: "2021", by: "Federal Government of Austria", u: "https://www.digitalaustria.gv.at/dam/jcr:6dacb3c5-ca2b-4751-9653-45ed8765cacd/AIM_AT_2030_UAbf.pdf", note: "In German.", from: { t: "Digital Austria", u: "https://www.digitalaustria.gv.at/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   pt: [
-    { t: "AI Portugal 2030", kind: "Strategy", year: "2019", by: "Government of Portugal (via OECD.AI)", u: "https://wp.oecd.ai/app/uploads/2021/12/Portugal_AI_Portugal_2030_2019-2030.pdf", from: { t: "OECD.AI (hosts the government's file)", u: "https://wp.oecd.ai/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "AI Portugal 2030", kind: "Strategy", year: "2019", by: "Government of Portugal (INCoDe.2030)", u: "https://digital.gov.pt/en/estrategia-digital/plano-de-acao-para-a-transicao-digital/estrategias-para-a-transicao-digital/estrategia-nacional-de-inteligencia-artificial", note: "The government's PDF is no longer served (the INCoDe.2030 site returned errors on 29 November 2026), so the card links the official strategy page. The only other copy online is OECD.AI's, which this site does not use." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   gr: [
     { t: "Blueprint for Greece's AI Transformation", kind: "Strategy", year: "2024", by: "Special Secretariat of Foresight", u: "https://foresight.gov.gr/wp-content/uploads/2024/11/Blueprint_GREECES_AI_TRANSFORMATION.pdf", from: { t: "Special Secretariat of Foresight", u: "https://foresight.gov.gr/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   lv: [
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   om: [
     { t: "Oman AI and Digital Future Program 2024–2026", kind: "Programme", year: "2024", by: "Ministry of Transport, Communications and IT", u: "https://mtcit.gov.om/media-4/news-announcements-11/news-85/oman-ai-digital-future-program-20242026-171", note: "The programme is described on the ministry's site; no document file is published." },
@@ -119,24 +119,24 @@ window.ATLAS.docs = {
   ],
   be: [
     { t: "AI 4 Belgium report", kind: "Strategy", year: "2019", by: "AI 4 Belgium coalition", u: "https://web.archive.org/web/20240328234530/https://www.ai4belgium.be/wp-content/uploads/2019/04/report_en.pdf", note: "Archived copy; the original link no longer works.", from: { t: "Internet Archive copy of ai4belgium.be", u: "https://web.archive.org/web/2024/https://www.ai4belgium.be/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   cz: [
     { t: "National AI Strategy of the Czech Republic 2030", kind: "Strategy", year: "2024", by: "Ministry of Industry and Trade", u: "https://mpo.gov.cz/assets/cz/rozcestnik/pro-media/tiskove-zpravy/2024/7/AI_strategie.pdf", note: "In Czech.", from: { t: "Ministry of Industry and Trade: press release on the strategy's approval", u: "https://mpo.gov.cz/en/guidepost/for-the-media/press-releases/czechia-as-a-technological-leader--government-approved-the-national-strategy-for-artificial-intelligence-of-the-czech-republic-2030--282278/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   hu: [
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   hr: [
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   sk: [
     { t: "Action Plan for the Digital Transformation of Slovakia 2023–2026", kind: "Plan", year: "2023", by: "Ministry of Investments, Regional Development and Informatization", u: "https://mirri.gov.sk/wp-content/uploads/2023/01/APDTS-2023-2026.pdf", note: "In Slovak.", from: { t: "Slovak Ministry of Investments, Regional Development and Informatization", u: "https://mirri.gov.sk/" } },
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   bg: [
-    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+    { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   rs: [
     { t: "Strategy for the Development of AI in the Republic of Serbia 2025–2030", kind: "Strategy", year: "2025", by: "Government of Serbia", u: "https://nitra.gov.rs/images/vesti/2025/2025-01-10-link/Strategija%20razvoja%20vestacke%20inteligencije%202025-2030.pdf", note: "In Serbian.", from: { t: "Serbian government site", u: "https://nitra.gov.rs/" } },
