@@ -44,7 +44,7 @@
   --cat-1: #2a78d6; --cat-2: #eb6834; --cat-3: #1baf7a; --cat-mix: #4d4b46;
   /* globe: a lit sphere (sea gradient), an atmosphere glow outside the edge, a shaded edge and a highlight */
   --globe-sea-lit: #f7fafe; --globe-sea-shade: #c3cfe2; --globe-glow: #2a78d6; --globe-glow-a: .34;
-  --globe-limb: #16233b; --globe-limb-a: .44; --globe-hl: #ffffff; --globe-hl-a: .5; --globe-shadow-a: .24;
+  --globe-limb: #16233b; --globe-limb-a: .44; --globe-hl: #ffffff; --globe-hl-a: .5; --globe-shadow-a: 0;
   --globe-grat: rgba(11, 11, 11, .07); --globe-halo: #f7f9fc;
   --globe-space: radial-gradient(120% 95% at 50% 30%, #fbfaf7 0%, #eae7df 100%); --globe-sea-flat: #e9eef5;
 }
@@ -1016,3 +1016,9 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 .tab { flex-direction: column; justify-content: center; }
 .tab::before { content: attr(data-label); font-weight: 720; height: 0; overflow: hidden; visibility: hidden; pointer-events: none; user-select: none; }
 .cx-detail[hidden] { display: none; }
+/* Every tab's first content starts at the same height under the header. */
+.finder { margin-top: 0; }
+.method .sourced { padding-top: 0; margin-top: 0; }
+/* News: region chips and the sort/sources row sit close together. */
+.nw-region { margin-bottom: var(--s2); }
+.nw-controls { padding-top: var(--s2); }
