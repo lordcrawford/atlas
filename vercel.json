@@ -1,4 +1,14 @@
 {
+  "rewrites": [
+    {
+      "source": "/collab/spread",
+      "destination": "/p/collab-spread.html"
+    },
+    {
+      "source": "/:key([a-z]{2,3}|news|nations|findings|method)",
+      "destination": "/p/:key.html"
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

@@ -1394,3 +1394,5 @@ svg.globe.off-globe:not(.is-dragging) { cursor: default; }
 /* QA: small muted text reaches 4.5:1 on the light page and cards (was 3.7:1); dark mode unchanged */
 @media (prefers-color-scheme: light) { :root:where(:not([data-theme="dark"])) { --muted: #6a675f; } }
 :root[data-theme="light"] { --muted: #6a675f; }
+.copy-link { font-size: inherit; color: var(--muted); }
+.copy-link:hover { color: var(--link); }

@@ -1573,6 +1573,18 @@
   }
 
   // `focus` is the part of the address after the nation, e.g. "f3" in #sg/f3: open on that fact and mark it.
+  // A button that copies a link to share. Country pages and the main sections have their own address (/ng),
+  // which shows a preview in messages and posts; anything else falls back to the in-site "#" address.
+  function copyLink(where) {
+    const btn = el("button", { class: "linklike copy-link", type: "button" }, "Copy link");
+    btn.addEventListener("click", async () => {
+      const url = location.protocol.startsWith("http") ? location.origin + where : location.href;
+      try { await navigator.clipboard.writeText(url); btn.textContent = "Link copied"; }
+      catch { btn.textContent = url; }
+      setTimeout(() => { btn.textContent = "Copy link"; }, 1800);
+    });
+    return btn;
+  }
   function renderNation(n, focus) {
     const target = /^f\d+$/.test(focus || "") ? n.facts[+focus.slice(1)] : null;
     // Unranked nations sort after the ranked ones, alphabetically.
@@ -1584,7 +1596,7 @@
         el("div", { class: "cp-head-text" },
           el("h1", {}, n.name),
           el("p", { class: "cp-stand" }, n.summary),
-          el("p", { class: "cp-synth" }, "This summary is an editorial synthesis of the sourced facts below.")),
+          el("p", { class: "cp-synth" }, "This summary is an editorial synthesis of the sourced facts below. ", copyLink(`/${n.id}`))),
         locatorMap(n)),
       standing(n),
       el("div", { class: "cp-body" + (docs ? "" : " no-docs") },
@@ -3416,6 +3428,11 @@
 
   document.getElementById("asOf").textContent = fmtDate(D.meta.asOf);
   addEventListener("scroll", hideTip, { passive: true });
+  // A shared address such as /ng (served from p/ng.html) opens that page; inside the site pages use "#".
+  if (location.protocol.startsWith("http") && !location.hash) {
+    const p = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/^p\//, "").replace(/^collab-spread$/, "collab/spread");
+    if (p && p !== "index") history.replaceState(null, "", "/#" + p);
+  }
   window.atlasGate.ready(() => {
     addEventListener("hashchange", () => route());
     renderAccount();
