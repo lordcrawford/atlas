@@ -758,8 +758,9 @@
       flyTo({ lon: c[0], lat: c[1], k: Math.max(1, k) }, ms);
     };
     // Slow idle turn that shows the globe has a far side. It keeps going until the first interaction.
+    // It runs even with "reduce motion" on: the turn is very slow and stops at the first touch.
     const spin = (degPerSec = 3) => {
-      if (reducedMotion() || flat) return;
+      if (flat) return;
       stopMotion(); spinning = true;
       let last = performance.now(), spd = 0;
       const step = (now) => {

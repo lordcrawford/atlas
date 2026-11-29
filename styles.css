@@ -1152,3 +1152,5 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 @media (max-width: 720px) { .gm-strip { grid-template-columns: minmax(0, 1fr); } }
 .nw-title a { color: inherit; text-decoration: none; }
 .nw-title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* The agreement list keeps a full height even when no agreement panel is open under the map. */
+@media (min-width: 901px) { .cx-side { min-height: min(820px, calc(100vh - 110px)); } }
