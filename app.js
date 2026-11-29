@@ -1450,7 +1450,7 @@
       el("section", { class: "country-top" },
         // Name, stance and summary share one left edge, beside the locator map.
         el("div", { class: "country-head" },
-          el("span", { class: "kicker" }, n.region), el("h1", {}, n.name), el("p", { class: "stance" }, n.stance),
+          el("span", { class: "kicker" }, n.region), el("h1", {}, n.name),
           el("p", { class: "summary" }, n.summary),
           el("p", { class: "muted small country-synth" }, "This summary is an editorial synthesis of the sourced facts below.")),
         locatorMap(n)),
