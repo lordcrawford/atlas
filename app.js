@@ -831,8 +831,12 @@
     let hintTimer = 0;
     const pts = new Map();
     let moved = 0, last = null, pinch0 = null, vel = [0, 0], lastT = 0, wheelArmed = false;
+    // On the globe, only a press on the globe itself (or just round its edge) turns it; empty space around it does not.
+    const offGlobe = (p) => !flat && Math.hypot(p[0] - cx, p[1] - gy) > R * 1.06;
+    svg.addEventListener("pointermove", (e) => { if (!pts.size) svg.classList.toggle("off-globe", offGlobe(toSvg(e))); });
     svg.addEventListener("pointerdown", (e) => {
       if (e.button !== 0 && e.pointerType === "mouse") return;
+      if (!pts.size && offGlobe(toSvg(e))) return;
       user(); wheelArmed = true;
       pts.set(e.pointerId, toSvg(e));
       moved = 0; last = toSvg(e); vel = [0, 0]; lastT = e.timeStamp;

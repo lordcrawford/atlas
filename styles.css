@@ -1197,3 +1197,4 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 .nw-rail .nw-media, .nw-rail .nw-pic { display: none; }
 .nw-top > .nw-lead.no-pic { align-self: start; }
 .nw-top > .nw-lead.no-pic .fact-meta { margin-top: var(--s4); }
+svg.globe.off-globe:not(.is-dragging) { cursor: default; }
