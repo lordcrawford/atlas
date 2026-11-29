@@ -234,7 +234,7 @@
       id: "sf-declaration", kind: "group", date: "2026-11-15",
       title: "San Francisco Declaration (Pax Silica)",
       short: "San Francisco Declaration",
-      hub: "us", members: ["sg", "qa", "ae", "in"],
+      hub: "us", members: ["sg", "qa", "ae", "in", "jp", "au"],
       text: "Signed on 15 November 2026 at the Pax Silica founders' retreat in San Francisco, convened by US Under Secretary of State Jacob Helberg, by the United States, Australia, India, Israel, Japan, South Korea, Qatar, Singapore, the UAE and the United Kingdom. The declaration treats economic security as part of national security, defines the sensitive technologies and critical infrastructure (ports, energy, communications, data networks) behind AI supply chains, and sets up five working groups on innovation policy, AI adoption in key sectors, supply-chain coordination, supply-chain security hubs, and security and resilience.",
       level: "verified",
       sources: [

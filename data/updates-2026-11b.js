@@ -145,7 +145,7 @@
       id: "gcc-ai-strategy", kind: "group", date: "2026-10",
       title: "GCC AI Strategy for digital government",
       short: "GCC AI Strategy",
-      hub: "bh", members: ["kw", "om", "qa", "ae"],
+      hub: "bh", members: ["kw", "om", "qa", "ae", "sa"],
       text: "The Gulf Cooperation Council's Ministerial Committee for Digital Government approved an AI Strategy at its 10th meeting, held in Bahrain in late October 2026 and chaired by Bahrain. The committee, which also includes Saudi Arabia, linked it to shared government services, cybersecurity and continuity of services.",
       level: "single",
       sources: [
