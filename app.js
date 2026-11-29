@@ -1525,7 +1525,7 @@
 
   // ---- news ranking. There is no click or engagement data, so the relevance sorts read each item's own text,
   // sources and date. Every ranked item shows the signals that placed it, and Method explains the rules.
-  const NEWS_SORTS = [["relevance", "Relevance"], ["newest", "Newest"], ["oldest", "Oldest"]];
+  const NEWS_SORTS = [["relevance", "Relevance"], ["newest", "Newest"]];
   const NEWS_THEMES = [
     ["Strategies and plans", /strateg|roadmap|action plan|national plan/i],
     ["Laws and regulation", /\b(law|act|bill|decree|regulat\w*|legislat\w*)\b/i],
