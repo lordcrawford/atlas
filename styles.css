@@ -1186,3 +1186,6 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 .np-src, .gm-basis { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 4px; font-size: 13px; }
 .np-src a, .gm-basis a.src { color: var(--accent); }
 .np-src a.src, .gm-basis a.src { display: inline; max-width: none; white-space: normal; background: none; padding: 0; font-size: 13px; font-weight: 500; }
+/* News sources open as a small overlay, so the page never shifts */
+.nw-srcs { position: relative; }
+.nw-srcs .nw-src-list { position: absolute; left: 0; top: 100%; z-index: 20; width: max-content; max-width: min(320px, 80vw); flex-direction: column; flex-wrap: nowrap; align-items: flex-start; padding: 8px; background: var(--surface); box-shadow: 0 6px 24px rgba(0,0,0,.12); }

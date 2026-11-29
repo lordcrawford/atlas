@@ -30,6 +30,13 @@
   const state = { region: "All", colorBy: "rank", newsSort: "newest", savedTab: "saved" };
 
   // ---------------------------------------------------------------- helpers
+  // An open News source list closes on a click elsewhere or on Escape.
+  document.addEventListener("click", (e) => {
+    for (const d of document.querySelectorAll("details.nw-srcs[open]")) if (!d.contains(e.target)) d.open = false;
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") for (const d of document.querySelectorAll("details.nw-srcs[open]")) d.open = false;
+  });
   function el(tag, attrs, ...kids) {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs || {})) {
