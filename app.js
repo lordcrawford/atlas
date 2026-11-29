@@ -414,23 +414,28 @@
       el("div", { class: "legend" }, groups.map((g) => el("span", { title: g.def }, swatch(g.color), `${g.label}: ${g.n}`))));
   }
   // The card on a nation's page: each field, its value, the rule behind the value, and the facts it rests on.
+  // The coded governance model as an "at a glance" strip: one column per question, the answer and what it means in
+  // a line. The full rule shows on hover, and "Why" opens the facts it rests on. Bloc is left out, as on the map.
   function modelCard(n) {
     if (!MODEL.codes[n.id]) return [];
-    const row = (f) => {
-      const c = codeOf(n, f.key);
-      return el("div", { class: "gm-row" },
-        el("div", { class: "gm-field" }, el("div", { class: "gm-label" }, f.label), el("div", { class: "gm-q" }, f.q)),
-        el("div", { class: "gm-value" },
-          el("div", { class: "gm-chip" }, codeChip(c)),
-          el("p", { class: "gm-def" }, c.def),
-          c.basis.length ? el("ul", { class: "gm-basis" }, c.basis.map((b) => el("li", {},
-            b.kind === "fact" ? el("a", { href: b.href }, b.text.length > 110 ? `${b.text.slice(0, 108).replace(/\s+\S*$/, "")}…` : b.text)
-              : b.kind === "agreement" ? el("a", { href: b.href }, `Agreement: ${b.text}`)
-              : el("span", {}, b.text, b.source ? [" ", el("a", { class: "src", href: b.source.u, target: "_blank", rel: "noopener noreferrer", title: b.source.t }, domain(b.source.u), " ↗")] : null)))) : null));
+    const cell = (f) => {
+      const c = codeOf(n, f.key), gloss = (MODEL_GLOSS[f.key] || {})[c.v];
+      const basis = c.basis.length ? el("ul", { class: "gm-basis", hidden: true }, c.basis.map((b) => el("li", {},
+        b.kind === "fact" ? el("a", { href: b.href }, b.text.length > 110 ? `${b.text.slice(0, 108).replace(/\s+\S*$/, "")}…` : b.text)
+          : b.kind === "agreement" ? el("a", { href: b.href }, `Agreement: ${b.text}`)
+          : el("span", {}, b.text, b.source ? [" ", el("a", { class: "src", href: b.source.u, target: "_blank", rel: "noopener noreferrer", title: b.source.t }, domain(b.source.u), " ↗")] : null)))) : null;
+      const why = basis ? el("button", { type: "button", class: "gm-why", "aria-expanded": "false", onclick: () => {
+        basis.hidden = !basis.hidden; why.setAttribute("aria-expanded", String(!basis.hidden)); why.textContent = basis.hidden ? "Why" : "Hide";
+      } }, "Why") : null;
+      return el("div", { class: "gm-cell", title: c.def },
+        el("div", { class: "gm-label" }, f.label),
+        el("div", { class: "gm-chip" }, codeChip(c)),
+        gloss ? el("p", { class: "gm-gloss" }, gloss) : null,
+        why, basis);
     };
     return [el("section", { class: "section" },
-      sectionHead("Governance model"),
-      el("div", { class: "card gm" }, MODEL_FIELDS.map(row)))];
+      sectionHead("At a glance"),
+      el("div", { class: "gm-strip" }, MODEL_FIELDS.filter((f) => f.key !== "bloc").map(cell)))];
   }
 
   // ---------------------------------------------------------------- map
@@ -1234,7 +1239,8 @@
     const who = paper ? n.name : `${n.flag} ${n.name}`;
     const text = el("div", { class: "nw-text" },
       el("div", { class: "nw-meta" }, showCountry ? [el("a", { href: `#${n.id}` }, who), el("span", { "aria-hidden": "true" }, "·")] : null, el("time", {}, fmtDate(item.date))),
-      el("h3", { class: "nw-title" }, item.title),
+      // The headline opens the article itself (the first source listed).
+      el("h3", { class: "nw-title" }, el("a", { href: item.sources[0].u, target: "_blank", rel: "noopener noreferrer" }, item.title)),
       sum,
       why && why.length ? el("p", { class: "news-why" }, why.join(" · ")) : null,
       note, more,
@@ -1406,7 +1412,9 @@
           // Where the file is published, so readers can see its context.
           d.from ? el("span", { class: "kd-from" }, "From: ", el("a", { href: d.from.u, target: "_blank", rel: "noopener noreferrer" }, d.from.t, " ↗")) : null,
           itemActions(docKey(d, n), docSnap(d, n)))))
-      : el("p", { class: "muted" }, "No official AI strategy or AI law document is listed for this nation yet.");
+      : null;
+    // Nothing listed: the section is left out rather than shown empty.
+    if (!body) return null;
     return el("section", { class: "section" },
       sectionHead("Key documents"),
       el("div", { class: "card" }, body));
@@ -1461,23 +1469,22 @@
           el("p", { class: "muted small country-synth" }, "This summary is an editorial synthesis of the sourced facts below.")),
         locatorMap(n)),
       el("section", { class: "section country-tiles" }, tiles),
+      // Most digestible first: the answers, the documents, what has happened, then partners and the index detail.
       ...modelCard(n),
       keyDocuments(n),
-      ...(n.oxford ? [el("section", { class: "section" },
-        sectionHead("Readiness profile", "Oxford Insights 2025, against the median of nations here."),
-        el("div", { class: "card" }, pillarBars(n)))] : []),
-      ...nationPartners(n),
       el("section", { class: "section" },
         sectionHead("Policy & governance facts"),
         filterRow,
         el("div", { class: "card" }, list)),
-      el("section", { class: "section" },
-        sectionHead("Recent news"),
-        (() => {
-          const items = [...n.news].filter(isRecent).sort(byDateDesc);
-          const used = new Set();
-          return items.length ? el("div", { class: "nw-list" }, items.map((x) => newsCard(x, n, { showCountry: false, used }))) : el("div", { class: "card" }, el("p", { class: "muted empty" }, "No news items since 2024 in this dataset."));
-        })()),
+      ...(() => {
+        const items = [...n.news].filter(isRecent).sort(byDateDesc);
+        const used = new Set();
+        return items.length ? [el("section", { class: "section" }, sectionHead("Recent news"), el("div", { class: "nw-list" }, items.map((x) => newsCard(x, n, { showCountry: false, used }))))] : [];
+      })(),
+      ...nationPartners(n),
+      ...(n.oxford ? [el("section", { class: "section" },
+        sectionHead("Readiness profile", "Oxford Insights 2025, against the median of nations here."),
+        el("div", { class: "card" }, pillarBars(n)))] : []),
       el("nav", { class: "section pager", "aria-label": "Neighbouring nations by rank" },
         pos > 0 ? el("a", { href: `#${ranked[pos - 1].id}` }, `← ${ranked[pos - 1].flag} ${ranked[pos - 1].name}`) : el("span", {}),
         pos < ranked.length - 1 ? el("a", { href: `#${ranked[pos + 1].id}` }, `${ranked[pos + 1].flag} ${ranked[pos + 1].name} →`) : el("span", {})),
@@ -1613,7 +1620,7 @@
       more.replaceChildren(...(shown.length > shownCount + 1 ? [el("button", { class: "show-more", type: "button", onclick: () => {
         const at = shownCount + 1; shownCount += PAGE; draw(true);
         // Keyboard focus moves to the first new card instead of falling back to the page.
-        const t = cards[at] && cards[at].querySelector(".nw-title");
+        const t = cards[at] && cards[at].querySelector(".nw-title a");
         if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
       } }, `Show ${Math.min(PAGE, shown.length - shownCount - 1)} more of ${shown.length - shownCount - 1}`)] : []));
     };

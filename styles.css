@@ -1138,3 +1138,17 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 .nw-list .nw-card .nw-pic { order: 2; }
 @media (max-width: 640px) { .nw-list .nw-card:not(.no-pic) { grid-template-columns: minmax(0, 1fr); } .nw-list .nw-card .nw-pic { order: 0; } }
 .locator .zoom-ctrl { display: none; }
+/* Country page "At a glance": one column per question, the answer, and a line on what it means. */
+.gm-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s5) var(--s6); }
+.gm-cell { min-width: 0; padding-top: var(--s3); box-shadow: 0 -2px 0 var(--ink); }
+.gm-cell .gm-label { font-size: 12.5px; font-weight: 650; color: var(--muted); letter-spacing: 0; }
+.gm-cell .gm-chip { margin-top: 6px; }
+.gm-cell .gm-chip .code-chip { font-size: 18px; font-weight: 720; }
+.gm-gloss { color: var(--ink-2); font-size: 13.5px; line-height: 1.45; margin-top: 4px; }
+.gm-why { font: inherit; font-size: 12.5px; font-weight: 650; color: var(--link); background: none; border: 0; padding: 0; margin-top: var(--s2); cursor: pointer; }
+.gm-why:hover { text-decoration: underline; }
+.gm-cell .gm-basis { margin-top: var(--s2); font-size: 12.5px; }
+.gm-cell .gm-basis[hidden] { display: none; }
+@media (max-width: 720px) { .gm-strip { grid-template-columns: minmax(0, 1fr); } }
+.nw-title a { color: inherit; text-decoration: none; }
+.nw-title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
