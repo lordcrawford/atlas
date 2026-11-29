@@ -599,7 +599,7 @@ a.cx-row { text-decoration: none; color: var(--ink); }
 .collab-hit { fill: none; stroke: transparent; stroke-width: 12; stroke-linecap: round; cursor: pointer; }
 .collab-hover { fill: none; stroke: var(--accent); stroke-width: calc(2.5px * var(--u, 1)); stroke-linecap: round; opacity: .55; pointer-events: none; }
 .collab-dot { cursor: pointer; }
-.collab-dot circle { fill: var(--accent); stroke: var(--surface); stroke-width: 1.5; }
+.collab-dot circle { fill: var(--accent); stroke: var(--surface); stroke-width: 1.2; }
 .collab-dot.is-outside circle { fill: var(--surface); stroke: var(--ink-2); stroke-width: 1.4; }
 .collab-dot circle { transition: fill .15s, stroke .15s, r .15s; }
 .collab-dot:hover circle { fill: var(--accent-ink); stroke: var(--ink); stroke-width: 2.2; }

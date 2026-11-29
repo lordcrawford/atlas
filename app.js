@@ -1910,7 +1910,7 @@
           const p = globe.point(d.p.geo), on = p.z > 0.02;
           d.g.style.display = on ? "" : "none";
           if (!on) continue;
-          const r = (d.lit ? 6 : 2.5 + Math.min(d.n, 5) * 0.5) * u;
+          const r = (d.lit ? 4.5 : 1.8 + Math.min(d.n, 5) * 0.35) * u;
           d.circle.setAttribute("cx", p.x); d.circle.setAttribute("cy", p.y); d.circle.setAttribute("r", r);
           // Dots fade as they near the edge; ones outside the current search stay dim.
           d.g.style.opacity = (d.out ? 0.3 : 1) * (d.lit ? 1 : Math.min(1, 0.3 + p.z * 2.2));
