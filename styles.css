@@ -921,3 +921,5 @@ a.acct-open { text-decoration: none; }
 table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
 .cx-row.is-on::before { content: none; }
 .dd-item[aria-selected="true"] { box-shadow: none; }
+/* the active-tab underline sits just under the word, not at the bottom of the header row */
+.tab::after { bottom: auto; top: calc(50% + 0.95em); }
