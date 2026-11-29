@@ -2165,6 +2165,15 @@
       }
       update();
       fit(byCid.get(id));
+      if (byUser && !matchMedia("(max-width: 900px)").matches) revealDetail();
+    }
+    // Bring the agreement's description up into view while keeping most of the globe on screen.
+    function revealDetail() {
+      const d = detail.getBoundingClientRect(), g = mapCard.getBoundingClientRect(), vh = innerHeight;
+      const want = Math.min(d.height, vh * 0.5);           // how much of the description to show
+      let by = d.top + want - vh + 16;                     // scroll needed for that much to fit
+      by = Math.min(by, g.top + g.height * 0.35);          // never scroll the globe's middle out of view
+      if (by > 8) scrollBy({ top: by, behavior: reducedMotion() ? "auto" : "smooth" });
     }
     function step(dir) {
       const list = shownList();
