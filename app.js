@@ -1266,37 +1266,40 @@
     const card = el("article", { class: "nw-card" + (lead ? " nw-lead" : "") + (picBox ? "" : " no-pic") }, picBox, text);
     return card;
   }
-  // Sets the News page like a broadsheet front page. The lead story opens it beside an "In brief" rail of
-  // text-only items read as headlines. Below, rows of picture stories alternate with bands of briefs, each kept
-  // in its own ranked order, so pictures and text never share a column and no column is left half empty.
-  function newsPaper(lead, cards, railN = 4) {
+  // Sets the News page like a front page. The top of the news: the lead story, and beside it the second story over an
+  // "In brief" column of text-only items set as headlines. Under it a strip of three pictures, the first widest, all
+  // cropped to one height. Then the rest of the news runs as a denser river (see newsRows).
+  // `flow` carries the river's state so "Show more" can continue it.
+  function newsPaper(lead, cards, railN = 4, flow = {}) {
     const plain = (c) => c.classList.contains("no-pic");
-    const pics = cards.filter((c) => !plain(c)), briefs = cards.filter(plain);
     const label = (t) => el("h2", { class: "nw-label" }, t);
+    const pics = cards.filter((c) => !plain(c)), briefs = cards.filter(plain);
+    const second = pics.splice(0, 1), rail = briefs.splice(0, railN);
+    const strip = pics.length >= 4 ? pics.splice(0, 3) : [];
     const out = [];
-    const rail = briefs.splice(0, railN);
-    out.push(el("div", { class: "nw-top" + (rail.length ? "" : " no-rail") }, lead,
-      rail.length ? el("aside", { class: "nw-rail", "aria-label": "In brief" }, label("In brief"), el("div", { class: "nw-rail-list" }, rail)) : null));
-    out.push(...newsRows(pics, briefs));
+    const side = second.length || rail.length ? el("div", { class: "nw-side" }, second,
+      rail.length ? el("section", { class: "nw-rail", "aria-label": "In brief" }, label("In brief"), el("div", { class: "nw-rail-list" }, rail)) : null) : null;
+    out.push(el("div", { class: "nw-top" + (side ? "" : " no-rail") }, lead, side));
+    if (strip.length) out.push(el("div", { class: "nw-strip" }, strip));
+    const placed = new Set([...second, ...rail, ...strip]);
+    const rest = cards.filter((c) => !placed.has(c));
+    if (rest.length) out.push(label("More news"), ...newsRows(rest, flow));
     return out;
   }
-  // Rows of picture stories with bands of briefs between them. Used for the page below the lead, and again for each
-  // "Show more" batch, which is added under what is already there so nothing already read moves.
-  function newsRows(pics, briefs) {
-    const label = (t) => el("h2", { class: "nw-label" }, t);
-    const out = [];
-    const band = (list) => el("section", { class: "nw-band", "aria-label": "In brief" }, label("In brief"), el("div", { class: `nw-band-list nw-n${list.length}` }, list));
-    // Picture rows run three, two, three, then one wide feature, so the page keeps a rhythm.
-    const PATTERN = [3, 2, 3, 1];
-    let r = 0;
-    while (pics.length || briefs.length) {
-      if (pics.length) {
-        const left = pics.length, want = PATTERN[r++ % PATTERN.length];
-        const row = pics.splice(0, left <= 3 ? left : left === 4 ? 2 : want);
-        out.push(el("div", { class: `nw-row nw-row-${row.length}` }, row));
+  // The river: stories two to a line with a small square picture beside the headline, in ranked order. Every eighth
+  // story or so, the next one with a picture opens out across the page as a feature, its side alternating.
+  // "Show more" calls this again with the same `flow`: new stories fill the river's last line and continue below,
+  // so nothing already shown moves.
+  function newsRows(list, flow) {
+    const RUN = 8, out = [];
+    for (const c of list) {
+      if ((flow.n || 0) >= RUN && flow.n % 2 === 0 && !c.classList.contains("no-pic")) {
+        out.push(el("div", { class: "nw-feature" + (flow.flip ? " is-flip" : "") }, c));
+        flow.flip = !flow.flip; flow.n = 0; flow.chunk = null;
+        continue;
       }
-      // A band takes four briefs; fewer wait for the end of the page unless no pictures are left.
-      if (briefs.length >= 4 || (!pics.length && briefs.length)) out.push(band(briefs.splice(0, 4)));
+      if (!flow.chunk) { flow.chunk = el("div", { class: "nw-river" }); out.push(flow.chunk); }
+      flow.chunk.append(c); flow.n = (flow.n || 0) + 1;
     }
     return out;
   }
@@ -1616,8 +1619,8 @@
   function renderNews() {
     const items = N.flatMap((n) => n.news.filter(isRecent).map((x) => ({ x, n })));
     const PAGE = 18;
-    let level = "all", theme = null, shownCount = PAGE, cards = [], railN = 4, used = new Set(), shownList = [];
-    const layout = () => grid.replaceChildren(...newsPaper(cards[0], cards.slice(1), railN));
+    let level = "all", theme = null, shownCount = PAGE, cards = [], railN = 4, used = new Set(), shownList = [], flow = {};
+    const layout = () => { flow = {}; grid.replaceChildren(...newsPaper(cards[0], cards.slice(1), railN, flow)); };
     if (!NEWS_SORTS.some(([k]) => k === state.newsSort)) state.newsSort = "newest";
     const grid = el("div", { class: "nw-grid nw-paper" }), more = el("div", { class: "nw-more" });
     const sortSeg = el("div", { class: "seg", role: "group", "aria-label": "Sort the news" });
@@ -1652,7 +1655,7 @@
         const at = shownCount + 1; shownCount += PAGE;
         const fresh = shownList.slice(at, shownCount + 1).map(({ x, n, why }) => newsCard(x, n, { why, used, paper: true }));
         cards.push(...fresh);
-        grid.append(...newsRows(fresh.filter((c) => !c.classList.contains("no-pic")), fresh.filter((c) => c.classList.contains("no-pic"))));
+        grid.append(...newsRows(fresh, flow));
         drawMore();
         // Keyboard focus moves to the first new story instead of falling back to the page.
         const t = fresh[0] && fresh[0].querySelector(".nw-title a");
@@ -1667,15 +1670,16 @@
       // Only the first page is set again; once more has been shown, a story that loses its picture stays where it is.
       relayout = setTimeout(() => { if (shownCount === PAGE && cards.length && grid.contains(cards[0])) { layout(); fitRail(); } }, 120);
     });
-    // Beside the lead, the rail takes as many briefs as fit the lead's height, so neither column ends early.
+    // Beside the lead, the "In brief" column takes as many briefs as fit down to the lead's foot, so both columns end together.
     const fitRail = () => {
       const rail = grid.querySelector(".nw-rail-list");
       if (!rail || !grid.isConnected || !rail.children.length) return;
       const lead = cards[0].getBoundingClientRect(), box = rail.getBoundingClientRect();
-      const beside = box.top - lead.top < 120;
-      const want = beside ? Math.max(3, Math.min(8, Math.floor((lead.bottom - box.top + 24) / (box.height / rail.children.length)))) : 4;
-      // After "Show more" the page is never rebuilt, so the rail keeps its count.
-      if (shownCount === PAGE && want !== railN && (want < railN || grid.querySelector(".nw-band, .nw-row"))) { railN = want; layout(); }
+      const beside = box.left >= lead.right - 1;
+      const want = beside ? Math.max(2, Math.min(8, Math.floor((lead.bottom - box.top + 16) / (box.height / rail.children.length)))) : 4;
+      const spare = cards.slice(1).filter((c) => c.classList.contains("no-pic")).length;
+      // After "Show more" the page is never rebuilt, so the column keeps its count.
+      if (shownCount === PAGE && want !== railN && (want < railN || spare > railN)) { railN = want; layout(); }
     };
     let fitT = 0;
     const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitRail), 60); };
