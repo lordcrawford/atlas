@@ -391,10 +391,10 @@
     const f = fieldOf(key), raw = (MODEL.codes[n.id] || {})[key] || [];
     const val = f.values.find((x) => x.v === raw[0]) || f.values[f.values.length - 1];
     const basis = raw.slice(1).map((b) => {
-      if (b[0] === "@") { const c = (D.collaborations || []).find((x) => x.id === b.slice(1)); return c ? { kind: "agreement", text: c.short || c.title, href: `#collab/${c.id}` } : null; }
-      if (b[0] === "#") { const r = MODEL.refs[b.slice(1)]; return r ? { kind: "ref", text: r.text, source: r.source } : null; }
+      if (b[0] === "@") { const c = (D.collaborations || []).find((x) => x.id === b.slice(1)); return c ? { kind: "agreement", text: c.short || c.title, href: `#collab/${c.id}`, sources: c.sources || [] } : null; }
+      if (b[0] === "#") { const r = MODEL.refs[b.slice(1)]; return r ? { kind: "ref", text: r.text, source: r.source, sources: r.source ? [r.source] : [] } : null; }
       const i = n.facts.findIndex((x) => x.text.startsWith(b));
-      return i < 0 ? null : { kind: "fact", text: n.facts[i].text, href: `#${n.id}/f${i}` };
+      return i < 0 ? null : { kind: "fact", text: n.facts[i].text, href: `#${n.id}/f${i}`, sources: n.facts[i].sources || [] };
     });
     if (basis.includes(null)) console.warn(`Archipelago model: a basis for ${n.id}.${key} no longer matches a fact or agreement`);
     const code = { field: f, ...val, basis: basis.filter(Boolean) };
@@ -420,10 +420,14 @@
     if (!MODEL.codes[n.id]) return [];
     const cell = (f) => {
       const c = codeOf(n, f.key), gloss = (MODEL_GLOSS[f.key] || {})[c.v];
-      const basis = c.basis.length ? el("ul", { class: "gm-basis", hidden: true }, c.basis.map((b) => el("li", {},
-        b.kind === "fact" ? el("a", { href: b.href }, b.text.length > 110 ? `${b.text.slice(0, 108).replace(/\s+\S*$/, "")}…` : b.text)
-          : b.kind === "agreement" ? el("a", { href: b.href }, `Agreement: ${b.text}`)
-          : el("span", {}, b.text, b.source ? [" ", el("a", { class: "src", href: b.source.u, target: "_blank", rel: "noopener noreferrer", title: b.source.t }, domain(b.source.u), " ↗")] : null)))) : null;
+      // "Why" lists the sources the code rests on, each once; a membership with no source of its own shows its line.
+      const seen = new Set(), items = [];
+      for (const b of c.basis) {
+        const srcs = (b.sources || []).filter((x) => x && x.u && !seen.has(x.u));
+        srcs.forEach((x) => { seen.add(x.u); items.push(el("li", {}, el("a", { class: "src", href: x.u, target: "_blank", rel: "noopener noreferrer" }, x.t || domain(x.u), " ↗"))); });
+        if (!(b.sources || []).length && b.text) items.push(el("li", {}, b.text));
+      }
+      const basis = items.length ? el("ul", { class: "gm-basis", hidden: true }, items) : null;
       const why = basis ? el("button", { type: "button", class: "gm-why", "aria-expanded": "false", onclick: () => {
         basis.hidden = !basis.hidden; why.setAttribute("aria-expanded", String(!basis.hidden)); why.textContent = basis.hidden ? "Why" : "Hide";
       } }, "Why") : null;
@@ -639,7 +643,7 @@
     // the short way round the date line.
     const arcSamples = (a, b, lift = 1) => {
       const dist = d3.geoDistance(a, b), interp = d3.geoInterpolate(a, b);
-      const n = Math.max(10, Math.ceil(dist * 26)), up = lift * Math.min(0.3, 0.05 + dist * 0.16);
+      const n = Math.max(10, Math.ceil(dist * 26)), up = lift * Math.min(0.16, 0.04 + dist * 0.08);
       const dLon = ((b[0] - a[0] + 540) % 360) - 180, dLat = b[1] - a[1], len = Math.hypot(dLon, dLat) || 1;
       const side = dLon >= 0 ? 1 : -1; // bow towards the north
       return {
@@ -673,14 +677,15 @@
       const ex = ends[1][0] - ends[0][0], ey = ends[1][1] - ends[0][1], chord = Math.hypot(ex, ey) || 1;
       let nx = -ey / chord, ny = ex / chord;
       if (ny < 0) { nx = -nx; ny = -ny; } // bow upwards on screen
-      const bow = Math.min(0.35, 0.22 * chord);
+      const bow = Math.min(0.12, 0.1 * chord);
       const last = samples.globe.length - 1;
       samples.globe.forEach(({ g, up }, i) => {
         const [l, p] = rotate(g), lr = l / DEG, pr = p / DEG, cp = Math.cos(pr);
         const lift = bow * Math.sin((Math.PI * i) / last);
-        const x = cp * Math.sin(lr) * up + nx * lift, y = Math.sin(pr) * up + ny * lift;
-        // Visible when on the near side, or on the far side but high enough to show past the edge.
-        if (cp * Math.cos(lr) >= 0 || x * x + y * y > 1) { d += `${pen ? "L" : "M"}${(cx + R * x).toFixed(1)},${(gy - R * y).toFixed(1)}`; pen = true; }
+        const x0 = cp * Math.sin(lr) * up, y0 = Math.sin(pr) * up, x = x0 + nx * lift, y = y0 + ny * lift;
+        // Visible when on the near side, or on the far side but high enough to show past the edge. The screen bow
+        // is left out of that test, so it never pulls a hidden stretch into view as a loop off the globe.
+        if (cp * Math.cos(lr) >= 0 || x0 * x0 + y0 * y0 > 1) { d += `${pen ? "L" : "M"}${(cx + R * x).toFixed(1)},${(gy - R * y).toFixed(1)}`; pen = true; }
         else pen = false;
       });
       return d;
@@ -1485,7 +1490,7 @@
       el("section", { class: "country-top" },
         // Name, stance and summary share one left edge, beside the locator map.
         el("div", { class: "country-head" },
-          el("span", { class: "kicker" }, n.region), el("h1", {}, n.name),
+          el("h1", {}, n.name),
           el("p", { class: "summary" }, n.summary),
           el("p", { class: "muted small country-synth" }, "This summary is an editorial synthesis of the sourced facts below.")),
         locatorMap(n)),
@@ -1776,6 +1781,17 @@
     frame(globe, 0);
     return el("div", { class: "np-mapwrap" }, globe.node);
   }
+  // An agreement on a nation's page opens in place: what it is and its sources. Only the link below leaves the page.
+  function npRow(c, from) {
+    const info = el("div", { class: "np-info", hidden: true },
+      c.text ? el("p", {}, c.text) : null,
+      (c.sources || []).length ? el("ul", { class: "np-src" }, c.sources.map((x) => el("li", {},
+        el("a", { class: "src", href: x.u, target: "_blank", rel: "noopener noreferrer" }, x.t || domain(x.u), " ↗")))) : null);
+    const row = el("button", { type: "button", class: "cx-row", "aria-expanded": "false", onclick: () => {
+      info.hidden = !info.hidden; row.setAttribute("aria-expanded", String(!info.hidden)); row.classList.toggle("is-on", !info.hidden);
+    } }, ...collabRowParts(c, from));
+    return el("div", { class: "np-item" }, row, info);
+  }
   function nationPartners(n) {
     const list = (D.collaborations || []).filter((c) => collabParties(c).includes(n.id)).sort(byDateDesc);
     if (!list.length) return [];
@@ -1788,7 +1804,7 @@
         el("div", { class: "np-side" },
           twoWay.length ? el("div", { class: "np-block" }, el("div", { class: "np-label" }, "Two-country partners"), el("div", { class: "cparties" }, twoWay.map((p) => pill(p)))) : null,
           el("div", { class: "np-block" }, el("div", { class: "np-label" }, "Agreements"),
-            expandable((k) => el("div", { class: "np-rows" }, list.slice(0, k).map((c) => el("a", { class: "cx-row", href: `#collab/${c.id}` }, ...collabRowParts(c, n.id)))),
+            expandable((k) => el("div", { class: "np-rows" }, list.slice(0, k).map((c) => npRow(c, n.id))),
               list.length, { limit: 5, hint: "agreements, newest first", noun: "agreements" })),
           el("a", { class: "np-more", href: "#collab" }, "All agreements on the Collaborations map →"))))];
   }
