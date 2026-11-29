@@ -1189,3 +1189,9 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 /* News sources open as a small overlay, so the page never shifts */
 .nw-srcs { position: relative; }
 .nw-srcs .nw-src-list { position: absolute; left: 0; top: 100%; z-index: 20; width: max-content; max-width: min(320px, 80vw); flex-direction: column; flex-wrap: nowrap; align-items: flex-start; padding: 8px; background: var(--surface); box-shadow: 0 6px 24px rgba(0,0,0,.12); }
+/* With no "In brief" column (a small region), the lead sets its picture beside the text, not across the page */
+@media (min-width: 900px) {
+  .nw-top.no-rail .nw-lead:not(.no-pic) { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--s6); align-items: start; }
+  .nw-top.no-rail .nw-lead .nw-title { margin-top: 0; }
+}
+.nw-rail .nw-media, .nw-rail .nw-pic { display: none; }

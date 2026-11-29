@@ -1284,6 +1284,9 @@
     const label = (t) => el("h2", { class: "nw-label" }, t);
     const out = [];
     const rail = briefs.splice(0, railN);
+    // A region with few text-only stories tops the rail up with picture stories (shown there without the picture),
+    // so the column beside the lead is never left nearly empty.
+    if (rail.length < railN) rail.push(...pics.splice(0, Math.min(railN - rail.length, Math.max(0, pics.length - 3))));
     out.push(el("div", { class: "nw-top" + (rail.length ? "" : " no-rail") }, lead,
       rail.length ? el("aside", { class: "nw-rail", "aria-label": "In brief" }, label("In brief"), el("div", { class: "nw-rail-list" }, rail)) : null));
     out.push(...newsRows(pics, briefs));
