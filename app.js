@@ -1259,6 +1259,14 @@
     const rail = briefs.splice(0, railN);
     out.push(el("div", { class: "nw-top" + (rail.length ? "" : " no-rail") }, lead,
       rail.length ? el("aside", { class: "nw-rail", "aria-label": "In brief" }, label("In brief"), el("div", { class: "nw-rail-list" }, rail)) : null));
+    out.push(...newsRows(pics, briefs));
+    return out;
+  }
+  // Rows of picture stories with bands of briefs between them. Used for the page below the lead, and again for each
+  // "Show more" batch, which is added under what is already there so nothing already read moves.
+  function newsRows(pics, briefs) {
+    const label = (t) => el("h2", { class: "nw-label" }, t);
+    const out = [];
     const band = (list) => el("section", { class: "nw-band", "aria-label": "In brief" }, label("In brief"), el("div", { class: `nw-band-list nw-n${list.length}` }, list));
     // Picture rows run three, two, three, then one wide feature, so the page keeps a rhythm.
     const PATTERN = [3, 2, 3, 1];
@@ -1590,7 +1598,7 @@
   function renderNews() {
     const items = N.flatMap((n) => n.news.filter(isRecent).map((x) => ({ x, n })));
     const PAGE = 18;
-    let level = "all", theme = null, shownCount = PAGE, cards = [], railN = 4;
+    let level = "all", theme = null, shownCount = PAGE, cards = [], railN = 4, used = new Set(), shownList = [];
     const layout = () => grid.replaceChildren(...newsPaper(cards[0], cards.slice(1), railN));
     if (!NEWS_SORTS.some(([k]) => k === state.newsSort)) state.newsSort = "newest";
     const grid = el("div", { class: "nw-grid nw-paper" }), more = el("div", { class: "nw-more" });
@@ -1612,24 +1620,34 @@
         ...ranked.themes.map((t) => el("button", { class: "chip-btn small", type: "button", "aria-pressed": String(theme === t.name), onclick: () => { theme = theme === t.name ? null : t.name; draw(); } }, `${t.name} · ${t.n}`))] : []));
       count.textContent = `${shown.length} ${shown.length === 1 ? "item" : "items"}`;
       // The first item is the lead story; the rest fill the grid a page at a time.
-      const used = new Set();
+      used = new Set(); shownList = shown;
       cards = shown.slice(0, shownCount + 1).map(({ x, n, why }, i) => newsCard(x, n, { why, lead: i === 0, used, paper: true }));
       railN = 4;
       if (shown.length) layout(); else grid.replaceChildren(el("p", { class: "muted" }, "No items match these filters."));
       fitSoon();
-      more.replaceChildren(...(shown.length > shownCount + 1 ? [el("button", { class: "show-more", type: "button", onclick: () => {
-        const at = shownCount + 1; shownCount += PAGE; draw(true);
-        // Keyboard focus moves to the first new card instead of falling back to the page.
-        const t = cards[at] && cards[at].querySelector(".nw-title a");
-        if (t) { t.tabIndex = -1; t.focus({ preventScroll: true }); }
-      } }, `Show ${Math.min(PAGE, shown.length - shownCount - 1)} more of ${shown.length - shownCount - 1}`)] : []));
+      drawMore();
+    };
+    // "Show more" adds the next batch below the page as it stands: nothing already shown is rebuilt or moved.
+    const drawMore = () => {
+      const left = shownList.length - shownCount - 1;
+      more.replaceChildren(...(left > 0 ? [el("button", { class: "show-more", type: "button", onclick: () => {
+        const at = shownCount + 1; shownCount += PAGE;
+        const fresh = shownList.slice(at, shownCount + 1).map(({ x, n, why }) => newsCard(x, n, { why, used, paper: true }));
+        cards.push(...fresh);
+        grid.append(...newsRows(fresh.filter((c) => !c.classList.contains("no-pic")), fresh.filter((c) => c.classList.contains("no-pic"))));
+        drawMore();
+        // Keyboard focus moves to the first new story instead of falling back to the page.
+        const t = fresh[0] && fresh[0].querySelector(".nw-title a");
+        if (t) t.focus({ preventScroll: true });
+      } }, `Show ${Math.min(PAGE, left)} more of ${left}`)] : []));
     };
     const levelDD = dropdown(levelSel);
     // When a picture turns out to be missing or too small, the page is set again so its item joins the briefs.
     let relayout = 0;
     grid.addEventListener("nw-nopic", () => {
       clearTimeout(relayout);
-      relayout = setTimeout(() => { if (cards.length && grid.contains(cards[0])) { layout(); fitRail(); } }, 120);
+      // Only the first page is set again; once more has been shown, a story that loses its picture stays where it is.
+      relayout = setTimeout(() => { if (shownCount === PAGE && cards.length && grid.contains(cards[0])) { layout(); fitRail(); } }, 120);
     });
     // Beside the lead, the rail takes as many briefs as fit the lead's height, so neither column ends early.
     const fitRail = () => {
@@ -1638,7 +1656,8 @@
       const lead = cards[0].getBoundingClientRect(), box = rail.getBoundingClientRect();
       const beside = box.top - lead.top < 120;
       const want = beside ? Math.max(3, Math.min(8, Math.floor((lead.bottom - box.top + 24) / (box.height / rail.children.length)))) : 4;
-      if (want !== railN && (want < railN || grid.querySelector(".nw-band, .nw-row"))) { railN = want; layout(); }
+      // After "Show more" the page is never rebuilt, so the rail keeps its count.
+      if (shownCount === PAGE && want !== railN && (want < railN || grid.querySelector(".nw-band, .nw-row"))) { railN = want; layout(); }
     };
     let fitT = 0;
     const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitRail), 60); };
