@@ -1342,3 +1342,11 @@ svg.globe.off-globe:not(.is-dragging) { cursor: default; }
 .map-legend > span:not(.lg-item):not(.ramp-key) { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; }
 .cp-basis { list-style: none; padding: 0; margin: 6px 0 0; display: flex; flex-direction: column; gap: 4px; }
 .cp-basis a.src { display: inline; max-width: none; white-space: normal; background: none; padding: 0; font-size: 12.5px; font-weight: 500; color: var(--accent); }
+/* The 3D / 2D switch matches the zoom buttons: same panel, quiet type, the current mode only tinted */
+.map-mode { gap: 0; padding: 0; }
+.map-mode .seg-btn { height: 36px; min-width: 40px; padding: 0 10px; font-size: 12px; font-weight: 650; letter-spacing: .02em; color: var(--muted); background: none; box-shadow: none; }
+.map-mode .seg-btn + .seg-btn { border-left: 1px solid var(--border); }
+.map-mode .seg-btn:hover { background: color-mix(in srgb, var(--ink) 10%, var(--surface-2)); color: var(--ink); }
+.map-mode .seg-btn[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 8%, var(--surface)); color: var(--ink); box-shadow: none; }
+.map-mode { background-color: var(--surface-2); }
+.map-mode .seg-btn[aria-pressed="true"] { background: color-mix(in srgb, var(--ink) 12%, var(--surface-2)); }

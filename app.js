@@ -756,12 +756,18 @@
     };
     // Slow idle turn that shows the globe has a far side. It keeps going until the first interaction.
     // It runs even with "reduce motion" on: the turn is very slow and stops at the first touch.
+    let onScreen = true;
+    if ("IntersectionObserver" in window) new IntersectionObserver((es) => { onScreen = es[es.length - 1].isIntersecting; }).observe(svg);
     const spin = (degPerSec = 3) => {
       if (flat) return;
       stopMotion(); spinning = true;
-      let last = performance.now(), spd = 0;
+      let last = performance.now(), spd = 0, drawn = 0;
       const step = (now) => {
         if (!spinning || flat || !svg.isConnected) return;
+        // The idle turn is slow, so about 24 frames a second look the same as 60 at a fraction of the work; while the
+        // globe is scrolled out of view it is not drawn at all.
+        if (now - drawn < 40 || !onScreen) { anim = requestAnimationFrame(step); return; }
+        drawn = now;
         const dt = Math.min(60, now - last); last = now;
         // The turn eases in from rest and eases to a halt under the pointer, rather than switching on and off.
         const want = degPerSec;
@@ -1931,14 +1937,14 @@
       lineLayer.append(hoverLine);
       for (const c of all) {
         const pairs = c.kind === "bilateral" ? [[c.a, c.b]] : c.members.map((m) => [c.hub, m]);
-        for (const [k1, k2] of pairs) {
+        for (const [mi, [k1, k2]] of pairs.entries()) {
           const a = party(k1), b = party(k2);
           if (!a || !b) continue;
           const hit = s("path", { class: "collab-hit", "data-id": c.id });
           hit.addEventListener("pointermove", (e) => { if (!globe.svg.classList.contains("is-dragging")) showTip(e, [el("div", { class: "tv" }, c.short || c.title), el("div", { class: "tl" }, partiesOf(c).map((p) => p.name).join(c.kind === "bilateral" ? " ⟷ " : ", ")), el("div", { class: "tl small", style: "margin-top:4px" }, "Click for details")]); });
           hit.addEventListener("pointerleave", () => { hideTip(); if (hoverSeg && hoverSeg.hit === hit) { hoverSeg = null; hoverLine.setAttribute("d", ""); } });
           hitLayer.append(hit);
-          const seg = { c, hit, d: "", out: false, samples: globe.arcSamples(a.geo, b.geo, c.kind === "bilateral" ? 1 : 0.75) };
+          const seg = { c, mi, hit, d: "", out: false, samples: globe.arcSamples(a.geo, b.geo, c.kind === "bilateral" ? 1 : 0.75) };
           hit.addEventListener("pointerenter", () => { hoverSeg = seg; hoverLine.setAttribute("d", seg.d); });
           segs.push(seg);
         }
@@ -1959,7 +1965,10 @@
       globe.onSettle(() => { for (const sg of segs) sg.hit.setAttribute("d", sg.d); });
       globe.onDraw(() => {
         const merged = { bilateralfalse: "", bilateraltrue: "", groupfalse: "", grouptrue: "" };
-        for (const sg of segs) { sg.d = globe.arcPath(sg.samples); merged[sg.c.kind + sg.out] += sg.d; }
+        // At rest (nothing picked or filtered, not zoomed in) a group agreement shows only its first few routes, which
+        // keeps the globe light on phones; every route returns once a country or agreement is picked or the map zooms.
+        const sparse = !st.sel && !filtersOn() && globe.view.k < 1.4;
+        for (const sg of segs) { sg.d = sparse && sg.mi >= 4 ? "" : globe.arcPath(sg.samples); merged[sg.c.kind + sg.out] += sg.d; }
         for (const k in merged) faint[k].setAttribute("d", merged[k]);
         for (const o of onLines) { o.glow.setAttribute("d", o.seg.d); o.line.setAttribute("d", o.seg.d); }
         if (hoverSeg) { hoverSeg.hit.setAttribute("d", hoverSeg.d); hoverLine.setAttribute("d", hoverSeg.d); }
