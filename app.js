@@ -1470,7 +1470,7 @@
         (() => {
           const items = [...n.news].filter(isRecent).sort(byDateDesc);
           const used = new Set();
-          return items.length ? el("div", { class: "nw-grid" }, items.map((x) => newsCard(x, n, { showCountry: false, used }))) : el("div", { class: "card" }, el("p", { class: "muted empty" }, "No news items since 2024 in this dataset."));
+          return items.length ? el("div", { class: "nw-list" }, items.map((x) => newsCard(x, n, { showCountry: false, used }))) : el("div", { class: "card" }, el("p", { class: "muted empty" }, "No news items since 2024 in this dataset."));
         })()),
       el("nav", { class: "section pager", "aria-label": "Neighbouring nations by rank" },
         pos > 0 ? el("a", { href: `#${ranked[pos - 1].id}` }, `← ${ranked[pos - 1].flag} ${ranked[pos - 1].name}`) : el("span", {}),

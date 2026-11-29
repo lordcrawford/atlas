@@ -1033,3 +1033,16 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
 .country-top .locator { flex: none; }
 .country-tiles { margin-top: var(--s6); }
 @media (max-width: 760px) { .country-top { flex-wrap: wrap; } }
+/* Country page news: a single list. Each item has its picture (when there is one) on the left and the text beside it,
+   with sources and actions straight under the text. */
+.nw-list { display: flex; flex-direction: column; gap: var(--s6); }
+.nw-list .nw-card { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: var(--s5); align-items: start; }
+.nw-list .nw-card.no-pic { grid-template-columns: minmax(0, 1fr); }
+.nw-list .nw-card + .nw-card { padding-top: var(--s6); box-shadow: 0 -1px 0 color-mix(in srgb, var(--ink) 9%, transparent); }
+.nw-list .nw-media { aspect-ratio: 3 / 2; }
+.nw-list .nw-meta { margin-top: 0; }
+.nw-list .nw-text { max-width: 72ch; }
+.nw-list .nw-foot { margin-top: 0; padding-top: var(--s3); flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: var(--s2) var(--s4); }
+.nw-list .nw-foot .fact-meta { margin-top: 0; }
+.nw-list .nw-foot .ia { margin-top: 0; }
+@media (max-width: 640px) { .nw-list .nw-card { grid-template-columns: minmax(0, 1fr); gap: var(--s3); } }
