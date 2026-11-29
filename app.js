@@ -2436,7 +2436,7 @@
 
     view.replaceChildren(el("article", { class: "findings" },
       pageHead("Findings"),
-      el("p", { class: "note fd-note" }, "Each nation is coded on four questions: what leads its AI policy, where its rules come from, where its compute comes from, and which outside power it is tied to. The codes are editorial readings of the sourced facts, the rules are in ", el("a", { href: "#method" }, "Method"), ", and every count below is recalculated from the data. “None on record” means this site has no sourced fact, which is not proof that nothing exists.", SCOPE.pending.length ? ` So far the site covers ${N.length} countries: all ${N.filter((n) => !isLarge(n)).length} with fewer than 15 million people and the ${N.filter(isLarge).length} largest of the rest. ${SCOPE.pending.length} more are still to be added, so these findings lean towards smaller states for now.` : ""),
+      el("p", { class: "note fd-note" }, "Each nation is coded on four questions: what leads its AI policy, where its rules come from, where its compute comes from, and which outside power it is tied to. The codes are editorial readings of the sourced facts, the rules are in ", el("a", { href: "#method" }, "Method"), ", and every count below is recalculated from the data. “None on record” means this site has no sourced fact, which is not proof that nothing exists.", SCOPE.pending.length ? ` So far the site covers ${N.length} countries: all ${N.filter((n) => !isLarge(n)).length} with fewer than 15 million people and ${N.filter(isLarge).length} of the ${N.filter(isLarge).length + SCOPE.pending.length} larger ones. The other ${SCOPE.pending.length} are still to be added.` : ""),
 
       finding(1, "Few countries outside the frontier write their own AI rules.",
         el("p", {}, `${cnt("route", "own")} of ${total} have an AI law or bill of their own. ${cnt("route", "eu")} take the EU AI Act as members of the EU or the EEA, ${cnt("route", "regional")} sit under a regional body's framework or a treaty, and ${cnt("route", "none")} have no AI rules on record. For most of them the question is which outside rulebook to live under, not what to write.`),
@@ -2509,7 +2509,7 @@
       el("ul", {},
         li(SCOPE.exception.why),
         li(`Covered so far: ${N.length} countries, every sovereign state under 15 million people (${N.filter((n) => !isLarge(n)).length}) plus ${N.filter(isLarge).map((n) => n.name).join(", ")}. Europe ${grp("Europe")}, Middle East ${grp("Middle East")}, Asia-Pacific ${grp("Asia-Pacific")}, Africa ${grp("Africa")}, Americas ${grp("Americas")}.`),
-        SCOPE.pending.length ? li(`Still to add, largest first, each once its facts are checked: ${SCOPE.pending.join(", ")}. Until then the Findings counts lean towards smaller states.`) : null,
+        SCOPE.pending.length ? li(`Still to add, each once enough of its facts are sourced: ${SCOPE.pending.join(", ")}.`) : null,
         li("Source for the line: ", sourceChips([SCOPE.source]))),
 
       el("h2", {}, "The governance model"),
