@@ -1628,14 +1628,14 @@
   function renderNews() {
     const items = N.flatMap((n) => n.news.filter(isRecent).map((x) => ({ x, n })));
     const PAGE = 18;
-    let level = "all", theme = null, shownCount = PAGE, cards = [], railN = 4, used = new Set(), shownList = [];
+    let level = "verified", theme = null, shownCount = PAGE, cards = [], railN = 4, used = new Set(), shownList = [];
     const layout = () => grid.replaceChildren(...newsPaper(cards[0], cards.slice(1), railN));
     if (!NEWS_SORTS.some(([k]) => k === state.newsSort)) state.newsSort = "newest";
     const grid = el("div", { class: "nw-grid nw-paper" }), more = el("div", { class: "nw-more" });
     const sortSeg = el("div", { class: "seg", role: "group", "aria-label": "Sort the news" });
     const themeRow = el("div", { class: "nw-themes" }), count = el("span", { class: "nw-count" });
     const levelSel = el("select", { class: "select", "aria-label": "Filter by number of sources" },
-      [["all", "Sources: any"], ...["verified", "corroborated", "single"].map((k) => [k, LEVELS[k].label])].map(([k, lab]) => el("option", { value: k }, lab)));
+      [["all", "Sources: any"], ...["verified", "corroborated", "single"].map((k) => [k, LEVELS[k].label])].map(([k, lab]) => el("option", { value: k, selected: k === level }, lab)));
     const draw = (keepCount) => {
       if (!keepCount) shownCount = PAGE;
       sortSeg.replaceChildren(...NEWS_SORTS.map(([k, lab]) =>

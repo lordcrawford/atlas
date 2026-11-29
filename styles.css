@@ -587,7 +587,7 @@ a.cx-row { text-decoration: none; color: var(--ink); }
 .cx-detail-top .cx-title { flex: 1; min-width: 0; }
 .cx-detail-date { white-space: nowrap; padding-top: 6px; }
 .cx-kind { color: var(--accent-ink); }
-.cx-title { font-size: 26px; font-weight: 600; line-height: 1.14; letter-spacing: -0.022em; margin: 0 0 var(--s4); }
+.cx-title { font-size: 26px; font-weight: 700; line-height: 1.14; letter-spacing: -0.022em; margin: 0 0 var(--s4); }
 .cx-text { margin-bottom: var(--s4); font-size: 14.5px; line-height: 1.6; max-width: 72ch; }
 .collab-line { fill: none; stroke: var(--accent); stroke-width: 1.3; stroke-linecap: round; opacity: .2; transition: opacity .3s; pointer-events: none; }
 .collab-line.group { stroke-dasharray: 3 4; }
@@ -1195,3 +1195,5 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
   .nw-top.no-rail .nw-lead .nw-title { margin-top: 0; }
 }
 .nw-rail .nw-media, .nw-rail .nw-pic { display: none; }
+.nw-top > .nw-lead.no-pic { align-self: start; }
+.nw-top > .nw-lead.no-pic .fact-meta { margin-top: var(--s4); }
