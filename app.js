@@ -180,7 +180,7 @@
     return { below: innerHeight - r.bottom - 10, above: r.top - Math.max(0, top) - 10 };
   }
   // A month picker: a button that opens one year at a time as a grid of twelve months. `min` and `max` are
-  // "YYYY-MM" bounds; months outside them are greyed out. Choosing "Any month" clears the value.
+  // "YYYY-MM" bounds; months outside them are greyed out. Choosing "Any month" (or "Reset", when a default month is shown) clears the value.
   function monthPicker({ label, value, min, max, onChange, idle }) {
     const NAMES = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
     const btn = el("button", { type: "button", class: "select cx-filter dd-btn" + (value ? " is-set" : ""), "aria-haspopup": "dialog", "aria-expanded": "false" },
@@ -197,9 +197,10 @@
         el("div", { class: "mp-head" }, step(-1, "Earlier year"), el("span", { class: "mp-year", tabindex: "-1", "aria-live": "polite" }, String(year)), step(1, "Later year")),
         el("div", { class: "mp-grid" }, NAMES.map((n, i) => {
           const ym = `${year}-${String(i + 1).padStart(2, "0")}`;
-          return el("button", { type: "button", class: "mp-month", "aria-pressed": String(ym === value), disabled: ym < min || ym > max || null, onclick: () => { close(true); onChange(ym); } }, n);
+          return el("button", { type: "button", class: "mp-month", "aria-pressed": String(ym === (value || idle)), disabled: ym < min || ym > max || null, onclick: () => { close(true); onChange(ym); } }, n);
         })),
-        el("button", { type: "button", class: "mp-any", onclick: () => { close(true); onChange(""); } }, "Any month"));
+        // With a default month shown, there is nothing to clear until another month is chosen; then "Reset" goes back to it.
+        idle && !value ? null : el("button", { type: "button", class: "mp-any", onclick: () => { close(true); onChange(""); } }, idle ? "Reset" : "Any month"));
     };
     btn.addEventListener("click", () => {
       if (!pop.hidden) return close(true);
