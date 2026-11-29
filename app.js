@@ -2152,7 +2152,7 @@
     if (linked) requestAnimationFrame(() => markRow(true));
 
     view.replaceChildren(
-      pageHead("Collaborations", "AI agreements between governments"),
+      pageHead("Collaborations", "AI policy agreements"),
       filters,
       el("section", { class: "cx" },
         el("div", { class: "cx-side card" }, el("div", { class: "cx-side-in" }, search, status, rows)),
