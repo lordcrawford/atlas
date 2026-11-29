@@ -1191,9 +1191,11 @@
     }
     return null;
   }
-  // A news item as a card: picture (or a plate with the flag when no source has one), who and when, headline,
+  // A news item as a card: picture (or plain text when no source has one), who and when, headline,
   // summary, sources and the save / review buttons. `lead` lays it out wide for the top story.
-  function newsCard(item, n, { why, lead, showCountry = true, used } = {}) {
+  // `paper` sets it for the News page: country name without a flag, the summary cut to fit its place on the page
+  // (no "Read more"), and, below the lead, the source links folded under the source count.
+  function newsCard(item, n, { why, lead, showCountry = true, used, paper } = {}) {
     // Items without a picture are set as plain text, with no placeholder box.
     const img = newsImage(item, used);
     let picBox = null;
@@ -1206,57 +1208,61 @@
       pic.addEventListener("error", drop);
       pic.addEventListener("load", () => { if (pic.naturalWidth && pic.naturalWidth < (lead ? 480 : 300)) drop(); });
     }
-    // Grid cards show the first few lines so a row of cards stays level; "Read more" opens the rest and the note.
-    const long = !lead && (item.summary.length > 190 || !!item.note);
-    const sum = el("p", { class: "nw-sum" + (long ? " is-clamped" : "") }, item.summary);
-    const note = item.note ? el("p", { class: "note", hidden: long }, item.note) : null;
-    const more = long ? el("button", { type: "button", class: "nw-read", "aria-expanded": "false", onclick: () => {
-      const open = more.getAttribute("aria-expanded") !== "true";
-      more.setAttribute("aria-expanded", String(open)); more.textContent = open ? "Show less" : "Read more";
-      sum.classList.toggle("is-clamped", !open); if (note) note.hidden = !open;
-    } }, "Read more") : null;
+    let sum, note = null, more = null;
+    if (paper) {
+      sum = el("p", { class: "nw-sum" }, item.summary);
+      if (lead && item.note) note = el("p", { class: "nw-note" }, item.note);
+    } else {
+      // Grid cards show the first few lines so a row of cards stays level; "Read more" opens the rest and the note.
+      const long = !lead && (item.summary.length > 190 || !!item.note);
+      sum = el("p", { class: "nw-sum" + (long ? " is-clamped" : "") }, item.summary);
+      note = item.note ? el("p", { class: "note", hidden: long }, item.note) : null;
+      more = long ? el("button", { type: "button", class: "nw-read", "aria-expanded": "false", onclick: () => {
+        const open = more.getAttribute("aria-expanded") !== "true";
+        more.setAttribute("aria-expanded", String(open)); more.textContent = open ? "Show less" : "Read more";
+        sum.classList.toggle("is-clamped", !open); if (note) note.hidden = !open;
+      } }, "Read more") : null;
+    }
+    // On the News page every item but the lead shows its source count; the links open beneath it.
+    const sources = paper && !lead
+      ? el("details", { class: "nw-srcs" },
+          el("summary", { title: "Show the sources" }, badge(item.level, item.sources.length)),
+          el("div", { class: "nw-src-list" }, sourceChips(item.sources)))
+      : el("div", { class: "fact-meta" }, badge(item.level, item.sources.length), sourceChips(item.sources));
+    const who = paper ? n.name : `${n.flag} ${n.name}`;
     const text = el("div", { class: "nw-text" },
-      el("div", { class: "nw-meta" }, showCountry ? [el("a", { href: `#${n.id}` }, `${n.flag} ${n.name}`), el("span", { "aria-hidden": "true" }, "·")] : null, el("time", {}, fmtDate(item.date))),
+      el("div", { class: "nw-meta" }, showCountry ? [el("a", { href: `#${n.id}` }, who), el("span", { "aria-hidden": "true" }, "·")] : null, el("time", {}, fmtDate(item.date))),
       el("h3", { class: "nw-title" }, item.title),
       sum,
       why && why.length ? el("p", { class: "news-why" }, why.join(" · ")) : null,
       note, more,
-      el("div", { class: "nw-foot" }, el("div", { class: "fact-meta" }, badge(item.level, item.sources.length), sourceChips(item.sources)), itemActions(newsKey(item, n), newsSnap(item, n))));
+      el("div", { class: "nw-foot" }, sources, itemActions(newsKey(item, n), newsSnap(item, n))));
     const card = el("article", { class: "nw-card" + (lead ? " nw-lead" : "") + (picBox ? "" : " no-pic") }, picBox, text);
     return card;
   }
-  // Lays news cards out like a newspaper page: rows of uneven widths on a 12-column grid. Items with pictures take
-  // the wider spots; runs of text-only items are stacked in a column as briefs. Order is kept within a few places.
-  function newsPaper(cards) {
-    // A text-only item gathers up to two more from the next few items into one column of briefs.
-    const slots = [], rest = [...cards], plain = (c) => c.classList.contains("no-pic");
-    while (rest.length) {
-      const c = rest.shift();
-      if (!plain(c)) { slots.push({ pic: true, cards: [c] }); continue; }
-      const run = [c];
-      for (let j = 0; j < rest.length && j < 6 && run.length < 3; j++) if (plain(rest[j])) { run.push(rest.splice(j, 1)[0]); j--; }
-      slots.push({ pic: false, cards: run });
-    }
-    const block = (slot, size) => el("div", { class: `nw-slot nw-${size}` + (slot.pic ? "" : " nw-briefs") }, slot.cards);
-    const out = [], ROWS = ["trio", "feature", "duo", "trio", "feature-r"];
+  // Sets the News page like a broadsheet front page. The lead story opens it beside an "In brief" rail of
+  // text-only items read as headlines. Below, rows of picture stories alternate with bands of briefs, each kept
+  // in its own ranked order, so pictures and text never share a column and no column is left half empty.
+  function newsPaper(lead, cards, railN = 4) {
+    const plain = (c) => c.classList.contains("no-pic");
+    const pics = cards.filter((c) => !plain(c)), briefs = cards.filter(plain);
+    const label = (t) => el("h2", { class: "nw-label" }, t);
+    const out = [];
+    const rail = briefs.splice(0, railN);
+    out.push(el("div", { class: "nw-top" + (rail.length ? "" : " no-rail") }, lead,
+      rail.length ? el("aside", { class: "nw-rail", "aria-label": "In brief" }, label("In brief"), el("div", { class: "nw-rail-list" }, rail)) : null));
+    const band = (list) => el("section", { class: "nw-band", "aria-label": "In brief" }, label("In brief"), el("div", { class: `nw-band-list nw-n${list.length}` }, list));
+    // Picture rows run three, two, three, then one wide feature, so the page keeps a rhythm.
+    const PATTERN = [3, 2, 3, 1];
     let r = 0;
-    while (slots.length) {
-      const kind = ROWS[r++ % ROWS.length];
-      if (kind.startsWith("feature")) {
-        const pi = slots.slice(0, 5).findIndex((x) => x.pic), ti = slots.slice(0, 5).findIndex((x) => !x.pic);
-        if (pi >= 0 && ti >= 0) {
-          const [a, b] = [slots[pi], slots[ti]];
-          slots.splice(Math.max(pi, ti), 1); slots.splice(Math.min(pi, ti), 1);
-          const big = block(a, "w8 nw-big"), side = block(b, "w4");
-          out.push(...(kind === "feature" ? [big, side] : [side, big]));
-          continue;
-        }
+    while (pics.length || briefs.length) {
+      if (pics.length) {
+        const left = pics.length, want = PATTERN[r++ % PATTERN.length];
+        const row = pics.splice(0, left <= 3 ? left : left === 4 ? 2 : want);
+        out.push(el("div", { class: `nw-row nw-row-${row.length}` }, row));
       }
-      const take = slots.splice(0, kind === "duo" ? 2 : 3);
-      // A pair of one picture and one column of briefs is set as a wide picture story beside a narrow column.
-      if (take.length === 2 && take[0].pic !== take[1].pic) { out.push(...take.map((x) => block(x, x.pic ? "w8 nw-big" : "w4"))); continue; }
-      const w = take.length === 1 ? "w12" : take.length === 2 ? "w6" : "w4";
-      out.push(...take.map((x) => block(x, w)));
+      // A band takes four briefs; fewer wait for the end of the page unless no pictures are left.
+      if (briefs.length >= 4 || (!pics.length && briefs.length)) out.push(band(briefs.splice(0, 4)));
     }
     return out;
   }
@@ -1577,7 +1583,8 @@
   function renderNews() {
     const items = N.flatMap((n) => n.news.filter(isRecent).map((x) => ({ x, n })));
     const PAGE = 18;
-    let level = "all", theme = null, shownCount = PAGE, cards = [];
+    let level = "all", theme = null, shownCount = PAGE, cards = [], railN = 4;
+    const layout = () => grid.replaceChildren(...newsPaper(cards[0], cards.slice(1), railN));
     if (!NEWS_SORTS.some(([k]) => k === state.newsSort)) state.newsSort = "newest";
     const grid = el("div", { class: "nw-grid nw-paper" }), more = el("div", { class: "nw-more" });
     const sortSeg = el("div", { class: "seg", role: "group", "aria-label": "Sort the news" });
@@ -1599,8 +1606,10 @@
       count.textContent = `${shown.length} ${shown.length === 1 ? "item" : "items"}`;
       // The first item is the lead story; the rest fill the grid a page at a time.
       const used = new Set();
-      cards = shown.slice(0, shownCount + 1).map(({ x, n, why }, i) => newsCard(x, n, { why, lead: i === 0, used }));
-      grid.replaceChildren(...(shown.length ? [cards[0], ...newsPaper(cards.slice(1))] : [el("p", { class: "muted" }, "No items match these filters.")]));
+      cards = shown.slice(0, shownCount + 1).map(({ x, n, why }, i) => newsCard(x, n, { why, lead: i === 0, used, paper: true }));
+      railN = 4;
+      if (shown.length) layout(); else grid.replaceChildren(el("p", { class: "muted" }, "No items match these filters."));
+      fitSoon();
       more.replaceChildren(...(shown.length > shownCount + 1 ? [el("button", { class: "show-more", type: "button", onclick: () => {
         const at = shownCount + 1; shownCount += PAGE; draw(true);
         // Keyboard focus moves to the first new card instead of falling back to the page.
@@ -1613,8 +1622,21 @@
     let relayout = 0;
     grid.addEventListener("nw-nopic", () => {
       clearTimeout(relayout);
-      relayout = setTimeout(() => { if (cards.length && grid.contains(cards[0])) grid.replaceChildren(cards[0], ...newsPaper(cards.slice(1))); }, 120);
+      relayout = setTimeout(() => { if (cards.length && grid.contains(cards[0])) { layout(); fitRail(); } }, 120);
     });
+    // Beside the lead, the rail takes as many briefs as fit the lead's height, so neither column ends early.
+    const fitRail = () => {
+      const rail = grid.querySelector(".nw-rail-list");
+      if (!rail || !grid.isConnected || !rail.children.length) return;
+      const lead = cards[0].getBoundingClientRect(), box = rail.getBoundingClientRect();
+      const beside = box.top - lead.top < 120;
+      const want = beside ? Math.max(3, Math.min(8, Math.floor((lead.bottom - box.top + 24) / (box.height / rail.children.length)))) : 4;
+      if (want !== railN && (want < railN || grid.querySelector(".nw-band, .nw-row"))) { railN = want; layout(); }
+    };
+    let fitT = 0;
+    const fitSoon = () => { clearTimeout(fitT); fitT = setTimeout(() => (document.fonts ? document.fonts.ready : Promise.resolve()).then(fitRail), 60); };
+    const onResize = () => { if (!grid.isConnected) return removeEventListener("resize", onResize); fitSoon(); };
+    addEventListener("resize", onResize);
     levelSel.addEventListener("change", () => { level = levelSel.value; draw(); });
     draw();
     view.replaceChildren(
