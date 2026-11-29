@@ -1194,7 +1194,7 @@
       // The picture links to the page it came from, so no separate credit line is shown.
       picBox = el("div", { class: "nw-pic" }, el("a", { class: "nw-media", href: img.src.u, target: "_blank", rel: "noopener noreferrer", tabindex: "-1", "aria-hidden": "true" }, pic));
       // A picture that fails to load, or a thumbnail too small to show sharply, is dropped and the item reads as text.
-      const drop = () => { picBox.remove(); card.classList.add("no-pic"); };
+      const drop = () => { picBox.remove(); card.classList.add("no-pic"); card.dispatchEvent(new CustomEvent("nw-nopic", { bubbles: true })); };
       pic.addEventListener("error", drop);
       pic.addEventListener("load", () => { if (pic.naturalWidth && pic.naturalWidth < (lead ? 480 : 300)) drop(); });
     }
@@ -1230,7 +1230,7 @@
       slots.push({ pic: false, cards: run });
     }
     const block = (slot, size) => el("div", { class: `nw-slot nw-${size}` + (slot.pic ? "" : " nw-briefs") }, slot.cards);
-    const out = [], ROWS = ["feature", "trio", "duo", "feature-r", "trio"];
+    const out = [], ROWS = ["trio", "feature", "duo", "trio", "feature-r"];
     let r = 0;
     while (slots.length) {
       const kind = ROWS[r++ % ROWS.length];
@@ -1245,6 +1245,8 @@
         }
       }
       const take = slots.splice(0, kind === "duo" ? 2 : 3);
+      // A pair of one picture and one column of briefs is set as a wide picture story beside a narrow column.
+      if (take.length === 2 && take[0].pic !== take[1].pic) { out.push(...take.map((x) => block(x, x.pic ? "w8 nw-big" : "w4"))); continue; }
       const w = take.length === 1 ? "w12" : take.length === 2 ? "w6" : "w4";
       out.push(...take.map((x) => block(x, w)));
     }
@@ -1333,7 +1335,7 @@
       drawMap();
       body.replaceChildren(...[
         el("section", { class: "section" },
-          el("div", { class: "card" }, shadeRow,
+          el("div", { class: "card map-card" }, shadeRow,
             mapSlot,
             )),
         dataSources(),
@@ -1597,6 +1599,12 @@
       } }, `Show ${Math.min(PAGE, shown.length - shownCount - 1)} more of ${shown.length - shownCount - 1}`)] : []));
     };
     const levelDD = dropdown(levelSel);
+    // When a picture turns out to be missing or too small, the page is set again so its item joins the briefs.
+    let relayout = 0;
+    grid.addEventListener("nw-nopic", () => {
+      clearTimeout(relayout);
+      relayout = setTimeout(() => { if (cards.length && grid.contains(cards[0])) grid.replaceChildren(cards[0], ...newsPaper(cards.slice(1))); }, 120);
+    });
     levelSel.addEventListener("change", () => { level = levelSel.value; draw(); });
     draw();
     view.replaceChildren(

@@ -975,3 +975,33 @@ table.data tbody tr:nth-child(odd) td { background: color-mix(in srgb, var(--ink
   .nw-w4, .nw-w6, .nw-w8 { grid-column: 1 / -1; }
   .nw-w12 .nw-card:not(.no-pic) { display: flex; }
 }
+
+/* News, second pass: calmer cards. Pictures in a steady shape, actions appear on hover, briefs read as a list. */
+.nw-paper .nw-media { aspect-ratio: 3 / 2; }
+.nw-paper .nw-big .nw-media { aspect-ratio: 2 / 1; }
+.nw-paper .nw-w6 .nw-media { aspect-ratio: 16 / 9; }
+.nw-w6:not(.nw-briefs) .nw-card { display: flex; }
+.nw-w6:not(.nw-briefs) .nw-title { font-size: 19.5px; }
+.nw-paper .nw-slot .nw-sum.is-clamped { -webkit-line-clamp: 3; line-clamp: 3; }
+.nw-paper .nw-briefs { gap: var(--s5); padding: var(--s5); background: var(--surface-2); }
+.nw-paper .nw-briefs .nw-card + .nw-card { padding-top: var(--s5); box-shadow: 0 -1px 0 color-mix(in srgb, var(--ink) 10%, transparent); }
+.nw-paper .nw-briefs .nw-title { font-size: 16px; line-height: 1.28; }
+.nw-paper .nw-briefs .nw-sum { font-size: 13.5px; }
+.nw-paper .nw-slot .nw-foot { padding-top: var(--s2); gap: 4px; }
+@media (hover: hover) {
+  .nw-paper .nw-slot .nw-card .ia { opacity: 0; transition: opacity .15s; }
+  .nw-paper .nw-slot .nw-card:hover .ia, .nw-paper .nw-slot .nw-card:focus-within .ia,
+  .nw-paper .nw-slot .nw-card .ia:has([aria-pressed="true"]), .nw-paper .nw-slot .nw-card .ia:has(.ia-note) { opacity: 1; }
+}
+/* The 3D globe sits straight on the page, with no shaded box behind it (the flat map keeps its sea colour). */
+.globe-stage:not(.is-flat):not(.is-max):not(:fullscreen) { background: transparent; }
+.card.map-card { background: none; box-shadow: none; padding: 0; }
+.nw-paper .nw-slot .nw-foot { flex-direction: row; align-items: center; justify-content: space-between; gap: var(--s2); }
+.nw-paper .nw-slot .nw-foot .fact-meta { margin-top: 0; flex: 1 1 auto; }
+.nw-paper .nw-slot .nw-foot .ia { margin-top: 0; flex: none; }
+.nw-paper .nw-slot .nw-foot .ia:has(.ia-note-input, .ia-note) { flex-basis: 100%; }
+.nw-paper .nw-slot .nw-foot:has(.ia-note-input, .ia-note) { flex-wrap: wrap; }
+.nw-paper .nw-slot .ia-btn { width: 26px; height: 26px; }
+/* The finder's input sits inside the bar, so only the bar shows focus (no second ring around the text field). */
+.finder-bar .dir-search:focus, .finder-bar .dir-search:focus-visible { box-shadow: none; outline: none; }
+.map-card .globe-stage { margin-top: var(--s6); }
