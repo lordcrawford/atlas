@@ -460,13 +460,13 @@
   function setMapMode(mode) {
     MAP_MODE = mode === "flat" ? "flat" : "globe";
     try { localStorage.setItem("wv-mapmode", MAP_MODE); } catch {}
-    for (const m of MAPS) { if (m.svg.isConnected) m.setMode(MAP_MODE); else MAPS.delete(m); }
+    for (const m of MAPS) { if (m.svg.isConnected) m.setMode(MAP_MODE); else { if (m.seen && m.dispose) m.dispose(); MAPS.delete(m); } }
   }
   function createGlobe({ W, H, label, pad = 16, minK = 1, maxK = 10, view0, home, onUser, cls = "", fills, flatH, modeSwitch = true, labels = true }) {
     const world = worldFeatures();
     if (!world) return null;
     if (!GRATICULE) GRATICULE = d3.geoGraticule10();
-    for (const m of MAPS) if (m.seen && !m.svg.isConnected) MAPS.delete(m);
+    for (const m of MAPS) if (m.seen && !m.svg.isConnected) { if (m.dispose) m.dispose(); MAPS.delete(m); }
     const gid = `globe${++GLOBE_SEQ}`;
     const cx = W / 2, gy = H / 2, R0 = Math.min(W, H) / 2 - pad;
     const proj = d3.geoOrthographic().translate([cx, gy]).clipAngle(90).precision(0.5).clipExtent([[-2, -2], [W + 2, H + 2]]);
@@ -949,8 +949,12 @@
       unit = shown ? Math.max(0.4, Math.min(2.2, W / shown)) * (shown < 480 ? 0.88 : 1) : 1; // names a little smaller on phone-width maps
       stage.style.setProperty("--u", unit.toFixed(3));
     };
-    window.addEventListener("resize", () => { if (isFull() && svg.isConnected) { if (flat) sizeFrame(); sizeUnit(); invalidate(); } });
+    // Window and document listeners are dropped once the map has left the page (every visit builds a new one).
+    const gone = () => { if (!api.seen || svg.isConnected) return false; api.dispose(); return true; };
+    const onResize = () => { if (gone()) return; if (isFull() && svg.isConnected) { if (flat) sizeFrame(); sizeUnit(); invalidate(); } };
+    window.addEventListener("resize", onResize);
     const syncFull = () => {
+      if (gone()) return;
       const on = isFull();
       fullBtn.setAttribute("aria-label", on ? "Exit full view" : "Full view"); fullBtn.title = on ? "Exit full view" : "Full view"; fullBtn.replaceChildren(icon(on ? "exit" : "full"));
       // Only the full-screen element is shown, so the shared tooltip moves inside it while the map is in full view.
@@ -966,6 +970,7 @@
     };
     const fullBtn = el("button", { type: "button", class: "zoom-full", "aria-label": "Full view", title: "Full view", onclick: () => api.toggleFull() }, icon("full"));
     document.addEventListener("fullscreenchange", syncFull);
+    api.dispose = () => { window.removeEventListener("resize", onResize); document.removeEventListener("fullscreenchange", syncFull); };
     stage.addEventListener("keydown", (e) => { if (e.key === "Escape" && stage.classList.contains("is-max")) overlay(false); });
     const ctrl = zoomControls(api);
     ctrl.append(fullBtn);
@@ -1239,7 +1244,7 @@
     const text = el("div", { class: "nw-text" },
       el("div", { class: "nw-meta" }, showCountry ? [el("a", { href: `#${n.id}` }, who), el("span", { "aria-hidden": "true" }, "·")] : null, el("time", {}, fmtDate(item.date))),
       // The headline opens the article itself (the first source listed).
-      el("h3", { class: "nw-title" }, el("a", { href: item.sources[0].u, target: "_blank", rel: "noopener noreferrer" }, item.title)),
+      el(lead ? "h2" : "h3", { class: "nw-title" }, el("a", { href: item.sources[0].u, target: "_blank", rel: "noopener noreferrer" }, item.title)),
       sum,
       why && why.length ? el("p", { class: "news-why" }, why.join(" · ")) : null,
       note, more,
@@ -1384,6 +1389,7 @@
     finder.addEventListener("keydown", (e) => { if (e.key === "Escape") { closeFinder(); search.blur(); } });
     search.addEventListener("focus", () => { if (search.value.trim()) drawFinder(); });
     view.replaceChildren(
+      pageHead("Nations"),
       finder,
       body);
     drawBody();
