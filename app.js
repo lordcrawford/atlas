@@ -1534,7 +1534,9 @@
     el("span", { class: "cpill-flag", "aria-hidden": "true" }, p.flag), p.name, host ? el("span", { class: "cpill-host" }, COLLAB_BODIES.has(p.key) ? "coordinator" : "host") : null);
   const partiesRow = (c) => {
     const ps = partiesOf(c);
-    if (c.kind === "bilateral") return el("div", { class: "cparties" }, pill(ps[0]), el("span", { class: "cparties-link", "aria-label": "and" }, "⟷"), pill(ps[1]));
+    if (c.kind === "bilateral") return el("div", { class: "cparties" }, pill(ps[0]), el("span", { class: "cparties-link", role: "img", "aria-label": "and" },
+      s("svg", { viewBox: "0 0 20 10", width: 20, height: 10, fill: "none", stroke: "currentColor", "stroke-width": 1.4, "stroke-linecap": "round", "stroke-linejoin": "round", "aria-hidden": "true" },
+        s("path", { d: "M1.5 5h17M5 1.5 1.5 5 5 8.5M15 1.5 18.5 5 15 8.5" }))), pill(ps[1]));
     return el("div", { class: "cparties" }, pill(ps[0], true),
       ps.length > 1 ? [el("span", { class: "cparties-link", "aria-label": "with" }, "+"), ...ps.slice(1).map((p) => pill(p))] : el("span", { class: "muted small" }, "members not listed"));
   };
