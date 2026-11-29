@@ -664,13 +664,25 @@
         }
         return d;
       }
-      for (const { g, up } of samples.globe) {
+      // Seen from above, a great circle can project as an almost straight line. Each route is also bowed on screen,
+      // towards the top, in proportion to its length, so every route reads as an arc.
+      const ends = [samples.globe[0], samples.globe[samples.globe.length - 1]].map(({ g }) => {
         const [l, p] = rotate(g), lr = l / DEG, pr = p / DEG, cp = Math.cos(pr);
-        const x = cp * Math.sin(lr) * up, y = Math.sin(pr) * up;
+        return [cp * Math.sin(lr), Math.sin(pr)];
+      });
+      const ex = ends[1][0] - ends[0][0], ey = ends[1][1] - ends[0][1], chord = Math.hypot(ex, ey) || 1;
+      let nx = -ey / chord, ny = ex / chord;
+      if (ny < 0) { nx = -nx; ny = -ny; } // bow upwards on screen
+      const bow = Math.min(0.35, 0.22 * chord);
+      const last = samples.globe.length - 1;
+      samples.globe.forEach(({ g, up }, i) => {
+        const [l, p] = rotate(g), lr = l / DEG, pr = p / DEG, cp = Math.cos(pr);
+        const lift = bow * Math.sin((Math.PI * i) / last);
+        const x = cp * Math.sin(lr) * up + nx * lift, y = Math.sin(pr) * up + ny * lift;
         // Visible when on the near side, or on the far side but high enough to show past the edge.
         if (cp * Math.cos(lr) >= 0 || x * x + y * y > 1) { d += `${pen ? "L" : "M"}${(cx + R * x).toFixed(1)},${(gy - R * y).toFixed(1)}`; pen = true; }
         else pen = false;
-      }
+      });
       return d;
     };
 
