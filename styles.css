@@ -188,7 +188,7 @@ strong { font-weight: 700; }
 }
 
 /* main also carries .wrap, whose padding shorthand would otherwise zero these out */
-main.wrap { padding-top: var(--s7); padding-bottom: var(--s8); outline: none; min-height: 70vh; }
+main.wrap { padding-top: var(--s6); padding-bottom: var(--s8); outline: none; min-height: 70vh; }
 .footer { color: var(--muted); font-size: 12.5px; border-top: 1px solid var(--border); padding-top: var(--s6); padding-bottom: var(--s7); display: flex; flex-wrap: wrap; gap: var(--s4) var(--s7); justify-content: space-between; }
 .footer p { max-width: 62ch; }
 .footer a { color: var(--ink-2); }
