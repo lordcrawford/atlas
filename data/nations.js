@@ -13,7 +13,7 @@
 
 window.ATLAS = {
   meta: {
-    asOf: "2026-11-22",
+    asOf: "2026-11-29",
     pillars: [
       "Policy Capacity",
       "AI Infrastructure",

@@ -247,7 +247,7 @@
       id: "es", name: "Spain", flag: "🇪🇸", region: "Southern Europe", group: "Europe", geo: [-3.7, 40.42], isoN: "724",
       stance: "EU rules with a national supervisor: the first dedicated AI agency in the EU, a 2024 strategy and an EuroHPC AI Factory",
       summary:
-        "Spain applies the EU AI Act and set up its own AI supervisory agency, AESIA, in A Coruña, whose statute was approved in August 2023. Its 2024 AI Strategy committed €1.5 billion for supercomputing, Spanish-language models (ALIA), adoption and AESIA's work, and in December 2024 the Barcelona Supercomputing Center was chosen to host one of the first EuroHPC AI Factories. In March 2025 the government approved a draft law to apply the AI Act, with fines for unlabelled deepfakes.",
+        "Spain applies the EU AI Act and set up its own AI supervisory agency, AESIA, in A Coruña, whose statute was approved in August 2023. Its 2024 AI Strategy committed €1.5 billion for supercomputing, Spanish-language models (ALIA), adoption and AESIA's work, and in December 2024 the Barcelona Supercomputing Center was chosen to host one of the first EuroHPC AI Factories. In March 2025 the government approved a draft law to apply the AI Act, with fines for unlabelled deepfakes; the bill reached Congress in May 2026 but lapsed when parliament was dissolved in October.",
       glance: { firstStrategy: "2020 (National AI Strategy, ENIA)", latestStrategy: "2024 (AI Strategy 2024)", newestBody: "Spanish Agency for the Supervision of Artificial Intelligence (AESIA)", newestBodyDate: "2023-08" },
       stats: { population: { v: 49355143, year: 2025 }, gdpPerCapita: { v: 38627, year: 2025 }, internet: { v: 95.8, year: 2024 } },
       oxford: { rank: 13, scores: [92.0, 65.72, 87.98, 78.21, 61.98, 81.7] },
@@ -258,7 +258,7 @@
           text: "On 11 March 2025 the Council of Ministers approved the draft Law for the good use and governance of AI, to adapt Spanish law to the EU AI Act by urgent procedure. It sets fines of up to €35 million or 7% of worldwide turnover for prohibited practices, makes failing to label deepfakes a serious offence, and divides supervision between AESIA, the data protection agency, the judiciary's council, the electoral board and sector regulators.",
           level: "single",
           sources: esBill,
-          note: "The draft had to return to the Council of Ministers as a bill before going to the Cortes. Its later progress was not confirmed when checked on 29 Nov 2026.",
+          note: "The draft had to return to the Council of Ministers as a bill before going to the Cortes. It went to Congress as a bill on 26 May 2026 and lapsed when the Cortes were dissolved on 6 Oct 2026 (see the 2026 facts).",
         },
         {
           topic: "Compute & infrastructure", date: "2024-12-10",
