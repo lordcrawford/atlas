@@ -1,12 +1,16 @@
 {
   "rewrites": [
     {
-      "source": "/collab/spread",
-      "destination": "/p/collab-spread.html"
+      "source": "/collab/:id([a-z0-9-]+)",
+      "destination": "/p/collab-:id.html"
     },
     {
       "source": "/:key([a-z]{2,3}|news|nations|findings|method)",
       "destination": "/p/:key.html"
+    },
+    {
+      "source": "/((?!_vercel/)[^.]*)",
+      "destination": "/p/app.html"
     }
   ],
   "headers": [

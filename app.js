@@ -37,12 +37,28 @@
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") for (const d of document.querySelectorAll("details.nw-srcs[open]")) d.open = false;
   });
+  // Addresses. On the web each page has a real path (/ng, /collab/ke-eu, / for Collaborations). Opened as a
+  // local file there is no server to answer those paths, so the page key goes after "#" instead. The code
+  // names pages as "#key" throughout; href() and go() turn that into the right form.
+  const CLEAN = location.protocol.startsWith("http");
+  const href = (h) => (CLEAN && typeof h === "string" && h[0] === "#" ? "/" + (h === "#collab" ? "" : h.slice(1)) : h);
+  const pageKey = () => CLEAN
+    ? decodeURIComponent(location.pathname).replace(/^\/+|\/+$/g, "") || "collab"
+    : (location.hash || "#collab").slice(1);
+  function go(key, replace) {
+    const h = "#" + key.replace(/^#/, "");
+    if (!CLEAN) { if (replace) history.replaceState(null, "", h); else location.hash = h; return; }
+    if (href(h) !== location.pathname) history[replace ? "replaceState" : "pushState"](null, "", href(h));
+    if (!replace) route();
+  }
+
   function el(tag, attrs, ...kids) {
     const n = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs || {})) {
       if (v == null || v === false) continue;
       if (k === "class") n.className = v;
       else if (k.startsWith("on")) n.addEventListener(k.slice(2), v);
+      else if (k === "href") n.setAttribute(k, href(v));
       else n.setAttribute(k, v === true ? "" : v);
     }
     for (const k of kids.flat()) {
@@ -1044,7 +1060,7 @@
       g.append(dot, text);
       g.addEventListener("focus", (e) => { setHover(n.id); showTip(e, nationTip(n)); });
       g.addEventListener("blur", () => { setHover(null); hideTip(); });
-      g.addEventListener("keydown", (e) => { if (e.key === "Enter") location.hash = n.id; });
+      g.addEventListener("keydown", (e) => { if (e.key === "Enter") go(n.id); });
       globe.top.append(g);
       return { n, g, dot, text, w: shortName(n).length * 7.2 + 4, on: false, x: 0, y: 0 };
     });
@@ -1095,7 +1111,7 @@
       if (n) showTip(e, nationTip(n)); else hideTip();
     });
     globe.svg.addEventListener("pointerleave", () => { setHover(null); hideTip(); });
-    globe.svg.addEventListener("click", (e) => { if (globe.wasDrag()) return; const n = pick(e); if (n) location.hash = n.id; });
+    globe.svg.addEventListener("click", (e) => { if (globe.wasDrag()) return; const n = pick(e); if (n) go(n.id); });
 
     // First visit: face home. Same region as last time: leave the view alone. New region: fly to it.
     // Until the globe is first dragged, zoomed or clicked, it turns slowly.
@@ -1363,7 +1379,7 @@
       }).filter(Boolean));
     };
     search.addEventListener("input", drawFinder);
-    search.addEventListener("keydown", (e) => { if (e.key === "Enter") { const first = lists.querySelector(".nav-item"); if (first) location.hash = first.getAttribute("href"); } });
+    search.addEventListener("keydown", (e) => { if (e.key === "Enter") { const first = lists.querySelector(".nav-item"); if (first) first.click(); } });
 
     // Everything below the filter row re-renders against the chosen region.
     const body = el("div", {});
@@ -1574,8 +1590,8 @@
   }
 
   // `focus` is the part of the address after the nation, e.g. "f3" in #sg/f3: open on that fact and mark it.
-  // A button that copies a link to share. Country pages and the main sections have their own address (/ng),
-  // which shows a preview in messages and posts; anything else falls back to the in-site "#" address.
+  // A button that copies a link to share. Country pages, agreements and the main sections have their own
+  // preview (title, summary, picture) when the link is posted in a message.
   function copyLink(where) {
     const btn = el("button", { class: "linklike copy-link", type: "button" }, "Copy link");
     btn.addEventListener("click", async () => {
@@ -2176,8 +2192,7 @@
     let timer = null;
     // The address names the agreement on screen once the tour stops, so it can be shared.
     const syncUrl = () => {
-      const h = st.playing || !st.sel ? "#collab" : `#collab/${st.sel}`;
-      if (location.hash !== h) history.replaceState(null, "", h);
+      go(st.playing || !st.sel ? "collab" : `collab/${st.sel}`, true);
     };
     const update = (scroll = true) => { paint(); drawTour(); drawDetail(); markRow(scroll); syncUrl(); };
     function select(id, byUser) {
@@ -2410,7 +2425,7 @@
           el("p", { class: "muted small" }, val.def),
           el("div", { class: "nchips" }, list.map((n) => nchip(n, evidenceHref(n, key), extra && extra(n))))) : null;
       }));
-    const onMap = (key) => el("button", { type: "button", class: "table-toggle", onclick: () => { state.colorBy = key; location.hash = "nations"; } }, `Show ${fieldOf(key).label.toLowerCase()} on the map →`);
+    const onMap = (key) => el("button", { type: "button", class: "table-toggle", onclick: () => { state.colorBy = key; go("nations"); } }, `Show ${fieldOf(key).label.toLowerCase()} on the map →`);
     const finding = (i, claim, ...body) => el("section", { class: "card fd" }, el("div", { class: "fd-num" }, String(i)), el("div", { class: "fd-body" }, el("h2", {}, claim), body));
 
     // 3: size and income by approach
@@ -2845,7 +2860,7 @@
     let linkNote = null;
     if (/[?&]code=/.test(location.search) || /^#error/.test(location.hash)) {
       if (/^#error/.test(location.hash)) linkNote = /expired/i.test(location.hash) ? "That link has expired. Ask for a new one." : "That link didn't work. Try signing in.";
-      setTimeout(() => { history.replaceState(null, "", location.pathname + (/^#error/.test(location.hash) ? "#collab" : location.hash)); }, 1500);
+      setTimeout(() => { history.replaceState(null, "", CLEAN ? location.pathname : location.pathname + (/^#error/.test(location.hash) ? "#collab" : location.hash)); }, 1500);
     }
     let session = null, status = "off", timer = null, chain = Promise.resolve(), ready = false;
     const listeners = new Set();
@@ -3265,7 +3280,7 @@
   // #saved: the profile's saved items and review marks.
   function renderSaved() {
     if (!Store.user()) Store.useGuest();
-    if (!Store.user()) { location.hash = "#collab"; return; }
+    if (!Store.user()) { go("collab", true); route(); return; }
     const d = Store.data();
     const TYPES = { collab: "Agreement", news: "News", doc: "Key document" };
     const body = el("div", { class: "section" });
@@ -3386,7 +3401,7 @@
   function route(keepScroll) {
     if (document.documentElement.classList.contains("is-locked")) return;
     hideTip();
-    const key = (location.hash || "#collab").slice(1);
+    const key = pageKey();
     const [head, sub] = key.split("/");
     renderTabs(key.startsWith("collab/") ? "collab" : head);
     const n = byId(head);
@@ -3399,7 +3414,7 @@
     // The private way in: marks this browser as the owner's and opens the sign-in dialog over the home page.
     else if (key === "signin" && !ACCOUNTS_ON) {
       try { localStorage.setItem(K_OWNER, "1"); } catch {}
-      history.replaceState(null, "", location.pathname + "#collab");
+      go("collab", true);
       renderTabs("collab"); renderAccount(); renderCollab(""); document.title = "Archipelago";
       if (!Store.user() || Store.isGuest()) accountDialog(null, "signin");
     }
@@ -3414,7 +3429,8 @@
   }
   // Pages are rebuilt on every visit, so the browser's remembered scroll position would land somewhere arbitrary.
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
-  // Vercel Web Analytics ignores "#" addresses, so each page change is reported by hand (once per page, not per redraw).
+  // Page changes are reported to Vercel Web Analytics by hand (once per page, not per redraw), with countries and
+  // agreements grouped under one route each.
   // Country pages and agreements are grouped under one route each. The script only loads on the deployed site.
   let trackedPage = null;
   function trackPage(key, isNation) {
@@ -3439,13 +3455,28 @@
 
   document.getElementById("asOf").textContent = fmtDate(D.meta.asOf);
   addEventListener("scroll", hideTip, { passive: true });
-  // A shared address such as /ng (served from p/ng.html) opens that page; inside the site pages use "#".
-  if (location.protocol.startsWith("http") && !location.hash) {
-    const p = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/^p\//, "").replace(/^collab-spread$/, "collab/spread");
-    if (p && p !== "index") history.replaceState(null, "", "/#" + p);
+  // On the web: an old "#" link (/#ng) moves to its path (/ng), and the files behind paths (/p/ng.html,
+  // /index.html) show the path instead. Links inside the site then change the page without reloading it.
+  if (CLEAN) {
+    if (location.hash && !/^#error/.test(location.hash)) history.replaceState(null, "", href(location.hash));
+    else {
+      const p = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/^p\//, "")
+        .replace(/^collab-(.+)$/, "collab/$1").replace(/^(index|app|collab)$/, "");
+      if ("/" + p !== location.pathname) history.replaceState(null, "", "/" + p);
+    }
+    for (const a of document.querySelectorAll('a[href^="#"]')) a.setAttribute("href", href(a.getAttribute("href")));
+    document.addEventListener("click", (e) => {
+      if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = e.target.closest && e.target.closest("a[href]");
+      if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+      const u = new URL(a.href, location.href);
+      if (u.origin !== location.origin || /\.[a-z0-9]+$/i.test(u.pathname)) return;
+      e.preventDefault();
+      go(u.pathname.slice(1) || "collab");
+    });
   }
   window.atlasGate.ready(() => {
-    addEventListener("hashchange", () => route());
+    addEventListener(CLEAN ? "popstate" : "hashchange", () => route());
     renderAccount();
     route();
     Backup.init();

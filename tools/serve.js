@@ -1,0 +1,26 @@
+/* Local preview server that answers addresses the way Vercel does (see vercel.json):
+   files as they are, /ng from p/ng.html, /collab/ke-eu from p/collab-ke-eu.html, anything else from p/app.html.
+   Usage: node tools/serve.js [port]   (default 8765) */
+const http = require("http"), fs = require("fs"), path = require("path");
+const ROOT = path.join(__dirname, ".."), PORT = +process.argv[2] || 8765;
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json",
+  ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".woff2": "font/woff2", ".ico": "image/x-icon", ".txt": "text/plain" };
+
+function resolve(urlPath) {
+  const p = decodeURIComponent(urlPath).replace(/\/+$/, "") || "/";
+  const file = path.join(ROOT, p === "/" ? "index.html" : p);
+  if (!file.startsWith(ROOT)) return null;
+  if (fs.existsSync(file) && fs.statSync(file).isFile()) return file;
+  let m;
+  if ((m = p.match(/^\/collab\/([a-z0-9-]+)$/))) return path.join(ROOT, "p", `collab-${m[1]}.html`);
+  if ((m = p.match(/^\/([a-z]{2,3}|news|nations|findings|method)$/))) return path.join(ROOT, "p", `${m[1]}.html`);
+  if (!/\./.test(p)) return path.join(ROOT, "p", "app.html");
+  return null;
+}
+
+http.createServer((req, res) => {
+  const file = resolve(new URL(req.url, "http://x").pathname);
+  if (!file || !fs.existsSync(file)) { res.writeHead(404); return res.end("Not found"); }
+  res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
+  fs.createReadStream(file).pipe(res);
+}).listen(PORT, "127.0.0.1", () => console.log(`Archipelago on http://127.0.0.1:${PORT}`));

@@ -1,6 +1,7 @@
 /* Builds the shareable pages: a copy of index.html per country and per main section, with its own title,
    description and preview image, so a link such as /ng shows Nigeria in a message or post. Vercel serves
-   /ng from p/ng.html (see vercel.json), and app.js opens the matching page.
+   /ng from p/ng.html and /collab/ke-eu from p/collab-ke-eu.html (see vercel.json), and app.js opens the
+   matching page. Any other address (/privacy, /ng/f3) is served p/app.html, the home page's copy.
 
    Run after changing countries or index.html:   node tools/build-share.js
    Add --images to redraw the preview images too (needs Playwright). */
@@ -27,6 +28,7 @@ const pages = [
   { key: "findings", title: "Findings — Archipelago", desc: "What the record shows about how countries outside the AI frontier approach AI.", img: "og" },
   { key: "method", title: "Method — Archipelago", desc: "How Archipelago sources, checks and codes its facts.", img: "og" },
   ...nations.map((n) => ({ key: n.id, title: `${n.name} — Archipelago`, desc: n.summary, img: `og/${n.id}` })),
+  ...(D.collaborations || []).map((c) => ({ key: `collab/${c.id}`, file: `collab-${c.id}`, title: `${c.title} — Archipelago`, desc: c.text, img: "og" })),
 ];
 const baseDesc = (index.match(/<meta name="description" content="([^"]*)"/) || [])[1];
 
@@ -54,9 +56,10 @@ function page(p, abs = true) {
 fs.mkdirSync(path.join(ROOT, "p"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "p"))) if (f.endsWith(".html")) fs.unlinkSync(path.join(ROOT, "p", f));
 for (const p of pages.slice(1)) fs.writeFileSync(path.join(ROOT, "p", `${p.file || p.key}.html`), page(p));
+fs.writeFileSync(path.join(ROOT, "p", "app.html"), page(pages[0]));
 // The home page carries the same preview tags.
 fs.writeFileSync(path.join(ROOT, "index.html"), page(pages[0], false));
-console.log(`${pages.length - 1} share pages written to p/`);
+console.log(`${pages.length - 1} share pages and app.html written to p/`);
 
 if (process.argv.includes("--images")) images().catch((e) => { console.error(e); process.exit(1); });
 
