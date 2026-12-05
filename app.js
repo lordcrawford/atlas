@@ -348,6 +348,45 @@
     node.addEventListener("focus", (e) => showTip(e, content()));
     node.addEventListener("blur", hideTip);
   }
+  // ---------------------------------------------------------------- glossary
+  // The first use of each glossary term on a page gets a dotted underline; pointing at it (or tapping it)
+  // shows the definition in the tooltip. Links, buttons, headings and form fields are left alone.
+  const GLOSS = (D.glossary || []).map((g) => ({ ...g, re: new RegExp(g.match, g.exact ? "" : "i") }));
+  const NO_GLOSS = "a, button, input, textarea, select, label, h1, h2, h3, svg, canvas, .gloss, .tooltip, [data-no-gloss], table.data th";
+  function glossify(root) {
+    if (!GLOSS.length) return;
+    const seen = new Set([...root.querySelectorAll(".gloss")].map((x) => x.dataset.term));
+    const left = GLOSS.filter((g) => !seen.has(g.term));
+    if (!left.length) return;
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+      acceptNode: (t) => (t.nodeValue.trim().length > 3 && !t.parentElement.closest(NO_GLOSS) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT),
+    });
+    const texts = [];
+    for (let t = walker.nextNode(); t; t = walker.nextNode()) texts.push(t);
+    for (const g of left) {
+      for (const t of texts) {
+        if (!t.parentNode) continue;
+        const m = g.re.exec(t.nodeValue);
+        if (!m) continue;
+        const after = t.splitText(m.index);
+        const rest = after.splitText(m[0].length);
+        const span = el("span", { class: "gloss", "data-term": g.term, "aria-describedby": "tooltip" }, after.nodeValue);
+        after.replaceWith(span);
+        hoverable(span, () => [el("div", { class: "tv" }, g.term), el("div", { class: "tl" }, g.def)]);
+        texts.push(rest);
+        break;
+      }
+    }
+  }
+  // Pages redraw parts of themselves (filters, the agreement tour), so new text is checked as it appears.
+  let glossQueued = false;
+  const glossWatch = new MutationObserver(() => {
+    if (glossQueued) return;
+    glossQueued = true;
+    requestAnimationFrame(() => { glossQueued = false; glossWatch.disconnect(); glossify(view); glossWatch.observe(view, { childList: true, subtree: true }); });
+  });
+  glossWatch.observe(view, { childList: true, subtree: true });
+
   function nationTip(n) {
     return [
       el("div", { class: "tv" }, `${n.flag} ${n.name}`),

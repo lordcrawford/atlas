@@ -1408,3 +1408,9 @@ svg.globe.off-globe:not(.is-dragging) { cursor: default; }
   .zoom-ctrl button[aria-label="Zoom in"], .zoom-ctrl button[aria-label="Zoom out"] { display: none; }
 }
 .table-scroll { overflow-x: auto; max-width: 100%; }
+
+/* ---------- glossary terms: a dotted underline, the definition in the tooltip ---------- */
+.gloss { text-decoration: underline dotted; text-decoration-color: var(--muted); text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: help; }
+.gloss:hover, .gloss:focus-visible { text-decoration-color: var(--ink); }
+.gloss:focus { outline: none; }
+.gloss:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
