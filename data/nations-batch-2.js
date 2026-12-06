@@ -79,8 +79,8 @@
       id: "ir", name: "Iran", flag: "🇮🇷", region: "Middle East", group: "Middle East", geo: [51.39, 35.69], isoN: "364",
       stance: "A state-led national AI document and a presidential AI organisation, with a home-grown platform built under sanctions",
       summary:
-        "Iran's National AI Document was approved by the Supreme Council of the Cultural Revolution in June 2024 and aims to place the country among the ten leading AI countries by the Iranian year 1412 (2033–34). Parliament voted in October 2025 to set up an independent National AI Organisation under the President, and a national AI platform with its own data centre has been built with domestic partners. In September 2026 SCO member governments, Iran among them, adopted a memorandum on AI cooperation.",
-      glance: { firstStrategy: "2024 (National AI Document)", latestStrategy: "2024 (National AI Document)", newestBody: "National AI Organisation (approved by parliament)", newestBodyDate: "2025-10" },
+        "Iran's National AI Document was approved by the Supreme Council of the Cultural Revolution in June 2024 and aims to place the country among the ten leading AI countries by the Iranian year 1412 (2033–34). The National AI Development Law, passed by parliament in August 2026 and approved by the Guardian Council, was sent to the government in September 2026; it makes the National AI Organisation an independent body under the President and creates a National AI Development Fund. A national AI platform with its own data centre has been built with domestic partners. In September 2026 SCO member governments, Iran among them, adopted a memorandum on AI cooperation.",
+      glance: { firstStrategy: "2024 (National AI Document)", latestStrategy: "2024 (National AI Document)", newestBody: "National AI Organisation (National AI Development Law)", newestBodyDate: "2026-09-13" },
       stats: { population: { v: 92417681, year: 2025 }, gdpPerCapita: { v: 3924, year: 2025 }, internet: { v: 85.3, year: 2024 } },
       oxford: { rank: 76, scores: [84.5, 48.86, 44.01, 51.4, 37.59, 39.72] },
       msAdoption: { h1_2025: 9.6, h2_2025: 10.7, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -97,7 +97,7 @@
           text: "On 26 October 2025 Iran's parliament approved an amendment to Article 3 of the National Artificial Intelligence Bill, creating an independent National AI Organisation that uses existing national resources. Its secretariat works under the President's supervision, the President appoints its head, and it must draft its statute within three months of the law taking effect.",
           level: "verified",
           sources: irBill,
-          note: "Whether the Guardian Council has approved the bill was not confirmed when checked on 29 Nov 2026.",
+          note: "The bill became the National AI Development Law: passed by parliament on 19 August 2026, approved by the Guardian Council on 26 August and sent to the government on 13 September 2026 (see the later fact).",
         },
         {
           topic: "Compute & infrastructure", date: "2025-03",
@@ -156,10 +156,10 @@
     // ------------------------------------------------------------------ TÜRKIYE
     {
       id: "tr", name: "Türkiye", flag: "🇹🇷", region: "Southeast Europe", group: "Europe", geo: [32.85, 39.93], isoN: "792",
-      stance: "A presidential AI strategy for 2021–2025 run by the Digital Transformation Office, with access to European AI computing",
+      stance: "Presidential AI plans: a 2021–2025 strategy followed by an AI Action Plan for 2026–2030, with access to European AI computing",
       summary:
-        "Türkiye's National Artificial Intelligence Strategy 2021–2025 was issued by presidential circular in August 2021, with six priorities and a steering board chaired by the Vice President. Its action plan was updated for 2024–2025. Through TÜBİTAK, Türkiye is a partner in the EuroHPC AI Factory at the Barcelona Supercomputing Center.",
-      glance: { firstStrategy: "2021 (National AI Strategy 2021–2025)", latestStrategy: "2024 (2024–2025 Action Plan)", newestBody: "AI Strategy Steering Board", newestBodyDate: "2021-08" },
+        "Türkiye's National Artificial Intelligence Strategy 2021–2025 was issued by presidential circular in August 2021, with six priorities and a steering board chaired by the Vice President. Its action plan was updated for 2024–2025, and in August 2026 a presidential circular put in place the Türkiye AI Action Plan 2026–2030, coordinated by the Ministry of Industry and Technology. Through TÜBİTAK, Türkiye is a partner in the EuroHPC AI Factory at the Barcelona Supercomputing Center.",
+      glance: { firstStrategy: "2021 (National AI Strategy 2021–2025)", latestStrategy: "2026 (Türkiye AI Action Plan 2026–2030)", newestBody: "AI Strategy Steering Board", newestBodyDate: "2021-08" },
       stats: { population: { v: 85878556, year: 2025 }, gdpPerCapita: { v: 18599, year: 2025 }, internet: { v: 89.8, year: 2025 } },
       oxford: { rank: 53, scores: [77.0, 52.76, 68.18, 77.59, 45.7, 47.27] },
       msAdoption: { h1_2025: 13.4, h2_2025: 14.6, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -275,7 +275,7 @@
       id: "th", name: "Thailand", flag: "🇹🇭", region: "Southeast Asia", group: "Asia-Pacific", geo: [100.5, 13.76], isoN: "764",
       stance: "A national AI strategy and action plan to 2027, a state supercomputer, and a consolidated AI law still in draft",
       summary:
-        "Thailand's Cabinet approved the National AI Strategy and Action Plan 2022–2027 on 26 July 2022, overseen by a National AI Committee. The state's LANTA supercomputer serves research and industry, and the Electronic Transactions Development Agency runs an AI Governance Center. Two draft AI laws are being merged into one, which was still under revision in mid-2026.",
+        "Thailand's Cabinet approved the National AI Strategy and Action Plan 2022–2027 on 26 July 2022, overseen by a National AI Committee. The state's LANTA supercomputer serves research and industry, and the Electronic Transactions Development Agency runs an AI Governance Center. Two earlier draft AI laws were merged into one draft Act on Artificial Intelligence, a risk-based bill that the digital economy ministry and ETDA put to public hearing in mid-2026. The government aimed to send it into the legislative process by September 2026; no Cabinet approval had been found by early December.",
       glance: { firstStrategy: "2022 (National AI Strategy and Action Plan 2022–2027)", latestStrategy: "2022 (National AI Strategy and Action Plan 2022–2027)", newestBody: "AI Governance Center (ETDA)", newestBodyDate: "2022-11" },
       stats: { population: { v: 71619863, year: 2025 }, gdpPerCapita: { v: 8057, year: 2025 }, internet: { v: 90.9, year: 2024 } },
       oxford: { rank: 34, scores: [88.0, 56.38, 70.44, 85.86, 52.58, 37.35] },
@@ -299,7 +299,7 @@
           text: "Thailand hosted UNESCO's third Global Forum on the Ethics of AI in Bangkok on 24–27 June 2025. It joined the Hiroshima AI Process Friends Group as a founding member on 2 May 2024.",
           level: "corroborated",
           sources: [
-            S("UNESCO - Global Forum on the Ethics of AI", "https://www.unesco.org/en/forum-ethics-ai"),
+            S("UNESCO - Global Forum on the Ethics of AI (Internet Archive copy)", "https://web.archive.org/web/20261118233916/https://www.unesco.org/en/forum-ethics-ai"),
             S("AI Thailand (NSTDA) - Thailand National AI Strategy and Action Plan 2022–2027: Key Milestones and Progress (June 2026) (PDF)", "https://www.ai.in.th/wp-content/uploads/2026/09/20260626_Thailand-NAIS-EN.pdf"),
           ],
           note: "UNESCO's page confirms Bangkok as a previous host; the dates and the Hiroshima AI Process membership are from the national programme's report.",
@@ -398,9 +398,9 @@
     // ------------------------------------------------------------------ SOUTH AFRICA
     {
       id: "za", name: "South Africa", flag: "🇿🇦", region: "Southern Africa", group: "Africa", geo: [28.19, -25.75], isoN: "710",
-      stance: "A 2024 policy framework; the first draft national AI policy was withdrawn in 2026 over fictitious citations",
+      stance: "A 2024 policy framework; the first draft national AI policy was withdrawn in 2026 over fictitious citations, with a redraft due in 2027",
       summary:
-        "South Africa's communications department published a National AI Policy Framework in August 2024. A draft National AI Policy, approved by Cabinet for comment and gazetted in April 2026, proposed a National AI Commission, an AI regulator, an ombud and a safety institute. It was withdrawn later that month after fictitious, apparently AI-generated, sources were found in its reference list, and Cabinet confirmed the withdrawal in June so the policy can be reworked.",
+        "South Africa's communications department published a National AI Policy Framework in August 2024. A draft National AI Policy, approved by Cabinet for comment and gazetted in April 2026, proposed a National AI Commission, an AI regulator, an ombud and a safety institute. It was withdrawn later that month after fictitious, apparently AI-generated, sources were found in its reference list, and Cabinet confirmed the withdrawal in June so the policy can be reworked. The redraft is aimed at Cabinet by March 2027, and in November 2026 Cabinet backed the President's call for a national AI action plan within 90 days.",
       glance: { firstStrategy: "2024 (National AI Policy Framework)", latestStrategy: "2026 (draft National AI Policy, withdrawn)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 64747319, year: 2025 }, gdpPerCapita: { v: 6598, year: 2025 }, internet: { v: 78.4, year: 2024 } },
       oxford: { rank: 65, scores: [43.0, 60.05, 76.58, 64.93, 37.28, 40.81] },
@@ -411,7 +411,7 @@
           text: "On 26 April 2026 Communications and Digital Technologies Minister Solly Malatsi withdrew the draft National AI Policy after internal checks found fictitious sources in its reference list, saying this had compromised its integrity and credibility. Two officials were suspended pending an investigation, and on 5 June 2026 Cabinet approved the withdrawal so that the policy can be reworked.",
           level: "verified",
           sources: zaWithdraw,
-          note: "No timetable for a revised policy had been announced when checked on 29 Nov 2026.",
+          note: "A seven-member advisory panel chaired by Benjamin Rosman was appointed in May 2026; by November the redraft was aimed at Cabinet by March 2027 (see the November 2026 fact). Checked 6 Dec 2026.",
         },
         {
           topic: "Regulation", date: "2026-04-10",
@@ -425,7 +425,7 @@
           level: "corroborated",
           sources: [
             S("Government Gazette No. 54477 - Draft South Africa National Artificial Intelligence Policy, Notice 3880 of 2026 (10 Apr 2026) (PDF)", "https://www.gov.za/sites/default/files/gcis_document/202604/54477gen3880.pdf"),
-            S("Tech Policy Press - Scaffolding for the South Africa National AI Policy Framework (29 Nov 2024)", "https://techpolicy.press/scaffolding-for-the-south-africa-national-ai-policy-framework"),
+            S("TechCentral - South Africa publishes national AI policy framework (14 Aug 2024)", "https://techcentral.co.za/south-africa-national-ai-policy-framework/249672/"),
             S("TimesLIVE - Mondli Gungubele addresses National Artificial Intelligence Summit (5 Apr 2024)", "https://www.timeslive.co.za/politics/2024-04-05-watch-live-gungubele-addresses-national-artificial-intelligence-summit/"),
           ],
           note: "The month and the 32 submissions are from the 2026 draft policy.",
@@ -452,7 +452,7 @@
       id: "it", name: "Italy", flag: "🇮🇹", region: "Southern Europe (EU)", group: "Europe", geo: [12.5, 41.9], isoN: "380",
       stance: "The first EU state with a national AI law alongside the EU AI Act, with two national AI authorities and a €1 billion fund",
       summary:
-        "Italy's Law 132 of 23 September 2025, in force since 10 October 2025, sets national rules on AI alongside the EU AI Act: it names AgID and the National Cybersecurity Agency as national AI authorities, requires parental consent for children under 14, creates a crime of harmful deepfakes and authorises up to €1 billion in venture investment. The Italian Strategy for AI 2024–2026 guides policy, and the IT4LIA AI Factory in Bologna is one of Europe's first.",
+        "Italy's Law 132 of 23 September 2025, in force since 10 October 2025, sets national rules on AI alongside the EU AI Act: it names AgID and the National Cybersecurity Agency as national AI authorities, requires parental consent for children under 14, creates a crime of harmful deepfakes and authorises up to €1 billion in venture investment. Two legislative decrees under it, published in September and October 2026, set rules for police use of AI and liability and make ACN the market surveillance authority and AgID the notifying authority. The Italian Strategy for AI 2024–2026 guides policy, and the IT4LIA AI Factory in Bologna is one of Europe's first.",
       glance: { firstStrategy: "2021 (Strategic Programme for AI 2022–2024)", latestStrategy: "2024 (Italian Strategy for AI 2024–2026)", newestBody: "AgID and ACN designated national AI authorities (Law 132/2025)", newestBodyDate: "2025-10" },
       stats: { population: { v: 58915656, year: 2025 }, gdpPerCapita: { v: 43309, year: 2025 }, internet: { v: 89.2, year: 2024 } },
       oxford: { rank: 25, scores: [69.5, 63.56, 85.77, 70.24, 61.38, 72.28] },
@@ -513,8 +513,8 @@
       id: "ke", name: "Kenya", flag: "🇰🇪", region: "East Africa", group: "Africa", geo: [36.82, -1.29], isoN: "404",
       stance: "A national AI strategy to 2030, a draft AI policy, and a first Senate AI bill sent back by committee",
       summary:
-        "Kenya launched its AI Strategy 2025–2030 in March 2025, and in July 2026 the ICT ministry opened a draft AI and Emerging Technologies Policy for comment, proposing an AI council and a governance act. A Senate AI Bill that would have created an AI Commissioner was rejected by the Senate ICT committee in October 2026 as too heavy-handed. The largest planned AI data centre is a Microsoft and G42 project at Olkaria, run on geothermal power.",
-      glance: { firstStrategy: "2025 (Kenya AI Strategy 2025–2030)", latestStrategy: "2026 (draft AI and Emerging Technologies Policy)", newestBody: "—", newestBodyDate: "" },
+        "Kenya launched its AI Strategy 2025–2030 in March 2025, and in July 2026 the ICT ministry opened a draft AI and Emerging Technologies Policy for comment, proposing an AI council and a governance act. A Standing Cabinet Committee on AI was set up in June 2026, and in November the ministry said the policy would go to Cabinet by December, with work on a government AI bill from January 2027. A Senate AI Bill that would have created an AI Commissioner was rejected by the Senate ICT committee in October 2026 as too heavy-handed. The largest planned AI data centre is a Microsoft and G42 project at Olkaria, run on geothermal power.",
+      glance: { firstStrategy: "2025 (Kenya AI Strategy 2025–2030)", latestStrategy: "2026 (draft AI and Emerging Technologies Policy)", newestBody: "Standing Cabinet Committee on AI", newestBodyDate: "2026-06-30" },
       stats: { population: { v: 57532493, year: 2025 }, gdpPerCapita: { v: 2363, year: 2025 }, internet: { v: 35.0, year: 2024 } },
       oxford: { rank: 68, scores: [69.0, 39.17, 70.63, 62.14, 35.48, 70.74] },
       msAdoption: { h1_2025: 7.8, h2_2025: 8.1, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -585,7 +585,7 @@
     ke: { posture: ["adopt", "Kenya launched its Artificial Intelligence", "In July 2026 the State Department"], route: ["own", "The Artificial Intelligence Bill, 2026", "In July 2026 the State Department"], compute: ["foreign", "In May 2024 Microsoft and G42"], bloc: ["none"] }, // Kenya
   });
 
-  const EU_AI_ACT = { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." };
+  const EU_AI_ACT = { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", keyU: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } };
 
   Object.assign(A.docs, {
     tr: [

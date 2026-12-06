@@ -10,7 +10,6 @@
   // ---- Spain: AI governance bill sent to Congress, then lapsed when the Cortes were dissolved
   const esBillMay = [
     S("La Moncloa - Referencia del Consejo de Ministros: rueda de prensa (26 May 2026)", "https://www.lamoncloa.gob.es/consejodeministros/resumenes/Paginas/2026/260526-rueda-prensa-ministros.aspx"),
-    S("Legal Today - El Consejo de Ministros envía al Congreso la ley de buen uso de la IA con sanciones de hasta 35 millones (27 May 2026)", "https://www.legaltoday.com/actualidad-juridica/noticias-de-derecho/el-consejo-de-ministros-envia-al-congreso-la-ley-de-buen-uso-de-la-ia-con-sanciones-de-hasta-35-millones-es-el-paso-definitivo-2026-05-27/"),
     S("Boletín Oficial de las Cortes Generales - Proyecto de Ley Orgánica para el buen uso y la gobernanza de la inteligencia artificial, 121/000096 (12 Jun 2026, PDF)", "https://www.congreso.es/public_oficiales/L15/CONG/BOCG/A/BOCG-15-A-97-1.PDF"),
   ];
   const esBillLapsed = [
@@ -29,7 +28,7 @@
     {
       date: "2026-05-26", title: "Government sends the AI governance bill to Congress",
       summary: "The Council of Ministers approved the organic law for the good use and governance of AI and sent it to the Cortes. It names AESIA as the main supervisor and sets fines of up to €35 million or 7% of turnover.",
-      level: "verified",
+      level: "corroborated",
       sources: esBillMay,
     }
   );
@@ -43,7 +42,7 @@
     {
       topic: "Regulation", date: "2026-05-26",
       text: "On 26 May 2026 the Council of Ministers approved the Organic Law bill for the good use and governance of artificial intelligence, presented by Minister Óscar López, and sent it to the Cortes. It makes AESIA the main market surveillance authority and single point of contact, with roles for the data protection agency, the judiciary's council, the Bank of Spain and sector regulators. Fines reach €35 million or 7% of turnover for the most serious breaches. It requires human oversight of AI systems that affect rights, creates an inventory of AI systems and an AI delegate in the state public sector, and bans AI systems built to make non-consensual sexual deepfakes. Congress published it on 12 June 2026 and sent it to the Economy, Trade and Digital Transformation Committee, with an amendment deadline of 30 June.",
-      level: "verified",
+      level: "corroborated",
       sources: esBillMay,
       note: "As an organic law it needs an absolute majority in Congress. It lapsed on 6 October 2026 (see above).",
     }
@@ -59,7 +58,7 @@
     summary: "The Council of Ministers gave final approval to two legislative decrees under Law 132/2025. One sets rules for police use of AI and for civil and criminal liability; the other names the national authorities and sets sanctions below the EU maximums.",
     level: "single",
     sources: itDecrees,
-    note: "Both sources are Council of Ministers communiqués. Publication in the Gazzetta Ufficiale was not checked.",
+    note: "Both sources are Council of Ministers communiqués. The decrees were later published in the Gazzetta Ufficiale as Legislative Decree 160/2026 (15 September 2026) and Legislative Decree 179/2026 (8 October 2026); see the facts dated September and October 2026.",
   });
   addFacts("it",
     {

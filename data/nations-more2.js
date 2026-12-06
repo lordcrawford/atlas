@@ -49,10 +49,9 @@
           text: "On 6 October 2025 a government inquiry report (SOU 2025:101) proposed Swedish legislation to complement the AI Act. It would make the Post and Telecom Authority (PTS) the main market-surveillance authority, with 11 market-surveillance and 2 notifying authorities in total.",
           level: "single",
           sources: [
-            S("Bird & Bird - AI Regulatory Horizon Tracker: Sweden", "https://www.twobirds.com/en/capabilities/artificial-intelligence/ai-legal-services/ai-regulatory-horizon-tracker/sweden"),
-            S("Snellman - Sweden proposes national AI legislation to supplement the EU AI Act", "https://digitalcompliance.snellman.com/sweden-proposes-national-ai-legislation-to-supplement-the-eu-ai-act/"),
+            S("Government Offices of Sweden - Anpassningar till AI-förordningen, SOU 2025:101 (6 Oct 2025)", "https://www.regeringen.se/rattsliga-dokument/statens-offentliga-utredningar/2025/10/sou-2025101/"),
           ],
-          note: "The proposal still needs a government bill and a Riksdag vote. In the meantime the government designated the authorities by decision on 4 June 2026, until 31 December 2026 (see the June 2026 entry).",
+          note: "The proposal still needs a government bill and a Riksdag vote. In the meantime the government designated the authorities by decision on 4 June 2026, until 31 December 2026 (see the June 2026 entry). The European Commission's list of 25 November 2026 still marked PTS's designation as pending final adoption.",
         },
       ],
       news: [
@@ -72,7 +71,7 @@
       id: "at", name: "Austria", flag: "🇦🇹", region: "Central Europe (EU)", group: "Europe", geo: [16.37, 48.21], isoN: "040",
       stance: "Strategy since 2021 and an early AI Service Desk at the regulator RTR",
       summary:
-        "Austria's AI strategy, 'AIM AT 2030', dates from 2021, with a 2024 implementation plan across twelve ministries. It set up an AI Service Desk at the regulator RTR as an information hub and planned to turn it into a full AI authority.",
+        "Austria's AI strategy, 'AIM AT 2030', dates from 2021, with a 2024 implementation plan across twelve ministries. It set up an AI Service Desk at the regulator RTR as an information hub and planned to turn it into a full AI authority. By late November 2026 it had still not named its AI Act single point of contact to the European Commission.",
       glance: { firstStrategy: "2021", latestStrategy: "2021 (AIM AT 2030)", newestBody: "RTR AI Service Desk", newestBodyDate: "2024" },
       stats: { population: { v: 9208163, year: 2025 }, gdpPerCapita: { v: 62930, year: 2025 }, internet: { v: 91.9, year: 2025 } },
       oxford: { rank: 20, scores: [66.0, 61.39, 87.0, 81.6, 58.06, 79.69] },
@@ -92,8 +91,9 @@
           level: "single",
           sources: [
             S("RTR - AI Service Desk", "https://www.rtr.at/rtr/service/ki-servicestelle/KI-Servicestelle.en.html"),
+            S("European Commission - Market Surveillance Authorities under the AI Act (updated 25 Nov 2026)", "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act"),
           ],
-          note: "The government's plan is to upgrade it into a full AI authority. Some third-party sites already describe RTR as the enforcement authority, which official sources do not confirm.",
+          note: "The government's plan is to upgrade it into a full AI authority. Some third-party sites already describe RTR as the enforcement authority, which official sources do not confirm. The European Commission's list of single points of contact, updated on 25 November 2026, still named no authority for Austria.",
         },
       ],
       news: [
@@ -105,7 +105,7 @@
       id: "pt", name: "Portugal", flag: "🇵🇹", region: "Southern Europe (EU)", group: "Europe", geo: [-9.14, 38.72], isoN: "620",
       stance: "Language sovereignty: a fully open national LLM for European Portuguese",
       summary:
-        "Portugal's flagship AI project is Amália, an open large language model for European Portuguese. It was announced by the Prime Minister in November 2024 and released openly in July 2026. The government chose ANACOM, the communications regulator, as its EU AI Act market-surveillance authority.",
+        "Portugal's flagship AI project is Amália, an open large language model for European Portuguese. It was announced by the Prime Minister in November 2024 and released openly in July 2026. In September 2025 the government said it would name ANACOM, the communications regulator, as its main EU AI Act market-surveillance authority.",
       glance: { firstStrategy: "2019", latestStrategy: "2019 (AI Portugal 2030)", newestBody: "ANACOM (AI Act authority)", newestBodyDate: "2025-09" },
       stats: { population: { v: 10804871, year: 2025 }, gdpPerCapita: { v: 32082, year: 2025 }, internet: { v: 88.5, year: 2024 } },
       oxford: { rank: 28, scores: [57.5, 55.38, 93.55, 81.87, 52.86, 69.68] },
@@ -142,13 +142,13 @@
         },
         {
           topic: "Regulation", date: "2025-09",
-          text: "The government chose ANACOM, the communications regulator, as Portugal's EU AI Act market-surveillance authority and single point of contact.",
+          text: "In September 2025 the government said it would name ANACOM, the communications regulator, as Portugal's main EU AI Act market-surveillance authority and as the contact point for companies and citizens.",
           level: "corroborated",
           sources: [
-            S("Andersen - AI Act: ANACOM assumes supervision in Portugal", "https://pt.andersen.com/ai-act-anacom-assume-supervisao-em-portugal/"),
-            S("CMS - AI regulation in Portugal", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/portugal"),
+            S("ECO - Anacom quer \"regras claras\" para implementar IA e promoção de \"ambientes de teste\" (19 Sep 2025)", "https://eco.sapo.pt/2025/09/19/anacom-quer-regras-claras-para-implementar-ia-e-promocao-de-ambientes-de-teste/"),
+            S("Pplware - ANACOM vai regular inteligência artificial em Portugal (20 Sep 2025)", "https://pplware.sapo.pt/internet/anacom-vai-regular-inteligencia-artificial-em-portugal/"),
           ],
-          note: "Some sources say the designation decree still awaited final adoption in 2026.",
+          note: "Secretary of State Bernardo Correia said the government 'intends to appoint' ANACOM. Whether the law or decree making the designation has been adopted was not confirmed when checked on 6 Dec 2026. Law-firm sources (Andersen, CMS) were replaced on 6 Dec 2026 under the sourcing rules.",
         },
       ],
       news: [
@@ -168,9 +168,9 @@
     // ------------------------------------------------------------------ GREECE
     {
       id: "gr", name: "Greece", flag: "🇬🇷", region: "Southern Europe (EU)", group: "Europe", geo: [23.73, 37.98], isoN: "300",
-      stance: "Partnership-driven: OpenAI in schools, an EU AI Factory, and a new national supercomputer",
+      stance: "Partnership-driven: OpenAI in schools, an EU AI Factory and a new national supercomputer, with a national AI Act law passed in 2026",
       summary:
-        "Greece signed one of the first national education deals with OpenAI in 2025, bringing ChatGPT Edu into secondary schools. It hosts 'Pharos', one of the EU's first seven AI Factories, built around the new Daedalus national supercomputer.",
+        "Greece signed one of the first national education deals with OpenAI in 2025, bringing ChatGPT Edu into secondary schools. It hosts 'Pharos', one of the EU's first seven AI Factories, built around the new Daedalus national supercomputer. In July 2026 Parliament passed a law applying the EU AI Act, with the data protection authority as the main market-surveillance body, and in late 2026 it debated a Labour Ministry bill setting rules for AI and algorithms at work.",
       glance: { firstStrategy: "2024", latestStrategy: "2024 (AI Blueprint)", newestBody: "Pharos AI Factory", newestBodyDate: "2024-12" },
       stats: { population: { v: 10413962, year: 2025 }, gdpPerCapita: { v: 26948, year: 2025 }, internet: { v: 86.3, year: 2024 } },
       oxford: { rank: 42, scores: [76.5, 52.39, 75.53, 78.76, 41.5, 62.47] },
@@ -277,7 +277,7 @@
       id: "al", name: "Albania", flag: "🇦🇱", region: "Southeast Europe", group: "Europe", geo: [19.82, 41.33], isoN: "008",
       stance: "Headline experiment: an AI 'minister' for public procurement",
       summary:
-        "In September 2025 Prime Minister Edi Rama presented Diella, an AI system shown as an avatar, as a member of his new cabinet responsible for public procurement, a sector long flagged for corruption. Diella had already worked as a virtual assistant on the e-Albania services portal.",
+        "In September 2025 Prime Minister Edi Rama presented Diella, an AI system shown as an avatar, as a member of his new cabinet responsible for public procurement, a sector long flagged for corruption. Diella had already worked as a virtual assistant on the e-Albania services portal. In May 2026 the information society agency put a draft AI law modelled on the EU AI Act out for consultation.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Diella (AI procurement 'minister')", newestBodyDate: "2025-09-11" },
       stats: { population: { v: 2349580, year: 2025 }, gdpPerCapita: { v: 12998, year: 2025 }, internet: { v: 85.9, year: 2024 } },
       oxford: { rank: 85, scores: [23.0, 51.21, 51.67, 68.95, 24.35, 41.6] },
@@ -331,14 +331,13 @@
       msAdoption: { h1_2025: 17.3, h2_2025: 18.2, q1_2026: null, q2_2026: null, rankLatest: null },
       facts: [
         {
-          topic: "Strategy & readiness", date: "2025-09-26",
-          text: "An AI readiness assessment based on UNESCO's methodology, backed by the EU and run with PMCG, began in Georgia in September 2025 to identify institutional and regulatory gaps.",
+          topic: "Strategy & readiness", date: "2025-05-12",
+          text: "An AI readiness assessment based on UNESCO's methodology was commissioned for Georgia in May 2025, under a UNESCO partnership with the European Commission. The work covers a national steering committee, consultations with stakeholders, a policy-oriented country report and a national AI forum, and is meant to inform a national AI strategy.",
           level: "single",
           sources: [
-            S("PMCG - Advancing ethical AI readiness in Georgia", "https://pmcg-i.com/advancing-ethical-ai-readiness-in-georgia/"),
-            S("PMCG - Assessment of AI readiness in Georgia", "https://pmcg-i.com/launching-the-readiness-assessment-methodology-in-georgia-for-the-unesco-recommendation-on-the-ethics-of-artificial-intelligence/"),
+            S("UN Global Marketplace (UNESCO) - Organization to complete the RAM and multistakeholder consultation, and preparation of AI readiness country report (12 May 2025)", "https://www.ungm.org/Public/Notice/266486"),
           ],
-          note: "Both links are from the implementing organisation (one source).",
+          note: "UNESCO's tender notice. The implementing firm's own pages (dropped as a consultancy source) dated the public kick-off to 26 September 2025 and a national forum to April 2026.",
         },
         {
           topic: "Strategy & readiness", date: "2026-10",
@@ -394,12 +393,11 @@
       news: [
         {
           date: "2026-08-08", title: "Firebird's NVIDIA AI factory opens in Hrazdan",
-          summary: "Perplexity was named as an early customer. A second phase is valued at about $4 billion.",
-          level: "verified",
+          summary: "Perplexity was named as an early customer. A second phase would bring total planned investment to about $4 billion.",
+          level: "corroborated",
           sources: [
-            S("Zawya - Firebird press release", "https://www.zawya.com/en/press-release/companies-news/firebird-opens-the-regions-largest-ai-factory-and-announces-global-expansion-425771"),
-            S("The AI Insider", "https://theaiinsider.tech/2026/08/09/firebird-opens-armenia-ai-factory-plans-70000-plus-nvidia-gpus-by-2027/"),
-            S("Armenpress", "https://armenpress.am/en/article/1257541"),
+            S("The AI Insider - Firebird opens Armenia AI factory, plans 70,000-plus Nvidia GPUs by 2027 (9 Aug 2026)", "https://theaiinsider.tech/2026/08/09/firebird-opens-armenia-ai-factory-plans-70000-plus-nvidia-gpus-by-2027/"),
+            S("Armenpress - 'The future is now,' Pashinyan says as Firebird opens AI megaproject (8 Aug 2026)", "https://armenpress.am/en/article/1257541"),
           ],
         },
       ],
@@ -408,30 +406,31 @@
     // ------------------------------------------------------------------ KUWAIT
     {
       id: "kw", name: "Kuwait", flag: "🇰🇼", region: "Middle East / Gulf", group: "Middle East", geo: [47.98, 29.38], isoN: "414",
-      stance: "Strategy still forthcoming; no AI law yet",
+      stance: "No published AI strategy or AI law; adoption led by the government IT agency",
       summary:
-        "Kuwait's national AI strategy was still forthcoming in 2026, and the country has no dedicated AI law or regulator. AI falls under existing rules such as CITRA's data-privacy regulation. Infrastructure constraints, including data centres and power, are a recurring concern.",
-      glance: { firstStrategy: "—", latestStrategy: "Forthcoming (2026)", newestBody: "—", newestBodyDate: "" },
+        "Kuwait has no published national AI strategy and no dedicated AI law or regulator. The telecoms regulator CITRA said in November 2025 that it was updating its rules on AI use. Government adoption runs through the Central Agency for Information Technology, which reported more than 40,000 Copilot licences across 79 government entities in November 2026. Infrastructure constraints, including data centres and power, are a recurring concern.",
+      glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 4865298, year: 2025 }, gdpPerCapita: { v: 32312, year: 2025 }, internet: { v: 100, year: 2025 } },
       oxford: { rank: 83, scores: [35.0, 53.31, 52.63, 51.43, 30.19, 38.01] },
       msAdoption: { h1_2025: 17.7, h2_2025: 19.1, q1_2026: null, q2_2026: null, rankLatest: null },
       facts: [
         {
-          topic: "Strategy & readiness", date: "2025",
-          text: "Kuwait's national AI strategy was still described as forthcoming in 2026. It is expected to align the roles of existing regulators under a unified framework for AI oversight and data governance.",
+          topic: "Strategy & readiness", date: "2026-11-09",
+          text: "Kuwait's national AI strategy has not been published. Government AI adoption is led by the Central Agency for Information Technology (CAIT) under the Kuwait Vision 2035 plan: by November 2026 more than 40,000 Microsoft 365 Copilot licences had been activated across 79 government entities.",
           level: "single",
           sources: [
-            S("GLA & Company - Kuwait's AI revolution", "https://www.glaco.com/blog/kuwaits-ai-revolution-law-cloud-and-cybersecurity-at-the-core-of-digital-transformation/"),
+            S("Kuwait Times - Kuwait activates over 40,000 Copilot licenses in AI push (9 Nov 2026)", "https://kuwaittimes.com/article/53330/kuwait/kuwait-activates-over-40000-copilot-licenses-in-ai-push/"),
           ],
-          note: "Some secondary sources describe a draft 'National AI Strategy 2025–2028', but no readable source confirmed those dates.",
+          note: "Some secondary sources describe a draft 'National AI Strategy 2025–2028', but no official or news source confirmed it. The Kuwait Times report on the 2026 Kuwait Digital Transformation Conference mentions no strategy. An earlier version of this fact rested on a law firm's blog.",
         },
         {
-          topic: "Regulation", date: "2026",
-          text: "Kuwait has no dedicated AI law or AI regulator. AI is covered by existing rules such as CITRA's Data Privacy Protection Regulation.",
+          topic: "Regulation", date: "2025-11-16",
+          text: "Kuwait has no dedicated AI law or AI regulator. In November 2025 the chairman of the telecoms regulator CITRA, Khaled Al-Zamil, said it was updating its rules on AI use to protect users, prevent misuse of data and set standards across sectors, with workshops and consultations to come first.",
           level: "single",
           sources: [
-            S("GLA & Company - Kuwait's AI Revolution: Law, Cloud, and Cybersecurity at the Core of Digital Transformation (29 Oct 2025)", "https://www.glaco.com/blog/kuwaits-ai-revolution-law-cloud-and-cybersecurity-at-the-core-of-digital-transformation/"),
+            S("Arab Times - Kuwait targets AI misuse with new regulations (16 Nov 2025)", "https://www.arabtimesonline.com/news/kuwait-targets-ai-misuse-with-new-regulations"),
           ],
+          note: "An earlier version of this fact rested on a law firm's blog. Whether CITRA has since issued the updated rules was not confirmed.",
         },
       ],
       news: [
@@ -494,10 +493,10 @@
     // ------------------------------------------------------------------ MONGOLIA
     {
       id: "mn", name: "Mongolia", flag: "🇲🇳", region: "East Asia", group: "Asia-Pacific", geo: [106.92, 47.92], isoN: "496",
-      stance: "Strategy with UNDP plus a home-grown Mongolian-language LLM",
+      stance: "A national big data and AI strategy adopted in 2025, plus a home-grown Mongolian-language LLM",
       summary:
-        "Mongolia's digital ministry developed a national AI strategy with UNDP in 2025, pitching the country's cold climate and energy mix for data centres. A local start-up, Egune AI, builds Mongolian-language models to keep the language from being sidelined by global AI.",
-      glance: { firstStrategy: "2025", latestStrategy: "2025 (with UNDP)", newestBody: "—", newestBodyDate: "" },
+        "Mongolia's digital ministry developed a National Strategy for Big Data and AI with UNDP in 2025, and the government adopted it in September 2025, with 66 measures for 2026–2030. It pitches the country's cold climate and energy mix for data centres. A local start-up, Egune AI, builds Mongolian-language models to keep the language from being sidelined by global AI.",
+      glance: { firstStrategy: "2025", latestStrategy: "2025 (National Strategy for Big Data and AI)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 3568978, year: 2025 }, gdpPerCapita: { v: 7108, year: 2025 }, internet: { v: 85.1, year: 2024 } },
       oxford: { rank: 94, scores: [35.0, 44.37, 49.0, 69.4, 20.5, 33.84] },
       msAdoption: { h1_2025: 12.6, h2_2025: 14.3, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -548,10 +547,9 @@
         {
           topic: "Regulation", date: "2025-04-11",
           text: "AITI issued a voluntary, risk-based Guide on AI Governance and Ethics for Brunei Darussalam in April 2025, drawing on the ASEAN Guide on AI Governance and Ethics.",
-          level: "corroborated",
+          level: "single",
           sources: [
             S("AITI - Guide on AI Governance and Ethics for Brunei Darussalam", "https://www.aiti.gov.bn/news/2025/guide-on-artificial-intelligence-governance-and-ethics-for-brunei-darussalam/"),
-            S("US-ASEAN Business Council - Brunei releases voluntary AI guidelines", "https://www.usasean.org/article/brunei-releases-voluntary-ai-guidelines-enhance-responsibility-and-trust"),
           ],
         },
         {
@@ -574,20 +572,22 @@
     // ------------------------------------------------------------------ TUNISIA
     {
       id: "tn", name: "Tunisia", flag: "🇹🇳", region: "North Africa", group: "Africa", geo: [10.18, 36.81], isoN: "788",
-      stance: "Expired roadmap, project-by-project adoption",
+      stance: "A first national AI strategy for 2026–2030 after years of drafting, with adoption project by project",
       summary:
-        "Tunisia's national AI strategy and roadmap covered 2021–2025 and has not visibly been replaced. AI adoption now runs project by project, including AI-assisted civil protection funded by a French development loan and a first public AI institute at the University of Tunis.",
-      glance: { firstStrategy: "2021", latestStrategy: "2021 (Strategy & Roadmap 2021–2025, lapsed)", newestBody: "—", newestBodyDate: "" },
+        "Four ministries agreed in 2022 to draft a national AI strategy, and Tunisia's strategy for 2026–2030 was presented to ministers in August 2026. In November 2026 the minister told parliament it had been validated and implementation had begun. Adoption runs project by project, including AI-assisted civil protection funded by a French development loan.",
+      glance: { firstStrategy: "2026 (National AI Strategy 2026–2030)", latestStrategy: "2026 (National AI Strategy 2026–2030, validated)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 12348573, year: 2025 }, gdpPerCapita: { v: 4657, year: 2025 }, internet: { v: 76.5, year: 2024 } },
       oxford: { rank: 88, scores: [19.5, 43.61, 59.0, 51.19, 36.68, 36.76] },
       msAdoption: { h1_2025: 12.3, h2_2025: 12.7, q1_2026: null, q2_2026: null, rankLatest: null },
       facts: [
         {
-          topic: "Strategy & readiness", date: "2021",
-          text: "Tunisia's national AI Roadmap, a non-binding plan, ran from 2021 to 2025. OECD.AI lists it as complete.",
+          topic: "Strategy & readiness", date: "2022-02-19",
+          text: "Tunisia's national AI Roadmap for 2021–2025 is not on record as an adopted document. On 19 February 2022 the ministers of communication technologies, industry, economy and higher education signed a memorandum to draft a national AI strategy and implementation plan. In February 2025 a communication technologies ministry official said the strategy was in its final drafting phase.",
           level: "single",
+          note: "Each step rests on one outlet: the 2022 memorandum on WMC (with TAP), the 2025 statement on L'Économiste Maghrébin, citing Mosaïque FM. An earlier version of this fact cited OECD.AI for a completed 2021–2025 roadmap; no official text of such a roadmap was found.",
           sources: [
-            S("OECD.AI Policy Navigator - Tunisia AI Roadmap (2021–2025)", "https://oecd.ai/en/dashboards/policy-initiatives/tunisia-ai-roadmap-1825"),
+            S("WMC (TAP) - Tunisie : Quatre ministères se mobilisent en faveur de l'Intelligence artificielle (21 Feb 2022)", "https://www.webmanagercenter.com/2022/02/21/480963/tunisie-quatre-ministeres-se-mobilisent-en-faveur-de-lintelligence-artificielle/"),
+            S("L'Économiste Maghrébin - La Tunisie finalise sa stratégie nationale pour l'intelligence artificielle (24 Feb 2025)", "https://www.leconomistemaghrebin.com/2025/02/24/tunisie-strategie-nationale-intelligence-artificielle-ia/"),
           ],
         },
         {
@@ -615,19 +615,20 @@
       id: "bw", name: "Botswana", flag: "🇧🇼", region: "Southern Africa", group: "Africa", geo: [25.91, -24.65], isoN: "072",
       stance: "Policy in final drafting after a UNESCO readiness assessment",
       summary:
-        "Botswana has been finalising its first National AI Policy after a UNESCO readiness assessment, but none had been published by mid-2026.",
+        "Botswana has been finalising its first National AI Policy after a UNESCO readiness assessment, but none had been published by early December 2026.",
       glance: { firstStrategy: "—", latestStrategy: "Draft National AI Policy (2025–26)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 2562122, year: 2025 }, gdpPerCapita: { v: 7778, year: 2025 }, internet: { v: 57.5, year: 2024 } },
       oxford: { rank: 109, scores: [19.5, 40.13, 60.63, 39.11, 27.83, 32.04] },
       msAdoption: { h1_2025: 12.8, h2_2025: 13.7, q1_2026: null, q2_2026: null, rankLatest: null },
       facts: [
         {
-          topic: "Strategy & readiness", date: "2025-08",
-          text: "In August 2025 the government said it was finalising a National AI Policy following a UNESCO AI readiness assessment.",
+          topic: "Strategy & readiness", date: "2025-08-13",
+          text: "In August 2025 the government said it was finalising a National AI Policy following an AI readiness assessment carried out with UNESCO. Assistant Minister of Communications and Innovation Shawn Nthaile said so at the Botswana Tech Summit.",
           level: "single",
           sources: [
-            S("Daily News (Botswana Government) - AI Policy in final stage", "https://dailynews.gov.bw/news-detail/88106"),
+            S("Daily News (Botswana Government) - Artificial Intelligence Policy in final stage (13 Aug 2025) (Internet Archive copy)", "https://web.archive.org/web/20261017042303/https://dailynews.gov.bw/news-detail/88106"),
           ],
+          note: "The Daily News page returned a server error on 6 Dec 2026; the Internet Archive copy of 17 Oct 2026 was read. No adoption of the policy was found when checked on 6 Dec 2026.",
         },
       ],
       news: [
@@ -648,7 +649,7 @@
       id: "sl", name: "Sierra Leone", flag: "🇸🇱", region: "West Africa", group: "Africa", geo: [-13.23, 8.48], isoN: "694",
       stance: "Problem-first: World Bank-backed readiness work feeding a national AI strategy",
       summary:
-        "Sierra Leone's communications ministry, with the World Bank, began a national AI readiness assessment in October 2025. It is developing a national AI strategy aimed at specific national problems. With about 25% internet use and the lowest AI-readiness rank in this set, access is the binding constraint.",
+        "Sierra Leone's communications ministry, with the World Bank, began a national AI readiness assessment in October 2025. It is developing a national AI strategy aimed at specific national problems. The readiness assessment was still in progress in November 2026. With about 25% internet use and an AI-readiness rank of 175th, access is the binding constraint.",
       glance: { firstStrategy: "—", latestStrategy: "In development (2026, with World Bank)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 8819794, year: 2025 }, gdpPerCapita: { v: 846, year: 2025 }, internet: { v: 25.1, year: 2024 } },
       oxford: { rank: 175, scores: [27.5, 25.64, 15.92, 15.28, 10.91, 31.16] },
@@ -745,9 +746,8 @@
         {
           topic: "Compute & infrastructure", date: "2025-04",
           text: "In April 2025 El Salvador signed a letter of intent with NVIDIA to develop sovereign AI capabilities, including a first national AI lab.",
-          level: "corroborated",
+          level: "single",
           sources: [
-            S("CryptoSlate - El Salvador sets AI goals with national lab launch amid NVIDIA deal", "https://cryptoslate.com/el-salvador-sets-ambitious-ai-goals-with-national-lab-launch-amid-nvidia-deal/"),
             S("DCD - El Salvador becomes first country to receive sovereign quota of Nvidia B300 chips (mentions the letter of intent)", "https://www.datacenterdynamics.com/en/news/el-salvador-becomes-first-country-to-receive-sovereign-quota-of-nvidia-b300-chips/"),
           ],
         },
@@ -798,18 +798,23 @@
       facts: [
         {
           topic: "Strategy & readiness", date: "2026-08-11",
-          text: "Panama's Cabinet Council approved the National AI Strategy on 11 August 2026, alongside a national strategy for microelectronics and semiconductors.",
-          level: "single",
+          text: "Panama's Cabinet Council approved the National AI Strategy on 11 August 2026 by Cabinet Resolution No. 75, published in the Official Gazette on 18 August. The strategy was drawn up by the AI subcommission of the National Commission for Critical and Emerging Technologies, coordinated by the science secretariat, Senacyt, and was presented with the Ministry of the Presidency.",
+          level: "corroborated",
           sources: [
-            S("News in America (PDCC) - Panama aims to become Latin America's digital canal for AI", "https://newsinamerica.com/pdcc/boletin/2026/panama-busca-convertirse-en-el-canal-digital-de-la-inteligencia-artificial-en-america-latina/"),
+            S("Gaceta Oficial - No. 30592-A, Resolución de Gabinete N° 75 que aprueba la Estrategia Nacional de Inteligencia Artificial (18 Aug 2026)", "https://www.gacetaoficial.gob.pa/storage/gacetas/2026/08/30592_A/GacetaNo_30592a_20260818.pdf"),
+            S("Panamá América - Estrategia Nacional de IA: el plan para convertir a Panamá en 'hub' tecnológico (11 Aug 2026)", "https://www.panamaamerica.com.pa/sociedad/estrategia-nacional-de-ia-el-plan-para-convertir-panama-en-hub-tecnologico-1265071"),
           ],
-          note: "An earlier version gave a resolution number and four pillars from a vendor blog; neither could be confirmed, so both were removed.",
+          note: "Panamá América gives the number as Resolution 89-26; the Gazette's contents page lists it as Resolution No. 75 of 11 August 2026. The Gazette's resolution pages are images and their text could not be read. A reprint on newsinamerica.com and a claim that a microelectronics strategy was approved alongside it were removed on 6 Dec 2026; a La Estrella de Panamá original was not found.",
         },
         {
-          topic: "Regulation", date: "2026-08-19",
-          text: "In August 2026 the National Assembly passed a bill establishing 'adaptive governance' of AI. It went to the President, who has up to 30 working days to sign or object.",
+          topic: "Regulation", date: "2026-08",
+          text: "In August 2026 the National Assembly passed Bill 588, proposed by deputy Jorge Bloise, which establishes 'adaptive governance' of AI. It was on the plenary agenda for second debate on 13 August and was then sent to the President, who returned it with a partial objection on 28 September.",
           level: "single",
-          sources: [S("Pacífica Legal - AI governance law: adaptive governance of AI in Panama", "https://www.pacifica.legal/blog/ai-governance-law-adaptative-governance-of-artificial-intelligence-in-panama")],
+          sources: [
+            S("Asamblea Nacional - Acta de la sesión ordinaria del 13 de agosto de 2026 (PDF)", "https://s3-legispan.asamblea.gob.pa/legispan/ACTAS/2020/2026/PLENO/2026_8_13_A_PLENO.pdf"),
+            S("Panamá América - Presidente Mulino objeta ocho proyectos de ley en solo dos días (4 Oct 2026)", "https://www.panamaamerica.com.pa/sociedad/presidente-mulino-objeta-ocho-proyectos-de-ley-en-solo-dos-dias-1267051"),
+          ],
+          note: "The Assembly's minutes list the bill for second debate but the session ended before it was reached; the date of the final vote was not found. That the Assembly passed it follows from the President's objection. A law-firm blog was removed as a source on 6 Dec 2026.",
         },
       ],
       news: [

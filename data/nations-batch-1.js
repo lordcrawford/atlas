@@ -221,10 +221,9 @@
         {
           topic: "Regulation", date: "2020-04-24",
           text: "Federal Law No. 123-FZ of 24 April 2020 set up a five-year experimental legal regime for developing and deploying AI in Moscow, starting on 1 July 2020, so that companies could build and test AI technologies that existing legislation does not cover.",
-          level: "corroborated",
+          level: "single",
           sources: [
             S("ComNews - Первая пятилетка для ИИ (27 Apr 2020)", "https://www.comnews.ru/content/205833/2020-04-27/2020-w18/pervaya-pyatiletka-dlya-ii"),
-            S("Gowling WLG - A new experimental legal framework in Russia shows the perils and promise of future AI regulation (14 Sep 2020)", "https://gowlingwlg.com/en/insights-resources/articles/2020/future-ai-regulation-in-russia"),
           ],
         },
         {
@@ -286,13 +285,14 @@
       facts: [
         {
           topic: "Skills & education", date: "2026-03-02",
-          text: "At its 53rd regular session the Council of Ministers approved a regulation establishing an autonomous Artificial Intelligence University under Proclamation No. 1294/2015, a month after Prime Minister Abiy Ahmed announced the plan to parliament on 2 February 2026.",
+          text: "At its 53rd regular session the Council of Ministers approved a regulation establishing an autonomous Artificial Intelligence University under Proclamation No. 1294/2015, a month after Prime Minister Abiy Ahmed told parliament in early February 2026 that the university would open in the next Ethiopian year.",
           level: "corroborated",
           sources: [
             S("Shega - Ethiopia Approves Regulation to Establish Artificial Intelligence University (2 Mar 2026)", "https://shega.co/news/ethiopia-approves-regulation-to-establish-artificial-intelligence-university"),
             S("iAfrica - Ethiopia Approves AI University and $324 Million in International Financing (6 Mar 2026)", "https://iafrica.com/?p=281820"),
+            S("Ethiopian News Agency - Ethiopia's first AI university to become functional next Ethiopian year (3 Feb 2026)", "https://www.ena.et/web/eng/w/eng_8234034"),
           ],
-          note: "Shega says the regulation takes effect on publication in the Federal Negarit Gazette; publication was not confirmed. Checked 29 Nov 2026.",
+          note: "Shega says the regulation takes effect on publication in the Federal Negarit Gazette; publication was not confirmed. Shega dates the Prime Minister's address to 2 February 2026, ENA to 3 February. The ENA report covers the announcement only, so the Council's approval rests on two sources. Checked 6 Dec 2026.",
         },
         {
           topic: "Regulation", date: "2025-12-28",
@@ -390,12 +390,11 @@
       facts: [
         {
           topic: "Regulation", date: "2026-08",
-          text: "Mexico has no general AI law. As of mid-2026, initiatives in both chambers to let Congress legislate on AI by amending Article 73 of the Constitution, and a separate AI framework bill by Ricardo Monreal that would create a specialised authority, were still pending; a September 2026 law-firm note said the legislative process had not formally begun.",
-          level: "verified",
+          text: "Mexico has no general AI law. As of mid-2026, initiatives in both chambers to let Congress legislate on AI by amending Article 73 of the Constitution, and a separate AI framework bill by Ricardo Monreal that would create a specialised authority, were still pending.",
+          level: "corroborated",
           sources: [
             S("ITSitio - Regulación de IA en México: todavía no hay una ley general, pero las reglas ya avanzan por sectores (3 Aug 2026)", "https://www.itsitio.com/mx/?p=195729"),
             S("Expansión - México discute una Ley de IA en medio de un vacío institucional (26 Feb 2026)", "https://expansion.mx/tecnologia/2026/02/26/mexico-discute-una-ley-de-ia-en-medio-de-un-vacio-institucional"),
-            S("Greenberg Traurig - Plan Nacional de Inteligencia Artificial: ¿Por qué las empresas deben fortalecer su gobernanza de IA sin esperar a que exista regulación federal? (25 Sep 2026)", "https://www.gtlaw.com/ar/insights/2026/9/plan-nacional-de-inteligencia-artificial"),
           ],
           note: "ITSitio reports the Article 73 initiatives as pending in committee; the stage of the Monreal bill was not confirmed, checked 29 Nov 2026.",
         },
@@ -409,11 +408,10 @@
         },
         {
           topic: "Strategy & readiness", date: "2026-04",
-          text: "In April 2026 the ATDT published the National Artificial Intelligence Plan, which a law firm describes as the Mexican state's first roadmap for developing and adopting AI. It rests on three pillars: an ethical and legal framework; capabilities, talent and public software; and strategic infrastructure for technological sovereignty, and includes an 'AI Factory' of government development teams.",
+          text: "In April 2026 the ATDT published the National Artificial Intelligence Plan, the government's plan for developing and adopting AI. It rests on three pillars: an ethical and legal framework; capabilities, talent and public software; and strategic infrastructure for technological sovereignty, and includes an 'AI Factory' of government development teams.",
           level: "verified",
           sources: [
             S("ATDT - Plan Nacional de Inteligencia Artificial (Apr 2026)", "https://www.portal.atdt.gob.mx/wp-content/uploads/2026/06/Plan-Nacional-de-IA.pdf"),
-            S("Greenberg Traurig - Plan Nacional de Inteligencia Artificial: ¿Por qué las empresas deben fortalecer su gobernanza de IA sin esperar a que exista regulación federal? (25 Sep 2026)", "https://www.gtlaw.com/ar/insights/2026/9/plan-nacional-de-inteligencia-artificial"),
             S("Mobile Time - México avanza en su estrategia nacional de inteligencia artificial (8 Sep 2026)", "https://mobiletime.la/?p=819946"),
             S("Xataka México - México ya tiene su Plan Nacional de IA: quiere crear tecnología propia, formar talento y usar inteligencia artificial para gobernar (7 Sep 2026)", "https://www.xataka.com.mx/robotica-e-ia/mexico-tiene-su-plan-nacional-ia-quiere-crear-tecnologia-propia-formar-talento-usar-inteligencia-artificial-para-gobernar"),
           ],
@@ -528,11 +526,10 @@
         {
           topic: "Regulation", date: "2025-05-28",
           text: "The Diet passed the Act on Promotion of Research and Development, and Utilization of AI-related Technology (Act No. 53 of 2025) on 28 May 2025; it was promulgated on 4 June 2025 and fully in force from 1 September 2025. Businesses must cooperate with government measures, but the act sets no penalties.",
-          level: "verified",
+          level: "corroborated",
           sources: [
             S("Japanese Law Translation (Ministry of Justice) - Act on Promotion of Research and Development, and Utilization of Artificial Intelligence-related Technology (Act No. 53 of June 4, 2025)", "https://www.japaneselawtranslation.go.jp/en/laws/download/5066/09/r07Aa000530105en18.0.pdf"),
             S("Cabinet Office of Japan - Outline of the AI Act", "https://www8.cao.go.jp/cstp/ai/ai_hou_gaiyou_en.pdf"),
-            S("Taylor Wessing - Japan's AI Act: A soft law approach to promoting AI development and utilisation (19 Jun 2025)", "https://www.taylorwessing.com/en/insights-and-events/insights/2025/06/aq-japans-ai-act-a-soft-law-approach-to-promoting-ai-development-and-utilisation"),
           ],
         },
         {
@@ -597,20 +594,20 @@
     // ------------------------------------------------------------------ EGYPT
     {
       id: "eg", name: "Egypt", flag: "🇪🇬", region: "North Africa", group: "Africa", geo: [31.24, 30.04], isoN: "818",
-      stance: "Strategy-led adopter with a cabinet-level AI council and an AI law still in draft",
+      stance: "Strategy-led adopter with a cabinet-level AI council and an AI law promised but not yet tabled",
       summary:
-        "Egypt formed its National Council for Artificial Intelligence in 2019, launched its first AI strategy in May 2021 and a second edition for 2025-2030 in January 2025. A non-binding Charter for Responsible AI dates from 2023; an AI law is being drafted with parliament's ICT committee, but no binding AI statute is in force. In January 2026 the cabinet widened the council's remit to quantum computing and emerging technologies.",
+        "Egypt formed its National Council for Artificial Intelligence in 2019, launched its first AI strategy in May 2021 and a second edition for 2025-2030 in January 2025. A non-binding Charter for Responsible AI dates from 2023. The strategy says an AI law is being prepared, but no binding AI statute is in force; in November 2026 the communications ministry set controls on AI use in government bodies. In January 2026 the cabinet widened the council's remit to quantum computing and emerging technologies.",
       glance: { firstStrategy: "2021 (National AI Strategy)", latestStrategy: "2025 (National AI Strategy, 2nd edition, 2025-2030)", newestBody: "National Council for Artificial Intelligence, Quantum Computing, and Emerging Technologies (renamed)", newestBodyDate: "2026-01" },
       stats: { population: { v: 118365995, year: 2025 }, gdpPerCapita: { v: 3086, year: 2025 }, internet: { v: 74.6, year: 2024 } },
       oxford: { rank: 52, scores: [100.00, 47.71, 67.50, 60.07, 47.68, 61.14] },
       msAdoption: { h1_2025: 12.5, h2_2025: 13.4, q1_2026: null, q2_2026: null, rankLatest: null },
       facts: [
         {
-          topic: "Regulation", date: "2026-08-12",
-          text: "Egypt has no binding AI-specific statute in force. The 2025-2030 strategy says an Egyptian AI law is in its final development phase, and an August 2026 law-firm guide says the government is preparing the draft with the House of Representatives' Communications and Information Technology Committee and that it is on Parliament's agenda.",
-          level: "corroborated",
+          topic: "Regulation", date: "2025-01-22",
+          text: "Egypt has no binding AI-specific statute in force. The 2025-2030 strategy says an Egyptian AI law is in its final development phase. No government AI bill before parliament was found when checked on 6 December 2026.",
+          level: "single",
+          note: "An earlier version of this fact also cited a law firm's guide saying the government was preparing the draft with the House of Representatives' communications committee; that claim was not confirmed by an official or news source and was removed.",
           sources: [
-            S("Legal 500 (Zaki Hashem) - Artificial Intelligence: Egypt, 4th edition (12 Aug 2026)", "https://www.legal500.com/guides/chapter/egypt-artificial-intelligence/"),
             S("National Council for Artificial Intelligence - Egypt National Artificial Intelligence Strategy Second Edition (2025-2030)", "https://asu.edu.eg/141090/_mediacenter/2025/pdf/c126e0d5c610f9e67ddb37b06d388bcf.pdf"),
           ],
         },
@@ -619,7 +616,7 @@
           text: "On 14 January 2026 the cabinet approved renaming the National Council for Artificial Intelligence the 'National Council for Artificial Intelligence, Quantum Computing, and Emerging Technologies', widening its remit to quantum computing, biotechnology and other emerging technologies.",
           level: "single",
           sources: [
-            S("Daily News Egypt - Egypt's cabinet approves state land disposal rules, expands AI council mandate (14 Jan 2026)", "https://www.dailynewsegypt.com/2026/01/14/egypts-cabinet-approves-state-land-disposal-rules-expands-ai-council-mandate/"),
+            S("Daily News Egypt - Egypt's cabinet approves state land disposal rules, expands AI council mandate (14 Jan 2026) (Internet Archive copy)", "https://web.archive.org/web/20260216055036/https://www.dailynewsegypt.com/2026/01/14/egypts-cabinet-approves-state-land-disposal-rules-expands-ai-council-mandate/"),
           ],
         },
         {
@@ -653,10 +650,9 @@
         {
           topic: "Society & ethics", date: "2023",
           text: "Egypt launched the Egyptian Charter for Responsible AI in 2023, aligned with the OECD AI principles. It is non-binding soft law.",
-          level: "corroborated",
+          level: "single",
           sources: [
             S("National Council for Artificial Intelligence - Egypt National Artificial Intelligence Strategy Second Edition (2025-2030)", "https://asu.edu.eg/141090/_mediacenter/2025/pdf/c126e0d5c610f9e67ddb37b06d388bcf.pdf"),
-            S("Legal 500 (Zaki Hashem) - Artificial Intelligence: Egypt, 4th edition (12 Aug 2026)", "https://www.legal500.com/guides/chapter/egypt-artificial-intelligence/"),
           ],
         },
         {
@@ -676,7 +672,7 @@
           date: "2026-01-14", title: "Cabinet widens national AI council to quantum and emerging tech", level: "single",
           summary: "The cabinet renamed the National Council for Artificial Intelligence to cover quantum computing and emerging technologies.",
           sources: [
-            S("Daily News Egypt - Egypt's cabinet approves state land disposal rules, expands AI council mandate (14 Jan 2026)", "https://www.dailynewsegypt.com/2026/01/14/egypts-cabinet-approves-state-land-disposal-rules-expands-ai-council-mandate/"),
+            S("Daily News Egypt - Egypt's cabinet approves state land disposal rules, expands AI council mandate (14 Jan 2026) (Internet Archive copy)", "https://web.archive.org/web/20260216055036/https://www.dailynewsegypt.com/2026/01/14/egypts-cabinet-approves-state-land-disposal-rules-expands-ai-council-mandate/"),
           ],
         },
         {
@@ -693,10 +689,10 @@
     // ------------------------------------------------------------------ PHILIPPINES
     {
       id: "ph", name: "Philippines", flag: "🇵🇭", region: "Southeast Asia", group: "Asia-Pacific", geo: [120.98, 14.6], isoN: "608",
-      stance: "Trade-ministry AI roadmap and research centre, ASEAN-aligned, and a Pax Silica signatory",
+      stance: "AI governance framework and a national AI council set by executive order in 2026, no AI law yet, and a Pax Silica signatory",
       summary:
-        "The Department of Trade and Industry launched a National AI Roadmap in 2021 and an updated National AI Strategy Roadmap 2.0 with a Center for AI Research on 3 July 2024, under the Tatak Pinoy Act. No AI law is in force; in July 2026 a House working group was drafting one bill out of 26, and no state AI compute facility was confirmed. In April 2026 the Philippines signed the US-led Pax Silica declaration on semiconductor and AI supply chains.",
-      glance: { firstStrategy: "2021 (National AI Roadmap)", latestStrategy: "2024 (National AI Strategy Roadmap 2.0)", newestBody: "Center for AI Research (CAIR), DTI", newestBodyDate: "2024-07" },
+        "The Department of Trade and Industry launched a National AI Roadmap in 2021 and an updated National AI Strategy Roadmap 2.0 with a Center for AI Research on 3 July 2024, under the Tatak Pinoy Act. On 12 November 2026 President Marcos signed Executive Order No. 131, which adopts an AI Governance Framework and creates a National Artificial Intelligence Council chaired by the Executive Secretary. No AI law is in force; in July 2026 a House working group was drafting one bill out of 26, and no state AI compute facility was confirmed. In April 2026 the Philippines signed the US-led Pax Silica declaration on semiconductor and AI supply chains.",
+      glance: { firstStrategy: "2021 (National AI Roadmap)", latestStrategy: "2024 (National AI Strategy Roadmap 2.0)", newestBody: "National Artificial Intelligence Council (EO 131)", newestBodyDate: "2026-11" },
       stats: { population: { v: 116786962, year: 2025 }, gdpPerCapita: { v: 4171, year: 2025 }, internet: { v: 67.3, year: 2024 } },
       oxford: { rank: 43, scores: [84.50, 49.50, 83.34, 69.17, 43.96, 58.17] },
       msAdoption: { h1_2025: 17.1, h2_2025: 18.3, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -730,37 +726,33 @@
             S("Department of Trade and Industry - DTI launches National AI Strategy Roadmap 2.0 and Center for AI Research, positioning the Philippines as a Center of Excellence in AI R&D (2 Jul 2024)", "https://www.dti.gov.ph/news/dti-launches-national-ai-strategy-roadmap-2-0-center-ai-research-positioning-philippines-center-excellence-ai-rampd/"),
             S("BusinessWorld - PHL could reap P2.6T annually from AI — Balisacan (3 Jul 2024)", "https://www.bworldonline.com/?p=606010"),
             S("Daily Tribune - AI Roadmap unveiled today (3 Jul 2024)", "https://tribune.net.ph/2024/07/02/ai-roadmap-unveiled-today"),
-            S("US-ASEAN Business Council - Philippines unveils enhanced national AI strategy and research ambitions (13 Aug 2024)", "https://www.usasean.org/article/philippines-unveils-enhanced-national-ai-strategy-and-research-ambitions"),
           ],
           note: "DTI page read via Internet Archive copy of 20 Jul 2024. Whether a final NAISR 2.0 was published was not confirmed, checked 29 Nov 2026.",
         },
         {
           topic: "Research & models", date: "2024-07-03",
-          text: "The DTI's Center for AI Research (CAIR), launched with NAISR 2.0 on 3 July 2024, is meant to be a centre of excellence in AI R&D; it announced collaborations with Amazon Web Services and AI Singapore, first in healthcare and agriculture.",
-          level: "corroborated",
+          text: "The DTI's Center for AI Research (CAIR), launched with NAISR 2.0 on 3 July 2024, is meant to be a centre of excellence in AI R&D.",
+          level: "single",
           sources: [
             S("Department of Trade and Industry - DTI launches National AI Strategy Roadmap 2.0 and Center for AI Research, positioning the Philippines as a Center of Excellence in AI R&D (2 Jul 2024)", "https://www.dti.gov.ph/news/dti-launches-national-ai-strategy-roadmap-2-0-center-ai-research-positioning-philippines-center-excellence-ai-rampd/"),
-            S("US-ASEAN Business Council - Philippines unveils enhanced national AI strategy and research ambitions (13 Aug 2024)", "https://www.usasean.org/article/philippines-unveils-enhanced-national-ai-strategy-and-research-ambitions"),
           ],
-          note: "The AWS and AI Singapore collaborations are reported only by the US-ASEAN Business Council.",
+          note: "Reported collaborations with Amazon Web Services and AI Singapore were cut in the 6 Dec 2026 audit: the only source was the US-ASEAN Business Council, a trade lobby.",
         },
         {
           topic: "Economy", date: "2024-07-03",
-          text: "At the NAISR 2.0 launch, NEDA Secretary Arsenio Balisacan said the Philippines could gain P2.6 trillion a year if businesses adopt AI; the roadmap aims to raise R&D spending from 0.3% to 1.0% of GDP.",
-          level: "corroborated",
+          text: "At the NAISR 2.0 launch, NEDA Secretary Arsenio Balisacan said the Philippines could gain P2.6 trillion a year if businesses adopt AI; DTI Secretary Alfredo Pascual said the department aims to raise R&D spending from 0.3% of GDP to the UNESCO-recommended 1%.",
+          level: "single",
           sources: [
             S("BusinessWorld - PHL could reap P2.6T annually from AI — Balisacan (3 Jul 2024)", "https://www.bworldonline.com/?p=606010"),
-            S("US-ASEAN Business Council - Philippines unveils enhanced national AI strategy and research ambitions (13 Aug 2024)", "https://www.usasean.org/article/philippines-unveils-enhanced-national-ai-strategy-and-research-ambitions"),
           ],
-          note: "The R&D target is reported only by the US-ASEAN Business Council.",
+          note: "Both figures checked in BusinessWorld (3 Jul 2024). A US-ASEAN Business Council source was removed in the 6 Dec 2026 audit.",
         },
         {
           topic: "Regulation", date: "2024-07-02",
           text: "The DTI implements NAISR 2.0 and CAIR under the Tatak Pinoy (Proudly Filipino) Act, Republic Act No. 11981, not under an AI-specific law.",
-          level: "corroborated",
+          level: "single",
           sources: [
             S("Department of Trade and Industry - DTI launches National AI Strategy Roadmap 2.0 and Center for AI Research, positioning the Philippines as a Center of Excellence in AI R&D (2 Jul 2024)", "https://www.dti.gov.ph/news/dti-launches-national-ai-strategy-roadmap-2-0-center-ai-research-positioning-philippines-center-excellence-ai-rampd/"),
-            S("US-ASEAN Business Council - Philippines unveils enhanced national AI strategy and research ambitions (13 Aug 2024)", "https://www.usasean.org/article/philippines-unveils-enhanced-national-ai-strategy-and-research-ambitions"),
           ],
         },
         {
@@ -776,10 +768,9 @@
         {
           topic: "Strategy & readiness", date: "2021-05-05",
           text: "The DTI launched the Philippines' first National Artificial Intelligence Roadmap in May 2021, aiming to make the country an 'AI Center of Excellence'.",
-          level: "corroborated",
+          level: "single",
           sources: [
             S("Department of Trade and Industry - Keynote Speech of Secretary Ramon M. Lopez, National Artificial Intelligence Roadmap Launch (5 May 2021)", "https://www.dti.gov.ph/archives/national-artificial-intelligence-roadmap-launch/"),
-            S("US-ASEAN Business Council - Philippines unveils enhanced national AI strategy and research ambitions (13 Aug 2024)", "https://www.usasean.org/article/philippines-unveils-enhanced-national-ai-strategy-and-research-ambitions"),
           ],
           note: "DTI speech read via Internet Archive copy of 11 Nov 2024; exact launch day taken from the page's publication date.",
         },
@@ -909,7 +900,7 @@
       id: "vn", name: "Vietnam", flag: "🇻🇳", region: "Southeast Asia", group: "Asia-Pacific", geo: [105.85, 21.03], isoN: "704",
       stance: "Standalone AI law in force since March 2026, a new 2026 national AI strategy, and state-led compute through the military-run Viettel group and a planned national HPC centre",
       summary:
-        "Vietnam's National Assembly passed a standalone Law on Artificial Intelligence (No. 134/2025/QH15) on 10 December 2025; it took effect on 1 March 2026 and replaced the AI rules in the 2025 Law on Digital Technology Industry. A new national AI strategy to 2030, with a vision to 2045, was approved on 28 August 2026 and replaced the 2021 strategy. On compute, the military-run Viettel group runs the country's first NVIDIA DGX B200 system, and the government plans a national high-performance computing centre for AI for 2026-2035.",
+        "Vietnam's National Assembly passed a standalone Law on Artificial Intelligence (No. 134/2025/QH15) on 10 December 2025; it took effect on 1 March 2026 and repealed parts of the 2025 Law on Digital Technology Industry. An implementing decree (No. 142/2026/NĐ-CP) followed, and a Prime Minister's decision of 30 June 2026 listed 46 high-risk AI systems, in force from 15 August 2026. A new national AI strategy to 2030, with a vision to 2045, was approved on 28 August 2026 and replaced the 2021 strategy. On compute, the military-run Viettel group runs the country's first NVIDIA DGX B200 system, and the government plans a national high-performance computing centre for AI for 2026-2035.",
       glance: { firstStrategy: "2021 (Decision 127/QĐ-TTg, national AI strategy to 2030)", latestStrategy: "2026 (Decision 1671/QĐ-TTg, national AI strategy to 2030, vision 2045)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 101598527, year: 2025 }, gdpPerCapita: { v: 5066, year: 2025 }, internet: { v: 84.2, year: 2024 } },
       oxford: { rank: 45, scores: [53.50, 57.41, 88.05, 73.21, 47.03, 43.28] },
@@ -961,17 +952,18 @@
             S("Ministry of Science and Technology - First-ever Law on Artificial Intelligence approved (15 Dec 2025)", "https://english.mst.gov.vn/first-ever-law-on-artificial-intelligence-approved-197251215231241888.htm"),
             S("Viet Nam News (VNA) - NA passes first-ever Law on Artificial Intelligence (10 Dec 2025)", "https://vietnamnews.vn/politics-laws/1731611/na-passes-first-ever-law-on-artificial-intelligence.html"),
             S("Viet Nam Government Portal - Viet Nam's Law on Artificial Intelligence (15 Jul 2026)", "https://en.baochinhphu.vn/viet-nams-law-on-artificial-intelligence-111260715113551787.htm"),
-            S("Baker McKenzie - Vietnam: Artificial Intelligence Law - Foundation and Outlook (24 Feb 2026)", "https://www.bakermckenzie.com/en/insight/publications/2026/02/vietnam-artificial-intelligence-law-foundation-and-outlook"),
           ],
+          note: "The vote count is from Viet Nam News and the transition periods from Article 35 of the law's text on the government portal. A law-firm source was removed in the 6 Dec 2026 audit.",
         },
         {
           topic: "Regulation", date: "2025-06-14",
-          text: "The Law on Digital Technology Industry, issued on 14 June 2025 and fully in force from 1 January 2026, set seven core principles for AI. The 2025 AI Law replaced its general AI framework.",
-          level: "corroborated",
+          text: "Vietnam's Law on Digital Technology Industry (No. 71/2025/QH15) was passed on 14 June 2025 and in force from 1 January 2026. It sorted AI systems into high-risk, high-impact and other groups and required human oversight. Article 33 of the 2025 AI Law repeals Chapter IV and several clauses of that law.",
+          level: "single",
           sources: [
-            S("Tilleke & Gibbins - Vietnam's Digital Tech Industry Law: Building the Future of AI, Chips, and Digital Assets", "https://www.tilleke.com/insights/vietnams-digital-tech-industry-law-building-the-future-of-ai-chips-and-digital-assets/"),
-            S("Baker McKenzie - Vietnam: Artificial Intelligence Law - Foundation and Outlook (24 Feb 2026)", "https://www.bakermckenzie.com/en/insight/publications/2026/02/vietnam-artificial-intelligence-law-foundation-and-outlook"),
+            S("Viet Nam Government Portal - Lawmakers approve Law on Digital Technology Industry (14 Jun 2025)", "https://en.baochinhphu.vn/law-on-digital-technology-industry-approved-111250614143640329.htm"),
+            S("Viet Nam Government Portal - Viet Nam's Law on Artificial Intelligence (15 Jul 2026)", "https://en.baochinhphu.vn/viet-nams-law-on-artificial-intelligence-111260715113551787.htm"),
           ],
+          note: "Both sources are from the government portal; the second (the AI Law's text) supports only the repeal. The repealed provisions are not described in either source. Law-firm sources were replaced in the 6 Dec 2026 audit.",
         },
         {
           topic: "Strategy & readiness", date: "2021-01-26",
@@ -1021,7 +1013,7 @@
     mx: { posture: ["adopt","In April 2026 the ATDT publi","On 26 November 2025 the gove"], route: ["own","Mexico has no general AI law"], compute: ["own","On 26 November 2025 the gove","Secihti and the ATDT install"], bloc: ["none"] }, // Mexico
     jp: { posture: ["adopt","The Cabinet adopted Japan's ","The Diet passed the Act on P"], route: ["own","The Diet passed the Act on P"], compute: ["own","ABCI 3.0, the state research"], bloc: ["multi","Japan and the United States ","@pax-silica","Japan signed the Council of ","@coe"] }, // Japan
     eg: { posture: ["adopt","President Abdel Fattah El-Si","Egypt launched its first Nat"], route: ["own","Egypt has no binding AI-spec"], compute: ["own","The 2025-2030 strategy repor"], bloc: ["none"] }, // Egypt
-    ph: { posture: ["adopt","The Department of Trade and ","The DTI launched the Philipp"], route: ["own","In July 2026 a technical wor"], compute: ["none"], bloc: ["us","On 17 April 2026 Trade Under","@pax-silica"] }, // Philippines
+    ph: { posture: ["adopt","The Department of Trade and ","The DTI launched the Philipp","Executive Order No. 131, sig"], route: ["own","In July 2026 a technical wor"], compute: ["none"], bloc: ["us","On 17 April 2026 Trade Under","@pax-silica"] }, // Philippines
     cd: { posture: ["align","On 4 August 2026 in Kinshasa","On 8 October 2025 Minister A"], route: ["regional","#au"], compute: ["none"], bloc: ["none"] }, // DR Congo
     vn: { posture: ["regulate","The National Assembly passed"], route: ["own","The National Assembly passed"], compute: ["own","Viettel, the military-run te","A national strategic project"], bloc: ["none"] }, // Vietnam
   });
@@ -1043,7 +1035,7 @@
       { t: "Principios de Chapultepec: Declaración de ética y buenas prácticas para el uso y desarrollo de la Inteligencia Artificial", kind: "Guidance", year: "2026", by: "Secihti and ATDT", u: "https://secihti.mx/wp-content/uploads/2026/02/Principios_Chapultepec.pdf", from: { t: "Secihti: Comunicado conjunto (29 Jan 2026)", u: "https://www.secihti.mx/wp-content/uploads/2026/01/Comunicado_conjunto_Secihti_ATDT_IA_29012026.pdf" }, note: "In Spanish. Non-binding; presented on 29 January 2026." },
     ],
     jp: [
-      { t: "Act on Promotion of Research and Development, and Utilization of Artificial Intelligence-related Technology (Act No. 53 of 2025), English translation", kind: "Law", year: "2025", by: "National Diet of Japan (translation: Ministry of Justice)", u: "https://www.japaneselawtranslation.go.jp/en/laws/download/5066/09/r07Aa000530105en18.0.pdf", from: { t: "Japanese Law Translation: Act on Promotion of Research and Development, and Utilization of AI-related Technology", u: "https://www.japaneselawtranslation.go.jp/en/laws/view/5066" }, note: "Unofficial English translation; the Japanese text is authoritative." },
+      { t: "Act on Promotion of Research and Development, and Utilization of Artificial Intelligence-related Technology (Act No. 53 of 2025)", kind: "Law", year: "2025", by: "National Diet of Japan", u: "https://laws.e-gov.go.jp/law/507AC0000000053", keyU: "https://www.japaneselawtranslation.go.jp/en/laws/download/5066/09/r07Aa000530105en18.0.pdf", from: { t: "Japanese Law Translation: English translation (open from the site's home page)", u: "https://www.japaneselawtranslation.go.jp/en/laws/view/5066" }, note: "The link is the official Japanese text on e-Gov. The Ministry of Justice's unofficial English translation no longer opens from outside links." },
       { t: "Japan's Second Artificial Intelligence Basic Plan (provisional translation)", kind: "Plan", year: "2026", by: "Cabinet of Japan", u: "https://www8.cao.go.jp/cstp/ai/ai_plan/aiplan_eng_20260714.pdf", from: { t: "Cabinet Office: Artificial Intelligence Basic Plan", u: "https://www8.cao.go.jp/cstp/ai/ai_plan/ai_plan.html" } },
     ],
     eg: [

@@ -9,10 +9,10 @@
     // ------------------------------------------------------------------ BELGIUM
     {
       id: "be", name: "Belgium", flag: "🇧🇪", region: "Western Europe (EU)", group: "Europe", geo: [4.35, 50.85], isoN: "056",
-      stance: "A 2022 convergence plan refreshed in 2026 around keeping control of AI; BIPT named lead AI Act regulator by declaration, not yet in law",
+      stance: "A 2022 convergence plan refreshed in 2026 around keeping control of AI; BIPT named lead AI Act regulator in the coalition agreement, not yet in law",
       summary:
-        "Belgium adopted its first national AI strategy, the National Convergence Plan, in 2022, while Flanders and Wallonia run their own AI plans. A government declaration of 31 January 2025 named the telecoms regulator BIPT as the main AI Act authority, but Belgium missed the August 2025 designation deadline and the role is not yet in statute. In September 2026 the federal government adopted an updated AI strategy built around keeping control of the technology.",
-      glance: { firstStrategy: "2022 (National Convergence Plan)", latestStrategy: "2026 (updated national AI strategy)", newestBody: "BIPT named lead AI Act authority (declaration)", newestBodyDate: "2025-01-31" },
+        "Belgium adopted its first national AI strategy, the National Convergence Plan, in 2022, while Flanders and Wallonia run their own AI plans. The 2025–2029 federal coalition agreement names the telecoms regulator BIPT as the main AI Act authority, but Belgium missed the August 2025 designation deadline and the role is not yet in statute. In September 2026 the federal government adopted an updated AI strategy built around keeping control of the technology.",
+      glance: { firstStrategy: "2022 (National Convergence Plan)", latestStrategy: "2026 (updated national AI strategy)", newestBody: "BIPT named lead AI Act authority (coalition agreement)", newestBodyDate: "2025" },
       stats: { population: { v: 11941781, year: 2025 }, gdpPerCapita: { v: 60750, year: 2025 }, internet: { v: 95.8, year: 2024 } },
       oxford: { rank: 30, scores: [85.0, 58.83, 80.0, 72.0, 49.84, 67.05] },
       msAdoption: { h1_2025: 33.5, h2_2025: 36.0, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -37,12 +37,15 @@
           ],
         },
         {
-          topic: "Regulation", date: "2025-01-31",
-          text: "A Government Declaration of 31 January 2025 named the telecoms regulator BIPT as Belgium's main AI Act market-surveillance authority. Belgium missed the EU's August 2025 deadline for formal designations, and BIPT's role was still government policy, not statute, in 2026.",
-          level: "single",
+          topic: "Regulation", date: "2025",
+          text: "The 2025–2029 federal coalition agreement plans to make the telecoms regulator BIPT Belgium's central market-surveillance and notifying authority for the AI Act. Belgium missed the EU's August 2025 deadline for formal designations. In August 2026 the economy ministry said BIPT's role was not yet official because a law still had to pass parliament, and that it was drafting the bill.",
+          level: "corroborated",
           sources: [
-            S("Technology's Legal Edge - State of the Act (Nov 2025)", "https://www.technologyslegaledge.com/2025/11/state-of-the-act-eu-ai-act-implementation-in-key-member-states/"),
+            S("BIPT - Annual Report 2025 (May 2026, PDF)", "https://annual-report.bipt.be/wp-content/uploads/2026/05/BIPT-Annual-Report-2025.pdf"),
+            S("VRT NWS - Strengere Regeln, aber keine Aufsichtsbehörde: Wie weit ist Belgien mit der europäischen KI-Gesetzgebung? (3 Aug 2026)", "https://www.vrt.be/vrtnws/de/2026/08/03/strengere-regeln-aber-keine-aufsichtsbehoerde-wie-weit-ist-bel/"),
+            S("European Commission - Market Surveillance Authorities under the AI Act (updated 25 Nov 2026)", "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act"),
           ],
+          note: "The European Commission's list of single points of contact, updated on 25 November 2026, still named no authority for Belgium.",
         },
         {
           topic: "Strategy & readiness", date: "2022",
@@ -50,7 +53,6 @@
           level: "corroborated",
           sources: [
             S("F4Media - Belgium approves updated national AI strategy", "https://f4media.az/en/belgium-approves-updated-national-artificial-intelligence-strategy/"),
-            S("CMS - AI regulation scanner: Belgium", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/belgium"),
             S("BTA - Belgium works on tightening its AI strategy (16 Sep 2026)", "https://www.bta.bg/en/news/world/1205277-belgium-works-on-tightening-its-strategy-for-use-of-artificial-intelligence"),
           ],
         },
@@ -91,13 +93,12 @@
           ],
         },
         {
-          topic: "Regulation", date: "2025",
-          text: "A minimal draft act implementing the EU AI Act would make the Czech Telecommunication Office (ČTÚ) the main market-surveillance authority and single point of contact, with the data protection office and the central bank in their fields. Adoption was expected in 2026.",
-          level: "corroborated",
+          topic: "Regulation", date: "2025-09-30",
+          text: "In September 2025 the Ministry of Industry and Trade sent a minimal draft act implementing the EU AI Act, about ten pages long, to inter-ministerial comment. It would make the Czech Telecommunication Office (ČTÚ) the single point of contact, name the data protection office and the central bank among the supervisors and the standards office (ÚNMZ) as notifying authority, and provide regulatory sandboxes for small firms. Entry into force was expected in 2026.",
+          level: "single",
           note: "The government approved the bill on 9 November 2026; it had not reached the Chamber of Deputies by 19 November (see the November 2026 entry).",
           sources: [
-            S("CMS - AI regulation scanner: Czech Republic", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/czech-republic"),
-            S("Dostupný advokát - The Czech draft law on AI", "https://dostupnyadvokat.cz/en/blog/the-czech-draft-law-on-artificial-intelligence-ai-what-will-it-bring-and-how-to-prepare-for-it"),
+            S("Advokátní deník (ČTK) - Ministerstvo průmyslu připravilo návrh zákona o umělé inteligenci (30 Sep 2025)", "https://advokatnidenik.cz/2025/09/30/ministerstvo-prumyslu-pripravilo-navrh-zakona-o-umele-inteligenci/"),
           ],
         },
         {
@@ -130,11 +131,11 @@
         },
         {
           date: "2025", title: "Draft AI Act implementing law names ČTÚ as lead regulator",
-          summary: "The draft names ČTÚ as lead AI regulator and creates a legal basis for a regulatory sandbox. It awaits Parliament.",
-          level: "corroborated",
+          summary: "The Ministry of Industry and Trade's draft, sent to inter-ministerial comment in September 2025, names ČTÚ as single point of contact and provides regulatory sandboxes for small firms.",
+          level: "single",
+          note: "The government approved the bill on 9 November 2026; it had not reached the Chamber of Deputies by 19 November (see the November 2026 entry).",
           sources: [
-            S("CMS", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/czech-republic"),
-            S("Dostupný advokát", "https://dostupnyadvokat.cz/en/blog/the-czech-draft-law-on-artificial-intelligence-ai-what-will-it-bring-and-how-to-prepare-for-it"),
+            S("Advokátní deník (ČTK) - Ministerstvo průmyslu připravilo návrh zákona o umělé inteligenci (30 Sep 2025)", "https://advokatnidenik.cz/2025/09/30/ministerstvo-prumyslu-pripravilo-navrh-zakona-o-umele-inteligenci/"),
           ],
         },
       ],
@@ -152,14 +153,15 @@
       msAdoption: { h1_2025: 27.9, h2_2025: 29.8, q1_2026: null, q2_2026: null, rankLatest: null },
       facts: [
         {
-          topic: "Regulation", date: "2025-11",
-          text: "Hungary implemented the EU AI Act through Act LXXV of 2025 and Government Decree 344/2025, in force from late 2025. The National Accreditation Authority is the notifying authority, the Minister of Enterprise Development is the market-surveillance authority and single point of contact, the central bank supervises AI in financial services, and the Act creates a Hungarian AI Council to advise the government.",
+          topic: "Regulation", date: "2025-12-01",
+          text: "Hungary implemented the EU AI Act through Act LXXV of 2025, adopted by Parliament on 21 October and promulgated on 31 October 2025, and Government Decree 344/2025. The Act took effect on 1 December 2025, with its sandbox provisions following on 2 August 2026, and it creates a Hungarian AI Council, an advisory body chaired by the government commissioner for AI. The decree names the National Accreditation Authority as notifying authority and the minister responsible for enterprise development as market-surveillance authority and single point of contact.",
           level: "corroborated",
           sources: [
-            S("CMS (law firm) - Hungary implements institutional framework for EU AI Act (6 Nov 2025)", "https://cms.law/en/hun/legal-updates/hungary-implements-institutional-framework-for-eu-ai-act"),
-            S("Chambers and Partners - Artificial Intelligence 2026: Hungary, Trends and Developments (DANUBIA Legal)", "https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/hungary/trends-and-developments"),
+            S("Nemzeti Jogszabálytár - 2025. évi LXXV. törvény az Európai Unió mesterséges intelligenciáról szóló rendeletének magyarországi végrehajtásáról (31 Oct 2025)", "https://njt.jog.gov.hu/eli/TV/2025/75"),
+            S("Nemzeti Jogszabálytár - 344/2025. (X. 31.) Korm. rendelet (version in force from 2 Oct 2026)", "https://njt.jog.gov.hu/jogszabaly/2025-344-20-22"),
+            S("European Commission - Market Surveillance Authorities under the AI Act (updated 25 Nov 2026)", "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act"),
           ],
-          note: "Chambers gives the start date as '31 November 2025', which does not exist; the exact day was not confirmed by a source that meets this site's rules. The CMS page was read in a browser.",
+          note: "The Act and decree are one official source. The European Commission's list, updated on 25 November 2026, names the Ministry of Science and Technology as single point of contact, which suggests the role has moved with a change in ministries. An earlier version of this entry said the central bank supervises AI in financial services; the decree does not say so, and it was removed.",
         },
         {
           topic: "Strategy & readiness", date: "2020-09",
@@ -172,12 +174,12 @@
       ],
       news: [
         {
-          date: "2025-11", title: "Hungary's AI Act implementation law takes effect",
-          summary: "Act LXXV of 2025 set up national supervision, a single point of contact and the Hungarian AI Council.",
+          date: "2025-12-01", noteKey: "news:hu:2025-11:hungary-s-ai-act-implementation-law-takes-effect", title: "Hungary's AI Act implementation law takes effect",
+          summary: "Act LXXV of 2025 set up national supervision, a single point of contact and the Hungarian AI Council. It took effect on 1 December 2025.",
           level: "corroborated",
           sources: [
-            S("CMS (law firm) - Hungary implements institutional framework for EU AI Act (6 Nov 2025)", "https://cms.law/en/hun/legal-updates/hungary-implements-institutional-framework-for-eu-ai-act"),
-            S("Chambers and Partners - Artificial Intelligence 2026: Hungary, Trends and Developments (DANUBIA Legal)", "https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/hungary/trends-and-developments"),
+            S("Nemzeti Jogszabálytár - 2025. évi LXXV. törvény (31 Oct 2025)", "https://njt.jog.gov.hu/eli/TV/2025/75"),
+            S("European Commission - Market Surveillance Authorities under the AI Act (updated 25 Nov 2026)", "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act"),
           ],
         },
       ],
@@ -186,10 +188,10 @@
     // ------------------------------------------------------------------ CROATIA
     {
       id: "hr", name: "Croatia", flag: "🇭🇷", region: "Southern Europe (EU)", group: "Europe", geo: [15.98, 45.81], isoN: "191",
-      stance: "Late mover: no finalised AI strategy, with a plan to 2032 awaiting adoption",
+      stance: "Late mover: no adopted AI strategy yet, with a €932 million plan to 2032 published for consultation in October 2026",
       summary:
-        "Croatia has no finalised national AI strategy. Its AI policy runs through the Digital Croatia Strategy 2032 while the government drafts a National Plan for the Development of AI to 2032, with an action plan for 2026–2028.",
-      glance: { firstStrategy: "—", latestStrategy: "Draft National AI Plan to 2032", newestBody: "—", newestBodyDate: "" },
+        "Croatia has no adopted national AI strategy; its AI policy has run through the Digital Croatia Strategy 2032. In October 2026 the digital transformation minister presented a draft National Plan for the Development of AI to 2032, with €932.1 million of planned investment, and a first action plan to 2028, and put them to a 30-day public consultation.",
+      glance: { firstStrategy: "—", latestStrategy: "2026 (draft National AI Plan to 2032, consultation)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 3876200, year: 2025 }, gdpPerCapita: { v: 27104, year: 2025 }, internet: { v: 83.6, year: 2024 } },
       oxford: { rank: 72, scores: [34.5, 52.04, 70.64, 71.67, 29.92, 45.04] },
       msAdoption: { h1_2025: 21.8, h2_2025: 23.7, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -221,8 +223,8 @@
       id: "sk", name: "Slovakia", flag: "🇸🇰", region: "Central Europe (EU)", group: "Europe", geo: [17.11, 48.15], isoN: "703",
       stance: "Building institutions: an AI plenipotentiary, a digital and AI council and the Perun supercomputer, while its AI Act law is finalised",
       summary:
-        "Slovakia's AI policy sits within its Digital Transformation Strategy 2030. A 2025 government decree created an advisory office to coordinate national AI policy, and in 2026 a new Government Council for Digital Transformation and AI was set up. The national supercomputer Perun, suited to training AI models, went into full operation on 31 March 2026. A dedicated law on AI Act supervision was still going through the legislative process in 2026.",
-      glance: { firstStrategy: "2019 (Digital Transformation Strategy 2030)", latestStrategy: "2019 (Digital Transformation Strategy 2030)", newestBody: "Government Council for Digital Transformation and AI", newestBodyDate: "2026" },
+        "Slovakia's AI policy sits within its Digital Transformation Strategy 2030. In 2025 the government created the post of Government Plenipotentiary for AI, and in April 2026 it set up a Government Council for Digital Transformation and AI. The national supercomputer Perun, suited to training AI models, went into full operation on 31 March 2026. A dedicated law on AI Act supervision was still going through the legislative process in 2026.",
+      glance: { firstStrategy: "2019 (Digital Transformation Strategy 2030)", latestStrategy: "2019 (Digital Transformation Strategy 2030)", newestBody: "Government Council for Digital Transformation and AI", newestBodyDate: "2026-04-08" },
       stats: { population: { v: 5413813, year: 2025 }, gdpPerCapita: { v: 28544, year: 2025 }, internet: { v: 89.8, year: 2024 } },
       oxford: { rank: 73, scores: [19.0, 55.8, 72.5, 62.12, 31.39, 46.62] },
       msAdoption: { h1_2025: 22.1, h2_2025: 23.8, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -240,19 +242,19 @@
           note: "Sources give different performance figures (from 14.5 to over 25 petaflops), so none is quoted here.",
         },
         {
-          topic: "Institutions", date: "2026",
-          text: "The government set up a Government Council for Digital Transformation and AI, an advisory and coordinating body.",
+          topic: "Institutions", date: "2026-04-08",
+          text: "The government set up a Government Council for Digital Transformation and AI, an advisory and coordinating body, by approving its statute on 8 April 2026 (Resolution No. 127). It is meant to be the top coordinating body for digital and AI policy, and the government plenipotentiary for AI sits on it without a vote.",
           level: "single",
           sources: [
-            S("Bird & Bird - AI Regulatory Horizon Tracker: Slovakia (Jul 2026)", "https://www.twobirds.com/en/capabilities/artificial-intelligence/ai-legal-services/ai-regulatory-horizon-tracker/slovakia"),
+            S("MIRRI - Štatút Rady vlády SR pre digitálnu transformáciu a umelú inteligenciu (Resolution No. 127, 8 Apr 2026, PDF)", "https://mirri.gov.sk/wp-content/uploads/2026/04/Statut_Rada-vlady-SR-pre-digitalnu-transformaciu-a-umelu-inteligenciu.pdf"),
           ],
         },
         {
-          topic: "Institutions", date: "2025",
-          text: "A 2025 government decree created an advisory office to coordinate national AI policy and represent Slovakia in EU and international AI forums.",
+          topic: "Institutions", date: "2025-07-04",
+          text: "On 4 July 2025 the government approved (Resolution No. 368) the statute of a Government Plenipotentiary for AI, an advisory body of the government that helps coordinate Slovakia's approach to AI, works on national AI policies and cooperates with the EU AI Office and the European AI Board.",
           level: "single",
           sources: [
-            S("Bird & Bird - AI Regulatory Horizon Tracker: Slovakia (Jul 2026)", "https://www.twobirds.com/en/capabilities/artificial-intelligence/ai-legal-services/ai-regulatory-horizon-tracker/slovakia"),
+            S("MIRRI - Štatút splnomocnenca vlády SR pre umelú inteligenciu (Resolution No. 368, 4 Jul 2025, PDF)", "https://mirri.gov.sk/wp-content/uploads/2025/07/Statut-splnomocnenca-vlady-SR-pre-umelu-inteligenciu.pdf"),
           ],
         },
         {
@@ -283,7 +285,7 @@
       id: "bg", name: "Bulgaria", flag: "🇧🇬", region: "Southeastern Europe (EU)", group: "Europe", geo: [23.32, 42.7], isoN: "100",
       stance: "Research-led: INSAIT, the BgGPT model and an EU AI Factory, but low business adoption",
       summary:
-        "Bulgaria's AI story centres on INSAIT, a state-backed research institute in Sofia that launched BgGPT, an open Bulgarian-language model, in 2024. In March 2025 Bulgaria won one of six new EU AI Factories: BRAIN++, a €90 million project at Sofia Tech Park built around a new Discoverer++ supercomputer. Business uptake lags: 8.55% of Bulgarian firms used AI in 2025, against about 20% across the EU.",
+        "Bulgaria's AI story centres on INSAIT, a state-backed research institute in Sofia that launched BgGPT, an open Bulgarian-language model, in 2024. In March 2025 Bulgaria won one of six new EU AI Factories: BRAIN++, a €90 million project at Sofia Tech Park built around a new Discoverer++ supercomputer. Business uptake lags: 8.55% of Bulgarian firms used AI in 2025, against about 20% across the EU. Bulgaria has no national law applying the EU AI Act yet: in November 2026 a parliamentary committee rejected an opposition bill, and the ministry said it was drafting its own.",
       glance: { firstStrategy: "2020", latestStrategy: "2020 (national AI strategy)", newestBody: "BRAIN++ AI Factory (selected)", newestBodyDate: "2025-03-12" },
       stats: { population: { v: 6433302, year: 2025 }, gdpPerCapita: { v: 20328, year: 2025 }, internet: { v: 82.4, year: 2024 } },
       oxford: { rank: 59, scores: [65.0, 53.93, 71.25, 64.66, 39.78, 62.86] },
@@ -360,27 +362,24 @@
           sources: [
             S("NALED - Serbia gets a law on AI", "https://naled.rs/en/vest-srbija-dobija-zakon-o-vestackoj-inteligenciji-balans-izmedju-inovacija-i-odgovornosti-12196"),
             S("N1 - NALED: Serbia to get law on AI this year", "https://n1info.rs/english/news/naled-serbia-to-get-law-on-ai-this-year/"),
-            S("TerraLex - Serbia AI guide (Gecić Law, 2026)", "https://www.terralex.org/insights-cross-border-guides/terralex-ai-guide/serbia-ai-guide"),
           ],
         },
         {
           topic: "Strategy & readiness", date: "2025-01-10",
           text: "In January 2025 the government adopted the Strategy for the Development of AI for 2025–2030, on the proposal of the Ministry of Science. It covers legislation, AI education and skills, research and innovation, infrastructure and public-sector use.",
-          level: "verified",
+          level: "corroborated",
           sources: [
             S("ai.gov.rs - Serbia adopts AI strategy 2025–2030 (10 Jan 2025)", "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php"),
             S("Western Balkans Info Hub - Serbia adopts AI strategy 2025–2030", "https://westernbalkans-infohub.eu/news/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-2025-2030/"),
-            S("TerraLex - Serbia AI guide (Gecić Law, 2026)", "https://www.terralex.org/insights-cross-border-guides/terralex-ai-guide/serbia-ai-guide"),
           ],
         },
         {
           topic: "Strategy & readiness", date: "2019",
           text: "Serbia adopted its first AI strategy, for 2020–2025, in 2019.",
-          level: "verified",
+          level: "corroborated",
           sources: [
             S("ai.gov.rs - Serbia adopts AI strategy 2025–2030", "https://ai.gov.rs/vest/en/1296/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-20252030.php"),
             S("Western Balkans Info Hub - Serbia Adopts Strategy for the Development of Artificial Intelligence for the Period 2025–2030 (1 Dec 2025)", "https://westernbalkans-infohub.eu/news/serbia-adopts-strategy-for-the-development-of-artificial-intelligence-for-the-period-2025-2030/"),
-            S("TerraLex - Serbia AI guide", "https://www.terralex.org/insights-cross-border-guides/terralex-ai-guide/serbia-ai-guide"),
           ],
         },
       ],
@@ -403,7 +402,7 @@
       stance: "Assessment stage: a UNDP readiness baseline, no adopted AI strategy, and a first AI server for the courts",
       summary:
         "Montenegro has no adopted national AI strategy. A 2024 UNDP AI Landscape Assessment put the government at an early 'systematic' stage as a user of AI (2.4 out of 5) and was meant to underpin a first strategy. Officials aimed for one by the end of 2025, but a 2026–2030 strategy was still in preparation in 2026. In March 2026 the judiciary acquired the country's first AI server, funded by the EU.",
-      glance: { firstStrategy: "—", latestStrategy: "2026–2030 strategy in preparation", newestBody: "AI directorate in Ministry of Public Administration", newestBodyDate: "" },
+      glance: { firstStrategy: "—", latestStrategy: "2026–2030 strategy in preparation", newestBody: "Working group on the AI strategy (Ministry of Public Administration)", newestBodyDate: "2025-10" },
       stats: { population: { v: 623129, year: 2025 }, gdpPerCapita: { v: 14817, year: 2025 }, internet: { v: 88.9, year: 2024 } },
       oxford: { rank: 100, scores: [27.0, 40.29, 53.75, 52.29, 26.9, 44.97] },
       msAdoption: null,
@@ -420,20 +419,20 @@
         },
         {
           topic: "Strategy & readiness", date: "2025-05",
-          text: "In May 2025 a Ministry of Public Administration official said the government was pushing for a national AI strategy by the end of 2025. In August 2026 a 2026–2030 strategy was still in preparation, and the ministry had set up an AI directorate.",
+          text: "In May 2025 a Ministry of Public Administration official said the government was pushing for a national AI strategy by the end of 2025. Instead, a working group coordinated by the ministry with UNDP support began drafting an AI strategy for 2026–2030 in October 2025; in March 2026 it set a work plan running to September 2026.",
           level: "corroborated",
           sources: [
             S("Balkan Insight - Amid concern over AI abuse in Montenegro, lawmakers play catch-up (May 2025)", "https://balkaninsight.com/2025/05/29/amid-concern-over-ai-abuse-in-montenegro-lawmakers-play-catch-up/bi/"),
-            S("Rona Legal - AI law in Montenegro: what applies today (Aug 2026)", "https://www.ronalegal.com/en/blog/ai-law-montenegro-what-applies-today"),
+            S("NCC Montenegro (University of Montenegro) - NCC Montenegro contributes to the development of the National AI Strategy (2026–2030) (30 Mar 2026)", "https://eurocc.udg.edu.me/?p=5442"),
           ],
+          note: "Rewritten on 6 December 2026: a law-firm source was removed, and with it a claim that the ministry had set up an AI directorate, which no other source confirmed. No record of the strategy's adoption was found in government press releases.",
         },
         {
           topic: "Strategy & readiness", date: "2024",
           text: "A 2024 UNDP AI Landscape Assessment found Montenegro's government at the 'systematic' phase as a user of AI, scoring 2.4 out of 5, and noted the country had no national AI strategy.",
-          level: "corroborated",
+          level: "single",
           sources: [
             S("UNDP - AI Landscape Assessment: Montenegro (PDF)", "https://www.undp.org/sites/g/files/zskgke326/files/2025-05/eng_undp-aila_montenegro.pdf"),
-            S("Rona Legal - AI law in Montenegro (Aug 2026)", "https://www.ronalegal.com/en/blog/ai-law-montenegro-what-applies-today"),
           ],
         },
       ],
@@ -501,8 +500,8 @@
       id: "kg", name: "Kyrgyzstan", flag: "🇰🇬", region: "Central Asia", group: "Asia-Pacific", geo: [74.59, 42.87], isoN: "417",
       stance: "Light-touch: AI rules inside a broad Digital Code, with a draft AI ethics regulation out for comment",
       summary:
-        "Kyrgyzstan regulates AI through its Digital Code, adopted by Parliament on 18 June 2025 and signed in August 2025, which merges earlier digital laws and includes AI rules. In September 2026 a draft AI ethics regulation was published for comment until 13 October 2026. It would require labels on AI-generated content and keep people responsible for AI errors.",
-      glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
+        "Kyrgyzstan regulates AI through its Digital Code, adopted by Parliament on 18 June 2025 and signed in August 2025, which merges earlier digital laws and includes AI rules. A Cabinet resolution of December 2025 under the code sets safety assessments for all AI systems and stricter duties for high-risk ones, and a National Council for AI Development was set up in January 2025. In September 2026 a draft AI ethics regulation was published for comment until 13 October 2026. It would require labels on AI-generated content and keep people responsible for AI errors.",
+      glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "National Council for AI Development", newestBodyDate: "2025-01-27" },
       stats: { population: { v: 7343064, year: 2025 }, gdpPerCapita: { v: 3081, year: 2025 }, internet: { v: 92.0, year: 2024 } },
       oxford: { rank: 119, scores: [16.0, 43.94, 30.98, 46.9, 22.15, 34.8] },
       msAdoption: { h1_2025: 7.6, h2_2025: 8.2, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -608,7 +607,7 @@
       id: "la", name: "Laos", flag: "🇱🇦", region: "Southeast Asia", group: "Asia-Pacific", geo: [102.63, 17.97], isoN: "418",
       stance: "Drafting: a first AI strategy for 2026–2035 under revision, shaped by a UNESCO ethics assessment",
       summary:
-        "In January 2026 it presented a UNESCO AI ethics readiness assessment and said its first National AI Strategy would draw on the findings. In April 2026 the technology ministry launched LaoAI, a national AI assistant built into the government's G-Chat messaging platform. In September 2026 the government considered a draft National AI Strategy for 2026–2035 and sent it back for revision.",
+        "Laos has no adopted AI strategy or AI law. In January 2026 it presented a UNESCO AI ethics readiness assessment and said its first National AI Strategy would draw on the findings. In April 2026 the technology ministry launched LaoAI, a national AI assistant built into the government's G-Chat messaging platform. In September 2026 the government considered a draft National AI Strategy for 2026–2035 and sent it back for revision.",
       glance: { firstStrategy: "Draft (2026–2035)", latestStrategy: "Draft National AI Strategy 2026–2035", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 7873046, year: 2025 }, gdpPerCapita: { v: 2325, year: 2025 }, internet: { v: 65.6, year: 2024 } },
       oxford: { rank: 125, scores: [19.5, 38.21, 45.17, 18.21, 20.94, 36.76] },
@@ -635,10 +634,9 @@
         {
           topic: "Strategy & readiness", date: "2026-01-27",
           text: "On 27 January 2026 Laos presented its UNESCO AI Ethics Readiness Assessment (RAM) report and said the findings would guide its first National AI Strategy.",
-          level: "verified",
+          level: "corroborated",
           sources: [
             S("KPL - Lao PDR sets course for National AI Strategy guided by UNESCO ethics framework", "https://kpl.gov.la/EN/detail.aspx?id=96675"),
-            S("US-ASEAN Business Council - Laos advances AI governance (Mar 2026)", "https://www.usasean.org/article/laos-advances-ai-governance-and-national-health-ai-initiatives"),
             S("Laotian Times - Laos develops national AI strategy guided by UNESCO framework", "https://laotiantimes.com/2026/01/29/laos-develops-national-ai-strategy-guided-by-unesco-ethics-framework/"),
           ],
         },
@@ -660,7 +658,7 @@
       id: "fj", name: "Fiji", flag: "🇫🇯", region: "Pacific", group: "Asia-Pacific", geo: [178.44, -18.14], isoN: "242",
       stance: "Early stage: AI handled within digital and cybersecurity policy, with no AI law",
       summary:
-        "Fiji has no AI law or standalone AI strategy. In March 2024 the communications minister said an AI governance framework would be built into the government's cybersecurity and national digital strategy work, and in October 2024 the Ministry of Trade pledged more AI hubs. In September 2026 Deputy Prime Minister Manoa Kamikamica said Fiji had begun a framework against misinformation, driven partly by AI.",
+        "Fiji has no AI law or standalone AI strategy. Its five-year National Development Plan, launched in 2024, gives AI special attention, and in March 2024 the communications minister said an AI governance framework would be built into the government's cybersecurity and national digital strategy work. In November 2026 the government launched a Civil Service AI Initiative and said a civil service AI policy, competency framework and governance framework were being developed.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 933154, year: 2025 }, gdpPerCapita: { v: 6642, year: 2025 }, internet: { v: 74.7, year: 2024 } },
       oxford: { rank: 108, scores: [15.5, 38.16, 27.27, 65.94, 31.16, 44.0] },
@@ -853,20 +851,21 @@
     // ------------------------------------------------------------------ SEYCHELLES
     {
       id: "sc", name: "Seychelles", flag: "🇸🇨", region: "East Africa (Indian Ocean)", group: "Africa", geo: [55.45, -4.62], isoN: "690",
-      stance: "Schools first: a national AI-in-education framework for state schools",
+      stance: "Schools first, then a national plan: an AI-in-education framework, followed by a Digital and AI Strategy and a sovereign government cloud",
       summary:
-        "In July 2026 Cabinet approved a National AI in Education Framework for 2026–2030, developed with World Bank support, which creates a steering committee to approve AI tools for schools.",
-      glance: { firstStrategy: "—", latestStrategy: "2026 (AI in Education Framework 2026–2030)", newestBody: "National AI in Education Steering Committee", newestBodyDate: "2026-07" },
+        "In July 2026 Cabinet approved a National AI in Education Framework for 2026–2030. On 28 October 2026 it approved a Digital and AI Strategy 2026–2031, overseen by an inter-ministerial committee chaired by the ICT minister, and a sovereign government cloud on two in-country data centres.",
+      glance: { firstStrategy: "2026 (AI in Education Framework 2026–2030)", latestStrategy: "2026 (Digital and AI Strategy 2026–2031)", newestBody: "Inter-Ministerial Digital and AI Coordination Committee", newestBodyDate: "2026-10-28" },
       stats: { population: { v: 122730, year: 2025 }, gdpPerCapita: { v: 19449, year: 2025 }, internet: { v: 87.8, year: 2024 } },
       oxford: { rank: 140, scores: [8.0, 43.75, 39.66, 26.98, 11.77, 25.67] },
       msAdoption: null,
       facts: [
         {
-          topic: "Skills & education", date: "2026-07",
-          text: "Cabinet approved the National AI in Education Framework 2026–2030, developed by the Ministry of Education with World Bank technical support. It sets up a National AI in Education Steering Committee to coordinate the rollout and approve AI tools for schools.",
+          topic: "Skills & education", date: "2026-07-22",
+          text: "Cabinet approved the National AI in Education Framework 2026–2030 on 22 July 2026, a national framework for the safe, ethical and responsible integration of AI across the education system. It covers governance, teacher capacity and AI literacy. The Seychelles Nation reports that the World Bank endorsed it.",
           level: "corroborated",
+          note: "An earlier version said the framework was developed with World Bank technical support and creates a steering committee to approve AI tools for schools. Those details came from a State House release known only through a PR-wire copy and were removed.",
           sources: [
-            S("Zawya (State House release) - President Herminie's vision for AI takes root in classrooms (Jul 2026)", "https://www.zawya.com/en/press-release/africa-press-releases/president-herminies-vision-for-artificial-intelligence-takes-root-in-seychelles-classrooms-416492"),
+            S("State House Seychelles - Cabinet Business, Wednesday 22nd July 2026", "https://statehouse.gov.sc/cabinet-decisions/7151/cabinet-business-wednesday-22nd-july-2026"),
             S("Seychelles Nation - Cabinet backs national AI framework for education (7 Aug 2026)", "https://nation.sc/articles/31810/cabinet-backs-national-artificial-intelligence-framework-for-education"),
           ],
         },
@@ -874,11 +873,11 @@
       news: [
         {
           date: "2026-07", title: "Cabinet approves AI in Education Framework",
-          summary: "The framework is the first national roadmap for using AI in teaching, learning and school administration.",
+          summary: "The framework sets national rules for the safe, ethical and responsible use of AI across the education system, covering governance, teacher capacity and AI literacy.",
           level: "corroborated",
           sources: [
-            S("Zawya (State House release)", "https://www.zawya.com/en/press-release/africa-press-releases/president-herminies-vision-for-artificial-intelligence-takes-root-in-seychelles-classrooms-416492"),
-            S("Seychelles Nation", "https://nation.sc/articles/31810/cabinet-backs-national-artificial-intelligence-framework-for-education"),
+            S("State House Seychelles - Cabinet Business, Wednesday 22nd July 2026", "https://statehouse.gov.sc/cabinet-decisions/7151/cabinet-business-wednesday-22nd-july-2026"),
+            S("Seychelles Nation - Cabinet backs national AI framework for education (7 Aug 2026)", "https://nation.sc/articles/31810/cabinet-backs-national-artificial-intelligence-framework-for-education"),
           ],
         },
       ],
@@ -929,7 +928,7 @@
       id: "lr", name: "Liberia", flag: "🇱🇷", region: "West Africa", group: "Africa", geo: [-10.8, 6.3], isoN: "430",
       stance: "Early stage: building AI talent through a national challenge",
       summary:
-        "In August 2025 it launched a national Artificial Intelligence Challenge under President Joseph Boakai's patronage to build local AI talent.",
+        "Liberia has no national AI strategy or AI law on record. In August 2025 it launched a national Artificial Intelligence Challenge under President Joseph Boakai's patronage to build local AI talent, and in November 2025 the government and UNDP began AI training for officials from ministries and public institutions.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 5731206, year: 2025 }, gdpPerCapita: { v: 915, year: 2025 }, internet: { v: 32.2, year: 2024 } },
       oxford: { rank: 189, scores: [8.0, 27.05, 3.5, 24.92, 9.77, 13.85] },
@@ -962,7 +961,7 @@
       stance: "Strategy on paper since 2024, with World Bank money now aimed at AI infrastructure",
       summary:
         "Mauritania's Ministry of Digital Transformation drew up a national AI strategy in 2024, with priorities from skills and research to data governance, ethics and sector uses in health, education and agriculture. In June 2026 it agreed with the World Bank to extend the West Africa Regional Digital Integration Program to AI infrastructure.",
-      glance: { firstStrategy: "2024", latestStrategy: "2024 (National AI Strategy 2024–2029)", newestBody: "—", newestBodyDate: "" },
+      glance: { firstStrategy: "2024", latestStrategy: "2024 (National AI Strategy 2025–2029)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 5315065, year: 2025 }, gdpPerCapita: { v: 2198, year: 2025 }, internet: { v: 45.8, year: 2024 } },
       oxford: { rank: 138, scores: [34.5, 28.63, 40.53, 30.05, 16.0, 23.85] },
       msAdoption: { h1_2025: 8.7, h2_2025: 9.3, q1_2026: null, q2_2026: null, rankLatest: null, regional: true, regionLabel: "West Africa" },
@@ -1105,7 +1104,7 @@
       id: "bb", name: "Barbados", flag: "🇧🇧", region: "Caribbean", group: "Americas", geo: [-59.6, 13.1], isoN: "052",
       stance: "Diplomacy-led: pushing for global AI rules abroad while studying AI's impact at home",
       summary:
-        "Barbados has no AI law or national AI strategy. At the UN General Assembly in September 2026 Prime Minister Mia Mottley called for globally agreed AI rules not set only by tech companies or a few rich economies, and said Barbados would host the second in-person meeting of the UN's Independent International Scientific Panel on AI in November 2026. In October 2026 she said the government would assess AI's impact on the workforce.",
+        "Barbados has no AI law or national AI strategy. At the UN General Assembly in September 2026 Prime Minister Mia Mottley called for globally agreed AI rules not set only by tech companies or a few rich economies. On 23 November 2026 Barbados and the UN co-hosted the Bridgetown Special Summit on AI Safety, whose Call to Action asks UN member states to develop a multilateral AI risk framework within a year, and Mottley said Barbados would write its own AI rules if a CARICOM framework is not ready by February 2027. In October 2026 she said the government would assess AI's impact on the workforce.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 282623, year: 2025 }, gdpPerCapita: { v: 28365, year: 2025 }, internet: { v: 70.4, year: 2024 } },
       oxford: { rank: 155, scores: [15.5, 34.85, 40.75, 6.22, 14.03, 25.16] },

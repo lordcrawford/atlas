@@ -32,12 +32,11 @@
           note: "The signing date is taken from the publication date of El Peruano and Gestión and Forbes Perú's report that it was signed on a Tuesday; the counterpart named is the US embassy, not a federal agency.",
         },
         {
-          topic: "Strategy & readiness", date: "2026-05-01", level: "verified",
+          topic: "Strategy & readiness", date: "2026-05-01", level: "corroborated",
           text: "Ministerial Resolution 152-2026-PCM, published on 1 May 2026, approved the National AI Strategy (ENIA) 2026–2030. It is binding on public administration bodies and state companies and a reference for the private sector. Each public body must name an AI officer and adopt an AI action plan of at least three years, and publish the models it uses in a 'Catálogo IA Perú'. The strategy also sets the goal of joining the Council of Europe AI convention.",
           sources: [
             S("Presidencia del Consejo de Ministros - Estrategia Nacional de Inteligencia Artificial 2026-2030 (annex to RM 152-2026-PCM, PDF)", "https://cdn.www.gob.pe/uploads/document/file/9902385/8081563-anexo-rm-n-152-2026-pcm-enia%282%29.pdf"),
             S("El Peruano - Perú fija reglas para la inteligencia artificial en el sector público hasta 2030 (1 May 2026)", "https://elperuano.pe/noticia/294752-peru-fija-reglas-para-la-inteligencia-artificial-en-el-sector-publico-hasta-2030"),
-            S("Garrigues - Perú aprueba la Estrategia Nacional de Inteligencia Artificial (ENIA) y establece obligaciones (5 May 2026)", "https://www.garrigues.com/es_ES/noticia/peru-aprueba-estrategia-nacional-inteligencia-artificial-enia-establece-obligaciones"),
           ],
         },
         {
@@ -59,22 +58,21 @@
           note: "None of the reports gives the exact signing day.",
         },
         {
-          topic: "Regulation", date: "2025-09-09", level: "verified",
-          text: "Supreme Decree 115-2025-PCM, published on 9 September 2025, approved the regulation of Law 31814. It sorts AI uses into prohibited ('uso indebido'), high-risk and acceptable. Banned uses include manipulative systems, autonomous lethal capability in civilian settings, mass surveillance without a legal basis and predicting crime from personality profiles; hiring and evaluating workers is high-risk. Most provisions took effect 90 working days after publication, on 22 January 2026, and obligations are phased in by sector over one to four years.",
+          topic: "Regulation", date: "2025-09-09", level: "single",
+          text: "Supreme Decree 115-2025-PCM, published on 9 September 2025, approved the regulation of Law 31814. It sorts AI uses into prohibited ('uso indebido'), high-risk and acceptable. Banned uses include manipulative systems, autonomous lethal capability in civilian settings, mass surveillance without a legal basis and predicting crime from personality profiles; hiring and evaluating workers is high-risk. Most provisions took effect 90 working days after publication, in late January 2026, and obligations are phased in by sector over one to four years; the first group of sectors (health, education, justice, security, and economy and finance) faced its obligations from September 2026.",
           sources: [
             S("El Peruano (official gazette) - Decreto Supremo N.° 115-2025-PCM (9 Sep 2025, PDF)", "https://cdn.www.gob.pe/uploads/document/file/8619777/7133522-decreto-supremo-n-115-2025-pcm.PDF?v=1757422328"),
             S("El Peruano - Perú establece regulación sobre inteligencia artificial (10 Sep 2025)", "https://elperuano.pe/noticia/278569-peru-establece-regulacion-sobre-inteligencia-artificial"),
-            S("Garrigues - Perú aprueba el reglamento de la ley que promueve el uso de la inteligencia artificial (15 Sep 2025)", "https://www.garrigues.com/es_ES/noticia/peru-aprueba-reglamento-ley-promueve-uso-inteligencia-artificial-favor-desarrollo-economico"),
-            S("Cuatrecasas - ¿Qué establece el Reglamento de la Ley de Inteligencia Artificial? (10 Sep 2025)", "https://www.cuatrecasas.com/es/latam/tecnologia-medios-digitales/art/que-establece-el-reglamento-de-la-ley-de-inteligencia-artificial"),
+            S("El Peruano - Inteligencia artificial: conoce las obligaciones que ya son exigibles a empresas de sectores priorizados (11 Sep 2026)", "https://elperuano.pe/noticia/304529-inteligencia-artificial-conoce-las-obligaciones-que-ya-son-exigibles-a-empresas-de-sectores-priorizados"),
           ],
-          note: "The entry-into-force date of 22 January 2026 is from Garrigues and Cuatrecasas; the decree itself says 90 working days after publication.",
+          note: "The decree says most provisions take effect 90 working days after publication, which falls in late January 2026; no allowed source giving the exact day was found. Law-firm notes (Garrigues, Cuatrecasas) were removed on 6 Dec 2026. The decree as printed in El Peruano and the two El Peruano reports count as one source.",
         },
         {
           topic: "Regulation", date: "2023-07-05", level: "corroborated",
           text: "Law 31814, which promotes the use of AI for the country's economic and social development, was published on 5 July 2023. It sets principles including risk-based safety standards, ethics and privacy, and makes the Presidency of the Council of Ministers, through its Secretariat of Government and Digital Transformation, the national authority that directs, evaluates and supervises the use and development of AI.",
           sources: [
             S("Congreso de la República - Ley 31814, texto consolidado (PDF)", "https://leyes.congreso.gob.pe/Documentos/2021_2026/ADLP/Texto_Consolidado/31814-TXM.pdf"),
-            S("Garrigues - Perú promueve el uso de la inteligencia artificial en favor del desarrollo económico y social del país (11 Jul 2023)", "https://www.garrigues.com/es_ES/noticia/peru-promueve-uso-inteligencia-artificial-favor-desarrollo-economico-social-pais"),
+            S("El Peruano (official gazette) - Ley N.° 31814, Ley que promueve el uso de la inteligencia artificial en favor del desarrollo económico y social del país (5 Jul 2023)", "https://busquedas.elperuano.pe/dispositivo/NL/2192926-1"),
           ],
         },
       ],
@@ -100,7 +98,7 @@
           summary: "The strategy binds public bodies to name AI officers, adopt AI action plans and register the models they use.",
           sources: [
             S("El Peruano - Perú fija reglas para la inteligencia artificial en el sector público hasta 2030 (1 May 2026)", "https://elperuano.pe/noticia/294752-peru-fija-reglas-para-la-inteligencia-artificial-en-el-sector-publico-hasta-2030"),
-            S("Garrigues - Perú aprueba la Estrategia Nacional de Inteligencia Artificial (ENIA) y establece obligaciones (5 May 2026)", "https://www.garrigues.com/es_ES/noticia/peru-aprueba-estrategia-nacional-inteligencia-artificial-enia-establece-obligaciones"),
+            S("Presidencia del Consejo de Ministros - Estrategia Nacional de Inteligencia Artificial 2026-2030 (annex to RM 152-2026-PCM, PDF)", "https://cdn.www.gob.pe/uploads/document/file/9902385/8081563-anexo-rm-n-152-2026-pcm-enia%282%29.pdf"),
           ],
         },
         {
@@ -316,7 +314,7 @@
       id: "cm", name: "Cameroon", flag: "🇨🇲", region: "Central Africa", group: "Africa", geo: [11.52,3.85], isoN: "120",
       stance: "A draft strategy still waiting: national AI consultations since 2024 and a 2040 plan unveiled in 2025, not yet finalised",
       summary:
-        "Cameroon's Ministry of Posts and Telecommunications (MINPOSTEL) leads AI policy through national AI consultations held since June 2024. At the second round in July 2025 it unveiled a draft national AI strategy with seven pillars and a 2040 horizon, proposing an AI law, a Cameroonian AI Authority and a Presidential Council on AI. In February 2026 the strategy was still not finalised and no AI bill had been found; in August 2026 a US company announced plans for a $75 million AI data centre in Douala.",
+        "Cameroon's Ministry of Posts and Telecommunications (MINPOSTEL) leads AI policy through national AI consultations held since June 2024. At the second round in July 2025 it unveiled a draft national AI strategy with seven pillars and a 2040 horizon, proposing an AI law, a Cameroonian AI Authority and a Presidential Council on AI. In February 2026 the strategy was still not finalised, and in October 2026 Cameroon Tribune still described it as being drafted; no AI bill has been found. In August 2026 a US company announced plans for a $75 million AI data centre in Douala.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 29879337, year: 2025 }, gdpPerCapita: { v: 1972, year: 2025 }, internet: { v: 46.3, year: 2024 } },
       oxford: { rank: 116, scores: [34.5, 34.92, 53.75, 22.49, 29.23, 39.93] },
@@ -515,8 +513,8 @@
       id: "ve", name: "Venezuela", flag: "🇻🇪", region: "South America", group: "Americas", geo: [-66.9,10.49], isoN: "862",
       stance: "An AI bill stalled since its first reading in 2024, a new vice-ministry for AI, and ties to China's WAICO",
       summary:
-        "Venezuela's National Assembly approved a 57-article AI bill in first discussion in November 2024, and after Nicolás Maduro's capture in January 2026 the AI law was put back on the legislative agenda by acting president Delcy Rodríguez; it had not been passed by November 2026. The science ministry has described a national AI plan resting on training, computing infrastructure and an ethics code, and in May 2026 the government announced a vice-ministry for AI. Its outside AI ties run to China: a 2025 memorandum with the company iFlytek and, per Reuters, signature of the founding agreement of the China-based World AI Cooperation Organization in July 2026.",
-      glance: { firstStrategy: "2025 (National AI Plan, described by the science ministry; no published text found)", latestStrategy: "2025 (National AI Plan, described by the science ministry; no published text found)", newestBody: "Vice-ministry of Artificial Intelligence and Productive Efficiency", newestBodyDate: "2026-05" },
+        "Venezuela's National Assembly approved a 57-article AI bill in first discussion in November 2024, and after Nicolás Maduro's capture in January 2026 the AI law was put back on the legislative agenda by acting president Delcy Rodríguez; it had not been passed by November 2026. The science ministry presented an AI ethics code in February 2026 and published a National AI Plan 2025–2031 in October 2026, with five pillars and a proposed national AI institute to act as regulator; in May 2026 the government announced a vice-ministry for AI. Its outside AI ties run to China: a 2025 memorandum with the company iFlytek and, per Reuters, signature of the founding agreement of the China-based World AI Cooperation Organization in July 2026.",
+      glance: { firstStrategy: "2026 (National AI Plan 2025–2031)", latestStrategy: "2026 (National AI Plan 2025–2031, published 27 Oct 2026)", newestBody: "Vice-ministry of Artificial Intelligence and Productive Efficiency", newestBodyDate: "2026-05" },
       stats: { population: { v: 28516896, year: 2025 }, gdpPerCapita: { v: 3495, year: 2025 }, internet: { v: 76.7, year: 2024 } },
       oxford: { rank: 145, scores: [15.5, 39.65, 19.78, 27.36, 12.77, 38.22] },
       msAdoption: { h1_2025: 8.3, h2_2025: 9, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -555,7 +553,7 @@
             S("Mobile Time Latinoamérica - Venezuela anuncia IA soberana con enfoque nacional y regulatorio (8 Jul 2025)", "https://mobiletime.la/noticias/08/07/2025/venezuela-ia-soberana/"),
             S("El Mostrador (EFE) - Venezuela: Delcy Rodríguez crea Viceministerio de Inteligencia Artificial (30 May 2026)", "https://www.elmostrador.cl/noticias/mundo/2026/05/30/venezuela-delcy-rodriguez-crea-viceministerio-de-inteligencia-artificial/"),
           ],
-          note: "No published text of the plan was found; the ministry's site could not be reached (29 Nov 2026).",
+          note: "The plan's text was published on 27 October 2026; see the later fact (6 Dec 2026).",
         },
         {
           topic: "International", date: "2025-07-04", level: "corroborated",
@@ -712,12 +710,14 @@
           note: "Penalty levels and the thresholds for which companies are covered had not been published. No draft bill found; status checked 29 Nov 2026.",
         },
         {
-          topic: "Compute & infrastructure", date: "2026-08-26", level: "corroborated",
-          text: "On 26 August 2026 National Cabinet backed the Commonwealth's plan for national AI laws and agreed that large data centres' energy, water and land-use impacts need to be managed through mandatory national standards, designed to complement state and territory planning approvals. Draft legislation was due by the end of 2026, with the laws to go to federal parliament in early 2027. The agreed text did not require data centres to use renewable energy.",
+          topic: "Compute & infrastructure", date: "2026-08-26", level: "verified",
+          text: "On 26 August 2026 National Cabinet backed the Commonwealth's plan for national AI laws and agreed that large data centres' energy, water and land-use impacts need to be managed through mandatory national standards, designed to complement state and territory planning approvals. The Commonwealth intends to legislate the standards in early 2027. The agreed text did not require data centres to use renewable energy.",
           sources: [
+            S("Prime Minister of Australia - Meeting of National Cabinet (26 Aug 2026)", "https://www.pm.gov.au/media/meeting-national-cabinet-26-august-26"),
             S("The Canberra Times (AAP) - 'We have buy-in': PM talks up national unity over AI (26 Aug 2026)", "https://www.canberratimes.com.au/story/9337505/we-have-buy-in-pm-talks-up-national-unity-over-ai/"),
-            S("Clayton Utz - Nine governments, one rulebook: National Cabinet backs mandatory AI and data centre standards (27 Aug 2026)", "https://www.claytonutz.com/insights/2026/august/nine-governments-one-rulebook-national-cabinet-backs-mandatory-ai-and-data-centre-standards"),
+            S("W.Media - Australia agrees national data centre framework, but energy rules remain open (26 Aug 2026)", "https://w.media/australia-agrees-national-data-centre-framework-but-energy-rules-remain-open/"),
           ],
+          note: "The Canberra Times refused automated requests on 6 Dec 2026; the claim was re-checked against the communiqué and W.Media.",
         },
         {
           topic: "Institutions", date: "2026-07-15", level: "verified",
@@ -787,11 +787,12 @@
           ],
         },
         {
-          date: "2026-08-26", title: "National Cabinet backs national AI and data centre laws", level: "corroborated",
+          date: "2026-08-26", title: "National Cabinet backs national AI and data centre laws", level: "verified",
           summary: "First ministers agreed on mandatory national standards for large data centres' energy, water and land use, with the AI laws due before parliament in early 2027.",
           sources: [
+            S("Prime Minister of Australia - Meeting of National Cabinet (26 Aug 2026)", "https://www.pm.gov.au/media/meeting-national-cabinet-26-august-26"),
             S("The Canberra Times (AAP) - 'We have buy-in': PM talks up national unity over AI (26 Aug 2026)", "https://www.canberratimes.com.au/story/9337505/we-have-buy-in-pm-talks-up-national-unity-over-ai/"),
-            S("Clayton Utz - Nine governments, one rulebook: National Cabinet backs mandatory AI and data centre standards (27 Aug 2026)", "https://www.claytonutz.com/insights/2026/august/nine-governments-one-rulebook-national-cabinet-backs-mandatory-ai-and-data-centre-standards"),
+            S("W.Media - Australia agrees national data centre framework, but energy rules remain open (26 Aug 2026)", "https://w.media/australia-agrees-national-data-centre-framework-but-energy-rules-remain-open/"),
           ],
         },
         {

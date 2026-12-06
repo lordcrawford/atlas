@@ -12,8 +12,8 @@
     S("Dempa Shimbun - 政府の有識者会議、AI法改正へとりまとめ案 事業者に重大リスク報告を罰則付きで義務化 (29 Nov 2026)", "https://dempa-digital.com/article/732182"),
   ];
   const jpDefence = [
-    S("FNN Prime Online - 防衛省 防衛力強化へ AI活用の基本方針を見直し より迅速で確かな判断・行動を目指す (27 Nov 2026)", "https://news.yahoo.co.jp/articles/ad43dcd2e361ef3d636c5e63127c2d656d71de5d"),
-    S("Business+IT - 防衛省がAI新指針「Defence AI Vision」策定、AI5原則とAI主権で戦い方を変革 (27 Nov 2026)", "https://news.yahoo.co.jp/articles/b76923b089d31e9435d249987398dd4abc2928e5"),
+    S("Ministry of Defense of Japan - Defense AI Vision (概要) (Nov 2026, PDF)", "https://www.mod.go.jp/j/press/news/2026/11/27a.pdf"),
+    S("Kumamoto Nichinichi Shimbun (Kyodo) - AI、軍事利用は「人間に責任」 防衛省が活用推進基本方針見直し (27 Nov 2026)", "https://kumanichi.com/articles/2062430"),
   ];
   addNews("jp",
     {
@@ -25,10 +25,10 @@
     },
     {
       date: "2026-11-27", title: "Defence ministry publishes its Defense AI Vision",
-      summary: "Defence Minister Shinjiro Koizumi published the Defense AI Vision, replacing the ministry's July 2024 basic policy on AI. It says humans keep final judgement and responsibility, and it aims to avoid over-reliance on particular vendors or foreign products.",
+      summary: "Defence Minister Shinjiro Koizumi published the Defense AI Vision, replacing the ministry's July 2024 basic policy on AI. It says humans keep final judgement and responsibility, and it aims to avoid over-reliance on particular technologies or vendors.",
       level: "corroborated",
       sources: jpDefence,
-      note: "Reports say the document rules out developing fully autonomous lethal weapons. The text was not found on mod.go.jp when checked.",
+      note: "The ministry's summary says Japan has no intention of developing fully autonomous lethal weapons beyond human control. The two Yahoo News copies first cited had expired; replaced on 6 Dec 2026 with the ministry's own summary and Kyodo's report.",
     },
   );
   addFacts("jp", {

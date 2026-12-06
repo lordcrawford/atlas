@@ -2554,7 +2554,7 @@
       el("ul", {},
         li("Every claim is cross-checked against primary sources (government sites, official releases, publishers' own reports) and independent coverage. Index figures are read from the publisher's own table, PDF or API."),
         li("The badge counts independent sources that agree: 3+, 2 or 1. Pages from one organisation, or articles that reprint another outlet's text, count once, so a badge can show fewer sources than links."),
-        li("Sources that count: governments and parliaments, international organisations, established news outlets, law firms and research bodies. AI-policy trackers, auto-generated explainers, vendor and personal blogs are not used."),
+        li("Sources that count: governments and parliaments, international organisations, established news outlets and research bodies. AI-policy trackers, law-firm and consultancy pages, PR wires, auto-generated explainers, vendor and personal blogs and Wikipedia are not used."),
         li("Where sources disagree, the claim gives the best-supported version and a Note shows the disagreement. Every audit re-fetches every cited page; what no readable source still supports is removed.")),
 
       el("h2", {}, "Which countries are covered"),
@@ -2588,7 +2588,7 @@
         li(`A snapshot as of ${fmtDate(D.meta.asOf)}; the feed does not update itself. Summaries and stance lines are editorial synthesis, not quotations.`),
         li("Programme-reported figures are the programmes' own numbers. Some Microsoft usage figures are regional estimates and say so on the page."),
         li("Map boundaries are Natural Earth at 110m scale: approximate, and no position on disputed borders."),
-        li("Disclosure: this site was compiled by Claude, an AI model made by Anthropic. Anthropic is party to two agreements described here (Rwanda, Estonia); those claims rely on both parties' public statements.")),
+        li("Disclosure: this site was compiled by Claude, an AI model made by Anthropic. Anthropic is party to agreements described here with Rwanda and Singapore, is in talks with Estonia, and is among the signatories of the Paris Call; those claims rely on the parties' public statements. The Central African Republic page also reports an Anthropic finding about misuse of Claude.")),
     ));
   }
 
@@ -3309,9 +3309,11 @@
     return box;
   }
   const slug = (t) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
-  const newsKey = (item, n) => `news:${n.id}:${item.date}:${slug(item.title)}`;
+  // `noteKey` keeps readers' notes attached when a news item's date or title is corrected later.
+  const newsKey = (item, n) => item.noteKey || `news:${n.id}:${item.date}:${slug(item.title)}`;
   const newsSnap = (item, n) => ({ type: "news", title: item.title, sub: `${n.flag} ${n.name} · ${fmtDate(item.date)}`, href: `#${n.id}`, ext: item.sources[0] && item.sources[0].u });
-  const docKey = (d, n) => `doc:${n.id}:${d.u}`;
+  // `keyU` is a document's former link, kept so notes made before the link changed stay attached.
+  const docKey = (d, n) => d.noteKey || `doc:${n.id}:${d.keyU || d.u}`;
   const docSnap = (d, n) => ({ type: "doc", title: d.t, sub: `${n.flag} ${n.name} · ${d.kind}${d.year ? ` · ${d.year}` : ""}`, href: `#${n.id}`, ext: d.u });
   const collabKey = (c) => `collab:${c.id}`;
   const collabSnap = (c) => ({ type: "collab", title: c.title, sub: `${partiesOf(c).map((p) => p.name).slice(0, 4).join(", ")}${partiesOf(c).length > 4 ? "…" : ""} · ${fmtDate(c.date)}`, href: `#collab/${c.id}` });

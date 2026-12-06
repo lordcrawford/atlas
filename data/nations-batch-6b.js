@@ -303,7 +303,7 @@
       id: "lk", name: "Sri Lanka", flag: "🇱🇰", region: "South Asia", group: "Asia-Pacific", geo: [79.86, 6.93], isoN: "144",
       stance: "From consumer to producer: a Cabinet-approved AI strategy and a pitch to host regional AI infrastructure",
       summary:
-        "Sri Lanka's Cabinet approved a national AI strategy in August 2024, aiming to make the country a regional AI hub by 2030. The current government has kept AI central to its digital-economy plans: the Ministry of Digital Economy held a first National AI Expo in 2025 and targets an AI sector worth US$1.5–1.8 billion by 2030, and in 2026 it pitched Sri Lanka as a regional hub for AI infrastructure. No AI law was found.",
+        "Sri Lanka's Cabinet approved a national AI strategy in August 2024, aiming to make the country a regional AI hub by 2030. The current government has kept AI central to its digital-economy plans: the Ministry of Digital Economy held a first National AI Expo in 2025 and targets an AI sector worth US$1.5–1.8 billion by 2030, and in 2026 it pitched Sri Lanka as a regional hub for AI infrastructure and said it plans a National AI Institute. The University Grants Commission launched an AI policy framework for state universities in May 2026. No AI law was found.",
       glance: { firstStrategy: "2024 (National Strategy on AI, Cabinet-approved)", latestStrategy: "2024 (National Strategy on AI, Cabinet-approved)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 21756000, year: 2025 }, gdpPerCapita: { v: 5002, year: 2025 }, internet: { v: 54.6, year: 2024 } },
       oxford: { rank: 80, scores: [72.5, 44.09, 56.63, 43.99, 33.31, 39.09] },

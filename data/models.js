@@ -70,16 +70,16 @@
       se: { posture: ["adopt","Sweden published a national ","The government's AI Commissi"], route: ["eu","#eu"], compute: ["none"], bloc: ["eu","#eu"] }, // Sweden
       at: { posture: ["adopt","Austria's national AI strate","An AI Service Desk at the re"], route: ["eu","#eu"], compute: ["none"], bloc: ["eu","#eu"] }, // Austria
       pt: { posture: ["adopt","Portugal's national AI strat","Portugal released Amália, an"], route: ["eu","#eu"], compute: ["none"], bloc: ["eu","#eu"] }, // Portugal
-      gr: { posture: ["adopt","In November 2024 a high-leve","On 5 September 2025 OpenAI a","Pharos, the Greek AI Factory"], route: ["eu","#eu"], compute: ["shared","Pharos, the Greek AI Factory"], bloc: ["eu","#eu"] }, // Greece
+      gr: { posture: ["regulate","In July 2026 Parliament passe","On 20 November 2026 the Labo","In November 2024 a high-leve"], route: ["eu","#eu"], compute: ["shared","Pharos, the Greek AI Factory"], bloc: ["eu","#eu"] }, // Greece
       lv: { posture: ["adopt","On 4 February 2020 Latvia ad","On 6 March 2025 the Saeima p"], route: ["eu","#eu"], compute: ["none"], bloc: ["eu","#eu"] }, // Latvia
       al: { posture: ["adopt","On 11 September 2025 Prime M","Before the appointment, Diel"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Albania
       ge: { posture: ["align","An AI readiness assessment b","Georgia was reported in Octo"], route: ["regional","@coe"], compute: ["none"], bloc: ["multi","@coe","An AI readiness assessment b","@ge-cn"] }, // Georgia
       am: { posture: ["adopt","In June 2025 Firebird announ","Firebird opened the AI facto"], route: ["none"], compute: ["foreign","In June 2025 Firebird announ","Firebird opened the AI facto"], bloc: ["us","@am-us"] }, // Armenia
       kw: { posture: ["absent","Kuwait's national AI strateg","Kuwait has no dedicated AI l"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Kuwait
       om: { posture: ["adopt","In 2024 Oman launched a Nati"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Oman
-      mn: { posture: ["align","Mongolia's Ministry of Digit"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Mongolia
+      mn: { posture: ["adopt","On 24 September 2025 the Cab","Mongolia's Ministry of Digit"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Mongolia
       bn: { posture: ["align","AITI issued a voluntary, ris","@asean-guide"], route: ["regional","@asean-guide"], compute: ["none"], bloc: ["none"] }, // Brunei
-      tn: { posture: ["adopt","Tunisia's national AI Roadma","Tunisia secured a 150 millio"], route: ["regional","#au"], compute: ["none"], bloc: ["none"] }, // Tunisia
+      tn: { posture: ["adopt","A national AI strategy for 20","On 19 November 2026 the comm","Tunisia secured a 150 millio"], route: ["regional","#au"], compute: ["none"], bloc: ["none"] }, // Tunisia
       bw: { posture: ["align","In August 2025 the governmen"], route: ["regional","#au"], compute: ["none"], bloc: ["none"] }, // Botswana
       sl: { posture: ["align","In October 2025 the Ministry","In May 2026 the government h"], route: ["regional","#au"], compute: ["none"], bloc: ["none"] }, // Sierra Leone
       tg: { posture: ["absent","In December 2025 Togo was re"], route: ["regional","#au"], compute: ["none"], bloc: ["none"] }, // Togo
@@ -95,7 +95,7 @@
       bg: { posture: ["adopt","The Bulgarian government pub","On 12 March 2025 Bulgaria wa","INSAIT announced BgGPT, an o"], route: ["eu","#eu"], compute: ["shared","On 12 March 2025 Bulgaria wa"], bloc: ["eu","#eu"] }, // Bulgaria
       rs: { posture: ["adopt","In January 2025 the governme","Serbia adopted its first AI "], route: ["own","Serbia has no binding AI law"], compute: ["none"], bloc: ["multi","Serbia has no binding AI law","@waico","@rs-cn"] }, // Serbia
       me: { posture: ["align","A 2024 UNDP AI Landscape Ass","In May 2025 a Ministry of Pu"], route: ["none"], compute: ["shared","@daedalus"], bloc: ["eu","Montenegro's judiciary acqui"] }, // Montenegro
-      az: { posture: ["adopt","On 19 March 2025 President A","On 27 February 2026 Presiden"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Azerbaijan
+      az: { posture: ["adopt","On 19 March 2025 President A","On 27 February 2026 Presiden"], route: ["none"], compute: ["none"], bloc: ["us","@az-us"] }, // Azerbaijan
       kg: { posture: ["regulate","Parliament adopted the Digit","A draft regulation on the Et"], route: ["own","Parliament adopted the Digit","A draft regulation on the Et"], compute: ["none"], bloc: ["cn","@waico","@sco-ai"] }, // Kyrgyzstan
       lb: { posture: ["adopt","In September 2026 the UAE an","In February 2025 Kamal Sheha"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Lebanon
       la: { posture: ["align","At its September 2026 monthl","On 27 January 2026 Laos pres"], route: ["regional","@asean-guide"], compute: ["none"], bloc: ["cn","@la-cn-centre"] }, // Laos
@@ -127,7 +127,7 @@
       mc: { posture: ["adopt","Prince Albert II launched Ex","A Sovereign Ordinance create"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Monaco
       sm: { posture: ["align","San Marino was among the fir"], route: ["regional","@coe"], compute: ["none"], bloc: ["eu","@coe"] }, // San Marino
       tj: { posture: ["adopt","Tajikistan's 2022 National A"], route: ["none"], compute: ["none"], bloc: ["cn","@sco-ai"] }, // Tajikistan
-      pg: { posture: ["absent","On 22 March 2026 the acting ","At the Media Summit 2026, IC"], route: ["regional","@pif-ai"], compute: ["none"], bloc: ["none"] }, // Papua New Guinea
+      pg: { posture: ["absent","On 26 November 2026 the Depa","On 22 March 2026 the acting "], route: ["regional","@pif-ai"], compute: ["none"], bloc: ["none"] }, // Papua New Guinea
       to: { posture: ["absent","On 6 August 2025 the Legisla"], route: ["regional","@pif-ai"], compute: ["none"], bloc: ["none"] }, // Tonga
       sb: { posture: ["absent","UNESCO selected EDiSON, an A"], route: ["regional","@pif-ai"], compute: ["none"], bloc: ["none"] }, // Solomon Islands
       pw: { posture: ["absent","President Surangel Whipps Jr"], route: ["regional","@pif-ai"], compute: ["none"], bloc: ["none"] }, // Palau
@@ -143,7 +143,7 @@
       bi: { posture: ["adopt","On 21–22 April 2026 a nation"], route: ["regional","#au"], compute: ["none"], bloc: ["none"] }, // Burundi
       km: { posture: ["absent","The Comoros held its first n"], route: ["regional","#au"], compute: ["none"], bloc: ["none"] }, // Comoros
       st: { posture: ["absent","A National Strategy for Digi"], route: ["regional","#au"], compute: ["none"], bloc: ["none"] }, // São Tomé and Príncipe
-      kn: { posture: ["align","Nevis Premier and opposition","Saint Kitts and Nevis has no"], route: ["regional","@caricom"], compute: ["none"], bloc: ["none"] }, // Saint Kitts and Nevis
+      kn: { posture: ["align","Nevis Premier and opposition","Asked how consumers are prot"], route: ["regional","@caricom"], compute: ["none"], bloc: ["none"] }, // Saint Kitts and Nevis
       tl: { posture: ["absent","In April 2026 the Ministry o"], route: ["none"], compute: ["none"], bloc: ["none"] }, // Timor-Leste
       vu: { posture: ["absent","At the Forum ICT Ministers M"], route: ["regional","@pif-ai"], compute: ["none"], bloc: ["none"] }, // Vanuatu
       ws: { posture: ["adopt","On 17 April 2026 the governm"], route: ["regional","@pif-ai"], compute: ["none"], bloc: ["none"] }, // Samoa

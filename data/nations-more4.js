@@ -116,8 +116,8 @@
       id: "ga", name: "Gabon", flag: "🇬🇦", region: "Central Africa", group: "Africa", geo: [9.45, 0.39], isoN: "266",
       stance: "Sovereignty-minded: a first national data centre and 'small AI' diplomacy, with an AI strategy still being prepared",
       summary:
-        "Gabon has no adopted AI strategy. With UNESCO support it ran an AI readiness assessment and set up a National Technical Committee for AI (CTN-IA) to prepare a strategy. In April 2026 Libreville hosted Artificial Intelligence Days on AI and digital sovereignty, and in July 2026 President Brice Oligui Nguema opened the country's first national Tier III data centre. Gabon's digital minister has argued for 'small AI' built for local needs.",
-      glance: { firstStrategy: "—", latestStrategy: "National AI strategy in preparation", newestBody: "National Technical Committee for AI (CTN-IA)", newestBodyDate: "" },
+        "Gabon has no adopted AI strategy. With UNESCO support it ran an AI readiness assessment and set up a National Technical Committee for AI (CTN-IA) to prepare a strategy. Drafting of a National AI Strategy 2026–2030 began with UNDP in September 2026, and the draft went into review in late November. In April 2026 Libreville hosted Artificial Intelligence Days on AI and digital sovereignty, and in July 2026 President Brice Oligui Nguema opened the country's first national Tier III data centre. Gabon's digital minister has argued for 'small AI' built for local needs.",
+      glance: { firstStrategy: "—", latestStrategy: "National AI Strategy 2026–2030 (draft, in review)", newestBody: "National Technical Committee for AI (CTN-IA)", newestBodyDate: "" },
       stats: { population: { v: 2593130, year: 2025 }, gdpPerCapita: { v: 8263, year: 2025 }, internet: { v: 68.7, year: 2024 } },
       oxford: { rank: 133, scores: [16.0, 35.19, 51.25, 16.48, 20.37, 27.58] },
       msAdoption: { h1_2025: 12.3, h2_2025: 13.4, q1_2026: null, q2_2026: null, rankLatest: null },

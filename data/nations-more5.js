@@ -11,7 +11,7 @@
       id: "ba", name: "Bosnia and Herzegovina", flag: "🇧🇦", region: "Western Balkans", group: "Europe", geo: [18.41, 43.86], isoN: "070",
       stance: "Fragmented and early: no AI law or state-level strategy, with the parliament writing its own AI roadmap",
       summary:
-        "Bosnia and Herzegovina has no AI law and no national AI strategy at state level; AI appears only briefly in the Federation entity's 2021–2027 development strategy. Its main AI-relevant law is a GDPR-style data protection law adopted in 2025. In 2026 the state Parliamentary Assembly, with UNDP support, adopted a roadmap for using AI in its own work, the first legislature in the country to do so.",
+        "Bosnia and Herzegovina has no AI law and no national AI strategy at state level; the Federation entity's 2021–2027 development strategy lists AI among its priorities. Its main AI-relevant law is a GDPR-style data protection law adopted in 2025. In 2026 the state Parliamentary Assembly, with UNDP support, adopted a roadmap for using AI in its own work, the first legislature in the country to do so.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 3140095, year: 2025 }, gdpPerCapita: { v: 10382, year: 2025 }, internet: { v: 86.1, year: 2024 } },
       oxford: { rank: 114, scores: [19.0, 43.26, 51.02, 51.83, 19.43, 26.66] },
@@ -31,17 +31,20 @@
           text: "Bosnia and Herzegovina has no dedicated AI law. The main AI-relevant law is the Law on Personal Data Protection adopted in early 2025, which is largely aligned with the EU's GDPR.",
           level: "corroborated",
           sources: [
-            S("CMS - AI regulation scanner: Bosnia and Herzegovina", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/bosnia-and-herzegovina"),
-            S("Western Balkans Info Hub - AI governance and ethics in Bosnia and Herzegovina (PDF)", "https://www.westernbalkans-infohub.eu/wp-content/uploads/2025/11/Artificial-Intelligence-Governance-and-Ethics-in-Bosnia-and-Herzegovina.pdf"),
+            S("N1 - BiH Parliament adopts laws on border control and personal data protection (30 Jan 2025)", "https://n1info.ba/english/news/bih-parliament-adopts-laws-on-border-control-and-personal-data-protection"),
+            S("FENA - HoP of BiH Parl. adopts the Bill on Personal Data Protection, aligning BiH with EU standards (30 Jan 2025)", "https://fena.ba/article/1612877/hop-of-bih-parl-adopts-the-bill-on-personal-data-protection-aligning-bih-with-eu-standards"),
+            S("Enlargement Info Hub (AI NOW Society) - Artificial Intelligence Governance and Ethics in Bosnia and Herzegovina (2025, PDF)", "https://enlargement-infohub.eu/wp-content/uploads/2025/11/Artificial-Intelligence-Governance-and-Ethics-in-Bosnia-and-Herzegovina.pdf"),
           ],
+          note: "N1 and FENA report the parliament's votes on the data protection law; only the AI NOW Society paper says there is no dedicated AI law. A CMS (law-firm) page was replaced on 6 Dec 2026 under the sourcing rules.",
         },
         {
-          topic: "Strategy & readiness", date: "2026-05",
-          text: "As of May 2026 there was no formally adopted national AI strategy at state level. AI is mentioned only briefly in the 2021–2027 Development Strategy of the Federation of Bosnia and Herzegovina.",
+          topic: "Strategy & readiness", date: "2025",
+          text: "Bosnia and Herzegovina has no national AI strategy and no state-level body coordinating AI. The Federation entity's Development Strategy for 2021–2027 lists the development and use of AI among its priorities for economic growth.",
           level: "single",
           sources: [
-            S("CMS - AI regulation scanner: Bosnia and Herzegovina", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/bosnia-and-herzegovina"),
+            S("Enlargement Info Hub (AI NOW Society) - Artificial Intelligence Governance and Ethics in Bosnia and Herzegovina (2025, PDF)", "https://enlargement-infohub.eu/wp-content/uploads/2025/11/Artificial-Intelligence-Governance-and-Ethics-in-Bosnia-and-Herzegovina.pdf"),
           ],
+          note: "Rewritten on 6 Dec 2026: the only source was a CMS (law-firm) page, which said 'as of May 2026'. The replacement paper, by the AI NOW Society and published on the EU-funded Enlargement Info Hub, dates from 2025.",
         },
       ],
       news: [
@@ -81,7 +84,7 @@
           text: "North Macedonia has no standalone AI law, AI regulator or adopted national AI strategy. Work on a strategy began in 2021 but stalled; AI is instead a pillar of the SMART/MK 2030 ICT strategy.",
           level: "corroborated",
           sources: [
-            S("Schoenherr - AI regulation and development in North Macedonia", "https://www.schoenherr.eu/content/the-status-and-future-prospects-of-ai-regulation-and-development-in-north-macedonia"),
+            S("European Policy Institute (Skopje) - Aligning North Macedonia's AI policy with the EU: bridging the regulatory gap (Sep 2025, PDF)", "https://epi.org.mk/wp-content/uploads/Aligning-North-Macedonias-AI-Policy-with-the-EU_Bridging-the-Regulatory-Gap.pdf"),
             S("China-CEE Institute - North Macedonia monthly briefing on AI (Jul 2026)", "https://china-cee.eu/2026/07/15/north-macedonia-monthly-briefing-entering-the-ai-economy-from-the-periphery-ai-infrastructure-digital-sovereignty-and-the-risk-of-digital-extractivism/"),
           ],
         },
@@ -102,10 +105,10 @@
     // ------------------------------------------------------------------ MOLDOVA
     {
       id: "md", name: "Moldova", flag: "🇲🇩", region: "Eastern Europe", group: "Europe", geo: [28.86, 47.01], isoN: "498",
-      stance: "EU candidate catching up: a 2026–2030 AI and data programme in consultation and a new AI coordination body",
+      stance: "EU candidate catching up: a draft AI law and a 2027–2030 AI and data programme in consultation, and a new AI coordination body",
       summary:
-        "Moldova has no AI-specific law but signed the Council of Europe AI convention in September 2024 and, as an EU candidate, must align with the EU AI Act. In April 2026 it set up an interministerial Sub-Council for AI and Applied Research, and the economy ministry began drafting a National Programme on AI and Data for 2026–2030, which went to public consultation. In October 2026 President Maia Sandu said Moldova wants to join efforts to keep the most advanced AI models under human control.",
-      glance: { firstStrategy: "—", latestStrategy: "National AI and Data Programme 2026–2030 (draft)", newestBody: "Sub-Council for AI and Applied Research", newestBodyDate: "2026-04" },
+        "Moldova has no AI-specific law but signed the Council of Europe AI convention in September 2024 and, as an EU candidate, must align with the EU AI Act. In April 2026 it set up an interministerial Sub-Council for AI and Applied Research, and on 24 November 2026 the economy ministry put out for consultation a draft AI law that partly transposes the EU AI Act, with a National Programme on AI and Data Governance for 2027–2030. In October 2026 President Maia Sandu said Moldova wants to join efforts to keep the most advanced AI models under human control.",
+      glance: { firstStrategy: "—", latestStrategy: "National AI and Data Governance Programme 2027–2030 (draft)", newestBody: "Sub-Council for AI and Applied Research", newestBodyDate: "2026-04" },
       stats: { population: { v: 2360527, year: 2025 }, gdpPerCapita: { v: 8622, year: 2025 }, internet: { v: 77.4, year: 2024 } },
       oxford: { rank: 71, scores: [61.5, 47.55, 56.67, 82.33, 22.4, 61.06] },
       msAdoption: { h1_2025: 16.6, h2_2025: 17.0, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -182,10 +185,9 @@
           text: "At the Eurasian Economic Forum in May 2026, Lukashenko said Belarus had developed a model law on AI technologies that the CIS Interparliamentary Assembly approved in 2025.",
           level: "single",
           sources: [
-            S("BelTA - Lukashenko presents Belarus' stance on using AI", "https://eng.belta.by/president/view/lukashenko-presents-belarus-stance-on-using-ai-180997-2026/"),
-            S("Belarus.by - Lukashenko presents Belarus' stance on using AI", "https://www.belarus.by/en/press-center/speeches-and-interviews/lukashenko-presents-belarus-stance-on-using-ai_i_0000213877.html"),
+            S("BelTA - Lukashenko presents Belarus' stance on using AI (28 May 2026)", "https://eng.belta.by/president/view/lukashenko-presents-belarus-stance-on-using-ai-180997-2026/"),
           ],
-          note: "Both are Belarusian state media carrying the same text, so they count as one source.",
+          note: "A copy on Belarus.by, the state portal, no longer answered and has no Internet Archive copy, so it was removed on 6 Dec 2026. BelTA's report was checked the same day.",
         },
       ],
       news: [
@@ -205,7 +207,7 @@
       id: "li", name: "Liechtenstein", flag: "🇱🇮", region: "Central Europe (EEA)", group: "Europe", geo: [9.52, 47.14], isoN: "438",
       stance: "Waiting on the EEA: a public-sector AI strategy now, with the EU AI Act still to be added to the EEA Agreement",
       summary:
-        "As an EEA member, Liechtenstein is set to be bound by the EU AI Act once it is incorporated into the EEA Agreement, which had not happened by mid-2026; until then it sits on the EU AI Board only as an observer. Its only domestic AI instrument is a non-binding AI strategy for the public administration, adopted on 14 April 2026.",
+        "As an EEA member, Liechtenstein is set to be bound by the EU AI Act once it is incorporated into the EEA Agreement, which had not happened by December 2026; its Office for Digital Innovation leads that work. Its only domestic AI instrument is an AI strategy for the public administration, adopted on 14 April 2026.",
       glance: { firstStrategy: "2026 (AI strategy for the public administration)", latestStrategy: "2026 (AI strategy for the public administration)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 41024, year: 2025 }, gdpPerCapita: { v: 220167, year: 2024 }, internet: { v: 98.3, year: 2024 } },
       oxford: { rank: 98, scores: [19.0, 46.92, 48.4, 49.54, 28.68, 46.99] },
@@ -213,21 +215,23 @@
       facts: [
         {
           topic: "Strategy & readiness", date: "2026-04-14",
-          text: "On 14 April 2026 the government adopted a non-binding AI strategy for the public administration (KI-Strategie der Liechtensteinischen Landesverwaltung), covering the government's own use of AI.",
+          text: "On 14 April 2026 the government adopted an AI strategy for the public administration (KI-Strategie der Liechtensteinischen Landesverwaltung), covering the government's own use of AI. It is addressed to the whole state administration.",
           level: "corroborated",
           sources: [
             S("Innovando - Liechtenstein's government adopts AI strategy for the public administration", "https://en.innovando.news/Liechtenstein-to-bring-to-the-public-machine/"),
-            S("Lex Mundi AI Legislative Guide - Liechtenstein (Marxer Attorneys, updated 4 May 2026)", "https://www.lexmundi.com/guides/ai-legislative-guide/jurisdictions/europe/liechtenstein/"),
+            S("Government of Liechtenstein - KI-Strategie der Liechtensteinischen Landesverwaltung (Apr 2026, PDF)", "https://www.regierung.li/files/attachments/ki-strategie.pdf"),
           ],
+          note: "The strategy document itself does not give the adoption date; the date comes from Innovando.",
         },
         {
           topic: "Regulation", date: "2026",
-          text: "The EU AI Act is marked as EEA-relevant but is still under scrutiny for incorporation into the EEA Agreement, so it does not yet apply in Liechtenstein, which takes part in EU AI Board meetings as an observer. The Office for Digital Innovation, set up on 1 April 2025, coordinates the work.",
-          level: "single",
+          text: "The EU AI Act is marked as EEA-relevant but is still under scrutiny for incorporation into the EEA Agreement, so it does not yet apply in Liechtenstein. The government's Office for Digital Innovation (Stabsstelle für Digitale Innovation) leads both the incorporation and national implementation.",
+          level: "corroborated",
           sources: [
-            S("Lex Mundi AI Legislative Guide - Liechtenstein (Marxer Attorneys, updated 4 May 2026)", "https://www.lexmundi.com/guides/ai-legislative-guide/jurisdictions/europe/liechtenstein/"),
+            S("EFTA - EEA-Lex: Regulation (EU) 2024/1689 on artificial intelligence (read 6 Dec 2026)", "https://www.efta.int/eea-lex/32024R1689"),
+            S("Government of Liechtenstein - KI-Strategie der Liechtensteinischen Landesverwaltung (Apr 2026, PDF)", "https://www.regierung.li/files/attachments/ki-strategie.pdf"),
           ],
-          note: "Read in a browser. EFTA's own status page sits behind a bot check and was not read.",
+          note: "Rewritten on 6 December 2026: a law-firm guide was removed, and with it the claims that Liechtenstein attends EU AI Board meetings as an observer and that the office was set up on 1 April 2025, which the remaining sources do not state. EFTA's EEA-Lex entry still listed the act as under scrutiny on 6 December 2026, with no Joint Committee decision.",
         },
       ],
       news: [
@@ -414,10 +418,10 @@
     // ------------------------------------------------------------------ PAPUA NEW GUINEA
     {
       id: "pg", name: "Papua New Guinea", flag: "🇵🇬", region: "Pacific", group: "Asia-Pacific", geo: [147.18, -9.44], isoN: "598",
-      stance: "Sovereign AI on digital rails: a draft AI strategy, a planned AI Act and an AI register built on national digital ID",
+      stance: "Sovereign AI on digital rails: a revised draft AI policy, a planned AI Act and an AI register built on national digital ID",
       summary:
-        "Papua New Guinea has no AI law. In March 2026 the ICT department released a draft National Sovereign Digital Transformation and AI Strategy for consultation, alongside a government AI adoption framework. The ICT secretary has outlined plans for a National AI Register, sovereign data governance and new laws including a National Artificial Intelligence Act, all built on the SevisPass digital ID and other public digital infrastructure.",
-      glance: { firstStrategy: "2026 (draft)", latestStrategy: "Draft National Sovereign Digital Transformation and AI Strategy", newestBody: "—", newestBodyDate: "" },
+        "Papua New Guinea has no AI law or adopted AI policy. On 26 November 2026 the ICT department published a revised draft National AI Policy, which supersedes earlier drafts including the March 2026 sovereign digital transformation and AI strategy; consultation details were still to come. The ICT secretary has outlined plans for a National AI Register, sovereign data governance and new laws including a National Artificial Intelligence Act, all built on the SevisPass digital ID and other public digital infrastructure.",
+      glance: { firstStrategy: "2026 (draft)", latestStrategy: "2026 (revised draft National AI Policy)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 10762817, year: 2025 }, gdpPerCapita: { v: 3020, year: 2025 }, internet: { v: 18.8, year: 2024 } },
       oxford: { rank: 135, scores: [15.5, 31.23, 27.81, 43.01, 19.33, 31.7] },
       msAdoption: { h1_2025: 7.2, h2_2025: 7.3, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -1005,7 +1009,7 @@
       ],
       news: [
         {
-          date: "2026-04", title: "Comoros holds first national AI forum",
+          date: "2026-03-31", noteKey: "news:km:2026-04:comoros-holds-first-national-ai-forum", title: "Comoros holds first national AI forum",
           summary: "Officials discussed training, research partnerships and a national framework for data security and ethical AI.",
           level: "corroborated",
           sources: [
@@ -1053,7 +1057,7 @@
       id: "kn", name: "Saint Kitts and Nevis", flag: "🇰🇳", region: "Caribbean", group: "Americas", geo: [-62.72, 17.3], isoN: "659",
       stance: "Regional-first: no AI law yet, with leaders backing a coordinated CARICOM approach",
       summary:
-        "Saint Kitts and Nevis has no dedicated AI law; existing data protection, electronic transactions, cybercrime and consumer laws give only partial cover. Prime Minister Terrance Drew's government has proposed AI-driven traffic management, the Federation joined the UN's AI Youth Conference in August 2026, and Nevis Premier Mark Brantley has called for a coordinated Caribbean response built on CARICOM's AI policy roadmap.",
+        "Saint Kitts and Nevis has no AI-specific law; the government points to its consumer protection, electronic transactions, electronic crimes and data protection laws. The justice ministry runs VoiceIt, a generative AI legal assistant trained on national law. Prime Minister Terrance Drew's government has proposed AI-driven traffic management, the Federation joined the UN's AI Youth Conference in August 2026, and Nevis Premier Mark Brantley has called for a coordinated Caribbean response built on CARICOM's AI policy roadmap.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 46922, year: 2025 }, gdpPerCapita: { v: 25223, year: 2025 }, internet: { v: 76.9, year: 2024 } },
       oxford: { rank: 170, scores: [11.5, 33.72, 29.62, 5.43, 12.84, 27.99] },
@@ -1068,12 +1072,13 @@
           ],
         },
         {
-          topic: "Regulation", date: "2026-09",
-          text: "Saint Kitts and Nevis has no dedicated AI legislation. Laws on data protection, electronic transactions, cybercrime and consumer protection offer only partial guidance; across 13 Caribbean states reviewed, none had an AI-specific regulatory framework.",
+          topic: "Regulation", date: "2024-03-11",
+          text: "Asked how consumers are protected from AI, the government pointed to the Consumer Protection Act passed in 2023 (based on the CARICOM model law), the Electronic Crimes Act 2009, the Electronic Transactions Act 2011 and the Data Protection Act 2018. None of them is specific to AI, and the minister said AI's characteristics can make consumer law hard to enforce.",
           level: "single",
           sources: [
-            S("Commonwealth Lawyers Association - AI and the law: a St Kitts and Nevis case study (Sep 2026)", "https://www.commonwealthlawyers.com/cla/ai-and-the-law-why-readiness-must-precede-expansion-a-st-christopher-st-kitts-and-nevis-case-study-by-edisha-k-greene/"),
+            S("SKNIS - St Kitts and Nevis champions fair and responsible artificial intelligence to enhance consumer protection (11 Mar 2024)", "https://www.sknis.gov.kn/2024/03/11/st-kitts-and-nevis-champions-fair-and-responsible-artificial-intelligence-to-enhance-consumer-protection"),
           ],
+          note: "Reworded on 6 Dec 2026: it rested on a Commonwealth Lawyers Association article by a practising lawyer, which was removed. No official statement that the Federation has no AI law was found.",
         },
         {
           topic: "International", date: "2026-08",

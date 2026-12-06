@@ -27,7 +27,7 @@ window.ATLAS.docs = {
     { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   dk: [
-    { t: "Strategic Approach to Artificial Intelligence", kind: "Strategy", year: "2024", by: "Ministry of Digital Affairs", u: "https://www.english.digmin.dk/Media/638719220318136690/Stategic%20Approach%20to%20Artificial%20Intelligence.pdf", from: { t: "Danish Ministry of Digital Affairs", u: "https://www.english.digmin.dk/" } },
+    { t: "Strategic Approach to Artificial Intelligence", kind: "Strategy", year: "2024", by: "Ministry of Digital Affairs", u: "https://web.archive.org/web/20260417122322/https://www.english.digmin.dk/Media/638719220318136690/Stategic%20Approach%20to%20Artificial%20Intelligence.pdf", keyU: "https://www.english.digmin.dk/Media/638719220318136690/Stategic%20Approach%20to%20Artificial%20Intelligence.pdf", from: { t: "Danish Ministry of Digital Affairs", u: "https://www.english.digmin.dk/" }, note: "The ministry's old site now redirects to its successor, so the link is the Internet Archive copy (December 2024, 28 pages)." },
     { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   fi: [
@@ -54,7 +54,7 @@ window.ATLAS.docs = {
     { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   si: [
-    { t: "National Programme for AI", kind: "Strategy", year: "2025", by: "Government of Slovenia", u: "https://www.gov.si/assets/ministrstva/MDP/National_Programme_for_AI_2025.pdf", from: { t: "Government of Slovenia", u: "https://www.gov.si/" } },
+    { t: "National Programme to Promote the Development and Use of AI in Slovenia by 2025 (NpAI)", kind: "Strategy", year: "2021", by: "Government of Slovenia", u: "https://www.gov.si/assets/ministrstva/MDP/National_Programme_for_AI_2025.pdf", note: "Approved by the government on 27 May 2021; it runs to 2025.", from: { t: "Government of Slovenia", u: "https://www.gov.si/" } },
     { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
   ],
   cy: [

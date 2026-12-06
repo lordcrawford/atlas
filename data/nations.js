@@ -1,5 +1,5 @@
 // Archipelago dataset: AI policy & governance in six small nations.
-// Research cut-off: 22 November 2026 (news search 17 to 22 November); status checks of pending bills to 29 November 2026 (ninth audit). See METHODOLOGY.md for the audit log.
+// Research cut-off: 6 December 2026 (news search 30 November to 6 December; tenth audit). See METHODOLOGY.md for the audit log.
 //
 // Verification levels (see METHODOLOGY.md):
 //   "verified"     - 3+ independent sources agree on the claim
@@ -13,7 +13,7 @@
 
 window.ATLAS = {
   meta: {
-    asOf: "2026-11-29",
+    asOf: "2026-12-06",
     pillars: [
       "Policy Capacity",
       "AI Infrastructure",
@@ -89,10 +89,9 @@ window.ATLAS = {
           topic: "Strategy & readiness",
           date: "2023-12-04",
           text: "NAIS 2.0 was launched on 4 December 2023 by then-Deputy Prime Minister Lawrence Wong at the inaugural Singapore Conference on AI. Its vision is \"AI for the Public Good, for Singapore and the World\".",
-          level: "verified",
+          level: "corroborated",
           sources: [
             { t: "MDDI - Launch of Singapore's Second National AI Strategy", u: "https://www.mddi.gov.sg/newsroom/041223/" },
-            { t: "Rajah & Tann - Singapore Unveils National AI Strategy 2.0", u: "https://www.rajahtannasia.com/viewpoints/the-shape-of-things-to-come-singapore-unveils-national-ai-strategy-2-0/" },
             { t: "Malay Mail - Singapore aims to become where world's best AI talents gather (4 Dec 2023)", u: "https://www.malaymail.com/news/singapore/2023/12/04/singapore-says-aiming-to-become-where-worlds-best-ai-talents-gather-under-renewed-adoption-strategy/105799" },
           ],
           note: "Official transcripts name the event both \"Singapore Conference on AI\" and \"Singapore Conference on AI for the Global Good\".",
@@ -125,23 +124,24 @@ window.ATLAS = {
         {
           topic: "Regulation",
           date: "2024-05-30",
-          text: "IMDA and the AI Verify Foundation released the Model AI Governance Framework for Generative AI on 30 May 2024, after a public consultation from January to March 2024.",
-          level: "verified",
+          text: "IMDA and the AI Verify Foundation released the Model AI Governance Framework for Generative AI on 30 May 2024, after consulting the public on a draft published in January 2024.",
+          level: "single",
           sources: [
-            { t: "Clyde & Co - Singapore's Model AI Governance Framework for Generative AI", u: "https://www.clydeco.com/en/insights/2024/05/singapore-s-model-ai-governance-framework-for-gene" },
-            { t: "Morgan Lewis - Singapore expands its AI governance approach", u: "https://www.morganlewis.com/pubs/2024/07/singapore-expands-its-ai-governance-approach-to-include-generative-ai" },
-            { t: "Privacy World - Singapore publishes generative AI model governance framework", u: "https://www.privacyworld.blog/2024/05/singapore-publishes-generative-ai-model-governance-framework/" },
+            { t: "AI Verify Foundation - Press Release: Launch of Model AI Governance Framework for Generative AI (30 May 2024)", u: "https://aiverifyfoundation.sg/news/press-release-launch-of-model-ai-governance-framework-for-generative-ai/" },
+            { t: "IMDA - Model AI Governance Framework 2024 - Press Release (16 Jan 2024)", u: "https://www.imda.gov.sg/resources/press-releases-factsheets-and-speeches/press-releases/2024/public-consult-model-ai-governance-framework-genai" },
           ],
+          note: "Both sources come from IMDA and the foundation it set up, so they count as one. Three law-firm sources were removed in the 6 Dec 2026 audit.",
         },
         {
           topic: "Regulation",
           date: "2026-01-22",
-          text: "On 22 January 2026, at the World Economic Forum in Davos, Singapore launched a Model AI Governance Framework for Agentic AI. It is voluntary best-practice guidance that keeps accountability with humans and asks organisations to bound agents' risk before deployment.",
-          level: "corroborated",
+          text: "On 22 January 2026, at the World Economic Forum in Davos, Singapore launched a Model AI Governance Framework for Agentic AI. It is guidance for organisations, not binding rules: humans stay ultimately accountable for agents, and organisations are asked to assess and bound agents' risks before deployment. IMDA published a revised version 1.5 on 20 May 2026.",
+          level: "single",
           sources: [
-            { t: "CMS - Singapore Issues Global First Agentic AI Model Governance Framework at Davos", u: "https://cms.law/en/sgp/legal-updates/singapore-issues-global-first-agentic-ai-model-governance-framework-at-davos" },
-            { t: "Allen & Gledhill - Model AI Governance Framework for Agentic AI", u: "https://www.allenandgledhill.com/sg/publication/articles/32314/launches-new-model-ai-governance-framework-for-agentic-ai" },
+            { t: "MDDI - Singapore Launches New Model AI Governance Framework for Agentic AI (22 Jan 2026)", u: "https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/" },
+            { t: "IMDA - Model AI Governance Framework for Agentic AI, version 1.5 (20 May 2026, PDF)", u: "https://www.imda.gov.sg/-/media/imda/files/about/emerging-tech-and-research/artificial-intelligence/mgf-for-agentic-ai.pdf" },
           ],
+          note: "Both sources are from the government (MDDI and its regulator IMDA), so they count as one. CMS and Allen & Gledhill (law firms) were removed in the 6 Dec 2026 audit.",
         },
         {
           topic: "Economy",
@@ -170,10 +170,9 @@ window.ATLAS = {
           topic: "Economy",
           date: "2026-02-12",
           text: "Budget 2026 added AI spending to the Enterprise Innovation Scheme: a 400% tax deduction on up to S$50,000 of qualifying AI spending per Year of Assessment, for YA 2027 and YA 2028. Unlike the scheme's other categories, AI spending cannot be converted to a cash payout.",
-          level: "corroborated",
+          level: "single",
           sources: [
             { t: "Ministry of Finance - Budget 2026 Annex C-1 (PDF)", u: "https://isomer-user-content.by.gov.sg/137/e8e0cd35-9515-4fbc-966a-5d21ebc3fd6a/fy2026_annexc1.pdf" },
-            { t: "Mondaq - Decoding Singapore Budget 2026: key tax measures", u: "https://www.mondaq.com/tax-authorities/1747428/decoding-singapore-budget-2026-spotlight-on-key-tax-measures" },
           ],
         },
         {
@@ -268,14 +267,14 @@ window.ATLAS = {
           ],
         },
         {
-          date: "2026-01-22",
-          title: "World-first governance framework for agentic AI launched at Davos",
+          date: "2026-01-22", noteKey: "news:sg:2026-01-22:world-first-governance-framework-for-agentic-ai-launched-at-",
+          title: "Governance framework for agentic AI launched at Davos",
           summary: "IMDA's framework covers bounding agent risk, human accountability, technical controls and transparency to end users.",
-          level: "corroborated",
+          level: "single",
           sources: [
-            { t: "CMS", u: "https://cms.law/en/sgp/legal-updates/singapore-issues-global-first-agentic-ai-model-governance-framework-at-davos" },
-            { t: "Allen & Gledhill", u: "https://www.allenandgledhill.com/sg/publication/articles/32314/launches-new-model-ai-governance-framework-for-agentic-ai" },
+            { t: "MDDI - Singapore Launches New Model AI Governance Framework for Agentic AI (22 Jan 2026)", u: "https://www.mddi.gov.sg/newsroom/singapore-launches-new-model-ai-governance-framework-for-agentic-ai--/" },
           ],
+          note: "The 'world-first' claim in the title is Singapore's own description; it was not checked against other countries. Law-firm sources removed in the 6 Dec 2026 audit.",
         },
       ],
     },
@@ -476,9 +475,8 @@ window.ATLAS = {
           topic: "Institutions",
           date: "2017-10-19",
           text: "In October 2017 the UAE named Omar Sultan Al Olama Minister of State for Artificial Intelligence. He was the first minister in the world with that title.",
-          level: "verified",
+          level: "corroborated",
           sources: [
-            { t: "Atlantic Council - Omar Sultan Al Olama, Minister of State for AI", u: "https://www.atlanticcouncil.org/?p=147641" },
             { t: "World Governments Summit - Omar Sultan Al Olama", u: "https://www.worldgovernmentssummit.org/about/leadership/omar-sultan-al-olama" },
             { t: "Khaleej Times - (notes Al Olama became the world's first AI minister in 2017)", u: "https://www.khaleejtimes.com/uae/uae-authority-ai-data-digital-government" },
           ],
@@ -502,7 +500,6 @@ window.ATLAS = {
           sources: [
             { t: "Economy Middle East - Microsoft invests $1.5 billion in Abu Dhabi's G42", u: "https://economymiddleeast.com/news/microsoft-invests-1-5-billion-in-abu-dhabis-g42-to-accelerate-ai-development-global-expansion" },
             { t: "CairoScene - Microsoft invests $1.5 billion in Abu Dhabi's AI group G42", u: "https://cairoscene.com:443/Business/Microsoft-Invests-1-5-Billion-in-Abu-Dhabi-s-AI-Group-G42" },
-            { t: "Kyodo News PR Wire (G42 release) - Microsoft Invests $1.5 Billion in Abu Dhabi's G42 to Accelerate AI Development and Global Expansion (16 Apr 2024)", u: "https://kyodonewsprwire.jp/release/202404169534" },
             { t: "BreakingNews.ie - Microsoft invests $1.5bn in UAE-based AI firm G42", u: "https://breakingnews.ie/business/microsoft-invests-1-2bn-in-uae-based-ai-firm-g42-1614166.html" },
           ],
         },
@@ -513,7 +510,6 @@ window.ATLAS = {
           level: "corroborated",
           sources: [
             { t: "UAE Government portal - The UAE Charter for the Development and Use of AI", u: "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/Ai/The-UAE-Charter-for-the-Development-and-Use-of-Artificial-Intelligence" },
-            { t: "Pinsent Masons Out-Law - UAE launches AI charter", u: "https://www.pinsentmasons.com/out-law/news/uae-launches-ai-charter-with-focus-on-human-wellbeing" },
             { t: "Derasat - A new charter for artificial intelligence in the United Arab Emirates", u: "https://www.derasat.org.bh/?p=143631" },
           ],
         },
@@ -521,11 +517,10 @@ window.ATLAS = {
           topic: "Public sector",
           date: "2025-04-14",
           text: "On 14 April 2025 the Cabinet approved a Regulatory Intelligence Office to run an AI system that maps federal and local laws against court rulings and services and proposes updates. Officials project it could make lawmaking up to 70% faster.",
-          level: "verified",
+          level: "corroborated",
           sources: [
             { t: "UAE Cabinet - first integrated regulatory intelligence ecosystem", u: "https://uaecabinet.ae/en/news/uae-cabinet-chaired-by-mohammed-bin-rashid-approves-launch-of-first-integrated-regulatory-intelligence-ecosystem-in-uae-government" },
             { t: "Fast Company Middle East - UAE to use AI to write and review laws", u: "https://fastcompanyme.com/?p=38052" },
-            { t: "Mondaq / BSA - Smart legislation with human oversight", u: "https://webiis10.mondaq.com/new-technology/1695520/smart-legislation-with-human-oversight-a-legal-practitioners-reading-of-the-uaes-regulatory-intelligence-initiative" },
           ],
           note: "The 70% figure is an official projection, not a measured result, and of the sources only Fast Company Middle East reports it. No law drafted with the system has been publicly identified.",
         },
@@ -562,7 +557,6 @@ window.ATLAS = {
           sources: [
             { t: "Dubai Media Office - Mohammed bin Rashid approves establishing AI and Data Authority (14 Jun 2026)", u: "https://mediaoffice.ae/en/news/2026/june/14-06/mohammed-bin-rashid-approves-establishing-artificial-intelligence-and-data-authority" },
             { t: "Gulf Today - Sheikh Mohammed approves establishing AI and Data Authority", u: "https://www.gulftoday.ae/news/2026/06/14/sheikh-mohammed-approves-establishing-artificial-intelligence-and-data-authority" },
-            { t: "Morgan Lewis - UAE establishes federal authority for AI and data", u: "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data" },
             { t: "Global Government Forum - UAE creates dedicated artificial intelligence and data authority to 'build government of the future'", u: "https://www.globalgovernmentforum.com/uae-creates-dedicated-artificial-intelligence-and-data-authority-to-build-government-of-the-future/" },
           ],
           note: "Khaleej Times dates it 15 June. Official releases say 14 June. The name appears as both 'AI and Data Authority' and 'Federal Authority for AI and Data'.",
@@ -596,7 +590,7 @@ window.ATLAS = {
           level: "verified",
           sources: [
             { t: "Dubai Media Office - Mohammed bin Rashid approves establishing AI and Data Authority (14 Jun 2026)", u: "https://mediaoffice.ae/en/news/2026/june/14-06/mohammed-bin-rashid-approves-establishing-artificial-intelligence-and-data-authority" },
-            { t: "Morgan Lewis", u: "https://www.morganlewis.com/pubs/2026/06/uae-establishes-federal-authority-for-artificial-intelligence-and-data" },
+            { t: "Global Government Forum - UAE creates dedicated artificial intelligence and data authority to 'build government of the future'", u: "https://www.globalgovernmentforum.com/uae-creates-dedicated-artificial-intelligence-and-data-authority-to-build-government-of-the-future/" },
             { t: "Khaleej Times", u: "https://www.khaleejtimes.com/uae/uae-authority-ai-data-digital-government" },
           ],
         },
@@ -804,11 +798,10 @@ window.ATLAS = {
         {
           topic: "Strategy & readiness",
           date: "2024-11-21",
-          text: "The National AI Strategy 2024–2030 was approved on 21 November 2024 by the Strategic Committee for the Public Sector on AI and Data, under Article 74 of Law No. 20.212. It has three axes (governance, capabilities, sustainable development), and more than 300 people from over 40 state bodies helped shape it.",
-          level: "verified",
+          text: "The National AI Strategy 2024–2030 was approved on 21 November 2024 by the Strategic Committee for the Public Sector on AI and Data, under Article 74 of Law No. 20.212. It has three axes (governance, capabilities, sustainable development), and more than 300 people from 40 state bodies helped shape it.",
+          level: "corroborated",
           sources: [
             { t: "AGESIC (gub.uy) - Estrategia Nacional de IA 2024–2030", u: "https://www.gub.uy/agencia-gobierno-electronico-sociedad-informacion-conocimiento/comunicacion/publicaciones/estrategia-nacional-inteligencia-artificial-2024-2030" },
-            { t: "ECIJA - Uruguay aprueba la Estrategia Nacional de IA 2024-2030", u: "https://ecija.com/sala-de-prensa/uruguay-aprueba-la-estrategia-nacional-de-inteligencia-artificial-2024-2030" },
             { t: "DPL News - Uruguay aprueba Estrategia Nacional de IA 2024-2030", u: "https://dplnews.com/?p=257341" },
           ],
           note: "Its principles build on UNESCO's Recommendation on the Ethics of AI and the OECD AI Recommendation. An opinion column notes the strategy has no dedicated budget line.",
@@ -907,13 +900,13 @@ window.ATLAS = {
     {
       id: "mt",
       group: "Europe", geo: [14.51, 35.9], isoN: "470",
-      glance: { firstStrategy: "2019", latestStrategy: "2025 (2025–2030 draft, consultation)", newestBody: "AI Governance Council", newestBodyDate: "2026-07-30" },
+      glance: { firstStrategy: "2019", latestStrategy: "2026 (Malta AI Strategy 2.0, 2026–2030)", newestBody: "AI Governance Council", newestBodyDate: "2026-07-30" },
       name: "Malta",
       flag: "🇲🇹",
       region: "Southern Europe (EU)",
       stance: "Small-state 'AI launchpad': early strategy and certification, now mass AI literacy and EU AI Act enforcement",
       summary:
-        "Malta was among the first EU states with an AI strategy (2019) and ran a voluntary AI certification scheme before the EU AI Act existed. Since 2025 it has designated its AI Act regulators and opened consultation on a realigned 2025–2030 strategy. It also made the most striking citizen-facing move of any country here: a national deal giving residents a free year of ChatGPT Plus once they complete an AI-literacy course.",
+        "Malta was among the first EU states with an AI strategy (2019) and ran a voluntary AI certification scheme before the EU AI Act existed. Since 2025 it has designated its AI Act regulators, and in November 2026 it launched Malta AI Strategy 2.0, with 86 measures for 2026 to 2030. In May 2026 it signed a national deal with OpenAI giving residents a free year of ChatGPT Plus once they complete an AI-literacy course.",
       stats: {
         population: { v: 579704, year: 2025 },
         gdpPerCapita: { v: 47907, year: 2025 },
@@ -926,9 +919,9 @@ window.ATLAS = {
           topic: "Strategy & readiness",
           date: "2019-10",
           text: "In October 2019 Malta launched 'Malta – The Ultimate AI Launchpad: A Strategy and Vision for AI in Malta 2030'. It rests on three pillars (investment and start-ups, public-sector adoption, private-sector adoption) and three enablers.",
-          level: "corroborated",
+          level: "single",
+          note: "A Mondaq (law-firm) report was removed on 6 Dec 2026 under the sourcing rules. The MDIA's own strategy pages refused automated requests, so the strategy file is the only source.",
           sources: [
-            { t: "Mondaq - Malta launches national AI strategy", u: "https://www.mondaq.com/technology/855144/malta-launches-national-artificial-intelligence-strategy" },
             { t: "Malta.AI - Malta: The Ultimate AI Launchpad, A Strategy and Vision for Artificial Intelligence in Malta 2030 (PDF, Oct 2019; Internet Archive copy, the file has since been removed)", u: "https://web.archive.org/web/20250716023102/https://malta.ai/wp-content/uploads/2019/11/Malta_The_Ultimate_AI_Launchpad_vFinal.pdf" },
           ],
         },
@@ -944,26 +937,25 @@ window.ATLAS = {
         },
         {
           topic: "Regulation",
-          date: "2025",
-          text: "Under Legal Notice 226 of 2025, the MDIA is Malta's lead market-surveillance authority, single point of contact and regulatory-sandbox authority for the EU AI Act. Legal Notice 227 of 2025 makes the Information and Data Protection Commissioner (IDPC) a market-surveillance authority for certain high-risk uses, such as law enforcement.",
-          level: "corroborated",
+          date: "2025-10-10",
+          text: "Under Legal Notice 226 of 2025, published on 10 October 2025, the MDIA is Malta's single point of contact, notifying authority and regulatory-sandbox authority for the EU AI Act, and the market-surveillance authority wherever no other body has been designated. Legal Notice 227 of 2025 makes the Information and Data Protection Commissioner (IDPC) the market-surveillance authority for certain high-risk systems, such as biometric systems used for law enforcement, border management and justice, and other law-enforcement systems.",
+          level: "single",
           sources: [
-            { t: "Legal 500 / Ganado - Malta's AI Act framework: new roles of MDIA and IDPC", u: "https://www.legal500.com/intelligence/malta/technology/malta's-ai-act-framework-the-new-roles-of-the-mdia-and-idpc" },
-            { t: "Mamo TCV - Malta's AI Act authority designations", u: "https://www.mamotcv.com/insights/ai-act-authority-designations/" },
+            { t: "Legislation Malta - L.N. 226 of 2025: Artificial Intelligence Regulations, 2025 (10 Oct 2025, PDF)", u: "https://legislation.mt/eli/ln/2025/226/eng/pdf" },
+            { t: "Legislation Malta - L.N. 227 of 2025: Artificial Intelligence (Designation of the Information and Data Protection Commissioner for the purposes of Regulation (EU) 2024/1689) Regulations, 2025 (10 Oct 2025, PDF)", u: "https://legislation.mt/eli/ln/2025/227/eng/pdf" },
           ],
-          note: "Sources describe the exact scope of the IDPC's remit differently. The legal notices are authoritative.",
+          note: "Both sources are the official texts of the two legal notices (Government Gazette No. 21,519), so they count as one source. Law-firm commentaries were removed on 6 December 2026.",
         },
         {
           topic: "Strategy & readiness",
           date: "2025-11",
-          text: "In November 2025 Prime Minister Robert Abela opened public consultation on a realigned National AI Strategy 2025–2030 at an open Cabinet meeting during Techxpo. The draft proposes 83 measures under three pillars, and consultation ran to February 2026.",
-          level: "verified",
+          text: "In November 2025 Prime Minister Robert Abela opened a public consultation on an updated National AI Strategy at an open Cabinet meeting during Techxpo. The Malta Chamber of Commerce sent its feedback in February 2026, asking for clearer budgets, owners and timelines for the measures.",
+          level: "corroborated",
           sources: [
             { t: "BusinessNow - Malta launches updated national AI strategy at Techxpo 2025", u: "https://businessnow.mt/malta-launches-updated-national-ai-strategy-during-cabinet-meeting-at-techxpo-2025" },
-            { t: "BusinessNow - Malta launches updated AI strategy at Techxpo 2025", u: "https://businessnow.mt/malta-launches-updated-national-ai-strategy-during-cabinet-meeting-at-techxpo-2025" },
-            { t: "Ganado - Legal 500 Country Guide 2026: AI, Malta (PDF)", u: "https://ganado.com/wp-content/uploads/2026/08/Legal-500-Country-Comparative-Guides-2026-Artificial-Intelligence-Malta.pdf" },
             { t: "Malta Chamber - feedback on Updated National AI Strategy (12 Feb 2026)", u: "https://maltachamber.org.mt/wp-content/uploads/2026/02/20260212-Update-of-National-AI-Strategy-TMC-feedback.pdf" },
           ],
+          note: "Rewritten on 6 Dec 2026. The same BusinessNow article was listed twice, and a Ganado (law-firm) guide was removed under the sourcing rules; the details that rested on it (83 measures, three pillars, consultation to February 2026) were cut. The final strategy, launched in November 2026, has 86 measures (see above).",
         },
         {
           topic: "Economy",
@@ -980,10 +972,10 @@ window.ATLAS = {
           topic: "International",
           date: "2026-02-13",
           text: "On 13 February 2026 Economy Minister Silvio Schembri announced that Malta's application to join the Global Partnership on AI (GPAI) had been formally accepted.",
-          level: "corroborated",
+          level: "single",
+          note: "An OECD.AI page was removed on 6 Dec 2026 under the sourcing rules. The government's press release of 13 Feb 2026 on gov.mt now redirects to the Department of Information's home page and has no Internet Archive copy.",
           sources: [
             { t: "MaltaInvest - Malta joins Global Partnership on AI", u: "https://maltainvest.mt/malta-joins-global-partnership-on-artificial-intelligence/" },
-            { t: "OECD.AI - About GPAI (lists Malta among members)", u: "https://oecd.ai/en/about/about-gpai" },
           ],
         },
         {
@@ -1059,10 +1051,10 @@ window.ATLAS = {
           date: "2026-02-13",
           title: "Malta accepted into the Global Partnership on AI",
           summary: "The government framed membership as part of its responsible-AI governance credentials.",
-          level: "corroborated",
+          level: "single",
+          note: "An OECD.AI page was removed on 6 Dec 2026 under the sourcing rules.",
           sources: [
             { t: "MaltaInvest", u: "https://maltainvest.mt/malta-joins-global-partnership-on-artificial-intelligence/" },
-            { t: "OECD.AI - About GPAI (members)", u: "https://oecd.ai/en/about/about-gpai" },
           ],
         },
       ],

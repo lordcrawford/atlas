@@ -36,14 +36,13 @@
   // ---- Brazil: joint action on AI-generated child abuse images; federal AI governance policy
   const brCsam = [
     S("O Tempo (Folhapress) - Brasil cobra plataformas para barrar criação de imagens de violência sexual infantil com IA (27 Nov 2026)", "https://www.otempo.com.br/brasil/2026/11/27/brasil-cobra-plataformas-para-barrar-criacao-de-imagens-de-violencia-sexual-infantil-com-ia"),
-    S("TV Sim Brasil - Brasil cobra empresas de IA para barrar imagens de abuso infantil (29 Nov 2026)", "https://tvsimbrasil.com.br/brasil/tecnologia/noticia/2026/11/29/brasil-cobra-empresas-ia-imagens-abuso-infantil"),
   ];
   addNews("br", {
     date: "2026-11-27", title: "Authorities press AI firms to block child abuse imagery",
     summary: "The data protection authority ANPD, the Justice Ministry and the Federal Police said they will inspect AI platforms' safety filters, detection and reporting channels and refer possible crimes. The ANPD has monitored 22 AI services since August, and the Justice Ministry sent police a list of 32 sites that make nude images from photos.",
-    level: "corroborated",
+    level: "single",
     sources: brCsam,
-    note: "No deadline or penalties were announced. Being on the ANPD's monitoring list does not mean a violation was found.",
+    note: "No deadline or penalties were announced. Being on the ANPD's monitoring list does not mean a violation was found. A second report (TV Sim Brasil) was dropped on 6 Dec 2026 because its site no longer answers and no archived copy exists; other coverage found carries the same Folhapress report.",
   });
   addNews("br", {
     date: "2026-11-23", title: "Minister says a federal AI governance policy is coming",

@@ -145,22 +145,22 @@
         },
         {
           topic: "Regulation", date: "2025-03-31",
-          text: "Two national AI bills have been put to Parliament: PL-x 336/2024 on artificial intelligence and PL-x 184/2025 on the responsible use of AI, registered in the Senate on 31 March 2025 with prison terms and fines of up to RON 100 million for misuse. Both were rejected by the Senate and await the Chamber of Deputies, where committees have recommended rejection.",
+          text: "Two members' bills on AI have been put to Parliament. The proposal on artificial intelligence (Senate L255/2024, Chamber PL-x 336/2024) was rejected by the Senate on 21 May 2024. The proposal on the responsible use of AI (Senate L140/2025, Chamber PL-x 184/2025), registered on 31 March 2025, drew negative opinions from the Legislative Council, the Economic and Social Council and the communications regulator and was rejected by the Senate on 2 June 2025. Both went to the Chamber of Deputies, the deciding chamber, where the committees reporting on them recommended rejection.",
           level: "single",
           sources: [
-            S("CMS - AI laws and regulations in Romania (expert guide, read 29 Nov 2026)", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/romania"),
-            S("CMS - Romanian Senate reviews draft law regulating AI (10 Apr 2025)", "https://cms.law/en/rou/legal-updates/romanian-senate-reviews-draft-law-regulating-ai"),
+            S("Senatul României - Propunere legislativă privind Inteligența Artificială, L255/2024 (procedure record, read 6 Dec 2026)", "https://www.senat.ro/legis/lista.aspx?nr_cls=L255&an_cls=2024"),
+            S("Senatul României - Propunere legislativă privind utilizarea responsabilă a inteligenței artificiale, L140/2025 (procedure record, read 6 Dec 2026)", "https://www.senat.ro/legis/lista.aspx?nr_cls=L140&an_cls=2025"),
           ],
-          note: "Both pages are from one law firm. The Chamber of Deputies site could not be reached to confirm the current stage. Checked 29 Nov 2026.",
+          note: "Rewritten on 6 Dec 2026 from the Senate's own procedure records, replacing two CMS (law-firm) pages. The penalties CMS described for the 2025 bill (prison terms, fines of up to RON 100 million) were not confirmed and were cut. The Senate records show rejection reports in the Chamber (15 Apr 2025 for PL-x 336/2024, 26 Nov 2025 for PL-x 184/2025) but no final Chamber vote; the Chamber of Deputies site did not answer on 6 Dec 2026.",
         },
         {
           topic: "Strategy & readiness", date: "2024-07-11",
-          text: "On 11 July 2024 the government approved the National Strategy in the field of Artificial Intelligence 2024-2027, after public consultation from September 2023. It set up an interministerial commission, chaired by the research, innovation and digitalisation minister, to coordinate its implementation. The strategy sets no binding rules.",
-          level: "corroborated",
+          text: "On 11 July 2024 the government approved the National Strategy in the field of Artificial Intelligence 2024-2027, after public consultation from September 2023. It set up an interministerial commission, chaired by the research, innovation and digitalisation minister, to coordinate its implementation.",
+          level: "single",
           sources: [
             S("Government of Romania - Informație de presă ref. actele normative aprobate în ședința Guvernului din 11 iulie 2024", "https://gov.ro/ro/stiri/informatie-de-presa-ref-actele-normative-aprobate-in-edinta-guvernului-romaniei-din-11-iulie"),
-            S("CMS - AI laws and regulations in Romania (expert guide, read 29 Nov 2026)", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/romania"),
           ],
+          note: "A CMS (law-firm) guide was removed on 6 Dec 2026 under the sourcing rules, with the sentence 'The strategy sets no binding rules', which rested on it.",
         },
       ],
       news: [
@@ -370,7 +370,7 @@
       id: "ec", name: "Ecuador", flag: "🇪🇨", region: "South America", group: "Americas", geo: [-78.47, -0.18], isoN: "218",
       stance: "A ministry-issued AI strategy and a regulatory sandbox, with an AI bill before the National Assembly",
       summary:
-        "Ecuador's telecommunications ministry (MINTEL) issued a Strategy for the Development and Ethical and Responsible Use of AI by ministerial agreement in December 2025 and presented it in March 2026, with support from the Inter-American Development Bank and UNESCO. A regulatory sandbox for AI is being designed with UNDP. In the National Assembly, the education committee is working on a unified AI bill, the Organic Law for the Development, Ethical Use and Governance of AI.",
+        "Ecuador's telecommunications ministry (MINTEL) issued a Strategy for the Development and Ethical and Responsible Use of AI by ministerial agreement in December 2025 and presented it in March 2026, with support from the Inter-American Development Bank and UNESCO. A regulatory sandbox for AI is being designed with UNDP. In September 2026 the National Assembly's plenary archived an earlier AI bill at first debate, and its education committee is now working on a unified AI bill, the Organic Law for the Development, Ethical Use and Governance of AI.",
       glance: { firstStrategy: "2025 (Strategy for the Development and Ethical and Responsible Use of AI, 2026-2029)", latestStrategy: "2025 (same)", newestBody: "—", newestBodyDate: "—" },
       stats: { population: { v: 18289896, year: 2025 }, gdpPerCapita: { v: 7125, year: 2025 }, internet: { v: 77.2, year: 2024 } },
       oxford: { rank: 66, scores: [76.5, 47.34, 61.63, 79.31, 27.94, 54.32] },
@@ -497,7 +497,7 @@
           level: "corroborated",
           sources: [
             S("Rijksoverheid - Kabinet zet stap met toezicht op Europese AI-regels (20 Apr 2026)", "https://www.rijksoverheid.nl/actueel/nieuws/2026/04/20/kabinet-zet-stap-met-toezicht-op-europese-ai-regels"),
-            S("CMS - AI laws and regulations in the Netherlands (expert guide, read 29 Nov 2026)", "https://cms.law/en/int/expert-guides/ai-regulation-scanner/the-netherlands"),
+            S("Binnenlands Bestuur - Nederlands toezicht op AI-verordening bekend (21 Apr 2026)", "https://www.binnenlandsbestuur.nl/juridisch/nederlands-toezicht-op-ai-verordening-bekend"),
           ],
         },
         {
@@ -637,9 +637,9 @@
     // ------------------------------------------------------------------ ZIMBABWE
     {
       id: "zw", name: "Zimbabwe", flag: "🇿🇼", region: "Southern Africa", group: "Africa", geo: [31.05, -17.83], isoN: "716",
-      stance: "A presidentially launched AI strategy that promises new AI institutions and an AI Act",
+      stance: "A presidentially launched AI strategy and a 2026 AI charter, promising new AI institutions and an AI Act",
       summary:
-        "President Emmerson Mnangagwa launched Zimbabwe's National AI Strategy 2026-2030 in March 2026. Prepared by the ICT ministry, it plans a National AI Council, an AI Strategy Implementation Office, a National Data Agency and an AI Ethics Board, a National AI Act, and an expansion of the existing Centre for High Performance Computing and state data centres. In 2025 Cassava Technologies, founded by Zimbabwean Strive Masiyiwa, chose South Africa rather than Zimbabwe for its first Nvidia-powered AI factory.",
+        "Cabinet approved Zimbabwe's National AI Strategy 2026-2030 in October 2025, and President Emmerson Mnangagwa launched it in March 2026; in November 2026 Cabinet approved a National AI Charter of ethical principles to guide it. Prepared by the ICT ministry, it plans a National AI Council, an AI Strategy Implementation Office, a National Data Agency and an AI Ethics Board, a National AI Act, and an expansion of the existing Centre for High Performance Computing and state data centres. In 2025 Cassava Technologies, founded by Zimbabwean Strive Masiyiwa, chose South Africa rather than Zimbabwe for its first Nvidia-powered AI factory.",
       glance: { firstStrategy: "2026 (National AI Strategy 2026-2030)", latestStrategy: "2026 (National AI Strategy 2026-2030)", newestBody: "—", newestBodyDate: "—" },
       stats: { population: { v: 16950795, year: 2025 }, gdpPerCapita: { v: 3021, year: 2025 }, internet: { v: 41.6, year: 2024 } },
       oxford: { rank: 126, scores: [12.0, 29.37, 53.0, 27.63, 23.0, 31.45] },
@@ -797,7 +797,7 @@
 
   Object.assign(A.docs, {
     ro: [
-      { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+      { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", keyU: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
     ],
     sn: [
       { t: "Stratégie nationale et feuille de route du Sénégal sur l'intelligence artificielle (summary version)", kind: "Strategy", year: "2023", by: "Ministry of Communication, Telecommunications and the Digital Economy", u: "https://www.vie-publique.sn/docs/87957d65-ca04-4fbb-ac05-7fdc8ac12263/srategie-nationale-intelligence-artificielle.pdf", note: "In French. Only the summary version is published.", from: { t: "Vie-publique.sn: Stratégie nationale d'intelligence artificielle", u: "https://www.vie-publique.sn/documents/549/srategie-nationale-intelligence-artificielle" } },

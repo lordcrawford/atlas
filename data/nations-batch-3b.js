@@ -84,7 +84,7 @@
           text: "In July 2025 the National School of Artificial Intelligence (ENSIA) opened a data centre for AI applications at the Sidi Abdellah technology hub near Algiers, visited by Higher Education Minister Kamel Baddari. It gives students and researchers high-performance computing to train AI models, with NVIDIA H100, L40S and A40 graphics processors.",
           level: "corroborated",
           sources: [
-            S("AllAfrica (APS) - ENSIA: Baddari visite un centre de données spécialisé dans les applications de l'intelligence artificielle (29 Jul 2025)", "https://fr.allafrica.com/stories/202507300361.html"),
+            S("AllAfrica (APS) - ENSIA: Baddari visite un centre de données spécialisé dans les applications de l'intelligence artificielle (29 Jul 2025) (Internet Archive copy)", "https://web.archive.org/web/20250730133854/https://fr.allafrica.com/stories/202507300361.html"),
             S("Middle East AI News - Algeria inaugurates national AI school data centre (30 Jul 2025)", "https://www.middleeastainews.com/p/algeria--national-ai-school-data-centre"),
           ],
           note: "The processor models are from Middle East AI News; APS describes 'ultra-high-performance graphics computers'. No capacity figure was given.",
@@ -127,7 +127,7 @@
       id: "iq", name: "Iraq", flag: "🇮🇶", region: "Middle East", group: "Middle East", geo: [44.37, 33.31], isoN: "368",
       stance: "Strategy on paper: a national AI strategy overseen from the prime minister's office but not yet fully in force, with AI pushed through universities",
       summary:
-        "Iraq's first National Strategy for Artificial Intelligence was reviewed by a Supreme Committee for AI chaired by the prime minister in August 2024, but in 2025 it was reported as still incomplete. Most visible activity is in higher education: AI colleges and research centres, including a College of Artificial Intelligence at the University of Baghdad from 2025–26. No AI law is on record, and state data-centre deals with Nokia and Huawei so far concern general data storage rather than AI computing.",
+        "Iraq's first National Strategy for Artificial Intelligence was reviewed by a Supreme Committee for AI chaired by the prime minister in August 2024, but it has not been adopted: in October 2026 an updated draft was still being revised to meet planning ministry requirements. Most visible activity is in higher education: AI colleges and research centres, including a College of Artificial Intelligence at the University of Baghdad from 2025–26. No AI law is on record, and state data-centre deals with Nokia and Huawei so far concern general data storage rather than AI computing.",
       glance: { firstStrategy: "2024 (National Strategy for AI, not yet fully in force)", latestStrategy: "2024 (National Strategy for AI)", newestBody: "Supreme Committee for Artificial Intelligence", newestBodyDate: "2024-08" },
       stats: { population: { v: 47020774, year: 2025 }, gdpPerCapita: { v: 5410, year: 2025 }, internet: { v: 81.5, year: 2024 } },
       oxford: { rank: 128, scores: [35.0, 33.36, 24.88, 5.28, 34.98, 42.64] },

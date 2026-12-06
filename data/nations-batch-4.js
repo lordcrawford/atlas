@@ -44,7 +44,7 @@
     S("LesEco.ma - Stratégie numérique: Rahhou dessine les prochaines étapes de l'offensive sur l'IA (18 Nov 2026)", "https://leseco.ma/business/strategie-numerique-rahhou-dessine-les-prochaines-etapes-de-loffensive-sur-lia.html"),
   ];
   const ghStrategy = [
-    S("Ministry of Communication, Digital Technology and Innovations - Ghana launches National AI Strategy (24 Apr 2026)", "https://moc.gov.gh/2026/04/24/ghana-launches-national-ai-strategy-to-drive-digital-transformation-and-economic-growth/"),
+    S("Ministry of Communication, Digital Technology and Innovations - Ghana launches National AI Strategy (24 Apr 2026) (Internet Archive copy)", "https://web.archive.org/web/20260516144242/https://moc.gov.gh/2026/04/24/ghana-launches-national-ai-strategy-to-drive-digital-transformation-and-economic-growth/"),
     S("MyJoyOnline (opinion, Kwami Ahiabenu) - Ghana's new AI strategy: bold vision, effective implementation holds the key (26 Apr 2026)", "https://www.myjoyonline.com/ghanas-new-ai-strategy-bold-vision-effective-implementation-holds-the-key/"),
   ];
 
@@ -290,7 +290,7 @@
       id: "sa", name: "Saudi Arabia", flag: "🇸🇦", region: "Middle East / Gulf", group: "Middle East", geo: [46.72, 24.71], isoN: "682",
       stance: "State capital at scale: a data and AI authority under the prime minister, a PIF-owned AI champion and a US technology pact",
       summary:
-        "Saudi Arabia's AI policy runs through the Saudi Data and AI Authority (SDAIA), set up in 2019 and linked to the prime minister, and the National Strategy for Data and AI approved in 2020. The state is investing through HUMAIN, the Public Investment Fund's AI company launched in May 2025, which plans gigawatts of data-centre capacity with NVIDIA chips. In November 2025 the kingdom signed an AI memorandum of understanding with the United States. SDAIA's ethics principles guide AI use; there is no AI law.",
+        "Saudi Arabia's AI policy runs through the Saudi Data and AI Authority (SDAIA), set up in 2019 and linked to the prime minister, and the National Strategy for Data and AI approved in 2020. The state is investing through HUMAIN, the Public Investment Fund's AI company launched in May 2025, which plans gigawatts of data-centre capacity with NVIDIA chips. In November 2025 the kingdom signed an AI memorandum of understanding with the United States, and the Cabinet named 2026 the Year of Artificial Intelligence. SDAIA's ethics principles guide AI use; there is no AI law, and a draft Global AI Hub Law on hosting foreign data and AI services went to consultation in 2025.",
       glance: { firstStrategy: "2020 (National Strategy for Data & AI)", latestStrategy: "2020 (National Strategy for Data & AI)", newestBody: "Saudi Data & AI Authority (SDAIA)", newestBodyDate: "2019-08-30" },
       stats: { population: { v: 36973555, year: 2025 }, gdpPerCapita: { v: 34537, year: 2025 }, internet: { v: 100.0, year: 2024 } },
       oxford: { rank: 15, scores: [92.0, 62.93, 93.21, 88.62, 54.48, 57.39] },
@@ -439,7 +439,7 @@
       id: "my", name: "Malaysia", flag: "🇲🇾", region: "Southeast Asia", group: "Asia-Pacific", geo: [101.69, 3.14], isoN: "458",
       stance: "From roadmap to action plan: a national AI agency, an AI Nation 2030 plan and an AI governance bill in preparation",
       summary:
-        "Malaysia's first national AI framework was the AI Roadmap 2021–2025. In July 2026 Prime Minister Anwar Ibrahim launched AI Malaysia, a national AI body under the Ministry of Digital that grew out of the National AI Office set up in December 2024, together with the National AI Action Plan 2026–2030. The plan proposes a government-owned national supercomputing centre and a principles-based AI regulatory framework, and the ministry says it is drafting an AI governance bill.",
+        "Malaysia's first national AI framework was the AI Roadmap 2021–2025. In July 2026 Prime Minister Anwar Ibrahim launched AI Malaysia, a national AI body under the Ministry of Digital that grew out of the National AI Office set up in December 2024, together with the National AI Action Plan 2026–2030. The plan proposes a government-owned national supercomputing centre and a principles-based AI regulatory framework, and in October 2026 the digital minister said the drafting of an AI Governance Bill was complete and that it would be tabled in Parliament in early 2027.",
       glance: { firstStrategy: "2021 (AI Roadmap 2021–2025)", latestStrategy: "2026 (National AI Action Plan 2026–2030)", newestBody: "AI Malaysia (successor to the National AI Office)", newestBodyDate: "2026-07-28" },
       stats: { population: { v: 35977838, year: 2025 }, gdpPerCapita: { v: 13125, year: 2025 }, internet: { v: 98.0, year: 2024 } },
       oxford: { rank: 38, scores: [80.5, 60.52, 78.48, 64.78, 55.36, 38.33] },
@@ -501,8 +501,8 @@
       id: "mz", name: "Mozambique", flag: "🇲🇿", region: "Southern Africa", group: "Africa", geo: [32.57, -25.97], isoN: "508",
       stance: "Drafting stage: a national AI strategy out for consultation and an AI sandbox built with the ITU",
       summary:
-        "Mozambique has no adopted AI strategy or law. In May 2026 the national ICT institute, INTIC, published a proposed National AI Strategy (ENIA) for public consultation, drawing on UNESCO's readiness assessment, and it is developing an AI regulatory sandbox with the International Telecommunication Union. A new Ministry of Communications and Digital Transformation leads the digital agenda.",
-      glance: { firstStrategy: "—", latestStrategy: "2026 (draft National AI Strategy, in consultation)", newestBody: "—", newestBodyDate: "" },
+        "Mozambique has no adopted AI strategy or law. In May 2026 the national ICT institute, INTIC, published a proposed National AI Strategy (ENIA) for public consultation, drawing on UNESCO's readiness assessment, and it is developing an AI regulatory sandbox with the International Telecommunication Union. In March 2026 the Council of Ministers created a National AI Commission to advise the government on AI ethics and risks. A new Ministry of Communications and Digital Transformation leads the digital agenda.",
+      glance: { firstStrategy: "—", latestStrategy: "2026 (draft National AI Strategy, in consultation)", newestBody: "National AI Commission (CNIA)", newestBodyDate: "2026-03" },
       stats: { population: { v: 35631653, year: 2025 }, gdpPerCapita: { v: 627, year: 2025 }, internet: { v: 20.5, year: 2024 } },
       oxford: { rank: 161, scores: [8.0, 29.21, 30.79, 21.2, 11.46, 35.42] },
       msAdoption: { h1_2025: 8.9, h2_2025: 9.7, q1_2026: null, q2_2026: null, rankLatest: null, regional: true, regionLabel: "Southern Africa" },
@@ -522,7 +522,7 @@
           sources: [
             S("INTIC - INTIC e ITU avaliam progressos do Projecto de Sandbox Regulatório de Inteligência Artificial (22 Oct 2026)", "https://intic.gov.mz/intic-e-itu-avaliam-progressos-do-projecto-de-sandbox-regulatorio-de-inteligencia-artificial/"),
           ],
-          note: "The dates on which the ministry and the agency were created were not found.",
+          note: "The ministry's creation date was not found. iAfrica reported on 20 March 2026 that the Council of Ministers had created the agency together with the National AI Commission (see the March 2026 fact).",
         },
         {
           topic: "Strategy & readiness", date: "2026-05-05",
@@ -590,8 +590,9 @@
           text: "In September 2026 the government signed memoranda with 11 universities, including the University of Ghana and KNUST, to build certifications from its One Million Coders Programme into degree and diploma courses. Courses include AI Essentials and AI Professional alongside cybersecurity and data analytics.",
           level: "single",
           sources: [
-            S("Ministry of Communication, Digital Technology and Innovations - 11 universities partner government to integrate One Million Coders certifications (7 Sep 2026)", "https://moc.gov.gh/2026/09/07/11-universities-partner-government-to-integrate-one-million-coders-certifications-into-academic-programmes/"),
+            S("Ghana News Agency - 11 universities to embed One Million Coders certification in tertiary programmes (9 Sep 2026)", "https://gna.org.gh/2026/09/11-universities-to-embed-one-million-coders-certification-in-tertiary-programmes/"),
           ],
+          note: "The ministry's own release (7 Sep 2026) no longer loads and has no Internet Archive copy; the Ghana News Agency report names four of the universities and lists AI Essentials and AI Professional among the programme's courses.",
         },
         {
           topic: "Strategy & readiness", date: "2026-04-24",
@@ -599,7 +600,7 @@
           level: "corroborated",
           sources: [
             ghStrategy[0],
-            S("Ministry of Communication, Digital Technology and Innovations - National Artificial Intelligence Strategy 2025–2035 (PDF)", "https://moc.gov.gh/wp-content/uploads/2023/03/National-Artificial-Intelligence-Strategy.pdf"),
+            S("Ministry of Communication, Digital Technology and Innovations - National Artificial Intelligence Strategy 2025–2035 (PDF) (Internet Archive copy)", "https://web.archive.org/web/20260828051341/https://moc.gov.gh/wp-content/uploads/2023/03/National-Artificial-Intelligence-Strategy.pdf"),
             ghStrategy[1],
           ],
           note: "The details are from the ministry's release and the strategy itself; the MyJoyOnline column confirms the launch.",
@@ -657,7 +658,7 @@
       { t: "Proposed National AI Strategy (ENIA), draft 6", kind: "Strategy", year: "2026", by: "INTIC", u: "https://intic.gov.mz/wp-content/uploads/2026/08/Proposta-Draft-6-da-ENIA.docx", from: { t: "INTIC: Consulta pública da proposta da ENIA", u: "https://intic.gov.mz/consulta-publica-da-proposta-da-estrategia-nacional-de-inteligencia-artificial/" }, note: "A consultation draft, published as a Word document; not adopted. In Portuguese." },
     ],
     gh: [
-      { t: "National Artificial Intelligence Strategy 2025–2035", kind: "Strategy", year: "2025", by: "Ministry of Communication, Digital Technology and Innovations", u: "https://moc.gov.gh/wp-content/uploads/2023/03/National-Artificial-Intelligence-Strategy.pdf", from: { t: "MoCDTI: Policies", u: "https://moc.gov.gh/policies/" }, note: "Dated December 2025; launched by the president on 24 April 2026." },
+      { t: "National Artificial Intelligence Strategy 2025–2035", kind: "Strategy", year: "2025", by: "Ministry of Communication, Digital Technology and Innovations", u: "https://web.archive.org/web/20260828051341/https://moc.gov.gh/wp-content/uploads/2023/03/National-Artificial-Intelligence-Strategy.pdf", noteKey: "doc:gh:https://moc.gov.gh/wp-content/uploads/2023/03/National-Artificial-Intelligence-Strategy.pdf", from: { t: "MoCDTI: Policies", u: "https://moc.gov.gh/policies/" }, note: "Dated December 2025; launched by the president on 24 April 2026. The ministry's copy no longer opens, so the link is the Internet Archive copy of 28 Aug 2026." },
     ],
   });
 

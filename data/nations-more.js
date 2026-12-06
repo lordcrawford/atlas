@@ -35,13 +35,14 @@ window.ATLAS.nations.push(
         ],
       },
       {
-        topic: "Regulation", date: "2025",
-        text: "Denmark applies the EU AI Act. The Agency for Digital Government is the coordinating national authority, with the Data Protection Agency and sector supervisors covering their own fields.",
-        level: "single",
+        topic: "Regulation", date: "2025-05-14",
+        text: "Denmark applies the EU AI Act. Act No. 467 of 14 May 2025 makes the Agency for Digital Government (Digitaliseringsstyrelsen) the notifying authority and single point of contact, and splits supervision of banned AI practices between it, the Data Protection Agency and the Courts Administration.",
+        level: "corroborated",
         sources: [
-          { t: "Bird & Bird - AI Regulatory Horizon Tracker: Denmark", u: "https://www.twobirds.com/en/capabilities/artificial-intelligence/ai-legal-services/ai-regulatory-horizon-tracker/denmark" },
+          { t: "Retsinformation - Lov nr 467 af 14/05/2025 om supplerende bestemmelser til forordningen om kunstig intelligens (14 May 2025)", u: "https://www.retsinformation.dk/eli/lta/2025/467" },
+          { t: "European Commission - Market Surveillance Authorities under the AI Act (updated 25 Nov 2026)", u: "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act" },
         ],
-        note: "The sources disagree on the national supplementing law. One cites Act No. 467 of 14 May 2025 as in force. Bird & Bird reports that a later replacement bill was halted by the Danish election.",
+        note: "The 2025 act covers mainly the banned practices. Retsinformation still listed it as in force on 6 December 2026, so a wider replacement law had not yet taken its place. The Commission's list names the Agency for Digital Government as single point of contact.",
       },
       {
         topic: "Regulation", date: "2026-10-08",
@@ -95,9 +96,10 @@ window.ATLAS.nations.push(
         level: "verified",
         sources: [
           { t: "Finlex - Act 1377/2025 on the supervision of certain AI systems (official text, Finnish, published 29 Dec 2025)", u: "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf" },
-          { t: "Bird & Bird - AI Regulatory Horizon Tracker: Finland", u: "https://www.twobirds.com/en/capabilities/artificial-intelligence/ai-legal-services/ai-regulatory-horizon-tracker/finland" },
-          { t: "Hannes Snellman - Government proposal on implementing the AI Act", u: "https://www.hannessnellman.com/news-and-views/blog/draft-government-proposal-on-the-implementation-of-eus-ai-act-published/" },
+          { t: "Traficom - AI regulatory sandbox (updated 4 Nov 2026)", u: "https://traficom.fi/en/communications/data-economy-and-digital-services/ai-regulatory-sandboxes" },
+          { t: "European Commission - Market Surveillance Authorities under the AI Act (updated 25 Nov 2026)", u: "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act" },
         ],
+        note: "The act names Traficom as single point of contact and sets up the sanctions board at Traficom. The sandbox is run by Traficom; a government bill of October 2026 would give it a statutory basis (see the October 2026 entry).",
       },
       {
         topic: "Compute & infrastructure", date: "2025-12-02",
@@ -138,7 +140,7 @@ window.ATLAS.nations.push(
         level: "corroborated",
         sources: [
           { t: "Finlex - Act 1377/2025 on the supervision of certain AI systems (official text, Finnish, published 29 Dec 2025)", u: "https://www.finlex.fi/api/media/statute/898466/mainPdf/main.pdf" },
-          { t: "Bird & Bird", u: "https://www.twobirds.com/en/capabilities/artificial-intelligence/ai-legal-services/ai-regulatory-horizon-tracker/finland" },
+          { t: "European Commission - Market Surveillance Authorities under the AI Act (updated 25 Nov 2026)", u: "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act" },
         ],
       },
     ],
@@ -184,13 +186,13 @@ window.ATLAS.nations.push(
         ],
       },
       {
-        topic: "Regulation", date: "2025",
-        text: "Norway is implementing the EU AI Act through the EEA, but it is not yet Norwegian law. Nkom (the communications authority) will coordinate and serve as single point of contact. A draft law was put out for public consultation on 30 June 2025.",
+        topic: "Regulation", date: "2025-06-30",
+        text: "Norway is implementing the EU AI Act through the EEA, but it is not yet Norwegian law. On 30 June 2025 the government sent a draft AI law out for public consultation, with comments due by 30 September 2025. Digitalisation Minister Karianne Tung had already named Nkom (the communications authority) as the supervisory authority for the AI Act.",
         level: "single",
         sources: [
-          { t: "Haavind - Artificial Intelligence Act (Tech Insight)", u: "https://haavind.no/techinsight/tech-insight/artificial-intelligence-act/" },
+          { t: "Altinget - Vil gjøre det ulovlig med manipulerende maskiner. Dette innebærer forslaget til KI-lov (2 Jul 2025)", u: "https://www.altinget.no/helse/artikkel/vil-gjoere-det-ulovlig-med-manipulerende-maskiner-dette-innebaerer-forslaget-til-ki-lov" },
         ],
-        note: "Sources gave different dates for entry into force, from summer 2026 to not before August 2027. In August 2026 the minister said the bill would go to the Storting in spring 2027 at the earliest (see the August 2026 entry).",
+        note: "At the time the government said the law would take effect in late summer 2026. In August 2026 the minister said the bill would go to the Storting in spring 2027 at the earliest (see the August 2026 entry). EFTA's EEA-Lex entry still listed the AI Act as under scrutiny for incorporation into the EEA Agreement when checked on 6 December 2026.",
       },
     ],
     news: [
@@ -222,21 +224,20 @@ window.ATLAS.nations.push(
       {
         topic: "Strategy & readiness", date: "2024-11-06",
         text: "On 6 November 2024 the government published a refresh of its 2021 national AI strategy, 'AI – Here for Good'. It is organised into seven strands and adds measures such as a regulatory sandbox and support for SMEs.",
-        level: "verified",
+        level: "corroborated",
         sources: [
           { t: "DETE - Refreshed National AI Strategy (6 Nov 2024)", u: "https://enterprise.gov.ie/en/news-and-events/department-news/2024/november/06112024.html" },
-          { t: "Pinsent Masons - Ireland's national AI strategy refresh: the seven strands", u: "https://www.pinsentmasons.com/out-law/analysis/ireland-national-ai-strategy-refresh-the-seven-strands" },
           { t: "OECD - EU Coordinated Plan on AI progress, Ireland country note (Oct 2025)", u: "https://www.oecd.org/content/dam/oecd/en/publications/reports/2025/10/progress-in-implementing-the-european-union-coordinated-plan-on-artificial-intelligence-volume-1-country-notes_b0385317/ireland_ee8f30e0/8e29cd6c-en.pdf" },
         ],
       },
       {
         topic: "Regulation", date: "2026-07-21",
-        text: "The Regulation of Artificial Intelligence Act 2026 became law on 21 July 2026. It uses a distributed model: existing sector regulators, such as the Central Bank and the Data Protection Commission, supervise AI in their own fields.",
+        text: "The Regulation of Artificial Intelligence Act 2026 (No. 31 of 2026) became law on 21 July 2026 and, apart from two entries in its list of market-surveillance authorities, came into operation on 31 July 2026. It uses a distributed model: existing sector regulators, such as the Central Bank and the Data Protection Commission, supervise AI in their own fields.",
         level: "verified",
         sources: [
-          { t: "Matheson - Irish Artificial Intelligence Act 2026 signed into law", u: "https://www.matheson.com/insights/irish-artificial-intelligence-act-2026-signed-into-law/" },
+          { t: "Houses of the Oireachtas - Regulation of Artificial Intelligence Act 2026, No. 31 of 2026 (21 Jul 2026, PDF)", u: "https://data.oireachtas.ie/ie/oireachtas/act/2026/31/eng/enacted/a3126.pdf" },
+          { t: "DETE - S.I. No. 403 of 2026: Regulation of Artificial Intelligence Act 2026 (Commencement) Order 2026 (31 Jul 2026)", u: "https://enterprise.gov.ie/en/legislation/si-no-403-of-2026.html" },
           { t: "Law Society Gazette - First head of Ireland's AI Office appointed", u: "https://www.lawsociety.ie/gazette/top-stories/2026/july/first-head-of-irelands-ai-office-appointed/" },
-          { t: "Legal 500 - Deep dive into the Regulation of AI Bill 2026", u: "https://www.legal500.com/intelligence/ireland/corporate-commercial-law/a-deep-dive-into-the-regulation-of-artificial-intelligence-bill-2026" },
         ],
         note: "Sources count 13 or 15 market-surveillance authorities. The more recent sources say 13.",
       },
@@ -254,13 +255,14 @@ window.ATLAS.nations.push(
     news: [
       {
         date: "2026-07-30", title: "AI Office of Ireland launches with first CEO",
-        summary: "The office opened just before the EU AI Act's 2 August 2026 application date, and its board followed on 5 August. A second AI bill is expected in autumn 2026.",
-        level: "verified",
+        summary: "The office was established on 31 July 2026, just before the EU AI Act's 2 August 2026 application date, and its board followed on 5 August.",
+        level: "corroborated",
         sources: [
           { t: "DETE", u: "https://enterprise.gov.ie/en/news-and-events/department-news/2026/july/20260730.html" },
           { t: "Irish Legal News", u: "https://www.irishlegal.com/articles/mary-doyle-takes-the-helm-at-the-ai-office-of-ireland-as-its-first-chair" },
-          { t: "Matheson", u: "https://www.matheson.com/insights/irish-artificial-intelligence-act-2026-signed-into-law/" },
+          { t: "DETE - S.I. No. 404 of 2026: Regulation of Artificial Intelligence Act 2026 (Establishment Day) Order 2026 (31 Jul 2026)", u: "https://enterprise.gov.ie/en/legislation/si-no-404-of-2026.html" },
         ],
+        note: "The two DETE pages count as one source. A claim that a second AI bill was expected in autumn 2026 rested on a law-firm page and was removed on 6 December 2026; no such bill was found.",
       },
     ],
   },
@@ -288,11 +290,10 @@ window.ATLAS.nations.push(
       {
         topic: "Strategy & readiness", date: "2025-05-16",
         text: "In May 2025 Luxembourg published its AI strategy, 'Accelerating digital sovereignty 2030', alongside data and quantum strategies. It aims to make the country a hub for human-centred AI.",
-        level: "verified",
+        level: "corroborated",
         sources: [
           { t: "Gouvernement.lu - Luxembourg's AI Strategy (PDF)", u: "https://gouvernement.lu/dam-assets/images-documents/actualites/2025/05/16-strategies-ai-donnees-quantum/2024115332-ministere-etat-strategy-ai-en-bat-acc-ua.pdf" },
           { t: "EU Digital Skills & Jobs - Luxembourg AI Strategy 2030", u: "https://digital-skills-jobs.europa.eu/en/initiatives/national-strategies/luxembourg-artificial-intelligence-strategy-2030" },
-          { t: "Chambers - Artificial Intelligence 2026: Luxembourg", u: "https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/luxembourg/trends-and-developments" },
         ],
       },
       {
@@ -302,16 +303,14 @@ window.ATLAS.nations.push(
         sources: [
           { t: "Luxembourg AI Factory - MeluXina-AI", u: "https://aifactory.lu/about/meluxina-ai" },
           { t: "Info-Lux - IA au Luxembourg : 112 M€", u: "https://www.info-lux.com/ia-luxembourg-frontaliers-entreprises/intelligence-artificielle/" },
-          { t: "Chambers - Artificial Intelligence 2026: Luxembourg", u: "https://practiceguides.chambers.com/practice-guides/artificial-intelligence-2026/luxembourg/trends-and-developments" },
         ],
         note: "Reported GPU counts and go-live timing conflict. One source reports an €80M hardware contract signed on 22 July 2026 within the larger budget.",
       },
       {
         topic: "Regulation", date: "2024-12-23",
         text: "Bill 8476 (filed 23 December 2024) would make the CNPD Luxembourg's default AI Act market-surveillance authority and single point of contact. As of 2026 it was still a draft.",
-        level: "verified",
+        level: "corroborated",
         sources: [
-          { t: "Arendt - New Luxembourg bill designates national authorities under the AI Act", u: "https://www.arendt.com/news-insights/news/new-luxembourg-bill-designates-national-authorities-under-the-ai-act-the-cnpd-takes-centre-stage/" },
           { t: "Paperjam - AI Act and Data Act: the CNPD at the forefront", u: "https://en.paperjam.lu/article/ai-act-and-data-act-the-cnpd-at-the-forefront" },
           { t: "Chambre des Députés - Bill 8476 full dossier (PDF)", u: "https://wdocs-pub.chd.lu/docs/compilation/docpa/pdf/8476_Dossier_Complet.pdf" },
         ],
@@ -471,10 +470,9 @@ window.ATLAS.nations.push(
       {
         topic: "Regulation", date: "2025-11-21",
         text: "Slovenia's AI Act implementing law (ZIUDHPUI) took effect on 21 November 2025. AKOS, the communications regulator, is single point of contact, lead market-surveillance authority and sandbox authority. The Information Commissioner covers biometric and fundamental-rights areas.",
-        level: "verified",
+        level: "corroborated",
         sources: [
           { t: "AKOS - Supervision of AI systems", u: "https://www.akos-rs.si/en/umetna-inteligenca/explore/frequently-asked-questions-and-answers/supervision-of-ai-systems" },
-          { t: "Jadek & Pensa - What does the Act on the application of the AI Act bring?", u: "https://www.jadek-pensa.si/en/kaj-prinasa-zakon-o-izvajanju-akta-o-umetni-inteligenci/" },
           { t: "Telecompaper - Slovenia's Akos to lead AI regulation", u: "https://www.telecompaper.com/news/slovenias-akos-to-lead-ai-regulation--1571525" },
         ],
       },
@@ -514,9 +512,9 @@ window.ATLAS.nations.push(
   // ------------------------------------------------------------------ CYPRUS
   {
     id: "cy", name: "Cyprus", flag: "🇨🇾", region: "Southern Europe (EU)", group: "Europe", geo: [33.38, 35.17], isoN: "196",
-    stance: "Building its AI institutions: taskforce-drafted strategy to 2032, AI Act authorities named",
+    stance: "Building its AI institutions: a new strategy to 2032, approved in November 2026, and AI Act authorities named",
     summary:
-      "Cyprus set up a National AI Taskforce in January 2025, and its draft national AI strategy went to public consultation in summer 2026. It named its EU AI Act authorities early, with the Commissioner of Communications in the lead. Critics say the draft has a clear institutional design but few firm dates or costings.",
+      "Cyprus set up a National AI Taskforce in January 2025, and the Council of Ministers approved the taskforce's National AI Strategy 2032 on 10 November 2026, after a public consultation in summer 2026. It named its EU AI Act authorities early, with the Commissioner of Communications in the lead, and in August 2026 put a draft law applying the EU AI Act out for consultation. The strategy does not cost its measures; funding is left to a later action plan.",
     glance: { firstStrategy: "2020", latestStrategy: "2026 (draft, to 2032)", newestBody: "National AI Taskforce", newestBodyDate: "2025-01" },
     stats: { population: { v: 1370754, year: 2025 }, gdpPerCapita: { v: 41783, year: 2025 }, internet: { v: 89.6, year: 2024 } },
     oxford: { rank: 47, scores: [73.0, 58.17, 76.52, 81.29, 36.07, 51.81] },
@@ -525,10 +523,9 @@ window.ATLAS.nations.push(
       {
         topic: "Strategy & readiness", date: "2020-01",
         text: "The Council of Ministers approved Cyprus's first national AI strategy in January 2020. It has five priorities: talent, business competitiveness, public services, national data spaces, and ethical, reliable AI.",
-        level: "corroborated",
+        level: "single",
         sources: [
           { t: "EC AI Watch - Cyprus AI strategy report (Internet Archive copy; the page has since been removed)", u: "https://web.archive.org/web/20260422021722/https://ai-watch.ec.europa.eu/countries/cyprus/cyprus-ai-strategy-report_en" },
-          { t: "Legal 500 - Artificial intelligence in Cyprus", u: "https://www.legal500.com/intelligence/cyprus/technology/artificial-intelligence-in-cyprus" },
         ],
       },
       {
@@ -577,7 +574,7 @@ window.ATLAS.nations.push(
     id: "ch", name: "Switzerland", flag: "🇨🇭", region: "Central Europe (non-EU)", group: "Europe", geo: [7.45, 46.95], isoN: "756",
     stance: "Deliberately not the EU: sector-by-sector rules, Council of Europe treaty, fully open national LLM",
     summary:
-      "Switzerland has decided against an EU-style horizontal AI law. It will ratify the Council of Europe AI Convention and adjust sector laws where needed. Its research institutions released Apertus, a fully open multilingual LLM. Its low 'Policy Capacity' score (39) reflects the absence of a formal AI strategy, despite strong infrastructure.",
+      "Switzerland is not copying the EU AI Act. It will ratify the Council of Europe AI Convention and keep legal changes as sector-specific as possible; the consultation draft, first due by the end of 2026, is now expected in spring 2027. Its research institutions released Apertus, a fully open multilingual LLM. Its low 'Policy Capacity' score (39) reflects the absence of a formal AI strategy, despite strong infrastructure.",
     glance: { firstStrategy: "2020 (guidelines)", latestStrategy: "2025 (Federal Council approach)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 9092436, year: 2025 }, gdpPerCapita: { v: 114769, year: 2025 }, internet: { v: 97.3, year: 2025 } },
     oxford: { rank: 26, scores: [39.0, 68.97, 89.2, 73.93, 61.41, 59.84] },
@@ -593,12 +590,11 @@ window.ATLAS.nations.push(
       },
       {
         topic: "Regulation", date: "2025-02-12",
-        text: "On 12 February 2025 the Federal Council chose to ratify the Council of Europe AI Convention and make targeted, sector-specific changes to law. It ruled out a horizontal law modelled on the EU AI Act.",
-        level: "verified",
+        text: "On 12 February 2025 the Federal Council chose to ratify the Council of Europe AI Convention and to keep the needed legal changes as sector-specific as possible, with general cross-sector rules limited to central areas relevant to fundamental rights, such as data protection. Work on AI rules in sectors such as healthcare and transport continues.",
+        level: "corroborated",
         sources: [
-          { t: "Pestalozzi - Federal Council outlines a lean regulatory approach", u: "https://pestalozzilaw.com/en/insights/news/legal-insights/switzerland-sets-its-course-on-ai-legislation-federal-council-out-lines-a-lean-regulatory-approach/?simple_view=true" },
-          { t: "Sidley - New pathway of regulating AI in Switzerland", u: "https://datamatters.sidley.com/2025/04/07/new-pathway-of-regulating-artificial-intelligence-in-switzerland-competitive-edge-or-challenge/" },
-          { t: "CMS Expert Guide - AI regulation in Switzerland", u: "https://cms.law/en/int/expert-guides/ai-regulation-scanner/switzerland" },
+          { t: "Federal Council - AI regulation: Federal Council to ratify Council of Europe Convention (12 Feb 2025)", u: "https://www.admin.ch/gov/en/start/documentation/media-releases.msg-id-104110.html" },
+          { t: "Swissinfo - Swiss government wants to adopt Council of Europe AI conventions (12 Feb 2025)", u: "https://www.swissinfo.ch/eng/swiss-politics/federal-council-wants-to-adopt-ai-conventions-of-the-council-of-europe/88864836" },
         ],
       },
       {
@@ -608,7 +604,7 @@ window.ATLAS.nations.push(
         sources: [
           { t: "Swissinfo - Swiss government wants to adopt Council of Europe AI conventions", u: "https://www.swissinfo.ch/eng/swiss-politics/federal-council-wants-to-adopt-ai-conventions-of-the-council-of-europe/88864836" },
         ],
-        note: "One unverified blog says the draft has slipped to early 2027.",
+        note: "In September 2026 the federal SME portal said the consultation draft would be prepared in spring 2027 (see the September 2026 entry).",
       },
       {
         topic: "Research & models", date: "2025-09-02",
@@ -624,10 +620,11 @@ window.ATLAS.nations.push(
     news: [
       {
         date: "2026", title: "Consultation draft on AI Convention ratification expected",
-        summary: "The draft is meant to set rules on transparency, data protection, non-discrimination and oversight, with a dispatch to Parliament expected afterwards.",
+        summary: "The draft is meant to set rules on transparency, data protection, non-discrimination and oversight, with a dispatch to Parliament expected afterwards. It was first due by the end of 2026; in September 2026 the federal SME portal said it would be prepared in spring 2027.",
         level: "corroborated",
         sources: [
           { t: "Swissinfo", u: "https://www.swissinfo.ch/eng/swiss-politics/federal-council-wants-to-adopt-ai-conventions-of-the-council-of-europe/88864836" },
+          { t: "KMU-Portal (SECO) - Bis Anfang 2027 soll ein Vorentwurf zur KI-Regulierung ausgearbeitet werden (23 Sep 2026)", u: "https://www.kmu.admin.ch/de/bis-anfang-2027-soll-ein-vorentwurf-zur-ki-regulierung-ausgearbeitet-werden" },
           { t: "SIDD - AI regulation in Switzerland: 2026 status and outlook", u: "https://www.sidd.swiss/en/insights/ai-regulation-switzerland/" },
         ],
       },
@@ -829,7 +826,7 @@ window.ATLAS.nations.push(
     id: "nz", name: "New Zealand", flag: "🇳🇿", region: "Oceania", group: "Asia-Pacific", geo: [174.78, -41.29], isoN: "554",
     stance: "Light-touch, adoption-first: no AI law, principles-based guidance",
     summary:
-      "New Zealand published its first national AI strategy in July 2025, relatively late for a wealthy country. The strategy deliberately takes a 'light-touch', principles-based approach that focuses on business adoption and rules out a standalone AI act for now. The public sector follows a non-binding AI framework issued in February 2025.",
+      "New Zealand published its first national AI strategy in July 2025, relatively late for a wealthy country. The strategy deliberately takes a 'light-touch', principles-based approach that focuses on business adoption and rules out a standalone AI act for now. The public sector follows a non-binding AI framework issued in January 2025 and a public-service AI work programme to 2027. Labour promised to replace the light-touch approach, but the 7 November 2026 election left no bloc with a majority, and talks on a new government were still under way in late November.",
     glance: { firstStrategy: "2025", latestStrategy: "2025 (Investing with confidence)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 5324700, year: 2025 }, gdpPerCapita: { v: 49591, year: 2025 }, internet: { v: 93.5, year: 2024 } },
     oxford: { rank: 37, scores: [92.0, 57.24, 71.88, 64.32, 49.33, 64.3] },
@@ -841,19 +838,19 @@ window.ATLAS.nations.push(
         level: "verified",
         sources: [
           { t: "MBIE - New Zealand's Strategy for AI (PDF)", u: "https://www.mbie.govt.nz/assets/new-zealands-strategy-for-artificial-intelligence.pdf" },
-          { t: "DLA Piper - New Zealand's new strategic approach to AI", u: "https://www.dlapiper.com/en-us/insights/publications/2025/07/quick-on-the-uptake-new-zealand-s-new-strategic-approach-to-artificial-intelligence" },
+          { t: "RNZ - Government unveils its first-ever national artificial intelligence strategy (8 Jul 2025)", u: "https://www.rnz.co.nz/news/top/566320/government-unveils-its-first-ever-national-artificial-intelligence-strategy" },
           { t: "Global Government Forum - New Zealand launches its first national AI strategy", u: "https://www.globalgovernmentforum.com/new-zealand-launches-its-first-national-ai-strategy/" },
-          { t: "Bell Gully - NZ's AI strategy: light-touch regulation", u: "https://www.bellgully.com/insights/nz-s-ai-strategy-light-touch-regulation-and-opportunities-for-businesses/" },
         ],
       },
       {
-        topic: "Public sector", date: "2025-02",
-        text: "A non-binding Public Service AI Framework, published by the Government Chief Digital Officer in early 2025, sets five principles for government agencies using AI.",
+        topic: "Public sector", date: "2025-01",
+        text: "A non-binding Public Service AI Framework, published by the Government Chief Digital Officer in late January 2025, sets five principles for government agencies using AI, drawing on the OECD AI principles. Agencies must publicly disclose how their use of AI affects outcomes.",
         level: "corroborated",
+        note: "Digital.govt.nz and the Department of Internal Affairs release are one source. The number of principles and the non-binding status rest on the digital.govt.nz page, which now sits behind a bot check and was read in an earlier audit. RNZ reported the release on 29 January; the department's release is dated 30 January.",
         sources: [
           { t: "Digital.govt.nz - Artificial intelligence", u: "https://www.digital.govt.nz/standards-and-guidance/technology-and-architecture/artificial-intelligence" },
-          { t: "DLA Piper - New Zealand's Public Service AI Framework (Feb 2025)", u: "https://www.dlapiper.com/en/insights/publications/2025/02/new-zealands-public-service-ai-framework-guiding-responsible-innovation" },
-          { t: "Russell McVeagh - Release of public sector AI framework", u: "https://russellmcveagh.com/insights-news/release-of-public-sector-ai-framework" },
+          { t: "Department of Internal Affairs - Public Service AI Framework: guiding responsible deployment of artificial intelligence (30 Jan 2025)", u: "https://www.dia.govt.nz/press.nsf/d77da9b523f12931cc256ac5000d19b6/dd22bbdc433e7471cc258c210072b2d1!OpenDocument" },
+          { t: "RNZ - Government releases artificial intelligence framework for use by public service (29 Jan 2025)", u: "https://www.rnz.co.nz/news/top/540285/government-releases-artificial-intelligence-framework-for-use-by-public-service" },
         ],
       },
     ],
@@ -862,6 +859,7 @@ window.ATLAS.nations.push(
           date: "2026-10-12", title: "AI regulation splits National and Labour before the election",
           summary: "Prime Minister Christopher Luxon said AI carries 'serious dangers and evils' but is keeping the government's light-touch strategy. Labour has promised to drop that strategy if elected.",
           level: "single",
+          note: "Election result: final results declared on 27 November 2026 left National, ACT and New Zealand First one seat short of a majority, with the Opportunity Party holding the balance (Al Jazeera, 27 Nov 2026: https://www.aljazeera.com/news/2026/11/27/new-zealand-election-results-set-up-tricky-talks-for-conservative-incumbent). No report of a new government's formation was found on 6 Dec 2026.",
           sources: [
             { t: "RNZ - Taking a light touch with AI's 'dangers and evils' (12 Oct 2026)", u: "https://www.rnz.co.nz/news/science-and-technology/1852139/taking-a-light-touch-with-ai-s-dangers-and-evils" },
           ],
@@ -883,7 +881,7 @@ window.ATLAS.nations.push(
     id: "bt", name: "Bhutan", flag: "🇧🇹", region: "South Asia", group: "Asia-Pacific", geo: [89.64, 27.47], isoN: "064",
     stance: "Gross National Happiness meets hydropower-backed compute",
     summary:
-      "Bhutan's GovTech Agency drafted a National AI Strategy that ties AI to Gross National Happiness, but formal approval had not been confirmed as of this research. Its bigger bet is Gelephu Mindfulness City, a special administrative region announced in December 2023 that is courting hydropower-backed AI data centres. Its readiness rank (101st) is the lowest in this set.",
+      "Bhutan's GovTech Agency drafted a National AI Strategy that ties AI to Gross National Happiness, but formal approval had not been confirmed as of this research. Its bigger bet is Gelephu Mindfulness City, a special administrative region set up by Royal Charter in 2024 that is courting hydropower-backed AI data centres; in July 2026 its authority signed a non-binding letter of intent for an AI compute campus. Bhutan ranks 101st in the Oxford Insights readiness index.",
     glance: { firstStrategy: "2025 (draft)", latestStrategy: "2025 (National AI Strategy, pending approval)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 796682, year: 2025 }, gdpPerCapita: { v: 4493, year: 2025 }, internet: { v: 91.3, year: 2024 } },
     oxford: { rank: 101, scores: [12.0, 36.49, 51.04, 73.11, 28.24, 33.79] },
@@ -901,35 +899,33 @@ window.ATLAS.nations.push(
       },
       {
         topic: "Economy", date: "2023-12",
-        text: "Gelephu Mindfulness City, a special administrative region with its own executive, judicial and legislative powers, was announced in December 2023. It aims to attract carbon-free tech industries, including data centres and AI companies.",
+        text: "Gelephu Mindfulness City was announced in December 2023 and set up by Royal Charter in February 2024 as a special administrative region with full executive and legislative powers and an independent judiciary. It aims to attract carbon-free tech industries, including data centres and AI companies.",
         level: "corroborated",
+        note: "The Royal Charter date and the region's powers are from GMC's own site; the data-centre aim rests on The Secretariat. A PR Newswire source was removed in the 6 Dec 2026 audit.",
         sources: [
-          { t: "PR Newswire - Bhutan appoints strategic leaders for GMC", u: "https://www.prnewswire.com/apac/news-releases/bhutan-appoints-strategic-leaders-to-propel-gelephu-mindfulness-city-to-global-prominence-302266714.html" },
+          { t: "Gelephu Mindfulness City - Gelephu Mindfulness City (official site)", u: "https://gmc.bt/?p=2709" },
           { t: "The Secretariat - Can a Bhutanese city be the Indian investor's new Shangri-la?", u: "https://thesecretariat.in/article/can-a-bhutanese-city-be-the-indian-investor-s-new-shangri-la" },
         ],
       },
       {
-        topic: "Compute & infrastructure", date: "2026-06-20",
-        text: "SATO Technologies signed a non-binding letter of intent with the GMC Authority for a hydro-powered AI compute campus. It starts at 5 MW, with up to 100 MW reserved and a possible expansion to 500 MW.",
-        level: "verified",
+        topic: "Compute & infrastructure", date: "2026-07-06",
+        text: "SATO Technologies signed a non-binding letter of intent with the GMC Authority on 6 July 2026 for a hydro-powered AI compute campus. It would start at 5 MW, with a longer-term target of up to 500 MW. GMC aims for more than 3 GW of data-centre capacity by 2035.",
+        level: "corroborated",
         sources: [
-          { t: "Newsfile - SATO signs LOI with Gelephu Mindfulness City Authority", u: "https://www.newsfilecorp.com/release/303913/SATO-Technologies-Signs-Letter-of-Intent-with-Bhutans-Gelephu-Mindfulness-City-Authority-to-Develop-a-HydroPowered-Sovereign-AI-Compute-Campus" },
           { t: "The Bhutanese - GMCA and SATO sign LoI for renewable-powered AI data centre campus", u: "https://thebhutanese.bt/gmca-and-sato-sign-loi-for-renewable-energy-powered-ai-data-center-campus/" },
-          { t: "Blockspace - SATO signs LOI for hydro-powered AI campus in Bhutan", u: "https://blockspace.media/insight/sato-bhutan-hydro-powered-ai-campus/" },
           { t: "BTW Media - Sato plans AI data centre in Bhutan", u: "https://btw.media/en/sato-plans-ai-data-centre-in-bhutan" },
         ],
-        note: "Sources differ on whether 100 MW is the headline target or the reserved amount. The authority says further technical, commercial and regulatory assessment is still required.",
+        note: "The signing date and the 3 GW goal are from The Bhutanese (11 Jul 2026); BTW Media (8 Jul 2026) gives 5 MW rising to 500 MW but also mentions 100 MW. The authority says further technical, commercial and regulatory assessment is still required. Re-dated from 20 June, and a Newsfile press release and a Blockspace (crypto-media) source removed, in the 6 Dec 2026 audit.",
       },
     ],
     news: [
       {
-        date: "2026-06-20", title: "Hydro-powered AI data-centre campus planned in Gelephu",
-        summary: "The letter of intent only sets a framework for negotiating final agreements on power, site, financing and offtake.",
-        level: "verified",
+        date: "2026-07-06", noteKey: "news:bt:2026-06-20:hydro-powered-ai-data-centre-campus-planned-in-gelephu", title: "Hydro-powered AI data-centre campus planned in Gelephu",
+        summary: "SATO Technologies and the GMC Authority signed a non-binding letter of intent for a hydro-powered AI compute campus, subject to further technical, commercial and regulatory assessment.",
+        note: "The Bhutanese gives the signing date as 6 July 2026, not 20 June. A Newsfile press release and a Blockspace (crypto-media) source were removed in the 6 Dec 2026 audit.",
+        level: "corroborated",
         sources: [
-          { t: "Newsfile", u: "https://www.newsfilecorp.com/release/303913/SATO-Technologies-Signs-Letter-of-Intent-with-Bhutans-Gelephu-Mindfulness-City-Authority-to-Develop-a-HydroPowered-Sovereign-AI-Compute-Campus" },
           { t: "The Bhutanese - GMCA and SATO sign LoI for renewable-powered AI data centre campus", u: "https://thebhutanese.bt/gmca-and-sato-sign-loi-for-renewable-energy-powered-ai-data-center-campus/" },
-          { t: "Blockspace - SATO signs LOI for hydro-powered AI campus in Bhutan", u: "https://blockspace.media/insight/sato-bhutan-hydro-powered-ai-campus/" },
           { t: "BTW Media - Sato plans AI data centre in Bhutan", u: "https://btw.media/en/sato-plans-ai-data-centre-in-bhutan" },
         ],
       },
@@ -941,7 +937,7 @@ window.ATLAS.nations.push(
     id: "mu", name: "Mauritius", flag: "🇲🇺", region: "Indian Ocean (Africa)", group: "Africa", geo: [57.5, -20.16], isoN: "480",
     stance: "Africa's small-island AI hub bid: new strategy, ethics guidelines, AI at the top of the budget",
     summary:
-      "Mauritius adopted a 2025–2029 National AI Strategy and FAIR ethics guidelines, launched in April 2026 with UNDP support. It also created a dedicated AI Unit, and its 2026–27 budget made AI the first of seven economic pillars, with a pledge to train 50,000 people in AI skills.",
+      "Mauritius adopted a 2025–2029 National AI Strategy and FAIR ethics guidelines, launched in April 2026 with UNDP support. It also created a dedicated AI Unit, and its 2026–27 budget made AI the first of seven economic pillars, with a pledge to train 50,000 people in AI skills. On 30 November 2026 the IT minister launched a national AI learning portal and said the government intends to introduce an AI Act; no bill has been published.",
     glance: { firstStrategy: "2018", latestStrategy: "2026 (AIM strategy 2025–2029)", newestBody: "AI Unit (MITCI)", newestBodyDate: "2025" },
     stats: { population: { v: 1243741, year: 2025 }, gdpPerCapita: { v: 12991, year: 2025 }, internet: { v: 73.3, year: 2024 } },
     oxford: { rank: 67, scores: [65.5, 48.72, 72.5, 65.63, 38.52, 36.76] },
@@ -980,11 +976,10 @@ window.ATLAS.nations.push(
       {
         topic: "Skills & education", date: "2026-06-19",
         text: "The 2026–27 budget (19 June 2026) made AI the first of seven strategic pillars. It pledged to train 50,000 people in practical AI skills, including 8,000 secondary-school teachers.",
-        level: "verified",
+        level: "corroborated",
         sources: [
           { t: "National Assembly - Budget Speech 2026-2027 (PDF)", u: "https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2026/06/SPEECH-2026_2027.pdf" },
           { t: "Scrolla - Mauritius trains 50,000 for AI future", u: "https://scrolla.africa/mauritius-trains-50000-for-ai-future/" },
-          { t: "Lawyard - Mauritius charts ambitious digital future", u: "https://www.lawyard.org/news/mauritius-charts-ambitious-digital-future-ai-tech-investment-and-regulatory-overhaul-drive-2026-27-economic-strategy/" },
         ],
       },
     ],
@@ -992,11 +987,10 @@ window.ATLAS.nations.push(
       {
         date: "2026-06-19", title: "Budget puts AI first among seven economic pillars",
         summary: "Plans include AI chatbots in licensing, AI tools for the financial regulator, and a healthcare AI evaluation unit.",
-        level: "verified",
+        level: "corroborated",
         sources: [
           { t: "Budget Speech", u: "https://mauritiusassembly.govmu.org/mauritiusassembly/wp-content/uploads/2026/06/SPEECH-2026_2027.pdf" },
           { t: "Scrolla", u: "https://scrolla.africa/mauritius-trains-50000-for-ai-future/" },
-          { t: "Lawyard", u: "https://www.lawyard.org/news/mauritius-charts-ambitious-digital-future-ai-tech-investment-and-regulatory-overhaul-drive-2026-27-economic-strategy/" },
         ],
       },
       {
@@ -1016,7 +1010,7 @@ window.ATLAS.nations.push(
     id: "bj", name: "Benin", flag: "🇧🇯", region: "West Africa", group: "Africa", geo: [2.63, 6.5], isoN: "204",
     stance: "Early West African strategist; new government created a dedicated AI-led digital ministry",
     summary:
-      "Benin adopted a National AI and Big Data Strategy (SNIAM) in January 2023, with 123 actions over five years. After the May 2026 change of president, the new government under Romuald Wadagni created a Ministry of Digital Transformation and Innovation. It is led by AI researcher Mahuna Akplogan and is explicitly responsible for the AI strategy.",
+      "Benin adopted a National AI and Big Data Strategy (SNIAM) in January 2023, with 123 actions over five years. After the May 2026 change of president, the new government under Romuald Wadagni created a Ministry of Digital Transformation and Innovation. It is led by AI researcher Mahuna Akplogan and is explicitly responsible for the AI strategy. Since November 2026 the Council of Ministers has appointed technical advisers on AI in individual ministries.",
     glance: { firstStrategy: "2023", latestStrategy: "2023 (SNIAM 2023–2027)", newestBody: "Ministry of Digital Transformation & Innovation", newestBodyDate: "2026-05-26" },
     stats: { population: { v: 14814460, year: 2025 }, gdpPerCapita: { v: 1658, year: 2025 }, internet: { v: 34.0, year: 2024 } },
     oxford: { rank: 90, scores: [61.0, 26.99, 61.25, 63.05, 26.89, 34.9] },
@@ -1061,7 +1055,7 @@ window.ATLAS.nations.push(
     id: "cr", name: "Costa Rica", flag: "🇨🇷", region: "Central America", group: "Americas", geo: [-84.09, 9.93], isoN: "188",
     stance: "First Central American AI strategy; regulation still at the bill stage",
     summary:
-      "Costa Rica's science and technology ministry (MICITT) launched the National AI Strategy 2024–2027 in October 2024, the first in Central America. Several AI bills are before the Legislative Assembly, including one modelled on the EU's risk-based approach, but none had been approved by the research date.",
+      "Costa Rica's science and technology ministry (MICITT) launched the National AI Strategy 2024–2027 in October 2024, the first in Central America. Three AI bills have favourable committee reports and await the Legislative Assembly's plenary, but none had been approved by December 2026. MICITT is building an AI assistant for public services, due in 2027.",
     glance: { firstStrategy: "2024", latestStrategy: "2024 (ENIA 2024–2027)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 5152950, year: 2025 }, gdpPerCapita: { v: 19970, year: 2025 }, internet: { v: 87.2, year: 2024 } },
     oxford: { rank: 79, scores: [69.0, 43.32, 66.0, 42.61, 24.09, 58.76] },
@@ -1079,11 +1073,14 @@ window.ATLAS.nations.push(
       },
       {
         topic: "Regulation", date: "2026",
-        text: "Costa Rica has no AI-specific law. Bills including 23.771, which follows the EU's risk-based approach, as well as 23.919 and 24.484, were pending, and none had been approved.",
+        text: "Costa Rica has no AI-specific law. Three AI bills have favourable reports from the Legislative Assembly's Science, Technology and Education Committee and await the plenary: 23.771, the AI regulation bill presented in May 2023 (majority report, September 2024); 23.919, on the responsible promotion of AI (majority report, March 2025); and 24.484, on implementing AI systems (unanimous report, October 2025). None had been approved when checked on 6 December 2026.",
         level: "single",
         sources: [
-          { t: "INPLP - Legal update on privacy and AI: Costa Rica", u: "https://inplp.com/latest-news/article/legal-update-on-privacy-and-artificial-intelligence-costa-rica/" },
+          { t: "Delfino - Expediente 23771: Ley de Regulación de la Inteligencia Artificial en Costa Rica (read 6 Dec 2026)", u: "https://delfino.cr/asamblea/proyecto/23771" },
+          { t: "Delfino - Expediente 23919: Ley para la promoción responsable de la Inteligencia Artificial en Costa Rica (read 6 Dec 2026)", u: "https://delfino.cr/asamblea/proyecto/23919" },
+          { t: "Delfino - Expediente 24484: Ley para la implementación de Sistemas de Inteligencia Artificial (read 6 Dec 2026)", u: "https://delfino.cr/asamblea/proyecto/24484" },
         ],
+        note: "All three pages are Delfino's records of the bills, so they count as one source. A law-firm network's note (INPLP) was removed on 6 Dec 2026, and with it the claim that 23.771 follows the EU's risk-based approach.",
       },
     ],
     news: [
@@ -1101,7 +1098,8 @@ window.ATLAS.nations.push(
         date: "2026-03", title: "AI management-system standard adopted nationally",
         summary: "Costa Rica formalised INTE/ISO/IEC 42001:2026, its adaptation of the international AI management-system standard.",
         level: "single",
-        sources: [{ t: "INPLP - Legal update on privacy and AI: Costa Rica", u: "https://inplp.com/latest-news/article/legal-update-on-privacy-and-artificial-intelligence-costa-rica/" }],
+        sources: [{ t: "Delfino - Costa Rica oficializa norma técnica para la gestión y gobernanza de la inteligencia artificial (16 Mar 2026)", u: "https://delfino.cr/2026/03/costa-rica-oficializa-norma-tecnica-para-la-gestion-y-gobernanza-de-la-inteligencia-artificial" }],
+        note: "Published by the standards body INTECO after work by a national committee of 15 public and private organisations. The page appears in Delfino's 'En Tendencia' section.",
       },
     ],
   },
@@ -1111,7 +1109,7 @@ window.ATLAS.nations.push(
     id: "jm", name: "Jamaica", flag: "🇯🇲", region: "Caribbean", group: "Americas", geo: [-76.79, 18.01], isoN: "388",
     stance: "Task-force-driven: UNESCO readiness assessment done, national AI policy being drafted",
     summary:
-      "Jamaica set up a National AI Task Force in 2023, reconstituted it in February 2026 with 23 members, and promised a draft national AI policy by November 2026; in mid-October the task force chair said the policy was still being drafted, with public consultations to follow. It was the top-ranked Caribbean country in Oxford's 2025 index (99th, up from 122nd). UNESCO's readiness assessment found no AI law, no AI procurement rules and no AI regulator yet.",
+      "Jamaica set up a National AI Task Force in 2023, reconstituted it in February 2026 with 23 members, and promised a draft national AI policy by November 2026; in mid-October the task force chair said the policy was still being drafted, with public consultations to follow, and no draft had been published by early December. In November 2026 Cabinet approved an exploratory memorandum with unnamed investors on AI infrastructure. It was the top-ranked Caribbean country in Oxford's 2025 index (99th, up from 122nd). UNESCO's readiness assessment found no AI law, no AI procurement rules and no AI regulator yet.",
     glance: { firstStrategy: "2026 (draft due)", latestStrategy: "—", newestBody: "National AI Task Force (reconstituted)", newestBodyDate: "2026-02-19" },
     stats: { population: { v: 2837077, year: 2025 }, gdpPerCapita: { v: 8003, year: 2025 }, internet: { v: 90.1, year: 2024 } },
     oxford: { rank: 99, scores: [50.0, 41.13, 64.5, 34.6, 17.41, 55.94] },

@@ -128,7 +128,7 @@
       id: "pk", name: "Pakistan", flag: "🇵🇰", region: "South Asia", group: "Asia-Pacific", geo: [73.05, 33.69], isoN: "586",
       stance: "A first national AI policy with large training targets and funds to draw in private money",
       summary:
-        "Pakistan's federal cabinet approved the National Artificial Intelligence Policy 2025 on 30 July 2025. It aims to train one million AI professionals by 2030 and creates an AI Innovation Fund and an AI Venture Fund, with targets for home-grown AI products and public-service projects.",
+        "Pakistan's federal cabinet approved the National Artificial Intelligence Policy 2025 on 30 July 2025. It aims to train one million AI professionals by 2030 and creates an AI Innovation Fund and an AI Venture Fund, with targets for home-grown AI products and public-service projects. Dawn reported in February 2026 that implementation had stalled, and in June 2026 the IT ministry put out a draft National Data Governance Policy with risk-based rules for government use of AI. No AI law was found.",
       glance: { firstStrategy: "2025 (National AI Policy)", latestStrategy: "2025 (National AI Policy)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 255219554, year: 2025 }, gdpPerCapita: { v: 1596, year: 2025 }, internet: { v: 57.3, year: 2024 } },
       oxford: { rank: 81, scores: [61.5, 41.23, 61.25, 36.51, 36.95, 50.21] },

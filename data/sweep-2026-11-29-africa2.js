@@ -10,30 +10,33 @@
   const zaCabinet = [
     S("SAnews - Cabinet backs AI drive to boost economic growth and service delivery (27 Nov 2026)", "https://www.sanews.gov.za/south-africa/cabinet-backs-ai-drive-boost-economic-growth-and-service-delivery"),
     S("SAnews - Statement on the Cabinet meeting of Wednesday, 25 November 2026 (27 Nov 2026)", "https://www.sanews.gov.za/south-africa/statement-cabinet-meeting-wednesday-25-november-2026"),
+    S("ITWeb - President gives govt 90 days to develop AI action plan (23 Nov 2026)", "https://itweb.co.za/article/president-gives-govt-90-days-to-develop-ai-action-plan/KzQenMjy1667Zd2r"),
   ];
   const zaPolicy = [
     S("TechCentral - AI will cost 'ridiculous numbers of jobs', says AI policy panel chair (26 Nov 2026)", "https://techcentral.co.za/ai-jobs-south-africa-rosman-ai-policy/288746/"),
+    S("Daily Maverick - Hallucination-free (hopefully): new draft AI policy will be ready by March, says Malatsi (21 Sep 2026)", "https://www.dailymaverick.co.za/article/2026-09-21-hallucination-free-hopefully-new-draft-ai-policy-will-be-ready-by-march-says-malatsi/"),
   ];
   addNews("za", {
     date: "2026-11-27", title: "Cabinet backs a 90-day national AI action plan",
     summary: "After President Ramaphosa's working visit to Silicon Valley, Cabinet endorsed his instruction to finalise a multi-sectoral AI action plan within 90 days. The plan is to set institutional responsibilities, start-up funding, infrastructure partnerships and AI uses in public services.",
-    level: "single",
+    level: "corroborated",
     sources: zaCabinet,
-    note: "Both sources are from the government news agency. Ramaphosa also announced a venture capital fund seeded by a South African entrepreneur; no amount was given.",
+    note: "The two SAnews pages count as one source. ITWeb reports that a small team led by the Presidency will coordinate the plan and that Ramaphosa intends to outline it in the State of the Nation Address in February 2027. Ramaphosa also announced a venture capital fund seeded by a South African entrepreneur; no amount was given.",
   }, {
     date: "2026-11-26", title: "Revised AI policy now aimed at Cabinet by March 2027",
     summary: "The redraft of the national AI policy, withdrawn in April, is due to the communications minister on 30 November. Internal consultations are planned for December to February, with Cabinet by March 2027, later than the November target given to Parliament in May.",
-    level: "single",
+    level: "corroborated",
     sources: zaPolicy,
+    note: "Daily Maverick (21 Sep 2026) reported the minister's aim of a new draft ready to put before Cabinet by March 2027; the 30 November hand-over and the consultation months rest on TechCentral alone.",
   });
   addFacts("za", {
     topic: "Strategy & readiness", date: "2026-11-27",
-    text: "Cabinet's statement on its 25 November 2026 meeting backed President Ramaphosa's instruction, given during a working visit to Silicon Valley with about 300 delegates, to finalise a multi-sectoral AI action plan within 90 days of the delegation's return. The plan is to set out institutional responsibilities, funding for start-ups, investment partnerships for infrastructure, and AI uses in healthcare, education and administration, with the aim of positioning South Africa as an AI hub.",
-    level: "single", sources: zaCabinet,
+    text: "Cabinet's statement on its 25 November 2026 meeting backed President Ramaphosa's instruction, given during a working visit to Silicon Valley with about 300 delegates, to finalise a multi-sectoral AI action plan within 90 days of the delegation's return. The plan is to set out institutional responsibilities, funding for start-ups, investment partnerships for infrastructure, and AI uses in healthcare, education and administration, with the aim of positioning South Africa as an AI hub. ITWeb reports that a small Presidency-led team will coordinate the work.",
+    level: "corroborated", sources: zaCabinet,
   }, {
     topic: "Strategy & readiness", date: "2026-11-26",
-    text: "In November 2026 a seven-member advisory panel chaired by Benjamin Rosman of Wits University, appointed in May, was reviewing the redraft of the national AI policy withdrawn in April. The redraft, led by the communications department with the presidency and the State Security Agency, was due to the minister on 30 November, with internal consultations from December to February and Cabinet by March 2027. In May the department had told Parliament it was aiming for Cabinet by November 2026.",
-    level: "single", sources: zaPolicy,
+    text: "In November 2026 a seven-member advisory panel chaired by Benjamin Rosman of Wits University, appointed in May, was reviewing the redraft of the national AI policy withdrawn in April. The redraft, led by the communications department with the presidency and the State Security Agency, was due to the minister on 30 November, with internal consultations from December to February and Cabinet by March 2027. In May the department had told Parliament it was aiming for Cabinet by November 2026; in September the minister said the new draft should be ready for Cabinet by March 2027.",
+    level: "corroborated", sources: zaPolicy,
   });
 
   // ---- Egypt: controls on AI use in government bodies
@@ -74,17 +77,18 @@
   // ---- Kenya: no AI budget; AI policy to Cabinet, AI bill work from 2027
   const keBudget = [
     S("Kahawatungu - Kenya plans AI law in 2027 as MPs raise concerns over misinformation, job losses (28 Nov 2026)", "https://kahawatungu.com/kenya-plans-ai-law-in-2027-as-mps-raise-concerns-over-misinformation-job-losses/"),
+    S("The Standard - AI budget gap raises election preparedness fears (29 Nov 2026)", "https://www.standardmedia.co.ke/business/national/article/2001563284/ai-budget-gap-raises-election-preparedness-fears"),
   ];
   addNews("ke", {
     date: "2026-11-27", title: "Ministry tells MPs there is no dedicated AI budget",
     summary: "The ICT ministry told a National Assembly committee that the 2026/27 budget has no specific funding for AI. It plans to take the draft AI policy to Cabinet by December 2026 and start an AI bill with the Attorney-General in January 2027.",
-    level: "single",
+    level: "corroborated",
     sources: keBudget,
   });
   addFacts("ke", {
     topic: "Regulation", date: "2026-11-27",
     text: "In a statement to the National Assembly Committee on Communication, Information and Innovation on 27 November 2026, the ICT ministry said the 2026/27 budget has no dedicated allocation for AI development or regulation. Principal Secretary John Tanui said the draft AI and Other Emerging Technologies Policy would go to Cabinet by December 2026, and that work on a government AI bill with the Office of the Attorney-General would begin in January 2027.",
-    level: "single", sources: keBudget,
+    level: "corroborated", sources: keBudget,
   });
 
   // ---- Ghana: AI and coding proposed for basic schools

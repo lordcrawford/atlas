@@ -315,7 +315,7 @@
     ],
     es: [
       { t: "Royal Decree 729/2023: Statute of the Spanish Agency for the Supervision of AI (AESIA)", kind: "Law", year: "2023", by: "Boletín Oficial del Estado", u: "https://www.boe.es/boe/dias/2023/09/02/pdfs/BOE-A-2023-18911.pdf", from: { t: "BOE: Real Decreto 729/2023", u: "https://www.boe.es/buscar/doc.php?id=BOE-A-2023-18911" }, note: "In Spanish." },
-      { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Commission", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The Commission page links to the full legal text." },
+      { t: "EU AI Act (Regulation (EU) 2024/1689)", kind: "Law", year: "2024", by: "European Parliament and Council of the EU", u: "https://eur-lex.europa.eu/eli/reg/2024/1689/oj", keyU: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai", note: "Applies directly in every EU member state. The link is the official text in the EU's Official Journal (EUR-Lex).", from: { t: "European Commission: AI Act", u: "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" } },
     ],
   });
 

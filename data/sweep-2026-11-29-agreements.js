@@ -38,7 +38,7 @@
       title: "Call for Control of Frontier AI Models",
       short: "Frontier AI call",
       hub: "fi", members: ["no", "au", "at", "bh", "hr", "dk", "ee", "de", "is", "ie", "kz", "ke", "lv", "li", "lu", "md", "nl", "pt", "ro", "sl", "sg", "za", "es", "tr", "ae"],
-      text: "A leaders' statement launched by Finland and Norway at the UN General Assembly on 21 September 2026. It says AI must stay under human direction, oversight and control, and calls for mandatory pre-deployment testing and independent evaluation by companies, shared reporting of serious incidents, and for UN member states to explore an international institution that can set standards and verify them. Leaders of 29 countries and the President of the European Commission had endorsed it by 24 September, including Canada and France, which the site lists only as partners. It stays open for endorsement.",
+      text: "A leaders' statement launched by Finland and Norway at the UN General Assembly on 21 September 2026. It says AI must stay under human direction, oversight and control, and calls for mandatory pre-deployment testing and independent evaluation by companies, shared reporting of serious incidents, and for UN member states to explore an international institution that can set standards and verify them. Leaders or foreign ministers of 28 countries and the President of the European Commission had endorsed it by 24 September, including Canada and France, which the site lists only as partners. It stays open for endorsement.",
       level: "verified",
       sources: frontier,
       note: "The signatory list and endorsement dates are from the UAE embassy page; the Dutch page shows the first 20 signatories. Norway's government pages could not be read.",
