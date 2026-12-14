@@ -1455,14 +1455,15 @@
     drawBody();
   }
 
+  // A Method section: its title in the left column under an ink rule, its content on the right.
+  const mtSec = (title, ...kids) => el("section", { class: "mt-sec" }, el("h2", {}, title), el("div", { class: "mt-body" }, kids));
   // The broader datasets this site draws on, linked at the source instead of re-plotted here.
   function dataSources() {
     const link = (t, u) => el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, t, " ↗");
     const item = (name, what, ...links) => el("li", { class: "ds-item" },
       el("div", { class: "ds-name" }, name), el("p", { class: "ink2 small" }, what), el("div", { class: "ds-links" }, links));
-    return el("section", { class: "section" },
-      sectionHead("Where to find the wider data"),
-      el("ul", { class: "card ds-list" },
+    return mtSec("Where to find the wider data",
+      el("ul", { class: "ds-list" },
         item("Oxford Insights · Government AI Readiness Index", "Readiness scores and pillar breakdowns for 195 governments.",
           link("Index page", "https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2025/"), link("2025 report (PDF)", S.oxford.u)),
         item("Microsoft AI Economy Institute · AI Diffusion reports", "Estimated share of working-age people using generative AI, by country, updated quarterly.",
@@ -2606,6 +2607,8 @@
     const li = (...kids) => el("li", {}, ...kids);
     // The audit history, kept short and folded away; METHODOLOGY.md in the project holds the full record.
     const audits = [
+      ["6 Dec 2026", "Tenth audit. News searched for all 186 countries and every record re-read; 55 summaries updated. 86 links to law firms, consultancies, PR wires and a trade lobby replaced, and OECD.AI is no longer cited. 1,562 links requested: 1,398 opened, 90 behind bot checks that are not bypassed, 44 gave no answer, 2 dead and replaced by archive copies. Ten agreements added, nine corrected."],
+      ["29 Nov 2026", "Ninth audit. 1,132 links requested; one dead page replaced by its archive copy. OECD.AI citations removed from 13 claims and 2 key documents; eight badges lowered. Pending bills and strategies re-checked in 12 countries."],
       ["22 Nov 2026", "Eighth audit. 854 pages re-fetched (788 read automatically, 3 more in a browser, the rest behind bot checks that are not bypassed). Group agreements corrected to include the larger countries added on 5 November: India and Brazil in GPAI (now 47 members), Brazil, India, Indonesia and Nigeria in the Bletchley Declaration, Belarus and Brazil in WAICO, and ten more signatories of Pax Silica from the State Department's list. The San Francisco Declaration re-sourced to the State Department's release. One dead link replaced; one unsupported date range removed from a Turkmenistan news item."],
       ["16 Nov 2026", "Seventh audit. 794 pages re-fetched. Benin's strategy and Kiribati's ICT policy re-sourced after their links died; no badge changed."],
       ["5 Nov 2026", "Sixth audit. 775 pages re-fetched (730 read automatically, 13 in a browser, 32 behind bot checks that are not bypassed). Lesotho corrected: its AI policy was validated in 2025, not published on 17 August 2026. Unsupported details removed from Qatar, Norway and Cuba; the UAE's 2017 launch and the UAE–Malaysia–Rwanda agreement re-sourced; two dead links dropped."],
@@ -2616,54 +2619,67 @@
       ["14 Oct 2026", "Second audit. Every index figure re-checked against its dataset (all matched); tracker and blog sources removed and 28 unsupported claims cut."],
       ["10 Oct 2026", "First full audit. Every cited page fetched, every claim's dates, numbers and names checked against it, every mismatch reviewed by hand. About 50 dead links replaced; unconfirmed figures removed."],
     ];
+    const fullAudits = audits.filter((a) => /audit/i.test(a[1])).length;
+    const num = (n) => n.toLocaleString("en-GB");
+    const stat = (n, label) => el("div", { class: "mt-stat" }, el("div", { class: "mt-stat-n" }, num(n)), el("div", { class: "mt-stat-l" }, label));
+    // A point: a short lead in ink, then one or two sentences.
+    const pt = (lead, ...text) => el("div", { class: "mt-pt" }, el("h3", {}, lead), el("p", {}, ...text));
+    const fold = (label, ...kids) => el("details", { class: "mt-fold" }, el("summary", {}, label), ...kids);
     view.replaceChildren(el("article", { class: "method" },
       pageHead("Method"),
       dataSources(),
-      el("div", { class: "card sourced" },
-        el("div", { class: "hero-figure" }, `${cnt("verified")} of ${claims.length}`),
-        el("p", { class: "hero-cap" }, `claims across ${N.length} countries are confirmed by 3 or more independent sources (${srcCount} sources cited in total)`),
+
+      mtSec("The record",
+        el("div", { class: "mt-stats" }, stat(N.length, "countries"), stat(claims.length, "sourced claims"), stat(srcCount, "sources cited"), stat(fullAudits, "full audits")),
         el("div", { class: "levelbar", role: "img", "aria-label": LV.map((l) => `${LEVELS[l].label}: ${cnt(l)}`).join(", ") }, LV.map((l) => el("span", { style: `flex:${cnt(l)};background:${LC[l]}`, title: `${LEVELS[l].label}: ${cnt(l)}` }))),
-        el("div", { class: "legend" }, LV.map((l) => el("span", {}, el("i", { style: `background:${LC[l]}` }), `${LEVELS[l].label}: ${cnt(l)}`)))),
+        el("div", { class: "legend" }, LV.map((l) => el("span", {}, el("i", { style: `background:${LC[l]}` }), `${LEVELS[l].label}: ${num(cnt(l))}`)))),
 
-      el("h2", {}, "How claims are checked"),
-      el("ul", {},
-        li("Every claim is cross-checked against primary sources (government sites, official releases, publishers' own reports) and independent coverage. Index figures are read from the publisher's own table, PDF or API."),
-        li("The badge counts independent sources that agree: 3+, 2 or 1. Pages from one organisation, or articles that reprint another outlet's text, count once, so a badge can show fewer sources than links."),
-        li("Sources that count: governments and parliaments, international organisations, established news outlets and research bodies. AI-policy trackers, law-firm and consultancy pages, PR wires, auto-generated explainers, vendor and personal blogs and Wikipedia are not used."),
-        li("Where sources disagree, the claim gives the best-supported version and a Note shows the disagreement. Every audit re-fetches every cited page; what no readable source still supports is removed.")),
+      mtSec("How claims are checked",
+        el("div", { class: "mt-pts" },
+          pt("Checked at the source", "Each claim is read against government sites, official releases and independent coverage. Index figures come from the publisher's own table, PDF or API."),
+          pt("Badges count agreement", "3+, 2 or 1 independent sources. Pages from one organisation, and reprints of another outlet's text, count once."),
+          pt("What counts as a source", "Governments, parliaments, international organisations, established news outlets and research bodies. Not AI-policy trackers, law firms, consultancies, PR wires, vendor or personal blogs, or Wikipedia."),
+          pt("When sources disagree", "The best-supported version is given and a Note shows the disagreement. What no readable source still supports is removed at the next audit."))),
 
-      el("h2", {}, "Which countries are covered"),
-      el("p", {}, "Countries outside the AI frontier: those that neither produce frontier AI models nor hold a key place in the AI chip supply chain, by the yardstick of Stanford's AI Index 2026 (notable models produced in 2025, and who makes the chips). Territories are not included."),
-      el("div", { class: "card codebook" }, table(["Left out", "Why"], SCOPE.frontier.map(([name, why]) => [el("strong", {}, name), why]))),
-      el("ul", {},
-        li(SCOPE.exception.why),
-        li(`Covered so far: ${N.length} countries, every sovereign state under 15 million people (${N.filter((n) => !isLarge(n)).length}) plus ${N.filter(isLarge).map((n) => n.name).join(", ")}. Europe ${grp("Europe")}, Middle East ${grp("Middle East")}, Asia-Pacific ${grp("Asia-Pacific")}, Africa ${grp("Africa")}, Americas ${grp("Americas")}.`),
-        SCOPE.pending.length ? li(`Still to add, each once enough of its facts are sourced: ${SCOPE.pending.join(", ")}.`) : null,
-        li("Source for the line: ", sourceChips([SCOPE.source]))),
+      mtSec("Which countries are covered",
+        el("p", { class: "mt-lead" }, "Countries outside the AI frontier: those that neither produce frontier AI models nor hold a key place in the AI chip supply chain, measured by Stanford's AI Index 2026. Territories are not included."),
+        el("div", { class: "mt-pts" },
+          pt(`${N.length} covered`, `Every sovereign state under 15 million people (${N.filter((n) => !isLarge(n)).length}) and ${N.filter(isLarge).length} larger ones. Europe ${grp("Europe")}, Middle East ${grp("Middle East")}, Asia-Pacific ${grp("Asia-Pacific")}, Africa ${grp("Africa")}, Americas ${grp("Americas")}.`),
+          pt("One exception", SCOPE.exception.why),
+          SCOPE.pending.length ? pt("Still to add", `${SCOPE.pending.join(", ")}, each once enough of its facts are sourced.`) : null),
+        fold(`The ${SCOPE.frontier.length} left out, and why`,
+          table(["Left out", "Why"], SCOPE.frontier.map(([name, why]) => [el("strong", {}, name), why])),
+          el("p", { class: "mt-src" }, "Source for the line: ", sourceChips([SCOPE.source])))),
 
-      el("h2", {}, "The governance model"),
-      el("p", {}, "Each country is coded on four questions so that approaches can be compared, mapped and counted. A code is an editorial reading of the sourced facts, and each country's page lists the facts, agreements or memberships it rests on."),
-      el("div", { class: "card codebook" }, table(["Question", "Code", "Rule"], MODEL_FIELDS.flatMap((f) => f.values.map((val, i) => [i ? "" : el("span", {}, el("strong", {}, f.label), el("br", {}), f.q), el("span", { class: "code-chip" }, swatch(val.color), val.label), val.def])))),
-      el("ul", {},
-        li("Approach is the one judgement call. Rules, compute and bloc follow the rules in the table, in order; memberships of the EU, EEA, African Union, CARICOM, Pacific Islands Forum and ASEAN are taken as given."),
-        li("Bloc counts only institutional ties and government agreements listed here. Deals with single European states, Gulf states, India, Japan or South Korea do not count as a bloc."),
-        li("\u201CNone on record\u201D means no sourced fact here, not proof that nothing exists; for compute it is often a gap in coverage."),
-        li(`Facts are filed under ten topics: ${TOPICS.join(", ")}.`)),
+      mtSec("The governance model",
+        el("p", { class: "mt-lead" }, "Each country is coded on four questions so approaches can be compared, mapped and counted. A code is an editorial reading; each country's page lists the facts it rests on."),
+        el("div", { class: "mt-codes" }, MODEL_FIELDS.map((f) => el("div", { class: "mt-code" },
+          el("h3", {}, f.label), el("p", { class: "mt-code-q" }, f.q),
+          el("ul", {}, f.values.map((val) => el("li", { title: val.def }, el("span", { class: "code-chip" }, swatch(val.color), val.label))))))),
+        fold("The rule behind each code",
+          table(["Question", "Code", "Rule"], MODEL_FIELDS.flatMap((f) => f.values.map((val, i) => [i ? "" : el("strong", {}, f.label), el("span", { class: "code-chip" }, swatch(val.color), val.label), val.def]))),
+          el("ul", { class: "mt-notes" },
+            li("Approach is the one judgement call. Rules, compute and bloc follow the table, in order; memberships of the EU, EEA, African Union, CARICOM, Pacific Islands Forum and ASEAN are taken as given."),
+            li("Bloc counts only institutional ties and government agreements listed here. Deals with single European states, Gulf states, India, Japan or South Korea do not count."),
+            li("\u201CNone on record\u201D means no sourced fact here, not proof that nothing exists."),
+            li(`Facts are filed under ten topics: ${TOPICS.join(", ")}.`)))),
 
-      el("h2", {}, "How the news feed is ordered"),
-      el("p", {}, "Items confirmed by two or more sources come before single-source items in every sort. \u201CRelevance\u201D adds three equal signals read from each item's text, sources and date: how much its theme is trending in the last 60 days, its likely impact (laws, strategies, money, new bodies, compute, agreements) and its insight (data, rankings, figures, caveats). Each card says why it ranked. There is no click or popularity data."),
+      mtSec("How news is ordered",
+        el("div", { class: "mt-pts" },
+          pt("Confirmed first", "Items with two or more sources come before single-source items in every sort."),
+          pt("Relevance", "Three equal signals read from each item: how much its theme is trending over 60 days, its likely impact, and its insight. Each card says why it ranked. No click or popularity data is used."))),
 
-      el("h2", {}, "Audit log"),
-      el("p", {}, `Every cited page has been re-fetched and every claim re-checked ${audits.filter((a) => /audit/i.test(a[1])).length} times since launch. The full record is in the project's METHODOLOGY.md.`),
-      el("details", { class: "fd-evidence method-log" }, el("summary", {}, "Show the audits"),
-        el("ul", {}, audits.map(([d, what]) => li(el("strong", {}, d), " · ", what)))),
+      mtSec("Audits",
+        el("p", { class: "mt-lead" }, `Every cited page has been requested again and every claim re-read ${fullAudits} times since launch, most recently on ${audits[0][0]}.`),
+        el("ol", { class: "mt-log" }, audits.slice(0, 2).map(([d, what]) => el("li", {}, el("time", {}, d), el("p", {}, what)))),
+        fold(`${audits.length - 2} earlier entries`, el("ol", { class: "mt-log" }, audits.slice(2).map(([d, what]) => el("li", {}, el("time", {}, d), el("p", {}, what)))))),
 
-      el("h2", {}, "Limits"),
-      el("ul", {},
-        li(`A snapshot as of ${fmtDate(D.meta.asOf)}; the feed does not update itself. Summaries and stance lines are editorial synthesis, not quotations.`),
-        li("Programme-reported figures are the programmes' own numbers. Some Microsoft usage figures are regional estimates and say so on the page."),
-        li("Map boundaries are Natural Earth at 110m scale: approximate, and no position on disputed borders."),
-        li("Disclosure: this site was compiled by Claude, an AI model made by Anthropic. Anthropic is party to agreements described here with Rwanda and Singapore, is in talks with Estonia, and is among the signatories of the Paris Call; those claims rely on the parties' public statements. The Central African Republic page also reports an Anthropic finding about misuse of Claude.")),
+      mtSec("Limits",
+        el("div", { class: "mt-pts" },
+          pt("A snapshot", `As of ${fmtDate(D.meta.asOf)}. Summaries and stance lines are editorial synthesis, not quotations.`),
+          pt("Reported figures", "Programme figures are the programmes' own. Some Microsoft usage figures are regional estimates and say so."),
+          pt("Maps", "Natural Earth boundaries at 110m scale: approximate, and no position on disputed borders."),
+          pt("Disclosure", "Compiled by Claude, an AI model made by Anthropic. Anthropic is party to agreements described here with Rwanda and Singapore, is in talks with Estonia, and signed the Paris Call; those claims rely on the parties' public statements. The Central African Republic page reports an Anthropic finding about misuse of Claude."))),
     ));
   }
 
