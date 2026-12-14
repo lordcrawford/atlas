@@ -1455,27 +1455,26 @@
     drawBody();
   }
 
-  // A Method section: its title in the left column under an ink rule, its content on the right.
-  const mtSec = (title, ...kids) => el("section", { class: "mt-sec" }, el("h2", {}, title), el("div", { class: "mt-body" }, kids));
   // The broader datasets this site draws on, linked at the source instead of re-plotted here.
   function dataSources() {
-    const link = (t, u) => el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, t, " ↗");
-    const item = (name, what, ...links) => el("li", { class: "ds-item" },
-      el("div", { class: "ds-name" }, name), el("p", { class: "ink2 small" }, what), el("div", { class: "ds-links" }, links));
-    return mtSec("Where to find the wider data",
-      el("ul", { class: "ds-list" },
-        item("Oxford Insights · Government AI Readiness Index", "Readiness scores and pillar breakdowns for 195 governments.",
-          link("Index page", "https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2025/"), link("2025 report (PDF)", S.oxford.u)),
-        item("Microsoft AI Economy Institute · AI Diffusion reports", "Estimated share of working-age people using generative AI, by country, updated quarterly.",
-          link("Reports", "https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute/"), link("H2 2025 report (PDF)", S.msH2.u)),
-        item("Stanford HAI · AI Index", "Annual report on research, investment, talent (LinkedIn data) and policy.",
-          link("AI Index", "https://hai.stanford.edu/ai-index"), link("2026 report (PDF)", S.aiIndex.u)),
-        item("OECD.AI Policy Observatory", "National AI strategies and policy initiatives, country by country.",
-          link("OECD.AI", "https://oecd.ai/en/")),
+    const link = (t, u) => el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, t);
+    const item = (name, what, ...links) => el("li", {}, el("strong", {}, name), ". ", what, " ", links.flatMap((l, i) => [i ? ", " : "", l]), ".");
+    return [
+      el("h2", {}, "Where to find the wider data"),
+      el("ul", { class: "mt-data" },
+        item("Oxford Insights, Government AI Readiness Index", "Readiness scores for 195 governments.",
+          link("Index page", "https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2025/"), link("2025 report", S.oxford.u)),
+        item("Microsoft AI Economy Institute, AI Diffusion reports", "Share of working-age people using generative AI, by country, each quarter.",
+          link("Reports", "https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute/"), link("H2 2025 report", S.msH2.u)),
+        item("Stanford HAI, AI Index", "Yearly report on research, investment, talent and policy.",
+          link("AI Index", "https://hai.stanford.edu/ai-index"), link("2026 report", S.aiIndex.u)),
+        item("OECD.AI Policy Observatory", "National AI strategies and policy initiatives.",
+          link("oecd.ai", "https://oecd.ai/en/")),
         item("OECD Digital Economy Policy Platform", "Country profiles of digital and AI policy.",
           link("Country profiles", "https://depp.oecd.org/countries")),
-        item("World Bank · World Development Indicators", "Population, GDP per capita and internet use, as shown on each nation page.",
-          link("World Bank data", "https://data.worldbank.org/"))));
+        item("World Bank, World Development Indicators", "Population, GDP per capita and internet use.",
+          link("data.worldbank.org", "https://data.worldbank.org/"))),
+    ];
   }
 
   // ---- a nation's page, set as a briefing: the standfirst, where it stands, a dated record of what has happened
@@ -2621,65 +2620,42 @@
     ];
     const fullAudits = audits.filter((a) => /audit/i.test(a[1])).length;
     const num = (n) => n.toLocaleString("en-GB");
-    const stat = (n, label) => el("div", { class: "mt-stat" }, el("div", { class: "mt-stat-n" }, num(n)), el("div", { class: "mt-stat-l" }, label));
-    // A point: a short lead in ink, then one or two sentences.
-    const pt = (lead, ...text) => el("div", { class: "mt-pt" }, el("h3", {}, lead), el("p", {}, ...text));
-    const fold = (label, ...kids) => el("details", { class: "mt-fold" }, el("summary", {}, label), ...kids);
+    const p = (...kids) => el("p", {}, ...kids);
+    const names = (list) => list.length > 1 ? `${list.slice(0, -1).join(", ")} and ${list[list.length - 1]}` : list[0];
+    const log = (rows) => el("ul", { class: "mt-log" }, rows.map(([d, what]) => el("li", {}, el("time", {}, d), el("span", {}, what))));
     view.replaceChildren(el("article", { class: "method" },
       pageHead("Method"),
       dataSources(),
 
-      mtSec("The record",
-        el("div", { class: "mt-stats" }, stat(N.length, "countries"), stat(claims.length, "sourced claims"), stat(srcCount, "sources cited"), stat(fullAudits, "full audits")),
-        el("div", { class: "levelbar", role: "img", "aria-label": LV.map((l) => `${LEVELS[l].label}: ${cnt(l)}`).join(", ") }, LV.map((l) => el("span", { style: `flex:${cnt(l)};background:${LC[l]}`, title: `${LEVELS[l].label}: ${cnt(l)}` }))),
-        el("div", { class: "legend" }, LV.map((l) => el("span", {}, el("i", { style: `background:${LC[l]}` }), `${LEVELS[l].label}: ${num(cnt(l))}`)))),
+      el("h2", {}, "How claims are checked"),
+      p("Every claim links to the pages it rests on. Each one was read against the source itself: a government site, an official release, the publisher's own table or PDF, and independent news coverage."),
+      p(`The badge beside a claim counts the independent sources that agree. Pages from one organisation count once, and so do articles that reprint another outlet's text. Of ${num(claims.length)} claims across ${N.length} countries, ${num(cnt("verified"))} have three or more sources, ${num(cnt("corroborated"))} have two and ${num(cnt("single"))} have one.`),
+      el("div", { class: "levelbar", role: "img", "aria-label": LV.map((l) => `${LEVELS[l].label}: ${cnt(l)}`).join(", ") }, LV.map((l) => el("span", { style: `flex:${cnt(l)};background:${LC[l]}`, title: `${LEVELS[l].label}: ${cnt(l)}` }))),
+      p("Sources are governments and parliaments, international organisations, established news outlets and research bodies. AI-policy trackers, law firms, consultancies, PR wires, vendor and personal blogs and Wikipedia are not used."),
+      p("Where sources disagree, the claim gives the best-supported version and a note shows the disagreement."),
 
-      mtSec("How claims are checked",
-        el("div", { class: "mt-pts" },
-          pt("Checked at the source", "Each claim is read against government sites, official releases and independent coverage. Index figures come from the publisher's own table, PDF or API."),
-          pt("Badges count agreement", "3+, 2 or 1 independent sources. Pages from one organisation, and reprints of another outlet's text, count once."),
-          pt("What counts as a source", "Governments, parliaments, international organisations, established news outlets and research bodies. Not AI-policy trackers, law firms, consultancies, PR wires, vendor or personal blogs, or Wikipedia."),
-          pt("When sources disagree", "The best-supported version is given and a Note shows the disagreement. What no readable source still supports is removed at the next audit."))),
+      el("h2", {}, "Which countries are covered"),
+      p("Archipelago covers countries outside the AI frontier: those that neither produce frontier AI models nor hold a key place in the AI chip supply chain, by the measure of ", el("a", { href: SCOPE.source.u, ...EXT }, "Stanford's AI Index 2026"), `. That leaves out ${names(SCOPE.frontier.map((f) => f[0]))}. ${SCOPE.exception.why}`),
+      p(`${N.length} countries are covered so far: every sovereign state under 15 million people and ${N.filter(isLarge).length} larger ones.${SCOPE.pending.length ? ` ${names(SCOPE.pending)} will follow once enough of their facts are sourced.` : ""} Territories are not included.`),
+      el("details", {}, el("summary", {}, "Why each frontier country is left out"),
+        table(["Country", "Why"], SCOPE.frontier.map(([name, why]) => [name, why]))),
 
-      mtSec("Which countries are covered",
-        el("p", { class: "mt-lead" }, "Countries outside the AI frontier: those that neither produce frontier AI models nor hold a key place in the AI chip supply chain, measured by Stanford's AI Index 2026. Territories are not included."),
-        el("div", { class: "mt-pts" },
-          pt(`${N.length} covered`, `Every sovereign state under 15 million people (${N.filter((n) => !isLarge(n)).length}) and ${N.filter(isLarge).length} larger ones. Europe ${grp("Europe")}, Middle East ${grp("Middle East")}, Asia-Pacific ${grp("Asia-Pacific")}, Africa ${grp("Africa")}, Americas ${grp("Americas")}.`),
-          pt("One exception", SCOPE.exception.why),
-          SCOPE.pending.length ? pt("Still to add", `${SCOPE.pending.join(", ")}, each once enough of its facts are sourced.`) : null),
-        fold(`The ${SCOPE.frontier.length} left out, and why`,
-          table(["Left out", "Why"], SCOPE.frontier.map(([name, why]) => [el("strong", {}, name), why])),
-          el("p", { class: "mt-src" }, "Source for the line: ", sourceChips([SCOPE.source])))),
+      el("h2", {}, "How countries are coded"),
+      p("Each country is coded on four questions so that approaches can be compared and mapped. A code is an editorial reading of the sourced facts, and each country's page lists what its codes rest on."),
+      table(["Question", "Code", "Rule"], MODEL_FIELDS.flatMap((f) => f.values.map((val, i) => [i ? "" : f.label, el("span", { class: "code-chip" }, swatch(val.color), val.label), val.def]))),
+      p("Approach is the one judgement call. The other three follow the rules above, in order. Bloc counts only institutional ties and agreements between governments, and \u201Cnone on record\u201D means no sourced fact here, not proof that nothing exists."),
 
-      mtSec("The governance model",
-        el("p", { class: "mt-lead" }, "Each country is coded on four questions so approaches can be compared, mapped and counted. A code is an editorial reading; each country's page lists the facts it rests on."),
-        el("div", { class: "mt-codes" }, MODEL_FIELDS.map((f) => el("div", { class: "mt-code" },
-          el("h3", {}, f.label), el("p", { class: "mt-code-q" }, f.q),
-          el("ul", {}, f.values.map((val) => el("li", { title: val.def }, el("span", { class: "code-chip" }, swatch(val.color), val.label))))))),
-        fold("The rule behind each code",
-          table(["Question", "Code", "Rule"], MODEL_FIELDS.flatMap((f) => f.values.map((val, i) => [i ? "" : el("strong", {}, f.label), el("span", { class: "code-chip" }, swatch(val.color), val.label), val.def]))),
-          el("ul", { class: "mt-notes" },
-            li("Approach is the one judgement call. Rules, compute and bloc follow the table, in order; memberships of the EU, EEA, African Union, CARICOM, Pacific Islands Forum and ASEAN are taken as given."),
-            li("Bloc counts only institutional ties and government agreements listed here. Deals with single European states, Gulf states, India, Japan or South Korea do not count."),
-            li("\u201CNone on record\u201D means no sourced fact here, not proof that nothing exists."),
-            li(`Facts are filed under ten topics: ${TOPICS.join(", ")}.`)))),
+      el("h2", {}, "How news is ordered"),
+      p("Items confirmed by two or more sources come before single-source items in every sort. Relevance adds three equal signals read from each item: how much its theme is trending over the last 60 days, its likely impact, and how much it adds in data or figures. No click or popularity data is used."),
 
-      mtSec("How news is ordered",
-        el("div", { class: "mt-pts" },
-          pt("Confirmed first", "Items with two or more sources come before single-source items in every sort."),
-          pt("Relevance", "Three equal signals read from each item: how much its theme is trending over 60 days, its likely impact, and its insight. Each card says why it ranked. No click or popularity data is used."))),
+      el("h2", {}, "Audits"),
+      p(`Every cited page has been requested again and every claim re-read ${fullAudits} times since launch.`),
+      log(audits.slice(0, 2)),
+      el("details", {}, el("summary", {}, "Earlier audits"), log(audits.slice(2))),
 
-      mtSec("Audits",
-        el("p", { class: "mt-lead" }, `Every cited page has been requested again and every claim re-read ${fullAudits} times since launch, most recently on ${audits[0][0]}.`),
-        el("ol", { class: "mt-log" }, audits.slice(0, 2).map(([d, what]) => el("li", {}, el("time", {}, d), el("p", {}, what)))),
-        fold(`${audits.length - 2} earlier entries`, el("ol", { class: "mt-log" }, audits.slice(2).map(([d, what]) => el("li", {}, el("time", {}, d), el("p", {}, what)))))),
-
-      mtSec("Limits",
-        el("div", { class: "mt-pts" },
-          pt("A snapshot", `As of ${fmtDate(D.meta.asOf)}. Summaries and stance lines are editorial synthesis, not quotations.`),
-          pt("Reported figures", "Programme figures are the programmes' own. Some Microsoft usage figures are regional estimates and say so."),
-          pt("Maps", "Natural Earth boundaries at 110m scale: approximate, and no position on disputed borders."),
-          pt("Disclosure", "Compiled by Claude, an AI model made by Anthropic. Anthropic is party to agreements described here with Rwanda and Singapore, is in talks with Estonia, and signed the Paris Call; those claims rely on the parties' public statements. The Central African Republic page reports an Anthropic finding about misuse of Claude."))),
+      el("h2", {}, "Limits"),
+      p(`This is a snapshot as of ${fmtDate(D.meta.asOf)}. Summaries are editorial synthesis, not quotation. Figures reported by a programme are that programme's own, and some Microsoft usage figures are regional estimates and say so. Map boundaries are approximate and take no position on disputed borders.`),
+      p("The site was compiled by Claude, an AI model made by Anthropic. Anthropic is party to agreements described here with Rwanda and Singapore, is in talks with Estonia, and signed the Paris Call; those claims rely on the parties' public statements. The Central African Republic page reports an Anthropic finding about misuse of Claude."),
     ));
   }
 
