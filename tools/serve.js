@@ -18,7 +18,16 @@ function resolve(urlPath) {
   return null;
 }
 
+// Local copy of the Vercel function: POST /api/ask runs api/ask.js. The key comes from .env.local (not in git).
+try { for (const l of fs.readFileSync(path.join(ROOT, ".env.local"), "utf8").split("\n")) { const m = l.match(/^([A-Z_]+)=(.*)$/); if (m && !process.env[m[1]]) process.env[m[1]] = m[2].trim(); } } catch {}
+
 http.createServer((req, res) => {
+  if (req.url.split("?")[0] === "/api/ask") {
+    let body = "";
+    req.on("data", (c) => { body += c; if (body.length > 1e4) req.destroy(); });
+    req.on("end", () => { req.body = body; require(path.join(ROOT, "api", "ask.js"))(req, res).catch(() => { res.writeHead(500); res.end("{}"); }); });
+    return;
+  }
   const file = resolve(new URL(req.url, "http://x").pathname);
   if (!file || !fs.existsSync(file)) { res.writeHead(404); return res.end("Not found"); }
   res.writeHead(200, { "Content-Type": TYPES[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });

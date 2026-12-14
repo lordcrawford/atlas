@@ -1414,3 +1414,30 @@ svg.globe.off-globe:not(.is-dragging) { cursor: default; }
 .gloss:hover, .gloss:focus-visible { text-decoration-color: var(--ink); }
 .gloss:focus { outline: none; }
 .gloss:focus-visible { outline: 1px solid var(--ink); outline-offset: 2px; }
+
+/* Ask page: a question answered from the site's records, with the records it used. */
+.ask { max-width: 760px; }
+.ask-form { display: flex; gap: var(--s2); }
+.ask-form .ask-input { flex: 1; font-size: 15px; padding: 12px var(--s4); background: var(--surface); }
+.ask-out { margin-top: var(--s5); }
+.ask-examples { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+.ask-example { font: inherit; font-size: 14px; color: var(--ink-2); background: none; border: 0; padding: 4px 0; cursor: pointer; text-align: left; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+.ask-example:hover { color: var(--ink); text-decoration-color: var(--ink); }
+.ask-wait, .ask-error { font-size: 14px; color: var(--muted); }
+.ask-error { color: var(--ink); }
+.ask-answer p, .ask-answer li { font-size: 16px; line-height: 1.6; color: var(--ink); max-width: 68ch; }
+.ask-answer p { margin: 0 0 var(--s3); }
+.ask-answer ul { margin: 0 0 var(--s3); padding-left: 20px; }
+.ask-answer li { margin-bottom: 4px; }
+.ask-cite { font-size: 11px; font-weight: 600; margin-left: 1px; }
+.ask-cite button { font: inherit; color: var(--muted); background: none; border: 0; padding: 0; cursor: pointer; }
+.ask-cite button:hover { color: var(--ink); text-decoration: underline; }
+.ask-sources { margin: var(--s5) 0 0; padding: var(--s4) 0 0 22px; border-top: 1px solid var(--border); font-size: 13.5px; }
+.ask-sources li { margin-bottom: var(--s3); padding-left: 4px; color: var(--muted); }
+.ask-src-title { color: var(--ink); font-weight: 600; text-decoration: none; }
+.ask-src-title:hover { text-decoration: underline; }
+.ask-src-meta { margin-left: var(--s2); color: var(--muted); font-size: 12.5px; }
+.ask-src-links { display: flex; flex-wrap: wrap; gap: 2px var(--s3); margin-top: 2px; font-size: 12.5px; }
+.ask-src-links a { color: var(--ink-2); text-decoration: none; }
+.ask-src-links a:hover { color: var(--ink); text-decoration: underline; }
+.ask-note { margin-top: var(--s5); font-size: 12.5px; color: var(--muted); max-width: 60ch; }

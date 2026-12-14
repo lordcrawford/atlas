@@ -27,6 +27,7 @@ const pages = [
   { key: "nations", title: "Nations — Archipelago", desc: `${nations.length} countries outside the AI frontier: how each governs and uses AI, with sourced facts.`, img: "og" },
   { key: "findings", title: "Findings — Archipelago", desc: "What the record shows about how countries outside the AI frontier approach AI.", img: "og" },
   { key: "method", title: "Method — Archipelago", desc: "How Archipelago sources, checks and codes its facts.", img: "og" },
+  { key: "ask", title: "Ask — Archipelago", desc: "Ask a question about AI policy outside the AI frontier and get an answer drawn from this site's sourced records.", img: "og" },
   ...nations.map((n) => ({ key: n.id, title: `${n.name} — Archipelago`, desc: n.summary, img: `og/${n.id}` })),
   ...(D.collaborations || []).map((c) => ({ key: `collab/${c.id}`, file: `collab-${c.id}`, title: `${c.title} — Archipelago`, desc: c.text, img: "og" })),
 ];

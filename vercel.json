@@ -9,7 +9,7 @@
       "destination": "/p/:key.html"
     },
     {
-      "source": "/((?!_vercel/)[^.]*)",
+      "source": "/((?!_vercel/|api/)[^.]*)",
       "destination": "/p/app.html"
     }
   ],

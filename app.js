@@ -2523,6 +2523,60 @@
         evidence("bloc", { skip: ["none"] }))));
   }
 
+  // ---------------------------------------------------------------- ask (#ask)
+  // A question is answered from the site's own records by /api/ask (see api/ask.js), with the records it used.
+  let askState = { q: "", busy: false, result: null, error: null };
+  function renderAsk() {
+    const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
+    const input = el("input", { type: "search", class: "dir-search ask-input", placeholder: "Which countries have passed their own AI law?", "aria-label": "Ask a question", maxlength: "300", value: askState.q });
+    const out = el("div", { class: "ask-out", "aria-live": "polite" });
+    const examples = ["Which countries have passed their own AI law?", "What has Kenya agreed with the EU?", "Who is building AI computing capacity in Africa?", "How does Estonia use AI in schools?"];
+    const draw = () => {
+      if (askState.busy) return out.replaceChildren(el("p", { class: "ask-wait" }, "Searching the record…"));
+      if (askState.error) return out.replaceChildren(el("p", { class: "ask-error" }, askState.error));
+      const r = askState.result;
+      if (!r) return out.replaceChildren(el("ul", { class: "ask-examples" }, examples.map((x) => el("li", {}, el("button", { type: "button", class: "ask-example", onclick: () => { input.value = x; submit(); } }, x)))));
+      // [1] marks in the answer link to the numbered records below.
+      const para = (t) => el("p", {}, t.split(/(\[\d+(?:,\s*\d+)*\])/).map((part) => {
+        const m = /^\[([\d,\s]+)\]$/.exec(part);
+        return m ? el("sup", { class: "ask-cite" }, m[1].split(",").flatMap((x, i) => [i ? ", " : null, el("button", { type: "button", "aria-label": `Record ${x.trim()}`, onclick: () => { const t = document.getElementById(`ask-src-${x.trim()}`); if (t) t.scrollIntoView({ behavior: "smooth", block: "center" }); } }, x.trim())])) : part;
+      }));
+      // Lines that start with "- " become a list; everything else is a paragraph.
+      const blocks = (text) => {
+        const kids = []; let list = null;
+        for (const line of text.split("\n").map((t) => t.trim()).filter(Boolean)) {
+          if (/^[-•]\s+/.test(line)) { if (!list) kids.push(list = el("ul", {})); list.append(el("li", {}, [...para(line.replace(/^[-•]\s+/, "")).childNodes])); }
+          else { list = null; kids.push(para(line)); }
+        }
+        return kids;
+      };
+      out.replaceChildren(
+        el("div", { class: "ask-answer", "data-no-gloss": true }, blocks(r.answer)),
+        r.sources.length ? el("ol", { class: "ask-sources" }, r.sources.map((s) => el("li", { id: `ask-src-${s.n}` },
+          el("a", { class: "ask-src-title", href: s.href }, s.title.replace(/^Agreement: |^Term: /, "")),
+          el("span", { class: "ask-src-meta" }, [s.date ? fmtDate(s.date) : null, s.level === "single" ? "one source" : null].filter(Boolean).join(" · ")),
+          s.links.length ? el("span", { class: "ask-src-links" }, s.links.map(([t, u]) => el("a", { href: u, target: "_blank", rel: "noopener noreferrer", title: t }, host(u), " ↗"))) : null))) : null,
+        el("p", { class: "ask-note" }, "Written by an AI model (Claude) from this site's records only. Check the sources before relying on it."));
+    };
+    async function submit() {
+      const q = input.value.replace(/\s+/g, " ").trim();
+      if (q.length < 3 || askState.busy) return;
+      askState = { q, busy: true, result: null, error: null }; draw();
+      try {
+        const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }) });
+        const data = await res.json().catch(() => ({}));
+        askState = res.ok && data.answer ? { q, busy: false, result: data, error: null } : { q, busy: false, result: null, error: data.error || "Search failed. Try again." };
+      } catch { askState = { q, busy: false, result: null, error: CLEAN ? "Search failed. Check your connection and try again." : "Search only works on the published site." }; }
+      if (pageKey() === "ask") draw();
+    }
+    view.replaceChildren(el("article", { class: "ask" },
+      pageHead("Ask", "Ask the record", `Answers come only from the facts, news and agreements on this site, as of ${fmtDate(D.meta.asOf)}, with the records behind each one.`),
+      el("form", { class: "ask-form", onsubmit: (e) => { e.preventDefault(); submit(); } }, input, el("button", { type: "submit", class: "acct-btn primary" }, "Ask")),
+      out));
+    draw();
+    input.focus({ preventScroll: true });
+  }
+
   function renderMethod() {
     const claims = allClaims();
     const cnt = (lv) => claims.filter((c) => c.level === lv).length;
@@ -3431,13 +3485,14 @@
   function renderTabs(key) {
     const current = byId(key);
     const isNations = !!current || key === "nations" || key === "overview";
-    const isCollab = key === "collab" || (!isNations && !["news", "findings", "method", "privacy", "terms", "contact"].includes(key) && !(key === "saved" && (Store.user() || ownerMode())));
+    const isCollab = key === "collab" || (!isNations && !["news", "findings", "method", "ask", "privacy", "terms", "contact"].includes(key) && !(key === "saved" && (Store.user() || ownerMode())));
     tabsEl.replaceChildren(
       el("a", { class: "tab", href: "#collab", "aria-current": isCollab ? "page" : null, "data-label": "Collaborations" }, "Collaborations"),
       el("a", { class: "tab", href: "#news", "aria-current": key === "news" ? "page" : null, "data-label": "News" }, "News"),
       el("a", { class: "tab", href: "#nations", "aria-current": isNations ? "page" : null, "data-label": "Nations" }, "Nations"),
       el("a", { class: "tab", href: "#findings", "aria-current": key === "findings" ? "page" : null, "data-label": "Findings" }, "Findings"),
-      el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null, "data-label": "Method" }, "Method"));
+      el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null, "data-label": "Method" }, "Method"),
+      el("a", { class: "tab", href: "#ask", "aria-current": key === "ask" ? "page" : null, "data-label": "Ask" }, "Ask"));
   }
   function route(keepScroll) {
     if (document.documentElement.classList.contains("is-locked")) return;
@@ -3451,6 +3506,7 @@
     else if (key === "nations" || key === "overview") { renderNations(); document.title = "Nations — Archipelago"; }
     else if (key === "findings") { renderFindings(); document.title = "Findings — Archipelago"; }
     else if (key === "method") { renderMethod(); document.title = "Method — Archipelago"; }
+    else if (key === "ask") { renderAsk(); document.title = "Ask — Archipelago"; }
     else if (key === "saved" && (Store.user() || ownerMode())) { renderSaved(); document.title = "Saved & reviewed — Archipelago"; }
     // The private way in: marks this browser as the owner's and opens the sign-in dialog over the home page.
     else if (key === "signin" && !ACCOUNTS_ON) {
@@ -3476,7 +3532,7 @@
   let trackedPage = null;
   function trackPage(key, isNation) {
     const [head, sub] = key.split("/");
-    const known = ["collab", "news", "findings", "nations", "method", "saved", "privacy", "terms", "contact"];
+    const known = ["collab", "news", "findings", "nations", "method", "ask", "saved", "privacy", "terms", "contact"];
     const page = isNation ? `/${head}` : head === "overview" ? "/nations" : known.includes(head) ? `/${head}${head === "collab" && sub ? `/${sub}` : ""}` : "/collab";
     if (page === trackedPage || typeof window.va !== "function") return;
     trackedPage = page;

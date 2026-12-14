@@ -1,0 +1,7 @@
+{
+  "name": "archipelago",
+  "private": true,
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0"
+  }
+}
