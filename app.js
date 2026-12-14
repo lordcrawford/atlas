@@ -1439,7 +1439,6 @@
           el("div", { class: "card map-card" }, shadeRow,
             mapSlot,
             )),
-        dataSources(),
       ]);
     };
     // Clicking elsewhere or pressing Escape closes the dropdown; the typed text stays.
@@ -2369,8 +2368,8 @@
     const events = [
       ...marks.filter((x) => x.strategy).map((x) => ({ m: x.strategy, kind: "strategy", text: `${x.n.name}: national AI strategy`, href: `#${x.n.id}` })),
       ...deals.map(({ c, m }) => ({ m, kind: "deal", text: c.short || c.title, sub: partnerKind(c), href: `#collab/${c.id}` })),
-      { m: "2024-07", kind: "au", text: "African Union endorses its Continental AI Strategy", href: "#findings" },
-      { m: "2024-08", kind: "eu", text: "EU AI Act enters into force", href: "#findings" },
+      { m: "2024-07", kind: "au", text: "African Union endorses its Continental AI Strategy" },
+      { m: "2024-08", kind: "eu", text: "EU AI Act enters into force" },
     ].sort((a, b) => a.m.localeCompare(b.m));
 
     let i = months.length - 1, playing = false, timer = 0;
@@ -2420,7 +2419,7 @@
         el("div", {}, el("b", {}, nDeals), el("span", {}, nDeals === 1 ? "agreement" : "agreements")));
       const upTo = events.filter((e) => e.m <= m).slice(-8).reverse();
       feed.replaceChildren(...upTo.map((e) => el("li", { class: `sv-ev is-${e.kind}` },
-        el("time", {}, monthLabel(e.m)), el("a", { href: e.href }, e.text), e.sub ? el("span", { class: "sv-sub" }, e.sub) : null)));
+        el("time", {}, monthLabel(e.m)), e.href ? el("a", { href: e.href }, e.text) : el("span", {}, e.text), e.sub ? el("span", { class: "sv-sub" }, e.sub) : null)));
       if (globe) globe.invalidate();
     };
     const stop = () => { playing = false; clearInterval(timer); paint(); };
@@ -2527,41 +2526,62 @@
   // A question is answered from the site's own records by /api/ask (see api/ask.js), with the records it used.
   let askState = { q: "", busy: false, result: null, error: null };
   function renderAsk() {
-    const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-    const input = el("input", { type: "search", class: "dir-search ask-input", placeholder: "Which countries have passed their own AI law?", "aria-label": "Ask a question", maxlength: "300", value: askState.q });
+    const input = el("input", { type: "search", class: "ask-input", placeholder: "Ask about AI policy in any country", "aria-label": "Ask a question", maxlength: "300", autocomplete: "off", value: askState.q });
     const out = el("div", { class: "ask-out", "aria-live": "polite" });
-    const examples = ["Which countries have passed their own AI law?", "What has Kenya agreed with the EU?", "Who is building AI computing capacity in Africa?", "How does Estonia use AI in schools?"];
-    const draw = () => {
-      if (askState.busy) return out.replaceChildren(el("p", { class: "ask-wait" }, "Searching the record…"));
-      if (askState.error) return out.replaceChildren(el("p", { class: "ask-error" }, askState.error));
-      const r = askState.result;
-      if (!r) return out.replaceChildren(el("ul", { class: "ask-examples" }, examples.map((x) => el("li", {}, el("button", { type: "button", class: "ask-example", onclick: () => { input.value = x; submit(); } }, x)))));
-      // [1] marks in the answer link to the numbered records below.
-      const para = (t) => el("p", {}, t.split(/(\[\d+(?:,\s*\d+)*\])/).map((part) => {
-        const m = /^\[([\d,\s]+)\]$/.exec(part);
-        return m ? el("sup", { class: "ask-cite" }, m[1].split(",").flatMap((x, i) => [i ? ", " : null, el("button", { type: "button", "aria-label": `Record ${x.trim()}`, onclick: () => { const t = document.getElementById(`ask-src-${x.trim()}`); if (t) t.scrollIntoView({ behavior: "smooth", block: "center" }); } }, x.trim())])) : part;
-      }));
-      // Lines that start with "- " become a list; everything else is a paragraph.
-      const blocks = (text) => {
-        const kids = []; let list = null;
-        for (const line of text.split("\n").map((t) => t.trim()).filter(Boolean)) {
-          if (/^[-•]\s+/.test(line)) { if (!list) kids.push(list = el("ul", {})); list.append(el("li", {}, [...para(line.replace(/^[-•]\s+/, "")).childNodes])); }
-          else { list = null; kids.push(para(line)); }
+    const examples = ["Which countries have passed their own AI law?", "What has Kenya agreed with the EU?", "Who is building AI data centres in the Gulf?", "How does Estonia use AI in schools?"];
+    const jump = (n) => () => { const t = document.getElementById(`ask-src-${n}`); if (!t) return; t.scrollIntoView({ behavior: "smooth", block: "center" }); t.classList.remove("is-hit"); void t.offsetWidth; t.classList.add("is-hit"); };
+    // Text with its [1] marks turned into small numerals that point at the sources below.
+    const inline = (t) => t.split(/(\[\d+(?:,\s*\d+)*\])/).flatMap((part) => {
+      const m = /^\[([\d,\s]+)\]$/.exec(part);
+      return m ? m[1].split(",").map((x) => el("button", { type: "button", class: "ask-cite", "aria-label": `Source ${x.trim()}`, onclick: jump(x.trim()) }, x.trim())) : [part];
+    });
+    // The answer arrives as plain lines: "- Name: detail" lines become rows of a table, a line ending in a colon
+    // becomes a small heading over the rows that follow, and anything else is a paragraph.
+    const body = (text) => {
+      const kids = []; let rows = null;
+      for (const line of text.split("\n").map((t) => t.trim()).filter(Boolean)) {
+        const item = /^[-•]\s+(.*)$/.exec(line);
+        if (item) {
+          if (!rows) kids.push(rows = el("div", { class: "ask-rows" }));
+          const m = /^([^:\[]{2,48}):\s+(.+)$/.exec(item[1]);
+          const nation = m && N.find((n) => n.name.toLowerCase() === m[1].trim().toLowerCase());
+          rows.append(m
+            ? el("div", { class: "ask-row" }, el("div", { class: "ask-row-name" }, nation ? el("a", { href: `#${nation.id}` }, nation.name) : m[1].trim()), el("div", { class: "ask-row-text" }, inline(tidy(m[2]))))
+            : el("div", { class: "ask-row is-plain" }, el("div", { class: "ask-row-text" }, inline(item[1]))));
+        } else {
+          rows = null;
+          kids.push(/^[^.]{2,70}:$/.test(line) ? el("h3", { class: "ask-sub" }, line.slice(0, -1)) : el("p", {}, inline(line)));
         }
-        return kids;
-      };
+      }
+      return kids;
+    };
+    // A row reads as a table cell: capital first letter, no full stop after the last source mark.
+    const tidy = (t) => (t.charAt(0).toUpperCase() + t.slice(1)).replace(/(\])\.$/, "$1");
+    const source = (s) => {
+      const title = s.title.replace(/^Agreement: |^Term: /, "").replace(/: country page$/, "");
+      const meta = [s.kind === "country" ? "Country page" : s.kind === "agreement" ? "Agreement" : s.kind === "document" ? "Document" : s.kind === "term" ? "Definition" : null, s.date ? fmtDate(s.date) : null].filter(Boolean).join(", ");
+      return el("li", { class: "ask-source", id: `ask-src-${s.n}` },
+        el("span", { class: "ask-source-n" }, s.n),
+        el("div", {},
+          el("a", { class: "ask-source-title", href: s.href }, title),
+          meta ? el("div", { class: "ask-source-meta" }, meta) : null,
+          s.links.length ? el("div", { class: "ask-source-links" }, s.links.map(([t, u]) => el("a", { href: u, target: "_blank", rel: "noopener noreferrer", title: t }, domain(u), " ↗"))) : null));
+    };
+    const draw = () => {
+      if (askState.busy) return out.replaceChildren(el("section", { class: "ask-result" }, el("p", { class: "ask-wait" }, "Reading the record")));
+      if (askState.error) return out.replaceChildren(el("section", { class: "ask-result" }, el("p", { class: "ask-wait" }, askState.error)));
+      const r = askState.result;
+      if (!r) return out.replaceChildren(el("ul", { class: "ask-examples" }, examples.map((x) => el("li", {}, el("button", { type: "button", onclick: () => { input.value = x; submit(); } }, x)))));
       out.replaceChildren(
-        el("div", { class: "ask-answer", "data-no-gloss": true }, blocks(r.answer)),
-        r.sources.length ? el("ol", { class: "ask-sources" }, r.sources.map((s) => el("li", { id: `ask-src-${s.n}` },
-          el("a", { class: "ask-src-title", href: s.href }, s.title.replace(/^Agreement: |^Term: /, "")),
-          el("span", { class: "ask-src-meta" }, [s.date ? fmtDate(s.date) : null, s.level === "single" ? "one source" : null].filter(Boolean).join(" · ")),
-          s.links.length ? el("span", { class: "ask-src-links" }, s.links.map(([t, u]) => el("a", { href: u, target: "_blank", rel: "noopener noreferrer", title: t }, host(u), " ↗"))) : null))) : null,
-        el("p", { class: "ask-note" }, "Written by an AI model (Claude) from this site's records only. Check the sources before relying on it."));
+        el("section", { class: "ask-result" }, el("div", { class: "ask-answer", "data-no-gloss": true }, body(r.answer))),
+        r.sources.length ? el("section", { class: "ask-result ask-sources" }, el("h2", {}, "Sources"), el("ol", {}, r.sources.map(source))) : null,
+        el("p", { class: "ask-note" }, "Written by Claude from the records on this site. ", el("a", { href: "#method" }, "Method")));
     };
     async function submit() {
       const q = input.value.replace(/\s+/g, " ").trim();
       if (q.length < 3 || askState.busy) return;
       askState = { q, busy: true, result: null, error: null }; draw();
+      input.blur();
       try {
         const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }) });
         const data = await res.json().catch(() => ({}));
@@ -2570,11 +2590,11 @@
       if (pageKey() === "ask") draw();
     }
     view.replaceChildren(el("article", { class: "ask" },
-      pageHead("Ask", "Ask the record", `Answers come only from the facts, news and agreements on this site, as of ${fmtDate(D.meta.asOf)}, with the records behind each one.`),
-      el("form", { class: "ask-form", onsubmit: (e) => { e.preventDefault(); submit(); } }, input, el("button", { type: "submit", class: "acct-btn primary" }, "Ask")),
+      pageHead("Ask"),
+      el("form", { class: "ask-form", onsubmit: (e) => { e.preventDefault(); submit(); } }, input, el("button", { type: "submit" }, "Ask")),
       out));
     draw();
-    input.focus({ preventScroll: true });
+    if (!askState.result && !askState.busy) input.focus({ preventScroll: true });
   }
 
   function renderMethod() {
@@ -2598,6 +2618,7 @@
     ];
     view.replaceChildren(el("article", { class: "method" },
       pageHead("Method"),
+      dataSources(),
       el("div", { class: "card sourced" },
         el("div", { class: "hero-figure" }, `${cnt("verified")} of ${claims.length}`),
         el("p", { class: "hero-cap" }, `claims across ${N.length} countries are confirmed by 3 or more independent sources (${srcCount} sources cited in total)`),
@@ -3490,7 +3511,6 @@
       el("a", { class: "tab", href: "#collab", "aria-current": isCollab ? "page" : null, "data-label": "Collaborations" }, "Collaborations"),
       el("a", { class: "tab", href: "#news", "aria-current": key === "news" ? "page" : null, "data-label": "News" }, "News"),
       el("a", { class: "tab", href: "#nations", "aria-current": isNations ? "page" : null, "data-label": "Nations" }, "Nations"),
-      el("a", { class: "tab", href: "#findings", "aria-current": key === "findings" ? "page" : null, "data-label": "Findings" }, "Findings"),
       el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null, "data-label": "Method" }, "Method"),
       el("a", { class: "tab", href: "#ask", "aria-current": key === "ask" ? "page" : null, "data-label": "Ask" }, "Ask"));
   }
@@ -3504,7 +3524,7 @@
     if (n) { renderNation(n, sub); document.title = `${n.name} — Archipelago`; }
     else if (key === "news") { renderNews(); document.title = "News — Archipelago"; }
     else if (key === "nations" || key === "overview") { renderNations(); document.title = "Nations — Archipelago"; }
-    else if (key === "findings") { renderFindings(); document.title = "Findings — Archipelago"; }
+    // The Findings page is switched off for now; renderFindings stays so it can come back.
     else if (key === "method") { renderMethod(); document.title = "Method — Archipelago"; }
     else if (key === "ask") { renderAsk(); document.title = "Ask — Archipelago"; }
     else if (key === "saved" && (Store.user() || ownerMode())) { renderSaved(); document.title = "Saved & reviewed — Archipelago"; }

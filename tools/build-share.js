@@ -25,7 +25,6 @@ const pages = [
   { key: "collab/spread", file: "collab-spread", title: "How AI policy spread — Archipelago", desc: "Month by month, how national AI strategies, the EU AI Act and the African Union's AI strategy reached countries outside the AI frontier.", img: "og" },
   { key: "news", title: "News — Archipelago", desc: "AI policy news from countries outside the AI frontier, ranked by how many independent sources report it.", img: "og" },
   { key: "nations", title: "Nations — Archipelago", desc: `${nations.length} countries outside the AI frontier: how each governs and uses AI, with sourced facts.`, img: "og" },
-  { key: "findings", title: "Findings — Archipelago", desc: "What the record shows about how countries outside the AI frontier approach AI.", img: "og" },
   { key: "method", title: "Method — Archipelago", desc: "How Archipelago sources, checks and codes its facts.", img: "og" },
   { key: "ask", title: "Ask — Archipelago", desc: "Ask a question about AI policy outside the AI frontier and get an answer drawn from this site's sourced records.", img: "og" },
   ...nations.map((n) => ({ key: n.id, title: `${n.name} — Archipelago`, desc: n.summary, img: `og/${n.id}` })),

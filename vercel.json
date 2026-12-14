@@ -5,7 +5,7 @@
       "destination": "/p/collab-:id.html"
     },
     {
-      "source": "/:key([a-z]{2,3}|news|nations|findings|method)",
+      "source": "/:key([a-z]{2,3}|news|nations|method|ask)",
       "destination": "/p/:key.html"
     },
     {
