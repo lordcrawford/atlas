@@ -2571,7 +2571,7 @@
       if (askState.busy) return out.replaceChildren(el("section", { class: "ask-result" }, el("p", { class: "ask-wait" }, "Reading the record")));
       if (askState.error) return out.replaceChildren(el("section", { class: "ask-result" }, el("p", { class: "ask-wait" }, askState.error)));
       const r = askState.result;
-      if (!r) return out.replaceChildren(el("ul", { class: "ask-examples" }, examples.map((x) => el("li", {}, el("button", { type: "button", onclick: () => { input.value = x; submit(); } }, x)))));
+      if (!r) return out.replaceChildren(el("ul", { class: "ask-examples" }, examples.map((x) => el("li", {}, el("button", { type: "button", onclick: () => { input.value = x; submit(); } }, icon("search"), el("span", {}, x))))));
       out.replaceChildren(
         el("section", { class: "ask-result" }, el("div", { class: "ask-answer", "data-no-gloss": true }, body(r.answer))),
         r.sources.length ? el("section", { class: "ask-result ask-sources" }, el("h2", {}, "Sources"), el("ol", {}, r.sources.map(source))) : null,
@@ -2591,7 +2591,7 @@
     }
     view.replaceChildren(el("article", { class: "ask" },
       pageHead("Ask"),
-      el("form", { class: "ask-form", onsubmit: (e) => { e.preventDefault(); submit(); } }, input, el("button", { type: "submit" }, "Ask")),
+      el("form", { class: "ask-form", onsubmit: (e) => { e.preventDefault(); submit(); } }, input, el("button", { type: "submit", "aria-label": "Search" }, icon("search"))),
       out));
     draw();
     if (!askState.result && !askState.busy) input.focus({ preventScroll: true });
