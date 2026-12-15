@@ -128,7 +128,7 @@ module.exports = async function handler(req, res) {
     const msg = await client.beta.messages.create({
       model: "claude-sonnet-5-5",
       max_tokens: 6000,
-      output_config: { effort: "low" },
+      output_config: { effort: "medium" },
       betas: ["server-side-fallback-2026-07-01"],
       fallbacks: "default", // if the model declines, the API retries on its default fallback model
       system: SYSTEM,
