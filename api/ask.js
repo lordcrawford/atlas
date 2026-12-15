@@ -103,7 +103,7 @@ You write only from two things: the country overviews below, one per country the
 Reply in exactly this layout, with these six headings in capitals, each on its own line, in this order, and nothing else:
 
 SHORT
-Two or three plain sentences that answer the question, with citations.
+A direct answer in one short paragraph of three to five sentences, written the way a well-informed colleague would explain it across a desk: say what is so first, then the two or three things that matter most, in plain connected prose with citations. No lists here.
 
 COMPARABLE
 Three to five lines, one per instrument, each exactly: "- [n] | what the instrument does, in at most 22 words". One record number per line, numbered records only. Choose instruments from the comparable countries first, then from others where they are closer to the question. Prefer records that carry a type in brackets after the date, such as (non-binding; published) or (binding; in force): those are laws, guidance, strategies and agreements, which is what the reader needs to compare. Do not write the country, title, year or legal status: the site fills those in from the record.
@@ -132,13 +132,32 @@ const SYSTEM = [
   { type: "text", text: "Country overviews:\n\n" + INDEX.overviews.map((o) => `[${o.n.toUpperCase()}] ${o.x}`).join("\n\n"), cache_control: { type: "ephemeral" } },
 ];
 
-// Best-effort limit per server instance: a few questions a minute from one address.
-const HITS = new Map();
+// Limits, so that a script cannot run up the bill. They are counted in this server instance's memory, so they are a
+// brake, not a wall: Vercel runs several instances and restarts them. The hard ceiling is the spend limit on the API key.
+//   one address: 5 questions a minute, 40 a day        everyone together, per instance: 60 an hour, 400 a day
+const MINUTE = 60000, HOUR = 3600000, DAY = 86400000;
+const HITS = new Map(), ALL = [];
 function limited(ip) {
-  const now = Date.now(), list = (HITS.get(ip) || []).filter((t) => now - t < 60000);
-  list.push(now); HITS.set(ip, list);
+  const now = Date.now(), list = (HITS.get(ip) || []).filter((t) => now - t < DAY);
+  while (ALL.length && now - ALL[0] > DAY) ALL.shift();
   if (HITS.size > 5000) HITS.clear();
-  return list.length > 6;
+  if (list.filter((t) => now - t < MINUTE).length >= 5) return "Too many questions at once. Try again in a minute.";
+  if (list.length >= 40) return "You have reached today's limit for questions. Try again tomorrow.";
+  if (ALL.filter((t) => now - t < HOUR).length >= 60 || ALL.length >= 400) return "Search is busy. Try again later.";
+  list.push(now); HITS.set(ip, list); ALL.push(now);
+  return null;
+}
+// Questions are taken only from this site's own pages, in a browser: the request must name the site it came from, and
+// that must be the host it was sent to. Scripts and other sites are turned away before anything is spent.
+const BOT = /bot\b|crawl|spider|scrape|curl|wget|python|httpclient|okhttp|axios|node-fetch|go-http|java\/|libwww|headless/i;
+function fromThisSite(req) {
+  const h = req.headers || {}, host = String(h["x-forwarded-host"] || h.host || "").toLowerCase();
+  let origin = "";
+  try { origin = new URL(String(h.origin || "")).host.toLowerCase(); } catch {}
+  if (!origin || !host || origin !== host) return false;
+  if (h["sec-fetch-site"] && h["sec-fetch-site"] !== "same-origin") return false;
+  const ua = String(h["user-agent"] || "");
+  return ua.length >= 20 && !BOT.test(ua);
 }
 
 const NAME = new Map(INDEX.names);
@@ -224,8 +243,10 @@ module.exports = async function handler(req, res) {
   if (q.length < 3) return send(400, { error: "Ask a question first." });
   if (q.length > 300) return send(400, { error: "That question is too long. Keep it under 300 characters." });
   const ip = String(req.headers["x-forwarded-for"] || (req.socket && req.socket.remoteAddress) || "").split(",")[0].trim();
-  if (limited(ip)) return send(429, { error: "Too many questions at once. Try again in a minute." });
+  if (!fromThisSite(req)) return send(403, { error: "Questions can only be asked from this site." });
   if (!process.env.ANTHROPIC_API_KEY) return send(503, { error: "Search is not set up yet." });
+  const over = limited(ip);
+  if (over) return send(429, { error: over });
 
   // The reader's country, its comparable countries and any narrowing: only known country codes and fixed switches get through.
   const known = (x) => typeof x === "string" && NAME.has(x);
@@ -321,3 +342,4 @@ module.exports = async function handler(req, res) {
 };
 module.exports.search = search;
 module.exports.checker = checker;
+module.exports.limited = limited;

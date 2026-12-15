@@ -1425,7 +1425,11 @@ svg.globe.off-globe:not(.is-dragging) { cursor: default; }
 .lens { margin-bottom: var(--s4); font-size: 13.5px; color: var(--ink-2); }
 .lens-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px var(--s4); }
 .lens-label { font-weight: 650; color: var(--ink); }
-.lens-select, .lens-edit select { font: inherit; font-weight: 650; color: var(--ink); background: var(--surface); border: 1px solid var(--axis); border-radius: 0; padding: 3px 6px; max-width: 220px; }
+/* The same drawn arrow as the site's other menus, set close to the right edge (the browser's own arrow sat adrift). */
+.lens-select, .lens-edit select { font: inherit; font-weight: 650; color: var(--ink); background-color: var(--surface); border: 1px solid var(--axis); border-radius: var(--radius-sm); padding: 6px 30px 6px 10px; margin-left: 6px; max-width: 240px; cursor: pointer;
+  appearance: none; -webkit-appearance: none; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%);
+  background-position: right 16px center, right 11px center; background-size: 5px 5px; background-repeat: no-repeat; }
 .lens-why { margin-top: var(--s4); padding: var(--s4) 0 var(--s2); box-shadow: inset 0 1px 0 var(--ink), inset 0 -1px 0 var(--border); }
 .lens-why p { max-width: 70ch; margin: 0 0 var(--s3); line-height: 1.55; }
 .lens-edit { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s4); margin: var(--s3) 0; }
@@ -1615,13 +1619,79 @@ button, select, input[type="text"], input[type="search"], input[type="email"], t
   .tabs { position: static; transform: none; order: 3; width: fit-content; max-width: 100%; margin: var(--s2) auto var(--s3); overflow-x: auto; }
 }
 @media (max-width: 420px) { .tab, .tabs .tab { padding: 0 9px; font-size: 12px; } .tabs { gap: 0; } }
-.page-head.is-center { max-width: none; text-align: center; }
 .page-head.is-center h1 { font-size: clamp(24px, 3vw, 34px); letter-spacing: -0.025em; }
-.page-head.is-center + .cx-views { justify-content: center; }
 
 /* TRIAL (option 15, grain and halftone): a printed dot screen behind the globe and behind pictures while they
    load or when one is missing. Remove this block to undo. */
 :root { --dots: radial-gradient(color-mix(in srgb, var(--ink) 30%, transparent) 1px, transparent 1.4px); }
-.cx-mapwrap, .map-card .globe-stage:not(.is-flat), .cp-sec .globe-stage:not(.is-flat) { background-color: color-mix(in srgb, var(--ink) 4%, transparent); background-image: var(--dots); background-size: 7px 7px; border-radius: var(--radius); }
-.cx-mapwrap { -webkit-mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse at center, #000 55%, transparent 100%); }
 .nw-media, .nw-media img, .cp-pic { background-color: var(--surface-2); background-image: var(--dots); background-size: 6px 6px; }
+.dd-list, .dd-list.mp { border-radius: var(--radius); padding: 4px; }
+.dd-check { border-radius: 4px; }
+
+/* Search tab: a magnifier in place of the word. */
+.tab-ico { display: block; width: 16px; height: 16px; background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.6'/%3E%3Cpath d='M10.6 10.6 14 14'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round'%3E%3Ccircle cx='7' cy='7' r='4.6'/%3E%3Cpath d='M10.6 10.6 14 14'/%3E%3C/svg%3E") center / contain no-repeat; }
+.tabs .tab[data-label="Search"] { display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: 7px; }
+.tabs .tab[data-label="Search"] .tab-ico { flex: none; width: 14px; height: 14px; min-height: 14px; visibility: visible; overflow: visible; }
+
+/* Country page opening (option 6): a wide map with the summary card overlapping its lower edge. */
+.cp > .locator { width: auto; border-radius: var(--radius); overflow: hidden; background: var(--surface-2); }
+.cp > .locator .globe-stage.is-flat { border: 0; }
+.cp > .locator .zoom-ctrl { display: none; }
+.cp-card { position: relative; z-index: 1; margin: -96px var(--s6) var(--s6); padding: var(--s6) var(--s7); background: var(--surface); border-radius: var(--radius); box-shadow: 0 10px 40px color-mix(in srgb, var(--ink) 12%, transparent); }
+.cp-card .cp-head { display: block; }
+.cp-card .cp-head h1 { margin-top: 0; }
+.cp-card .cp-stand { max-width: 78ch; }
+.cp-card .cp-stands { background: none; border-radius: 0; padding: var(--s5) 0 0; margin: var(--s5) 0 0; box-shadow: inset 0 1px 0 var(--rule); }
+@media (max-width: 720px) {
+  .cp-card { margin: -56px var(--s3) var(--s5); padding: var(--s5); }
+}
+.tabs .tab[data-label="Search"]::before { display: none; }
+@media (max-width: 420px) { .tabs .tab { padding: 0 8px; } .tabs .tab[data-label="Search"] { gap: 5px; } }
+/* Top navigation: gently rounded rather than a full pill. */
+.tabs { border-radius: 14px; }
+.tab, .tabs .tab { border-radius: 10px; }
+
+/* News: region chips, sort and source filter on one row (wraps on narrow screens). */
+.nw-filterrow { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s5); margin-bottom: var(--s5); }
+.nw-filterrow .nw-region { margin: 0; flex-wrap: nowrap; }
+.nw-filterrow .nw-region .filters { flex-wrap: nowrap; }
+.nw-filterrow .nw-controls { flex: 1; flex-wrap: nowrap; padding: 0; margin: 0; box-shadow: none; gap: var(--s3); }
+.nw-filterrow .nw-controls .dd, .nw-filterrow .nw-controls .select { width: 170px; }
+.nw-filterrow .chip-btn { white-space: nowrap; }
+@media (max-width: 1100px) { .nw-filterrow .nw-region, .nw-filterrow .nw-region .filters, .nw-filterrow .nw-controls { flex-wrap: wrap; } }
+/* Agreements, desktop layout only: the globe sits higher and a little to the right. */
+@media (min-width: 901px) {
+  .cx-mapwrap { margin-top: -36px; }
+  .cx-filters { position: relative; z-index: 2; }
+  .cx-map .map-ctrls { margin-top: 30px; }
+  .cx-map .globe-stage:not(.is-flat):not(.is-max):not(:fullscreen) .globe-box { transform: translateX(3%); }
+}
+
+/* Map controls: zoom buttons with the 3D/2D switch stacked under them, top right of every map. */
+.map-ctrls { position: absolute; top: var(--s3); right: var(--s3); z-index: 2; display: flex; flex-direction: column; align-items: flex-end; gap: var(--s2); }
+.map-ctrls .zoom-ctrl, .map-ctrls .map-mode,
+.globe-stage:fullscreen .map-ctrls .zoom-ctrl, .globe-stage.is-max .map-ctrls .zoom-ctrl,
+.globe-stage:fullscreen .map-ctrls .map-mode, .globe-stage.is-max .map-ctrls .map-mode { position: static; inset: auto; }
+.map-ctrls .map-mode { flex-direction: column; overflow: hidden; border-radius: var(--radius); }
+.map-ctrls .map-mode .seg-btn { width: 36px; min-width: 0; height: 36px; padding: 0; border-radius: 0; justify-content: center; align-items: center; text-align: center; }
+.map-ctrls .map-mode .seg-btn + .seg-btn { box-shadow: inset 0 1px 0 var(--border); }
+.globe-stage:fullscreen .map-ctrls, .globe-stage.is-max .map-ctrls { top: var(--s4); right: var(--s4); z-index: 4; }
+.locator .map-ctrls { display: none; }
+@media (max-width: 640px) {
+  .map-ctrls { top: 0; right: 0; gap: 6px; }
+  .map-ctrls .map-mode .seg-btn { width: 30px; height: 30px; font-size: 11px; }
+}
+@media (pointer: coarse) { .map-ctrls .map-mode .seg-btn { width: 36px; height: 36px; } }
+@media (min-width: 1200px) {
+  .cx-map .globe-stage:not(.is-flat):not(.is-max):not(:fullscreen) .globe-box { transform: translateX(5%); }
+  .cx-map .globe-stage:not(.is-flat):not(.is-max):not(:fullscreen) .map-ctrls { right: -20px; }
+}
+@media (min-width: 1360px) { .cx-map .globe-stage:not(.is-flat):not(.is-max):not(:fullscreen) .map-ctrls { right: -40px; } }
+
+/* News: the region choices sit in one joined control instead of separate chips. */
+.nw-filterrow .nw-region .filters { gap: 2px; padding: 3px; background: var(--surface-2); border-radius: var(--radius-sm); }
+.nw-filterrow .nw-region .chip-btn { background: none; box-shadow: none; border-radius: calc(var(--radius-sm) - 2px); }
+.nw-filterrow .nw-region .chip-btn:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+.nw-filterrow .nw-region .chip-btn[aria-pressed="true"] { background: var(--ink); color: var(--page); }

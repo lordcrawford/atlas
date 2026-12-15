@@ -523,7 +523,7 @@
     try { localStorage.setItem("wv-mapmode", MAP_MODE); } catch {}
     for (const m of MAPS) { if (m.svg.isConnected) m.setMode(MAP_MODE); else { if (m.seen && m.dispose) m.dispose(); MAPS.delete(m); } }
   }
-  function createGlobe({ W, H, label, pad = 16, minK = 1, maxK = 10, view0, home, onUser, cls = "", fills, flatH, modeSwitch = true, labels = true }) {
+  function createGlobe({ W, H, label, pad = 16, minK = 1, maxK = 10, view0, home, onUser, cls = "", fills, flatH, modeSwitch = true, flatOnly = false, labels = true }) {
     const world = worldFeatures();
     if (!world) return null;
     if (!GRATICULE) GRATICULE = d3.geoGraticule10();
@@ -1035,10 +1035,12 @@
     stage.addEventListener("keydown", (e) => { if (e.key === "Escape" && stage.classList.contains("is-max")) overlay(false); });
     const ctrl = zoomControls(api);
     ctrl.append(fullBtn);
-    stage.append(ctrl, ...(modeSwitch ? [el("div", { class: "map-mode", role: "group", "aria-label": "Map style" }, modeBtns)] : []), hintEl);
+    // Zoom buttons with the 3D/2D switch stacked beneath them, in the map's top right corner.
+    stage.append(el("div", { class: "map-ctrls" }, ctrl, ...(modeSwitch ? [el("div", { class: "map-mode", role: "group", "aria-label": "Map style" }, modeBtns)] : [])), hintEl);
     api.node = stage;
-    applyMode(MAP_MODE);
-    MAPS.add(api);
+    // A flat-only map (the timeline) never joins the shared 3D/2D setting.
+    applyMode(flatOnly ? "flat" : MAP_MODE);
+    if (!flatOnly) MAPS.add(api);
     return api;
   }
   // Finds room for a name beside a dot: tries eight positions around it and takes the first that covers no other
@@ -1222,11 +1224,11 @@
 
   // A small map in a nation's header: the globe turned to face it, or the flat map zoomed to its region,
   // with the nation filled and ringed. It follows the 3D/2D choice made on the larger maps.
+  // The country page opens on a wide flat map of the country's surroundings; the summary card overlaps its lower edge.
   function locatorMap(n) {
-    const size = 260;
-    const frame = (g, ms) => g.flyTo(g.flat ? { lon: n.geo[0], lat: n.geo[1], k: 3 } : { lon: n.geo[0], lat: n.geo[1] * 0.7, k: 1 }, ms);
-    const globe = createGlobe({ W: size, H: size, flatH: 176, pad: 24, maxK: 16, cls: "locator-globe", modeSwitch: false, labels: false,
-      view0: { lon: n.geo[0], lat: n.geo[1] * 0.7, k: 1 }, home: (g) => frame(g, 400),
+    const frame = (g, ms) => g.flyTo({ lon: n.geo[0], lat: n.geo[1] - 8, k: 3.4 }, ms);
+    const globe = createGlobe({ W: 1180, H: 340, flatH: 340, pad: 0, maxK: 16, cls: "locator-globe", modeSwitch: false, flatOnly: true, labels: false,
+      view0: { lon: n.geo[0], lat: n.geo[1] - 8, k: 3.4 }, home: (g) => frame(g, 400),
       label: `Map showing where ${n.name} is.`, fills: (f) => (f.id === n.isoN ? { fill: "@home" } : null) });
     if (!globe) return null;
     const ring = s("circle", { class: "loc-ring", r: 11 }), dot = s("circle", { class: "loc-dot", r: 4.5 });
@@ -1645,13 +1647,14 @@
     const pos = ranked.indexOf(n);
     const docs = keyDocuments(n);
     view.replaceChildren(el("article", { class: "cp" },
-      el("header", { class: "cp-head" },
-        el("div", { class: "cp-head-text" },
-          el("h1", {}, n.name),
-          el("p", { class: "cp-stand" }, n.summary),
-          el("p", { class: "cp-synth" }, "This summary is an editorial synthesis of the sourced facts below. ", copyLink(`/${n.id}`))),
-        locatorMap(n)),
-      standing(n),
+      locatorMap(n),
+      el("div", { class: "cp-card" },
+        el("header", { class: "cp-head" },
+          el("div", { class: "cp-head-text" },
+            el("h1", {}, n.name),
+            el("p", { class: "cp-stand" }, n.summary),
+            el("p", { class: "cp-synth" }, "This summary is an editorial synthesis of the sourced facts below. ", copyLink(`/${n.id}`)))),
+        standing(n)),
       el("div", { class: "cp-body" + (docs ? "" : " no-docs") },
         // In the page's order the figures and documents come first, so on a phone they sit above the record.
         el("aside", { class: "cp-rail", "aria-label": "Figures and documents" },
@@ -1838,8 +1841,9 @@
     draw();
     view.replaceChildren(
       pageHead("News"),
-      el("div", { class: "filter-bar nw-region" }, el("span", { class: "filter-label" }, "Region"), regionFilter(() => draw())),
-      el("div", { class: "nw-controls" }, sortSeg, levelDD, count),
+      el("div", { class: "nw-filterrow" },
+        el("div", { class: "filter-bar nw-region" }, el("span", { class: "filter-label" }, "Region"), regionFilter(() => draw())),
+        el("div", { class: "nw-controls" }, sortSeg, levelDD, count)),
       themeRow, grid, more);
   }
 
@@ -2287,8 +2291,6 @@
       filters.replaceChildren(
         month("From", "from", FIRST, st.to || LAST, FIRST),
         month("To", "to", st.from || FIRST, LAST, LAST),
-        multi("All countries", "countries", "countries", COUNTRIES.map((d) => [d.k, `${d.p.flag} ${d.p.name} (${d.n})`])),
-        multi("All regions", "regions", "regions", REGIONS.map((g) => [g, g])),
         clear);
       syncClear();
     };
@@ -2312,7 +2314,8 @@
     update(false);
     fit(byCid.get(st.sel), 0);
     // The map turns slowly until the visitor first touches it or picks an agreement (any move stops the turn).
-    if (globe && !st.playing) globe.spin(1.5);
+    // An agreement opened from a link keeps the map still and framed on it.
+    if (globe && !st.playing && !st.sel) globe.spin(1.5);
     // Nothing is selected and nothing cycles unless asked.
     if (linked) requestAnimationFrame(() => markRow(true));
 
@@ -2373,7 +2376,7 @@
     let i = months.length - 1, playing = false, timer = 0;
     const sq = narrowScreen(), W = sq ? 440 : 900, H = sq ? 440 : 640;
     const START = { lon: 20, lat: 18, k: 1 };
-    const globe = createGlobe({ W, H, pad: sq ? 40 : 56, maxK: 8, cls: "spread-map", view0: START, onUser: () => { stop(); },
+    const globe = createGlobe({ W, H, pad: sq ? 40 : 56, maxK: 8, cls: "spread-map", modeSwitch: false, flatOnly: true, view0: START, onUser: () => { stop(); },
       fills: (f) => { const mk = marks.find((x) => x.n.isoN === f.id); return mk ? { id: mk.n.id } : null; },
       label: "Globe of national AI strategies and agreements over time" });
     const card = el("div", { class: "card sv-map" });
@@ -2398,8 +2401,6 @@
           return s("circle", { class: "sv-ring", cx: p.x, cy: p.y, r: 7 * globe.unit() });
         }).filter(Boolean));
       });
-      // The timeline opens on the flat map, so the whole world's changes are in view at once.
-      globe.setMode("flat");
     } else card.append(el("p", { class: "muted" }, "Map libraries failed to load."));
 
     const dateEl = el("div", { class: "sv-date" }), counts = el("div", { class: "sv-counts" }), feed = el("ol", { class: "sv-feed" });
@@ -2529,23 +2530,24 @@
     read() { try { const v = JSON.parse(localStorage.getItem(K_LENS)); if (v && byId(v.home)) return { home: v.home, add: (v.add || []).filter(byId), remove: (v.remove || []).filter(byId) }; } catch {} return { home: null, add: [], remove: [] }; },
     write(v) { try { localStorage.setItem(K_LENS, JSON.stringify(v)); } catch {} },
   };
-  // What a country is matched on (data/peers.js): population within a third to three times, the same World Bank
-  // income group, the same legal tradition.
-  const peerAttrs = (n) => { const a = ((D.peers || {}).attrs || {})[n.id] || []; return { pop: n.stats && n.stats.population ? n.stats.population.v : null, income: a[0] || null, legal: a[1] || null }; };
+  // What a country is matched on (data/peers.js): population within a third to three times, and the same legal
+  // tradition. Income group is held in the data but not used: the reader asked for it to be left out.
+  const peerAttrs = (n) => { const a = ((D.peers || {}).attrs || {})[n.id] || []; return { pop: n.stats && n.stats.population ? n.stats.population.v : null, legal: a[1] || null }; };
   function peerMatch(home, n) {
     const h = peerAttrs(home), c = peerAttrs(n);
     const ratio = h.pop && c.pop ? c.pop / h.pop : null;
-    const m = { pop: ratio != null && ratio >= 1 / 3 && ratio <= 3, income: !!h.income && h.income === c.income, legal: !!h.legal && h.legal === c.legal };
-    return { n, attrs: c, m, score: m.pop + m.income + m.legal, far: ratio ? Math.abs(Math.log(ratio)) : 99 };
+    const m = { pop: ratio != null && ratio >= 1 / 3 && ratio <= 3, legal: !!h.legal && h.legal === c.legal };
+    return { n, attrs: c, m, score: m.pop + m.legal, far: ratio ? Math.abs(Math.log(ratio)) : 99 };
   }
-  // The comparable countries: every country that matches on all three, nearest in size first (up to 8); if that
-  // leaves fewer than 6, the nearest that match on two. Then the reader's own additions and removals.
+  // The comparable countries: every country that matches on both, nearest in size first (up to 8); if that leaves
+  // fewer than 6, countries with the same legal tradition outside the size band, nearest in size first, then
+  // countries of similar size. Then the reader's own additions and removals.
   function peerSet(lens) {
     const home = byId(lens.home);
     if (!home) return [];
     const all = N.filter((n) => n.id !== home.id).map((n) => peerMatch(home, n)).sort((a, b) => b.score - a.score || a.far - b.far);
-    let auto = all.filter((x) => x.score === 3).slice(0, 8);
-    if (auto.length < 6) auto = auto.concat(all.filter((x) => x.score === 2).slice(0, 6 - auto.length));
+    let auto = all.filter((x) => x.score === 2).slice(0, 8);
+    if (auto.length < 6) auto = auto.concat(all.filter((x) => x.score === 1).sort((a, b) => b.m.legal - a.m.legal || a.far - b.far).slice(0, 6 - auto.length));
     const out = auto.filter((x) => !lens.remove.includes(x.n.id));
     for (const id of lens.add) if (!out.some((x) => x.n.id === id)) { const x = all.find((y) => y.n.id === id); if (x) out.push(Object.assign({ manual: true }, x)); }
     return out;
@@ -2590,8 +2592,21 @@
     const c = D.collaborations.find((x) => same(x.title) || (x.short && same(x.short)));
     if (c) return { type: "go", href: `#collab/${c.id}` };
     for (const m of N) { const d = ((D.docs || {})[m.id] || []).find((x) => same(x.t)); if (d && !/^EU AI Act/.test(d.t)) return { type: "go", href: `#${m.id}` }; }
-    if (/\?\s*$/.test(q) || /^(what|which|who|whom|how|why|where|when|should|can|could|does|do|did|is|are|has|have|will|would|compare|list|explain|tell)\b/i.test(q.trim())) return { type: "ask" };
+    // A topic is a word or a short phrase ("procurement", "deepfake rules"). Anything that reads as a sentence is a
+    // question, whether or not it ends in a question mark: a question word or a verb anywhere, "I", "we", or five words or more.
+    const words = q.trim().split(/\s+/);
+    if (/\?\s*$/.test(q) || words.length >= 5 || /\b(what|which|who|whom|how|why|where|when|should|can|could|does|do|did|is|are|was|were|has|have|will|would|compare|list|explain|tell|show|find|i|i'm|im|we|we're|my|our|us|me|curious|wondering|looking|want|need)\b/i.test(q)) return { type: "ask" };
     return { type: "topic" };
+  }
+  // Narrowing a question asks for in its own words, so the reader does not have to press a button to get it.
+  function searchNarrowing(q) {
+    const f = {}, k = ` ${searchNorm(q).replace(/[^a-z0-9]+/g, " ")} `;
+    if (/ (binding|legally binding|in force|enacted|mandatory|enforceable) /.test(k) && !/ non binding | not binding /.test(k)) f.binding = true;
+    // "Comparable countries" is not read as a limit: the country lens already puts them first, and limiting to them often leaves nothing.
+    if (/ (recent|recently|latest|lately|newest|this year|last year|since 2024|since 2025|2025|2026|now|currently|being passed|being drafted|under way|underway) /.test(k)) f.since = true;
+    const named = N.filter((n) => k.includes(` ${searchNorm(n.name).replace(/[^a-z0-9]+/g, " ")} `));
+    if (named.length === 2 && / (compare|compared|versus|vs|against|differ|difference|between) /.test(k)) return { compare: named.map((n) => n.id) };
+    return f;
   }
 
   const ASK_PIVOTS = [["binding", "Binding only"], ["peers", "Comparable countries only"], ["since", "Since 2024"]];
@@ -2620,7 +2635,7 @@
       if (!lens.home && byId(p.get("as"))) { lens = { home: p.get("as"), add: [], remove: [] }; Lens.write(lens); }
       const saved = CLEAN && /^#b=/.test(location.hash) ? location.hash.slice(3) : null;
       if (saved) unpack(saved).then((s) => { askState = Object.assign(askState, { q: s.q, mode: "ask", f: s.f || {}, brief: restore(s), saved: s, busy: false, error: null }); if (pageKey() === "ask") renderAsk(); }).catch(() => { askState.error = "That saved answer could not be opened."; if (pageKey() === "ask") renderAsk(); });
-      else if (p.get("q")) { askState.q = p.get("q").slice(0, 300); askState.mode = p.get("m") === "ask" ? "ask" : searchIntent(askState.q).type === "ask" ? "ask" : "topic"; if (askState.mode === "ask") queueMicrotask(() => ask()); }
+      else if (p.get("q")) { askState.q = p.get("q").slice(0, 300); askState.mode = p.get("m") === "ask" ? "ask" : searchIntent(askState.q).type === "ask" ? "ask" : "topic"; if (askState.mode === "ask") { askState.f = searchNarrowing(askState.q); askState.inferred = true; queueMicrotask(() => ask()); } }
     }
     const peers = () => peerSet(lens);
     const peerIds = () => peers().map((x) => x.n.id);
@@ -2645,18 +2660,18 @@
         const cell = (text, ok) => el("td", { class: ok === false ? "is-off" : null }, text || "No value", ok === false ? el("span", { class: "sr-only" }, " (differs)") : null);
         const row = (x, own) => el("tr", { class: own ? "is-home" : null },
           el("th", { scope: "row" }, el("a", { href: `#${x.n.id}` }, x.n.name), x.manual ? el("span", { class: "lens-tag" }, "added by you") : null),
-          cell(x.attrs.pop ? compact(x.attrs.pop) : null, own ? null : x.m.pop), cell(x.attrs.income, own ? null : x.m.income), cell(x.attrs.legal, own ? null : x.m.legal),
+          cell(x.attrs.pop ? compact(x.attrs.pop) : null, own ? null : x.m.pop), cell(x.attrs.legal, own ? null : x.m.legal),
           el("td", {}, own ? null : el("button", { type: "button", class: "linklike small", onclick: () => { if (x.manual) lens.add = lens.add.filter((id) => id !== x.n.id); else lens.remove.push(x.n.id); Lens.write(lens); drawLens(); draw(); } }, "Remove")));
         const rest = N.filter((n) => n.id !== home.id && !set.some((x) => x.n.id === n.id)).sort((a, b) => a.name.localeCompare(b.name));
         kids.push(el("div", { class: "lens-why" },
-          el("p", {}, `Countries are compared with ${home.name} on three things: a population between a third and three times its own, the same World Bank income group, and the same legal tradition. Those matching all three come first, nearest in size first; if fewer than six do, the nearest matching two are added. A greyed value is one that differs.`),
+          el("p", {}, `Countries are compared with ${home.name} on two things: a population between a third and three times its own, and the same legal tradition. Those matching both come first, nearest in size first; if fewer than six do, countries with the same legal tradition outside that size range are added, nearest in size first. A struck-through value is one that differs.`),
           el("div", { class: "table-scroll" }, el("table", { class: "ref-table lens-table" },
-            el("thead", {}, el("tr", {}, el("th", {}, "Country"), el("th", {}, "Population"), el("th", {}, "Income group"), el("th", {}, "Legal tradition"), el("th", {}, el("span", { class: "sr-only" }, "Remove")))),
+            el("thead", {}, el("tr", {}, el("th", {}, "Country"), el("th", {}, "Population"), el("th", {}, "Legal tradition"), el("th", {}, el("span", { class: "sr-only" }, "Remove")))),
             el("tbody", {}, row({ n: home, attrs: h, m: {} }, true), set.map((x) => row(x))))),
           el("div", { class: "lens-edit" },
             el("select", { "aria-label": "Add a country", onchange: (e) => { const id = e.target.value; if (!id) return; lens.remove = lens.remove.filter((x) => x !== id); if (!lens.add.includes(id)) lens.add.push(id); Lens.write(lens); drawLens(); draw(); } }, el("option", { value: "" }, "Add a country"), rest.map((n) => el("option", { value: n.id }, n.name))),
             lens.add.length || lens.remove.length ? el("button", { type: "button", class: "linklike small", onclick: () => { lens.add = []; lens.remove = []; Lens.write(lens); drawLens(); draw(); } }, "Reset to the automatic set") : null),
-          el("p", { class: "lens-src" }, "Sources: ", ["population", "income", "legal"].filter((k) => src[k]).flatMap((k, i) => [i ? "; " : "", el("a", { href: src[k].u, target: "_blank", rel: "noopener noreferrer" }, src[k].t)]), ". Whether a country has a frontier AI lab, and how far it relies on foreign AI providers, are not used: no official source gives either for every country.")));
+          el("p", { class: "lens-src" }, "Sources: ", ["population", "legal"].filter((k) => src[k]).flatMap((k, i) => [i ? "; " : "", el("a", { href: src[k].u, target: "_blank", rel: "noopener noreferrer" }, src[k].t)]), ". Income is not used. Whether a country has a frontier AI lab, and how far it relies on foreign AI providers, are not used either: no official source gives them for every country.")));
       }
       lensBox.replaceChildren(...kids);
     }
@@ -2702,7 +2717,7 @@
         ...groups.map((g) => el("section", { class: "ref-group" }, el("h3", {}, g.label, el("span", { class: "ref-count" }, String(g.rows.length))), el("p", { class: "ref-note" }, g.note),
           table(g.rows, g.key, instRow, el("tr", {}, el("th", {}, "Country"), el("th", {}, "Instrument"), el("th", {}, "Type"), el("th", {}, "Year"), el("th", {}, "Status")), 5))),
         others.length ? el("section", { class: "ref-group" }, el("h3", {}, "Other records on this topic", el("span", { class: "ref-count" }, String(others.length))), el("p", { class: "ref-note" }, "Facts and news items that mention it but are not a law, guidance, strategy or agreement."),
-          table(others, "other", (x) => el("tr", {}, countryCell(x.n), el("td", { class: "ref-what" }, el("div", { class: "ref-title" }, x.sources[0] ? el("a", { href: x.sources[0].u, target: "_blank", rel: "noopener noreferrer" }, x.title) : x.title)), el("td", { class: "ref-num" }, x.year || "")), el("tr", {}, el("th", {}, "Country"), el("th", {}, "Record"), el("th", {}, "Year")), 3)) : null,
+          table(others, "other", (x) => el("tr", {}, countryCell(x.n), el("td", { class: "ref-what" }, el("div", { class: "ref-title" }, x.sources[0] ? el("a", { href: x.sources[0].u, target: "_blank", rel: "noopener noreferrer" }, x.title) : x.title)), el("td", { class: "ref-num" }, x.year || "")), el("tr", {}, el("th", {}, "Country"), el("th", {}, "Record"), el("th", {}, "Year")), 3)) : "",
         el("p", { class: "ask-note" }, "Types and statuses are this site's reading of each record. Open the source before citing. ", el("a", { href: "#method" }, "Method")));
     }
 
@@ -2736,7 +2751,7 @@
       if (askState.busy) kids.push(el("p", { class: "ask-wait" }, b && (b.short || b.rows) ? "The next section is being written." : "Reading the record."));
       if (b && b.sources.length) kids.push(el("section", { class: "brief-sec ask-sources" }, el("h3", {}, "Footnotes"), el("ol", {}, b.sources.map(sourceLine))));
       if (b && b.done) {
-        const pivot = (on, label, f) => el("button", { type: "button", class: "pivot", "aria-pressed": String(!!on), onclick: () => { askState.f = f; ask(); } }, label);
+        const pivot = (on, label, f) => el("button", { type: "button", class: "pivot", "aria-pressed": String(!!on), onclick: () => { askState.f = f; askState.inferred = false; ask(); } }, label);
         const pair = b.compare && b.compare.every(byId) ? b.compare : null;
         const note = el("span", { class: "brief-copied", role: "status" });
         const say = (t) => { note.textContent = t; setTimeout(() => { if (note.textContent === t) note.textContent = ""; }, 2400); };
@@ -2787,6 +2802,7 @@
       const b = { home, peers: ps, sources: [], made: ((d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`)(new Date()) };
       const take = (o) => {
         if (o.error) { askState.error = o.error; return; }
+        if (o.answer && !o.s) { b.short = o.answer; b.sources = (o.sources || []).map((x) => Object.assign({ id: x.title, late: false }, x)); Object.assign(b, { done: true, used: b.sources.length, dropped: 0, asOf: D.meta.asOf }); askState.brief = b; return; }
         if (o.sources) b.sources.push(...o.sources);
         if (o.s === "none") { b.none = o.text; b.gaps = o.gaps || []; b.done = true; }
         else if (o.s === "short") b.short = o.text;
@@ -2816,6 +2832,9 @@
       } catch { askState.error = CLEAN ? "Search failed. Check your connection and try again." : "Questions only work on the published site."; }
       if (run !== asking) return;
       askState.busy = false;
+      // Narrowing the page inferred from the wording, which then found nothing, is dropped and the question asked again.
+      if (askState.inferred && b.none && Object.keys(askState.f).some((k) => askState.f[k])) { askState.inferred = false; askState.f = {}; return ask(); }
+      askState.inferred = false;
       if (pageKey() === "ask") draw();
     }
     function draw() {
@@ -2832,7 +2851,9 @@
       const it = searchIntent(q);
       if (it.type === "go") { askState = Object.assign(askState, { q: "", mode: "", brief: null, error: null }); return go(it.href.slice(1)); }
       askState = Object.assign(askState, { q, f: {}, more: {}, brief: null, error: null, saved: null, mode: it.type });
-      if (it.type === "ask") return ask();
+      // A topic that matches nothing in the register is asked as a question, so the reader always gets an answer.
+      if (it.type === "topic") { const hit = searchMatch(q), data = searchData(); if (!data.inst.some(hit) && !data.other.some(hit)) askState.mode = "ask"; }
+      if (askState.mode === "ask") { askState.f = searchNarrowing(q); askState.inferred = true; return ask(); }
       address(); draw();
     }
     view.replaceChildren(el("article", { class: "ask" },
@@ -3755,7 +3776,7 @@
       el("a", { class: "tab", href: "#news", "aria-current": key === "news" ? "page" : null, "data-label": "News" }, "News"),
       el("a", { class: "tab", href: "#nations", "aria-current": isNations ? "page" : null, "data-label": "Nations" }, "Nations"),
       el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null, "data-label": "Method" }, "Method"),
-      el("a", { class: "tab", href: "#ask", "aria-current": key === "ask" ? "page" : null, "data-label": "Search" }, "Search"));
+      el("a", { class: "tab", href: "#ask", "aria-current": key === "ask" ? "page" : null, "data-label": "Search" }, el("span", { class: "tab-ico", "aria-hidden": "true" }), "Search"));
   }
   function route(keepScroll) {
     if (document.documentElement.classList.contains("is-locked")) return;

@@ -25,7 +25,8 @@ http.createServer((req, res) => {
   if (req.url.split("?")[0] === "/api/ask") {
     let body = "";
     req.on("data", (c) => { body += c; if (body.length > 1e4) req.destroy(); });
-    req.on("end", () => { req.body = body; require(path.join(ROOT, "api", "ask.js"))(req, res).catch(() => { res.writeHead(500); res.end("{}"); }); });
+    // The function is loaded afresh for each question, so an edit to api/ask.js shows without restarting this server.
+    req.on("end", () => { req.body = body; const fn = path.join(ROOT, "api", "ask.js"); delete require.cache[require.resolve(fn)]; delete require.cache[require.resolve(path.join(ROOT, "api", "_index.json"))]; require(fn)(req, res).catch(() => { res.writeHead(500); res.end("{}"); }); });
     return;
   }
   const file = resolve(new URL(req.url, "http://x").pathname);
