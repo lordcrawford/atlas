@@ -1455,25 +1455,23 @@
     drawBody();
   }
 
-  // The broader datasets this site draws on, linked at the source instead of re-plotted here.
+  // The broader datasets this site draws on, linked at the source instead of re-plotted here: a reference list
+  // with the publisher in the margin, the dataset and what it holds, and its latest report on the right.
   function dataSources() {
-    const link = (t, u) => el("a", { href: u, target: "_blank", rel: "noopener noreferrer" }, t);
-    const item = (name, what, ...links) => el("li", {}, el("strong", {}, name), ". ", what, " ", links.flatMap((l, i) => [i ? ", " : "", l]), ".");
+    const X = { target: "_blank", rel: "noopener noreferrer" };
+    const row = (by, title, u, what, report) => el("li", {},
+      el("span", { class: "mt-data-by" }, by),
+      el("span", { class: "mt-data-main" }, el("a", { href: u, ...X }, title, " ↗"), el("span", {}, what)),
+      report ? el("a", { class: "mt-data-pdf", href: report[1], ...X }, report[0], " ↗") : el("span", {}));
     return [
       el("h2", {}, "Where to find the wider data"),
       el("ul", { class: "mt-data" },
-        item("Oxford Insights, Government AI Readiness Index", "Readiness scores for 195 governments.",
-          link("Index page", "https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2025/"), link("2025 report", S.oxford.u)),
-        item("Microsoft AI Economy Institute, AI Diffusion reports", "Share of working-age people using generative AI, by country, each quarter.",
-          link("Reports", "https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute/"), link("H2 2025 report", S.msH2.u)),
-        item("Stanford HAI, AI Index", "Yearly report on research, investment, talent and policy.",
-          link("AI Index", "https://hai.stanford.edu/ai-index"), link("2026 report", S.aiIndex.u)),
-        item("OECD.AI Policy Observatory", "National AI strategies and policy initiatives.",
-          link("oecd.ai", "https://oecd.ai/en/")),
-        item("OECD Digital Economy Policy Platform", "Country profiles of digital and AI policy.",
-          link("Country profiles", "https://depp.oecd.org/countries")),
-        item("World Bank, World Development Indicators", "Population, GDP per capita and internet use.",
-          link("data.worldbank.org", "https://data.worldbank.org/"))),
+        row("Oxford Insights", "Government AI Readiness Index", "https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2025/", "Readiness scores for 195 governments.", ["2025 report", S.oxford.u]),
+        row("Microsoft", "AI Diffusion reports", "https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute/", "Share of working-age people using generative AI, by country, each quarter.", ["H2 2025 report", S.msH2.u]),
+        row("Stanford HAI", "AI Index", "https://hai.stanford.edu/ai-index", "Yearly report on research, investment, talent and policy.", ["2026 report", S.aiIndex.u]),
+        row("OECD", "OECD.AI Policy Observatory", "https://oecd.ai/en/", "National AI strategies and policy initiatives."),
+        row("OECD", "Digital Economy Policy Platform", "https://depp.oecd.org/countries", "Country profiles of digital and AI policy."),
+        row("World Bank", "World Development Indicators", "https://data.worldbank.org/", "Population, GDP per capita and internet use.")),
     ];
   }
 
@@ -1962,7 +1960,7 @@
           el("div", { class: "np-block" }, el("div", { class: "np-label" }, "Agreements"),
             expandable((k) => el("div", { class: "np-rows" }, list.slice(0, k).map((c) => npRow(c, n.id))),
               list.length, { limit: 5, hint: "agreements, newest first", noun: "agreements" })),
-          el("a", { class: "np-more", href: "#collab" }, "All agreements on the Collaborations map →"))))];
+          el("a", { class: "np-more", href: "#collab" }, "All agreements on the map →"))))];
   }
 
   function renderCollab(initialId) {
@@ -1998,7 +1996,7 @@
 
     // ---- map
     // Room above and below the sphere so the routes that rise off it are not clipped.
-    const sq = narrowScreen(), W = sq ? 440 : 960, H = sq ? 440 : 700;
+    const sq = narrowScreen(), W = sq ? 440 : 960, H = sq ? 440 : 800;
     const START = { lon: 20, lat: 25, k: 1 };
     const mapCard = el("div", { class: "card cx-map" });
     let paint = () => {};
@@ -2319,7 +2317,7 @@
     if (linked) requestAnimationFrame(() => markRow(true));
 
     view.replaceChildren(
-      pageHead("Collaborations", "AI policy agreements"),
+      pageHead("Agreements", "AI Policy Agreements"),
       collabViews(""),
       filters,
       el("section", { class: "cx" },
@@ -2330,8 +2328,8 @@
   // ---------------------------------------------------------------- collaborations: other views
   // The Collaborations tab has two views: the agreements themselves and how AI policy spread over time. They share
   // one switch under the page title.
-  const COLLAB_VIEWS = [["", "Agreements"], ["spread", "Spread"]];
-  const collabViews = (current) => el("nav", { class: "cx-views", "aria-label": "Collaborations views" },
+  const COLLAB_VIEWS = [["", "Map"], ["spread", "Timeline"]];
+  const collabViews = (current) => el("nav", { class: "cx-views", "aria-label": "Agreements views" },
     COLLAB_VIEWS.map(([k, lab]) => el("a", { class: "cx-view", href: k ? `#collab/${k}` : "#collab", "aria-current": k === current ? "page" : null }, lab)));
   const monthKey = (d) => (d.length === 4 ? `${d}-06` : d.slice(0, 7));
   const monthLabel = (k) => fmtDate(k);
@@ -2436,7 +2434,7 @@
       el("div", { class: "sv-key-i" }, el("i", { class: "sv-key-line" }), el("span", {}, el("span", { class: "lg-label" }, "Agreement"), el("span", { class: "lg-gloss" }, "Darker in its first six months"))));
     paint();
     view.replaceChildren(
-      pageHead("Collaborations", "How AI policy spread"),
+      pageHead("Agreements", "AI Policy Agreements"),
       collabViews("spread"),
       el("section", { class: "sv" },
         el("div", { class: "sv-main" }, card,
@@ -2518,7 +2516,7 @@
       finding(6, "They cooperate in groups more than in pairs, and few are tied to more than one big power.",
         el("p", {}, `${inAny.length} of ${total} are party to at least one AI agreement between governments, but only ${inPair.length} have a two-country deal; the other ${inAny.length - inPair.length} appear only in groups such as CARICOM, the Pacific Islands Forum or the Council of Europe convention. On ties to the big powers, ${cnt("bloc", "eu")} are tied to Europe, ${cnt("bloc", "us")} to the United States and ${cnt("bloc", "cn")} to China. ${multi.length ? `Only ${multi.length} are tied to more than one: ${multi.join(", ")}.` : ""}`),
         shareBar("bloc", N.filter((n) => codeOf(n, "bloc").v !== "none")),
-        el("p", { class: "muted small fd-src" }, `The other ${cnt("bloc", "none")} have no such tie on record. Deals with other partners, such as the Gulf states, India, Japan or South Korea, are on the `, el("a", { href: "#collab" }, "Collaborations"), " page."),
+        el("p", { class: "muted small fd-src" }, `The other ${cnt("bloc", "none")} have no such tie on record. Deals with other partners, such as the Gulf states, India, Japan or South Korea, are on the `, el("a", { href: "#collab" }, "Agreements"), " page."),
         evidence("bloc", { skip: ["none"] }))));
   }
 
@@ -2625,12 +2623,12 @@
     const log = (rows) => el("ul", { class: "mt-log" }, rows.map(([d, what]) => el("li", {}, el("time", {}, d), el("span", {}, what))));
     view.replaceChildren(el("article", { class: "method" },
       pageHead("Method"),
-      dataSources(),
 
       el("h2", {}, "How claims are checked"),
       p("Every claim links to the pages it rests on. Each one was read against the source itself: a government site, an official release, the publisher's own table or PDF, and independent news coverage."),
-      p(`The badge beside a claim counts the independent sources that agree. Pages from one organisation count once, and so do articles that reprint another outlet's text. Of ${num(claims.length)} claims across ${N.length} countries, ${num(cnt("verified"))} have three or more sources, ${num(cnt("corroborated"))} have two and ${num(cnt("single"))} have one.`),
+      p(`The badge beside a claim counts the independent sources that agree. Pages from one organisation count once, and so do articles that reprint another outlet's text. The ${num(claims.length)} claims across ${N.length} countries divide like this, by number of sources:`),
       el("div", { class: "levelbar", role: "img", "aria-label": LV.map((l) => `${LEVELS[l].label}: ${cnt(l)}`).join(", ") }, LV.map((l) => el("span", { style: `flex:${cnt(l)};background:${LC[l]}`, title: `${LEVELS[l].label}: ${cnt(l)}` }))),
+      el("div", { class: "mt-key" }, LV.map((l) => el("div", { style: `flex:${cnt(l)}` }, el("strong", {}, num(cnt(l))), l === "verified" ? "3+" : l === "corroborated" ? "2" : "1", el("span", {}, l === "single" ? " source" : " sources")))),
       p("Sources are governments and parliaments, international organisations, established news outlets and research bodies. AI-policy trackers, law firms, consultancies, PR wires, vendor and personal blogs and Wikipedia are not used."),
       p("Where sources disagree, the claim gives the best-supported version and a note shows the disagreement."),
 
@@ -2640,10 +2638,14 @@
       el("details", {}, el("summary", {}, "Why each frontier country is left out"),
         table(["Country", "Why"], SCOPE.frontier.map(([name, why]) => [name, why]))),
 
+      dataSources(),
+
       el("h2", {}, "How countries are coded"),
       p("Each country is coded on four questions so that approaches can be compared and mapped. A code is an editorial reading of the sourced facts, and each country's page lists what its codes rest on."),
-      table(["Question", "Code", "Rule"], MODEL_FIELDS.flatMap((f) => f.values.map((val, i) => [i ? "" : f.label, el("span", { class: "code-chip" }, swatch(val.color), val.label), val.def]))),
-      p("Approach is the one judgement call. The other three follow the rules above, in order. Bloc counts only institutional ties and agreements between governments, and \u201Cnone on record\u201D means no sourced fact here, not proof that nothing exists."),
+      p("Approach is the one judgement call. The other three follow set rules, in order. Bloc counts only institutional ties and agreements between governments, and \u201Cnone on record\u201D means no sourced fact here, not proof that nothing exists."),
+
+      el("details", {}, el("summary", {}, "The four questions, their codes and the rule for each"),
+        table(["Question", "Code", "Rule"], MODEL_FIELDS.flatMap((f) => f.values.map((val, i) => [i ? "" : f.label, el("span", { class: "code-chip" }, swatch(val.color), val.label), val.def])))),
 
       el("h2", {}, "How news is ordered"),
       p("Items confirmed by two or more sources come before single-source items in every sort. Relevance adds three equal signals read from each item: how much its theme is trending over the last 60 days, its likely impact, and how much it adds in data or figures. No click or popularity data is used."),
@@ -3500,7 +3502,7 @@
     const isNations = !!current || key === "nations" || key === "overview";
     const isCollab = key === "collab" || (!isNations && !["news", "findings", "method", "ask", "privacy", "terms", "contact"].includes(key) && !(key === "saved" && (Store.user() || ownerMode())));
     tabsEl.replaceChildren(
-      el("a", { class: "tab", href: "#collab", "aria-current": isCollab ? "page" : null, "data-label": "Collaborations" }, "Collaborations"),
+      el("a", { class: "tab", href: "#collab", "aria-current": isCollab ? "page" : null, "data-label": "Agreements" }, "Agreements"),
       el("a", { class: "tab", href: "#news", "aria-current": key === "news" ? "page" : null, "data-label": "News" }, "News"),
       el("a", { class: "tab", href: "#nations", "aria-current": isNations ? "page" : null, "data-label": "Nations" }, "Nations"),
       el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null, "data-label": "Method" }, "Method"),
