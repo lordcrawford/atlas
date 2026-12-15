@@ -2317,7 +2317,7 @@
     if (linked) requestAnimationFrame(() => markRow(true));
 
     view.replaceChildren(
-      pageHead("Agreements", "AI Policy Agreements"),
+      Object.assign(pageHead("Agreements", "AI policy beyond the frontier"), { className: "page-head is-center" }),
       collabViews(""),
       filters,
       el("section", { class: "cx" },
@@ -2434,7 +2434,7 @@
       el("div", { class: "sv-key-i" }, el("i", { class: "sv-key-line" }), el("span", {}, el("span", { class: "lg-label" }, "Agreement"), el("span", { class: "lg-gloss" }, "Darker in its first six months"))));
     paint();
     view.replaceChildren(
-      pageHead("Agreements", "AI Policy Agreements"),
+      Object.assign(pageHead("Agreements", "AI policy beyond the frontier"), { className: "page-head is-center" }),
       collabViews("spread"),
       el("section", { class: "sv" },
         el("div", { class: "sv-main" }, card,
@@ -2520,79 +2520,328 @@
         evidence("bloc", { skip: ["none"] }))));
   }
 
-  // ---------------------------------------------------------------- ask (#ask)
-  // A question is answered from the site's own records by /api/ask (see api/ask.js), with the records it used.
-  let askState = { q: "", busy: false, result: null, error: null };
+  // ---------------------------------------------------------------- search and ask (#ask)
+  // One field, read three ways: a name goes straight to its page, a topic lists instruments grouped by approach, a
+  // question is answered as a short brief by /api/ask (see api/ask.js). All three are read through a country lens:
+  // the reader's own country and the countries most like it come first.
+  const K_LENS = "atlas-lens";
+  const Lens = {
+    read() { try { const v = JSON.parse(localStorage.getItem(K_LENS)); if (v && byId(v.home)) return { home: v.home, add: (v.add || []).filter(byId), remove: (v.remove || []).filter(byId) }; } catch {} return { home: null, add: [], remove: [] }; },
+    write(v) { try { localStorage.setItem(K_LENS, JSON.stringify(v)); } catch {} },
+  };
+  // What a country is matched on (data/peers.js): population within a third to three times, the same World Bank
+  // income group, the same legal tradition.
+  const peerAttrs = (n) => { const a = ((D.peers || {}).attrs || {})[n.id] || []; return { pop: n.stats && n.stats.population ? n.stats.population.v : null, income: a[0] || null, legal: a[1] || null }; };
+  function peerMatch(home, n) {
+    const h = peerAttrs(home), c = peerAttrs(n);
+    const ratio = h.pop && c.pop ? c.pop / h.pop : null;
+    const m = { pop: ratio != null && ratio >= 1 / 3 && ratio <= 3, income: !!h.income && h.income === c.income, legal: !!h.legal && h.legal === c.legal };
+    return { n, attrs: c, m, score: m.pop + m.income + m.legal, far: ratio ? Math.abs(Math.log(ratio)) : 99 };
+  }
+  // The comparable countries: every country that matches on all three, nearest in size first (up to 8); if that
+  // leaves fewer than 6, the nearest that match on two. Then the reader's own additions and removals.
+  function peerSet(lens) {
+    const home = byId(lens.home);
+    if (!home) return [];
+    const all = N.filter((n) => n.id !== home.id).map((n) => peerMatch(home, n)).sort((a, b) => b.score - a.score || a.far - b.far);
+    let auto = all.filter((x) => x.score === 3).slice(0, 8);
+    if (auto.length < 6) auto = auto.concat(all.filter((x) => x.score === 2).slice(0, 6 - auto.length));
+    const out = auto.filter((x) => !lens.remove.includes(x.n.id));
+    for (const id of lens.add) if (!out.some((x) => x.n.id === id)) { const x = all.find((y) => y.n.id === id); if (x) out.push(Object.assign({ manual: true }, x)); }
+    return out;
+  }
+
+  // Words, as the server reads them (api/ask.js).
+  const SEARCH_STOP = new Set("a an and are as at be been by do does did for from has have how in is it its of on or that the their there this to was were what when where which who whom why will with about any into than then them they had not you your can could would should i me my we our ai artificial intelligence".split(" "));
+  const searchNorm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  const searchStem = (w) => (w.length > 4 ? w.replace(/(ies|es|s|ing|ed)$/, "") : w);
+  const searchToks = (s) => (searchNorm(s).match(/[a-z0-9]+/g) || []).filter((w) => !SEARCH_STOP.has(w)).map(searchStem);
+  const SEARCH_ALSO = { law: ["act", "bill", "legislation", "statute"], legislation: ["law", "act", "bill"], regulation: ["law", "act", "bill", "regulat"], procurement: ["procure", "purchas", "tender", "buy"], deepfake: ["deepfak", "imitation", "likeness", "synthetic"], school: ["education", "student", "teacher"], education: ["school", "student", "teacher"], guidance: ["guideline", "guide", "framework"], strategy: ["roadmap", "plan"], compute: ["supercomputer", "gpu", "datacentre"], health: ["hospital", "medical", "healthcare"], police: ["policing", "facial"], election: ["electoral", "vote"], child: ["children", "minor"], copyright: ["author", "intellectual"], privacy: ["data protection", "personal data"] };
+  let searchIndex = null;
+  // Every instrument (data/instruments.js) and every other record, with its words, built on first use.
+  function searchData() {
+    if (searchIndex) return searchIndex;
+    const I = D.instruments, inst = I.build(D), ids = new Set(inst.map((x) => x.id)), other = [], byRecord = new Map();
+    const words = (t) => new Set(searchToks(t));
+    for (const x of inst) { x.words = words(x.text); x.flat = searchNorm(x.text); }
+    for (const n of N) {
+      byRecord.set(`country:${n.id}`, { id: `country:${n.id}`, kind: "country", n: [n.id], title: `${n.name}: country page`, date: "", level: null, href: `#${n.id}`, links: [] });
+      n.facts.forEach((f) => { const id = I.factId(n, f); byRecord.set(id, { id, kind: "fact", n: [n.id], title: `${n.name}: ${f.topic || "fact"}`, date: f.date || "", level: f.level, href: `#${n.id}`, links: (f.sources || []).map((s) => [s.t, s.u]) }); if (!ids.has(id)) other.push({ id, kind: "fact", n: [n.id], title: I.first(f.text), year: (String(f.date || "").match(/\d{4}/) || [""])[0], href: `#${n.id}`, sources: f.sources || [], words: words(`${f.topic} ${f.text}`), flat: searchNorm(f.text) }); });
+      n.news.forEach((f) => { const id = I.newsId(n, f); byRecord.set(id, { id, kind: "news", n: [n.id], title: `${n.name}: ${f.title}`, date: f.date || "", level: f.level, href: `#${n.id}`, links: (f.sources || []).map((s) => [s.t, s.u]) }); other.push({ id, kind: "news", n: [n.id], title: f.title, year: (String(f.date || "").match(/\d{4}/) || [""])[0], href: `#${n.id}`, sources: f.sources || [], words: words(`${f.title} ${f.summary}`), flat: searchNorm(`${f.title} ${f.summary}`) }); });
+      ((D.docs || {})[n.id] || []).forEach((d) => { const id = I.docId(n, d); byRecord.set(id, { id, kind: "document", n: [n.id], title: `${n.name}: ${d.t}`, date: String(d.year || ""), level: null, href: `#${n.id}`, links: [[d.t, d.u]] }); });
+    }
+    for (const c of D.collaborations) { const id = I.collabId(c); byRecord.set(id, { id, kind: "agreement", n: [], title: `Agreement: ${c.title}`, date: c.date || "", level: c.level, href: `#collab/${c.id}`, links: (c.sources || []).map((s) => [s.t, s.u]) }); }
+    const codes = new Map(inst.map((x) => [x.id, x]));
+    return (searchIndex = { inst, other, byRecord, codes });
+  }
+  // A record matches when each word of the query, or a word that means the same, is in it.
+  function searchMatch(q) {
+    const toks = [...new Set(searchToks(q))];
+    if (!toks.length) return () => false;
+    const sets = toks.map((w) => [w, ...(SEARCH_ALSO[w] || []).map(searchStem)]);
+    return (x) => sets.every((alts) => alts.some((w) => (w.includes(" ") ? x.flat.includes(w) : x.words.has(w) || (w.length >= 5 && x.flat.includes(w)))));
+  }
+  // What the reader typed: a name, a question or a topic.
+  function searchIntent(q) {
+    const k = searchNorm(q).replace(/[^a-z0-9]+/g, " ").trim();
+    const same = (t) => searchNorm(t).replace(/[^a-z0-9]+/g, " ").trim() === k;
+    const n = N.find((x) => same(x.name)) || (k.length >= 4 ? N.find((x) => same(x.name.replace(/\s*\(.*\)$/, ""))) : null);
+    if (n) return { type: "go", href: `#${n.id}` };
+    const c = D.collaborations.find((x) => same(x.title) || (x.short && same(x.short)));
+    if (c) return { type: "go", href: `#collab/${c.id}` };
+    for (const m of N) { const d = ((D.docs || {})[m.id] || []).find((x) => same(x.t)); if (d && !/^EU AI Act/.test(d.t)) return { type: "go", href: `#${m.id}` }; }
+    if (/\?\s*$/.test(q) || /^(what|which|who|whom|how|why|where|when|should|can|could|does|do|did|is|are|has|have|will|would|compare|list|explain|tell)\b/i.test(q.trim())) return { type: "ask" };
+    return { type: "topic" };
+  }
+
+  const ASK_PIVOTS = [["binding", "Binding only"], ["peers", "Comparable countries only"], ["since", "Since 2024"]];
+  // mode: "" (empty) | "topic" | "ask". brief: the sections of an answer as they arrive.
+  let askState = { q: "", mode: "", f: {}, busy: false, brief: null, error: null, saved: null, more: {}, read: false };
+  const b64 = { enc: (u8) => btoa(String.fromCharCode(...u8)).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""), dec: (s) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/")), (c) => c.charCodeAt(0)) };
+  async function pack(obj) {
+    const raw = new TextEncoder().encode(JSON.stringify(obj));
+    if (typeof CompressionStream !== "function") return "j" + b64.enc(raw);
+    const buf = await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream("deflate-raw"))).arrayBuffer();
+    return "d" + b64.enc(new Uint8Array(buf));
+  }
+  async function unpack(s) {
+    const u8 = b64.dec(s.slice(1));
+    if (s[0] === "j") return JSON.parse(new TextDecoder().decode(u8));
+    return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text());
+  }
+
   function renderAsk() {
-    const input = el("input", { type: "search", class: "ask-input", placeholder: "Ask about AI policy in any country", "aria-label": "Ask a question", maxlength: "300", autocomplete: "off", value: askState.q });
-    const out = el("div", { class: "ask-out", "aria-live": "polite" });
-    const examples = ["Which countries have passed their own AI law?", "What has Kenya agreed with the EU?", "Who is building AI data centres in the Gulf?", "How does Estonia use AI in schools?"];
-    const jump = (n) => () => { const t = document.getElementById(`ask-src-${n}`); if (!t) return; t.scrollIntoView({ behavior: "smooth", block: "center" }); t.classList.remove("is-hit"); void t.offsetWidth; t.classList.add("is-hit"); };
-    // Text with its [1] marks turned into small numerals that point at the sources below.
-    const inline = (t) => t.split(/(\[\d+(?:,\s*\d+)*\])/).flatMap((part) => {
-      const m = /^\[([\d,\s]+)\]$/.exec(part);
-      return m ? m[1].split(",").map((x) => el("button", { type: "button", class: "ask-cite", "aria-label": `Source ${x.trim()}`, onclick: jump(x.trim()) }, x.trim())) : [part];
-    });
-    // The answer arrives as plain lines: "- Name: detail" lines become rows of a table, a line ending in a colon
-    // becomes a small heading over the rows that follow, and anything else is a paragraph.
-    const body = (text) => {
-      const kids = []; let rows = null;
-      for (const line of text.split("\n").map((t) => t.trim()).filter(Boolean)) {
-        const item = /^[-•]\s+(.*)$/.exec(line);
-        if (item) {
-          if (!rows) kids.push(rows = el("div", { class: "ask-rows" }));
-          const m = /^([^:\[]{2,48}):\s+(.+)$/.exec(item[1]);
-          const nation = m && N.find((n) => n.name.toLowerCase() === m[1].trim().toLowerCase());
-          rows.append(m
-            ? el("div", { class: "ask-row" }, el("div", { class: "ask-row-name" }, nation ? el("a", { href: `#${nation.id}` }, nation.name) : m[1].trim()), el("div", { class: "ask-row-text" }, inline(tidy(m[2]))))
-            : el("div", { class: "ask-row is-plain" }, el("div", { class: "ask-row-text" }, inline(item[1]))));
-        } else {
-          rows = null;
-          kids.push(/^[^.]{2,70}:$/.test(line) ? el("h3", { class: "ask-sub" }, line.slice(0, -1)) : el("p", {}, inline(line)));
-        }
+    const I = D.instruments;
+    let lens = Lens.read();
+    // An address can carry the question (/ask?q=…), the reader's country for a first visit (&as=nz), or a saved brief (#b=…).
+    if (!askState.read) {
+      askState.read = true;
+      const p = new URLSearchParams(CLEAN ? location.search : "");
+      if (!lens.home && byId(p.get("as"))) { lens = { home: p.get("as"), add: [], remove: [] }; Lens.write(lens); }
+      const saved = CLEAN && /^#b=/.test(location.hash) ? location.hash.slice(3) : null;
+      if (saved) unpack(saved).then((s) => { askState = Object.assign(askState, { q: s.q, mode: "ask", f: s.f || {}, brief: restore(s), saved: s, busy: false, error: null }); if (pageKey() === "ask") renderAsk(); }).catch(() => { askState.error = "That saved answer could not be opened."; if (pageKey() === "ask") renderAsk(); });
+      else if (p.get("q")) { askState.q = p.get("q").slice(0, 300); askState.mode = p.get("m") === "ask" ? "ask" : searchIntent(askState.q).type === "ask" ? "ask" : "topic"; if (askState.mode === "ask") queueMicrotask(() => ask()); }
+    }
+    const peers = () => peerSet(lens);
+    const peerIds = () => peers().map((x) => x.n.id);
+    const address = (extra) => { if (!CLEAN) return; const p = new URLSearchParams(); if (askState.q) p.set("q", askState.q); if (askState.mode === "ask") p.set("m", "ask"); if (lens.home) p.set("as", lens.home); history.replaceState(null, "", "/ask" + (askState.q ? "?" + p : "") + (extra || "")); };
+
+    const input = el("input", { type: "search", class: "ask-input", placeholder: "A country, a topic or a question", "aria-label": "Search or ask", maxlength: "300", autocomplete: "off", value: askState.q });
+    const lensBox = el("div", { class: "lens" });
+    const out = el("div", { class: "ask-out", "aria-live": "polite", "data-no-gloss": true });
+    const examples = ["What have countries without their own AI law done about AI in public services?", "Which comparable countries have put deepfake rules into existing law?", "How have small states set up an AI regulator, and what did it take?", "Where should we start on AI in the public sector?"];
+
+    // ---- the country lens
+    let lensOpen = false;
+    function drawLens() {
+      const home = byId(lens.home), set = peers();
+      const pick = el("select", { class: "lens-select", "aria-label": "Viewing as", onchange: (e) => { lens = { home: e.target.value || null, add: [], remove: [] }; Lens.write(lens); drawLens(); address(); draw(); } },
+        el("option", { value: "" }, "Choose your country"), N.slice().sort((a, b) => a.name.localeCompare(b.name)).map((n) => el("option", { value: n.id, selected: n.id === lens.home || null }, n.name)));
+      const kids = [el("div", { class: "lens-line" }, el("label", { class: "lens-label" }, "Viewing as ", pick),
+        home ? el("span", { class: "lens-peers" }, set.length ? ["Compared with ", set.slice(0, 5).map((x) => x.n.name).join(", "), set.length > 5 ? ` and ${set.length - 5} more` : ""] : "No comparable countries chosen") : el("span", { class: "lens-peers" }, "Results are then ranked for your country and the countries most like it."),
+        home ? el("button", { type: "button", class: "linklike small", "aria-expanded": String(lensOpen), onclick: () => { lensOpen = !lensOpen; drawLens(); } }, lensOpen ? "Close" : "Why these countries?") : null)];
+      if (home && lensOpen) {
+        const h = peerAttrs(home), src = (D.peers || {}).sources || {};
+        const cell = (text, ok) => el("td", { class: ok === false ? "is-off" : null }, text || "No value", ok === false ? el("span", { class: "sr-only" }, " (differs)") : null);
+        const row = (x, own) => el("tr", { class: own ? "is-home" : null },
+          el("th", { scope: "row" }, el("a", { href: `#${x.n.id}` }, x.n.name), x.manual ? el("span", { class: "lens-tag" }, "added by you") : null),
+          cell(x.attrs.pop ? compact(x.attrs.pop) : null, own ? null : x.m.pop), cell(x.attrs.income, own ? null : x.m.income), cell(x.attrs.legal, own ? null : x.m.legal),
+          el("td", {}, own ? null : el("button", { type: "button", class: "linklike small", onclick: () => { if (x.manual) lens.add = lens.add.filter((id) => id !== x.n.id); else lens.remove.push(x.n.id); Lens.write(lens); drawLens(); draw(); } }, "Remove")));
+        const rest = N.filter((n) => n.id !== home.id && !set.some((x) => x.n.id === n.id)).sort((a, b) => a.name.localeCompare(b.name));
+        kids.push(el("div", { class: "lens-why" },
+          el("p", {}, `Countries are compared with ${home.name} on three things: a population between a third and three times its own, the same World Bank income group, and the same legal tradition. Those matching all three come first, nearest in size first; if fewer than six do, the nearest matching two are added. A greyed value is one that differs.`),
+          el("div", { class: "table-scroll" }, el("table", { class: "ref-table lens-table" },
+            el("thead", {}, el("tr", {}, el("th", {}, "Country"), el("th", {}, "Population"), el("th", {}, "Income group"), el("th", {}, "Legal tradition"), el("th", {}, el("span", { class: "sr-only" }, "Remove")))),
+            el("tbody", {}, row({ n: home, attrs: h, m: {} }, true), set.map((x) => row(x))))),
+          el("div", { class: "lens-edit" },
+            el("select", { "aria-label": "Add a country", onchange: (e) => { const id = e.target.value; if (!id) return; lens.remove = lens.remove.filter((x) => x !== id); if (!lens.add.includes(id)) lens.add.push(id); Lens.write(lens); drawLens(); draw(); } }, el("option", { value: "" }, "Add a country"), rest.map((n) => el("option", { value: n.id }, n.name))),
+            lens.add.length || lens.remove.length ? el("button", { type: "button", class: "linklike small", onclick: () => { lens.add = []; lens.remove = []; Lens.write(lens); drawLens(); draw(); } }, "Reset to the automatic set") : null),
+          el("p", { class: "lens-src" }, "Sources: ", ["population", "income", "legal"].filter((k) => src[k]).flatMap((k, i) => [i ? "; " : "", el("a", { href: src[k].u, target: "_blank", rel: "noopener noreferrer" }, src[k].t)]), ". Whether a country has a frontier AI lab, and how far it relies on foreign AI providers, are not used: no official source gives either for every country.")));
       }
-      return kids;
-    };
-    // A row reads as a table cell: capital first letter, no full stop after the last source mark.
-    const tidy = (t) => (t.charAt(0).toUpperCase() + t.slice(1)).replace(/(\])\.$/, "$1");
-    const source = (s) => {
+      lensBox.replaceChildren(...kids);
+    }
+
+    // ---- shared pieces
+    const bind = (b) => (b ? el("span", { class: `bind bind-${b}` }, I.BINDING[b]) : el("span", { class: "bind bind-none" }, "Not coded"));
+    const jump = (n) => () => { const t = document.getElementById(`ask-src-${n}`); if (!t) return; t.scrollIntoView({ behavior: "smooth", block: "center" }); t.classList.remove("is-hit"); void t.offsetWidth; t.classList.add("is-hit"); };
+    // Text with its [1] marks turned into small numerals that point at the footnotes below.
+    const inline = (t) => String(t).replace(/\s+(?=\[\d)/g, "").split(/(\[\d+(?:,\s*\d+)*\])/).flatMap((part) => {
+      const m = /^\[([\d,\s]+)\]$/.exec(part);
+      return m ? m[1].split(",").map((x) => el("button", { type: "button", class: "ask-cite", "aria-label": `Footnote ${x.trim()}`, onclick: jump(x.trim()) }, x.trim())) : [part];
+    });
+    const countryCell = (ids) => el("td", { class: "ref-country" }, ids.length ? ids.slice(0, 3).flatMap((id, i) => { const n = byId(id); return n ? [i ? ", " : "", el("a", { href: `#${id}` }, n.name)] : []; }) : "Several", ids.length > 3 ? ` and ${ids.length - 3} more` : "");
+    // Rows in three bands: the reader's country, the comparable countries, everyone else.
+    const band = (ids) => (lens.home && ids.includes(lens.home) ? 0 : ids.some((id) => peerIds().includes(id)) ? 1 : 2);
+    const divider = (label, cols) => el("tr", { class: "ref-divider" }, el("th", { colspan: String(cols), scope: "colgroup" }, label));
+    function banded(rows, cols, make) {
+      if (!lens.home) return rows.map(make);
+      const home = byId(lens.home), parts = [[], [], []];
+      for (const r of rows) parts[band(r.n)].push(r);
+      const labels = [home.name, "Comparable countries", "Other countries"];
+      return parts.flatMap((p, i) => (p.length ? [divider(labels[i], cols), ...p.map(make)] : []));
+    }
+
+    // ---- a topic: instruments grouped by approach
+    function drawTopic() {
+      const data = searchData(), hit = searchMatch(askState.q);
+      const found = data.inst.filter(hit).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+      const others = data.other.filter(hit).sort((a, b) => String(b.year).localeCompare(String(a.year)));
+      const askLink = el("button", { type: "button", class: "linklike", onclick: () => { askState.mode = "ask"; ask(); } }, "Ask it as a question instead");
+      const head = el("header", { class: "brief-head" }, el("h2", { class: "brief-title" }, askState.q),
+        el("p", { class: "brief-meta" }, found.length ? `${found.length} instrument${found.length === 1 ? "" : "s"}, grouped by approach. Records to ${fmtDate(D.meta.asOf)}. ` : `No instruments match. Records to ${fmtDate(D.meta.asOf)}. `, askLink, "."));
+      const table = (rows, key, make, headRow, cols) => {
+        const open = askState.more[key], sorted = lens.home ? rows.slice().sort((a, b) => band(a.n) - band(b.n)) : rows, shown = open ? sorted : sorted.slice(0, 8);
+        return [el("div", { class: "table-scroll" }, el("table", { class: "ref-table" }, el("thead", {}, headRow), el("tbody", {}, banded(shown, cols, make)))),
+          sorted.length > 8 ? el("button", { type: "button", class: "linklike small ref-more", onclick: () => { askState.more[key] = !open; draw(); } }, open ? "Show fewer" : `Show all ${sorted.length}`) : null];
+      };
+      const instRow = (x) => el("tr", {}, countryCell(x.n),
+        el("td", { class: "ref-what" }, el("div", { class: "ref-title" }, x.sources[0] ? el("a", { href: x.sources[0].u, target: "_blank", rel: "noopener noreferrer" }, x.title) : x.title), x.line ? el("div", { class: "ref-line" }, x.line.length > 190 ? x.line.slice(0, 187).replace(/\s+\S*$/, "") + "…" : x.line) : null, x.level === "single" ? el("div", { class: "ref-flag" }, "Single source") : null),
+        el("td", {}, bind(x.binding)), el("td", { class: "ref-num" }, x.year || ""), el("td", {}, x.status));
+      const groups = I.APPROACHES.map(([key, label, note]) => ({ key, label, note, rows: found.filter((x) => x.approach === key) })).filter((g) => g.rows.length);
+      out.replaceChildren(head,
+        ...groups.map((g) => el("section", { class: "ref-group" }, el("h3", {}, g.label, el("span", { class: "ref-count" }, String(g.rows.length))), el("p", { class: "ref-note" }, g.note),
+          table(g.rows, g.key, instRow, el("tr", {}, el("th", {}, "Country"), el("th", {}, "Instrument"), el("th", {}, "Type"), el("th", {}, "Year"), el("th", {}, "Status")), 5))),
+        others.length ? el("section", { class: "ref-group" }, el("h3", {}, "Other records on this topic", el("span", { class: "ref-count" }, String(others.length))), el("p", { class: "ref-note" }, "Facts and news items that mention it but are not a law, guidance, strategy or agreement."),
+          table(others, "other", (x) => el("tr", {}, countryCell(x.n), el("td", { class: "ref-what" }, el("div", { class: "ref-title" }, x.sources[0] ? el("a", { href: x.sources[0].u, target: "_blank", rel: "noopener noreferrer" }, x.title) : x.title)), el("td", { class: "ref-num" }, x.year || "")), el("tr", {}, el("th", {}, "Country"), el("th", {}, "Record"), el("th", {}, "Year")), 3)) : null,
+        el("p", { class: "ask-note" }, "Types and statuses are this site's reading of each record. Open the source before citing. ", el("a", { href: "#method" }, "Method")));
+    }
+
+    // ---- a question: the brief
+    const sourceLine = (s) => {
       const title = s.title.replace(/^Agreement: |^Term: /, "").replace(/: country page$/, "");
-      const meta = [s.kind === "country" ? "Country page" : s.kind === "agreement" ? "Agreement" : s.kind === "document" ? "Document" : s.kind === "term" ? "Definition" : null, s.date ? fmtDate(s.date) : null].filter(Boolean).join(", ");
-      return el("li", { class: "ask-source", id: `ask-src-${s.n}` },
-        el("span", { class: "ask-source-n" }, s.n),
-        el("div", {},
-          el("a", { class: "ask-source-title", href: s.href }, title),
-          meta ? el("div", { class: "ask-source-meta" }, meta) : null,
+      const meta = [s.kind === "country" ? "Country page" : s.kind === "agreement" ? "Agreement" : s.kind === "document" ? "Document" : s.kind === "term" ? "Definition" : s.kind === "news" ? "News" : "Fact", s.date ? fmtDate(s.date) : null, s.level === "single" ? "single source" : null, s.late ? "not yet audited" : null, s.gone ? "no longer on the site" : null].filter(Boolean).join(", ");
+      return el("li", { class: "ask-source", id: `ask-src-${s.n}` }, el("span", { class: "ask-source-n" }, s.n),
+        el("div", {}, el("a", { class: "ask-source-title", href: s.href }, title), el("div", { class: "ask-source-meta" }, meta),
           s.links.length ? el("div", { class: "ask-source-links" }, s.links.map(([t, u]) => el("a", { href: u, target: "_blank", rel: "noopener noreferrer", title: t }, domain(u), " ↗"))) : null));
     };
-    const draw = () => {
-      if (askState.busy) return out.replaceChildren(el("section", { class: "ask-result" }, el("p", { class: "ask-wait" }, "Reading the record")));
-      if (askState.error) return out.replaceChildren(el("section", { class: "ask-result" }, el("p", { class: "ask-wait" }, askState.error)));
-      const r = askState.result;
-      if (!r) return out.replaceChildren(el("ul", { class: "ask-examples" }, examples.map((x) => el("li", {}, el("button", { type: "button", onclick: () => { input.value = x; submit(); } }, icon("search"), el("span", {}, x))))));
-      out.replaceChildren(
-        el("section", { class: "ask-result" }, el("div", { class: "ask-answer", "data-no-gloss": true }, body(r.answer))),
-        r.sources.length ? el("section", { class: "ask-result ask-sources" }, el("h2", {}, "Sources"), el("ol", {}, r.sources.map(source))) : null,
-        el("p", { class: "ask-note" }, "Written by Claude from the records on this site. ", el("a", { href: "#method" }, "Method")));
-    };
-    async function submit() {
-      const q = input.value.replace(/\s+/g, " ").trim();
-      if (q.length < 3 || askState.busy) return;
-      askState = { q, busy: true, result: null, error: null }; draw();
-      input.blur();
+    const lensLine = (b) => { const h = byId(b.home); return h ? `For ${h.name}${b.peers.length ? `, compared with ${b.peers.map((id) => (byId(id) || {}).name).filter(Boolean).join(", ")}` : ""}.` : "No country chosen."; };
+    function drawBrief() {
+      const b = askState.brief, kids = [];
+      const active = ASK_PIVOTS.filter(([k]) => askState.f[k]).map(([, l]) => l.toLowerCase()).concat(askState.f.compare ? [`${askState.f.compare.map((id) => byId(id).name).join(" and ")} only`] : []);
+      kids.push(el("header", { class: "brief-head" }, el("h2", { class: "brief-title" }, askState.q),
+        el("p", { class: "brief-meta" }, b ? lensLine(b) : lensLine({ home: lens.home, peers: peerIds() }), active.length ? ` Narrowed to ${active.join(", ")}.` : "", b && b.asOf ? ` Records to ${fmtDate(b.asOf)}.` : "", b && b.made ? ` Generated ${fmtDate(b.made)}.` : "", askState.saved ? " Saved answer." : "")));
+      if (askState.error) kids.push(el("p", { class: "ask-wait" }, askState.error));
+      if (b && b.none) kids.push(el("section", { class: "brief-sec" }, el("p", { class: "brief-short" }, b.none)));
+      const sec = (n, title, ...body) => el("section", { class: "brief-sec" }, el("h3", {}, el("span", { class: "brief-n" }, `${n}`), title), ...body);
+      if (b && b.short) kids.push(sec(1, "Short answer", el("p", { class: "brief-short" }, inline(b.short))));
+      if (b && b.rows) kids.push(sec(2, "What comparable countries did", el("div", { class: "table-scroll" }, el("table", { class: "ref-table" },
+        el("thead", {}, el("tr", {}, el("th", {}, "Country"), el("th", {}, "Instrument"), el("th", {}, "Year"), el("th", {}, "Type"), el("th", {}, "Status"), el("th", {}, "Source"))),
+        el("tbody", {}, banded(b.rows.slice().sort((x, y) => band(x.n) - band(y.n)), 6, (r) => el("tr", {}, countryCell(r.n),
+          el("td", { class: "ref-what" }, r.title ? el("div", { class: "ref-title" }, r.title) : null, el("div", { class: r.title ? "ref-line" : "ref-title is-plain" }, r.summary), r.level === "single" || r.late ? el("div", { class: "ref-flag" }, [r.level === "single" ? "Single source" : null, r.late ? "Not yet audited" : null].filter(Boolean).join(". ")) : null),
+          el("td", { class: "ref-num" }, r.year || ""), el("td", {}, bind(r.binding)), el("td", {}, r.status || "Not coded"),
+          el("td", { class: "ref-src" }, r.link ? el("a", { href: r.link, target: "_blank", rel: "noopener noreferrer" }, domain(r.link), " ↗") : null, inline(`[${r.cite}]`)))))))));
+      if (b && b.patterns) kids.push(sec(3, "Patterns", el("dl", { class: "brief-dl" }, b.patterns.flatMap((p) => [el("dt", {}, p.name), el("dd", {}, inline(p.text))]))));
+      if (b && b.options) kids.push(sec(4, "Starting options", el("p", { class: "ref-note" }, "Ordered from least to most effort. These are options with their tradeoffs, not advice."), el("ol", { class: "brief-options" }, b.options.map((o) => el("li", {}, el("div", { class: "brief-opt-head" }, el("strong", {}, o.label), el("span", { class: "brief-effort" }, `${o.effort[0].toUpperCase()}${o.effort.slice(1)} effort`)), el("p", {}, inline(o.text)))))));
+      if (b && b.gaps && b.gaps.length) kids.push(sec(b.none ? "" : 5, "What the data doesn't show", el("ul", { class: "brief-gaps" }, b.gaps.map((g) => el("li", {}, inline(g))))));
+      if (askState.busy) kids.push(el("p", { class: "ask-wait" }, b && (b.short || b.rows) ? "The next section is being written." : "Reading the record."));
+      if (b && b.sources.length) kids.push(el("section", { class: "brief-sec ask-sources" }, el("h3", {}, "Footnotes"), el("ol", {}, b.sources.map(sourceLine))));
+      if (b && b.done) {
+        const pivot = (on, label, f) => el("button", { type: "button", class: "pivot", "aria-pressed": String(!!on), onclick: () => { askState.f = f; ask(); } }, label);
+        const pair = b.compare && b.compare.every(byId) ? b.compare : null;
+        const note = el("span", { class: "brief-copied", role: "status" });
+        const say = (t) => { note.textContent = t; setTimeout(() => { if (note.textContent === t) note.textContent = ""; }, 2400); };
+        // Where the browser will not copy, the text is shown selected so it can be copied by hand.
+        const byHand = (text) => { const old = out.querySelector(".brief-manual"); if (old) old.remove(); const ta = el("textarea", { class: "brief-manual", readonly: true, rows: text.includes("\n") ? "12" : "3", "aria-label": "Text to copy" }); ta.value = text; note.parentNode.after(ta); ta.focus(); ta.select(); say("Select and copy the text below."); };
+        const copy = (text, done) => (navigator.clipboard ? navigator.clipboard.writeText(text).then(() => say(done), () => byHand(text)) : byHand(text));
+        if (!b.none) kids.push(el("div", { class: "brief-pivots" }, el("span", { class: "brief-pivots-label" }, "Narrow or compare"),
+          ASK_PIVOTS.map(([k, label]) => (k === "peers" && !lens.home ? null : pivot(askState.f[k], label, Object.assign({}, askState.f, { [k]: !askState.f[k], compare: null })))),
+          pair ? pivot(false, `Compare ${byId(pair[0]).name} and ${byId(pair[1]).name}`, { compare: pair }) : null,
+          askState.f.compare ? pivot(true, "All countries", {}) : null));
+        else if (Object.keys(askState.f).some((k) => askState.f[k])) kids.push(el("div", { class: "brief-pivots" }, pivot(false, "Ask again without narrowing", {})));
+        if (!b.none) kids.push(el("div", { class: "brief-actions" },
+          el("button", { type: "button", class: "brief-btn", onclick: async () => copy(briefText(b, await link(b)), "Copied.") }, "Copy as briefing note"),
+          el("button", { type: "button", class: "brief-btn", onclick: async () => { const u = await link(b); address(u.slice(u.indexOf("#"))); copy(u, "Link copied."); } }, "Copy link to this answer"), note));
+        kids.push(el("p", { class: "ask-note" }, b.none ? "" : `Generated from ${b.used} record${b.used === 1 ? "" : "s"}. Check sources before citing.`, b.dropped ? ` ${b.dropped} statement${b.dropped === 1 ? " was" : "s were"} left out because ${b.dropped === 1 ? "its" : "their"} source could not be matched.` : "", " ", el("a", { href: "#method" }, "Method")));
+      }
+      out.replaceChildren(...kids);
+    }
+    // What a link to a brief carries: its words and the ids of its records, not the records themselves.
+    const link = async (b) => `${location.origin}/ask#b=${await pack({ v: 1, q: askState.q, f: askState.f, home: b.home, peers: b.peers, asOf: b.asOf, made: b.made, used: b.used, dropped: b.dropped, compare: b.compare, short: b.short, rows: (b.rows || []).map((r) => ({ id: r.id, cite: r.cite, summary: r.summary })), patterns: b.patterns, options: b.options, gaps: b.gaps, src: b.sources.map((s) => s.id) })}`;
+    // A saved brief is rebuilt from this site's own records, so its table and footnotes show them as they stand now.
+    function restore(s) {
+      const data = searchData();
+      const sources = (s.src || []).map((id, i) => Object.assign({ n: i + 1, late: false }, data.byRecord.get(id) || { id, kind: "fact", title: "A record", date: "", level: null, href: "#ask", links: [], gone: true }));
+      const rows = (s.rows || []).map((r) => { const rec = data.byRecord.get(r.id), code = data.codes.get(r.id); return rec ? { id: r.id, cite: r.cite, summary: r.summary, n: code ? code.n : rec.n, title: rec.kind === "document" || rec.kind === "agreement" ? rec.title.replace(/^Agreement: /, "").replace(/^[^:]+: /, rec.kind === "document" ? "" : "$&") : "", year: (String(rec.date).match(/\d{4}/) || [""])[0], binding: code ? code.binding : null, status: code ? code.status : null, link: rec.links[0] ? rec.links[0][1] : null, level: rec.level, late: false } : null; }).filter(Boolean);
+      return { home: s.home, peers: s.peers || [], asOf: s.asOf, made: s.made, used: s.used, dropped: s.dropped, compare: s.compare, short: s.short, rows: rows.length ? rows : null, patterns: s.patterns, options: s.options, gaps: s.gaps, sources, done: true };
+    }
+    function briefText(b, url) {
+      const plain = (t) => String(t).replace(/\s*\[([\d,\s]+)\]/g, " [$1]");
+      const name = (ids) => ids.map((id) => (byId(id) || {}).name).filter(Boolean).slice(0, 3).join(", ") || "Several countries";
+      const L = [askState.q, lensLine(b), `Source: Archipelago, records to ${fmtDate(b.asOf)}. Generated ${fmtDate(b.made)}.`, ""];
+      if (b.short) L.push("SHORT ANSWER", plain(b.short), "");
+      if (b.rows) L.push("WHAT COMPARABLE COUNTRIES DID", ...b.rows.map((r) => `- ${name(r.n)}${r.year ? `, ${r.year}` : ""}. ${r.title ? r.title + ". " : ""}${r.summary} ${r.binding ? `(${I.BINDING[r.binding]}; ${String(r.status).toLowerCase()})` : "(type not coded)"} [${r.cite}]`), "");
+      if (b.patterns) L.push("PATTERNS", ...b.patterns.map((p) => `- ${p.name}: ${plain(p.text)}`), "");
+      if (b.options) L.push("STARTING OPTIONS (least to most effort)", ...b.options.map((o, i) => `${i + 1}. ${o.label} (${o.effort} effort): ${plain(o.text)}`), "");
+      if (b.gaps && b.gaps.length) L.push("WHAT THE DATA DOESN'T SHOW", ...b.gaps.map((g) => `- ${plain(g)}`), "");
+      L.push("FOOTNOTES", ...b.sources.map((s) => `[${s.n}] ${s.title.replace(/^Agreement: /, "")}${s.date ? ` (${fmtDate(s.date)})` : ""}${s.level === "single" ? ", single source" : ""}${s.late ? ", not yet audited" : ""}. ${s.links.length ? s.links.map(([, u]) => u).join(" ; ") : location.origin + href(s.href)}`), "",
+        `Generated from ${b.used} records. Check sources before citing.`, url);
+      return L.join("\n");
+    }
+    let asking = 0;
+    async function ask() {
+      const q = input.value.replace(/\s+/g, " ").trim() || askState.q;
+      if (q.length < 3) return;
+      const run = ++asking, home = lens.home, ps = peerIds();
+      askState = Object.assign(askState, { q, mode: "ask", busy: true, brief: null, error: null, saved: null });
+      address(); draw(); input.blur();
+      const b = { home, peers: ps, sources: [], made: ((d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`)(new Date()) };
+      const take = (o) => {
+        if (o.error) { askState.error = o.error; return; }
+        if (o.sources) b.sources.push(...o.sources);
+        if (o.s === "none") { b.none = o.text; b.gaps = o.gaps || []; b.done = true; }
+        else if (o.s === "short") b.short = o.text;
+        else if (o.s === "rows") b.rows = o.rows;
+        else if (o.s === "patterns" || o.s === "options") b[o.s] = o.items;
+        else if (o.s === "gaps") b.gaps = o.items;
+        else if (o.s === "end") Object.assign(b, { done: true, used: o.used, dropped: o.dropped, asOf: o.asOf, compare: o.pivots && o.pivots.compare });
+        askState.brief = b;
+      };
       try {
-        const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q }) });
-        const data = await res.json().catch(() => ({}));
-        askState = res.ok && data.answer ? { q, busy: false, result: data, error: null } : { q, busy: false, result: null, error: data.error || "Search failed. Try again." };
-      } catch { askState = { q, busy: false, result: null, error: CLEAN ? "Search failed. Check your connection and try again." : "Search only works on the published site." }; }
+        const res = await fetch("/api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, home, peers: ps, f: askState.f }) });
+        if (!res.body || !res.ok) { const d = await res.json().catch(() => ({})); take(d.s ? d : { error: d.error || "Search failed. Try again." }); }
+        else {
+          const reader = res.body.getReader(), dec = new TextDecoder();
+          let buf = "";
+          for (;;) {
+            const { done, value } = await reader.read();
+            buf += dec.decode(value || new Uint8Array(), { stream: !done });
+            const lines = buf.split("\n"); buf = done ? "" : lines.pop();
+            for (const l of lines) if (l.trim()) { try { take(JSON.parse(l)); } catch {} }
+            if (run !== asking) return;
+            if (pageKey() === "ask") draw();
+            if (done) break;
+          }
+          if (!b.done && !askState.error) askState.error = "The answer was cut short. Try again.";
+        }
+      } catch { askState.error = CLEAN ? "Search failed. Check your connection and try again." : "Questions only work on the published site."; }
+      if (run !== asking) return;
+      askState.busy = false;
       if (pageKey() === "ask") draw();
     }
+    function draw() {
+      if (askState.mode === "ask") return drawBrief();
+      if (askState.mode === "topic" && askState.q) return drawTopic();
+      if (askState.error) return out.replaceChildren(el("p", { class: "ask-wait" }, askState.error));
+      out.replaceChildren(el("section", { class: "ask-start" }, el("h2", {}, "Questions an analyst might ask"),
+        el("ul", { class: "ask-examples" }, examples.map((x) => el("li", {}, el("button", { type: "button", onclick: () => { input.value = x; submit(); } }, x)))),
+        el("p", { class: "ref-note" }, "Type a country or an agreement to open its page, a topic such as “procurement” to see instruments by approach, or a question to get a short brief with footnotes.")));
+    }
+    function submit() {
+      const q = input.value.replace(/\s+/g, " ").trim();
+      if (q.length < 2 || askState.busy) return;
+      const it = searchIntent(q);
+      if (it.type === "go") { askState = Object.assign(askState, { q: "", mode: "", brief: null, error: null }); return go(it.href.slice(1)); }
+      askState = Object.assign(askState, { q, f: {}, more: {}, brief: null, error: null, saved: null, mode: it.type });
+      if (it.type === "ask") return ask();
+      address(); draw();
+    }
     view.replaceChildren(el("article", { class: "ask" },
-      pageHead("Ask"),
-      el("form", { class: "ask-form", onsubmit: (e) => { e.preventDefault(); submit(); } }, input, el("button", { type: "submit", "aria-label": "Search" }, icon("search"))),
+      pageHead("Search"),
+      lensBox,
+      el("form", { class: "ask-form", role: "search", onsubmit: (e) => { e.preventDefault(); submit(); } }, input, el("button", { type: "submit" }, "Ask")),
       out));
-    draw();
-    if (!askState.result && !askState.busy) input.focus({ preventScroll: true });
+    drawLens(); draw();
+    if (!askState.q && !askState.busy) input.focus({ preventScroll: true });
   }
 
   function renderMethod() {
@@ -3506,7 +3755,7 @@
       el("a", { class: "tab", href: "#news", "aria-current": key === "news" ? "page" : null, "data-label": "News" }, "News"),
       el("a", { class: "tab", href: "#nations", "aria-current": isNations ? "page" : null, "data-label": "Nations" }, "Nations"),
       el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null, "data-label": "Method" }, "Method"),
-      el("a", { class: "tab", href: "#ask", "aria-current": key === "ask" ? "page" : null, "data-label": "Ask" }, "Ask"));
+      el("a", { class: "tab", href: "#ask", "aria-current": key === "ask" ? "page" : null, "data-label": "Search" }, "Search"));
   }
   function route(keepScroll) {
     if (document.documentElement.classList.contains("is-locked")) return;
@@ -3520,7 +3769,7 @@
     else if (key === "nations" || key === "overview") { renderNations(); document.title = "Nations — Archipelago"; }
     // The Findings page is switched off for now; renderFindings stays so it can come back.
     else if (key === "method") { renderMethod(); document.title = "Method — Archipelago"; }
-    else if (key === "ask") { renderAsk(); document.title = "Ask — Archipelago"; }
+    else if (key === "ask") { renderAsk(); document.title = "Search — Archipelago"; }
     else if (key === "saved" && (Store.user() || ownerMode())) { renderSaved(); document.title = "Saved & reviewed — Archipelago"; }
     // The private way in: marks this browser as the owner's and opens the sign-in dialog over the home page.
     else if (key === "signin" && !ACCOUNTS_ON) {
@@ -3569,7 +3818,7 @@
   // On the web: an old "#" link (/#ng) moves to its path (/ng), and the files behind paths (/p/ng.html,
   // /index.html) show the path instead. Links inside the site then change the page without reloading it.
   if (CLEAN) {
-    if (location.hash && !/^#error/.test(location.hash)) history.replaceState(null, "", href(location.hash));
+    if (location.hash && !/^#(error|b=)/.test(location.hash)) history.replaceState(null, "", href(location.hash)); // #b=… is a saved brief on the Search page, not an old-style address
     else {
       const p = location.pathname.replace(/^\/+|\/+$/g, "").replace(/\.html$/, "").replace(/^p\//, "")
         .replace(/^collab-(.+)$/, "collab/$1").replace(/^(index|app|collab)$/, "");

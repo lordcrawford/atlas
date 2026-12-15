@@ -1,0 +1,220 @@
+// Archipelago: policy instruments, read out of the records for the Search page and the Ask brief.
+// An instrument is a record of something a government issued, passed, proposed or joined: a key document, an
+// agreement, or a fact about a law, bill, guidance or strategy. Each gets three codes:
+//   approach  "guidance" | "amend" (amending existing law) | "statute" (new law) | "international" | "strategy"
+//   binding   "yes" | "ifpassed" (a bill or draft law) | "no"
+//   status    a short label: In force, Passed, Proposed, Rejected or stalled, Published, Draft, Announced, Signed, Adopted
+// Key documents are coded from their kind and agreements from their type. Facts are coded by the wording rules
+// below, then corrected by hand in OVERRIDES (null = not an instrument). The codes are editorial readings, like the
+// country codes in models.js; the record and its sources are always shown beside them.
+// The file runs in the browser (window.ATLAS.instruments) and in Node (tools/build-search.js).
+(function (root) {
+  const slug = (t) => String(t || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
+  const APPROACHES = [
+    ["guidance", "Guidance first", "Guidelines, frameworks, principles or codes of practice. No new law."],
+    ["amend", "Amending existing law", "AI rules added to a law already on the books."],
+    ["statute", "New statute", "A law, decree or bill of its own on AI."],
+    ["international", "Joining an international instrument", "A treaty, EU law, declaration or agreement between governments."],
+    ["strategy", "Strategy or programme", "A national strategy, policy, plan or funded programme."],
+  ];
+  const BINDING = { yes: "Binding", ifpassed: "Binding if passed", no: "Non-binding" };
+
+  // ---- key documents and agreements
+  function codeDoc(d) {
+    const k = d.kind || "";
+    if (/^EU AI Act/.test(d.t)) return ["international", "yes", "In force"];
+    if (k === "Treaty") return ["international", "yes", "Signed"];
+    if (k === "Law") return [/amend/i.test(d.t) ? "amend" : "statute", "yes", "In force"];
+    if (k === "Bill") return ["statute", "ifpassed", "Proposed"];
+    if (k === "Guidance") return ["guidance", "no", "Published"];
+    if (k === "Draft strategy") return ["strategy", "no", "Draft"];
+    if (/^(Strategy|Policy|Plan|Programme)$/.test(k)) return ["strategy", "no", "Published"];
+    return null;
+  }
+  const codeCollab = (c) => ["international", c.id === "coe" ? "yes" : "no", "Signed"];
+
+  // ---- facts, by wording
+  const first = (t) => (String(t).match(/^.*?(?<!\b(?:No|Nos|Art|Dr|Mr|Ms|St|Jr))[.!?](?=\s+[A-Z(']|$)/) || [String(t)])[0];
+  const INTENT = /\b(said (it|the government|they|he|she) (would|was|is|will)|plans? to|planned to|committed to|is preparing|was preparing|preparing (a|an|its|legislation)|is drafting|was drafting|were drafting|being drafted|started work|intends? to|will (draft|introduce|prepare|table)|would need to|called for|proposed (creating|setting))\b/i;
+  const NONE = /\b(has|have|had) no\b|\bno (dedicated|specific|standalone|binding|single) |\bdoes not have\b|\bwithout (a|an) /i;
+  const LAWWORD = /\b(act|law|laws|bill|bills|decree|decree-law|ordinance|proclamation|statute|legislation|regulation|regulations|resolution|code)\b/i;
+  const GUIDE = /\b(guidance|guidelines?|guide|framework|principles|code of (practice|conduct|ethics)|charter|playbook|toolkit|standards?|circular|directive|recommendations?|rules for)\b/i;
+  const STRAT = /\b(strategy|strategies|roadmap|action plan|white paper|blueprint|masterplan|(national|ai|digital|artificial intelligence)[\w\s-]{0,30}\b(policy|plan|programme|program|mission|agenda))\b/i;
+  const ISSUED = /\b(published|adopted|approved|launched|released|issued|presented|unveiled|endorsed|validated|consultation|draft|drafting|developed|drew up|set out|announced)\b/i;
+  const INTL = /\b(signed|ratified|joined|acceded to|endorsed)\b.{0,80}\b(convention|treaty|declaration|recommendation|pledge|compact|charter)\b/i;
+  // Mentions of someone else's law are not this country's instrument.
+  const scrub = (t) => t.replace(/\b(EU|European Union('s)?) (AI|Artificial Intelligence) Act\b/gi, " ").replace(/\b(the )?AI Act('s)?\b(?= (applies|authorit|market|obligation|implementation|sandbox))/gi, " ")
+    .replace(/\b(data[- ]protection|privacy|cybercrime|cybersecurity|computer crime|personal data|copyright|electoral|criminal|penal)( and [a-z]+)? (act|law|code|proclamation|bill)\b/gi, (m) => (/amend/i.test(t) ? m : " "));
+  function codeFact(f) {
+    const full = String(f.text || ""), s = scrub(first(full));
+    if (NONE.test(first(full))) return null;
+    const at = (re) => { const m = re.exec(s); return m ? m.index : -1; };
+    const pos = { amend: /\bamend(s|ed|ing|ments?)?\b/i.test(s) && LAWWORD.test(first(full)) ? at(/\bamend/i) : -1, statute: at(LAWWORD), guidance: at(GUIDE), strategy: ISSUED.test(s) ? at(STRAT) : -1, international: at(INTL) };
+    const hit = Object.entries(pos).filter(([, i]) => i >= 0).sort((a, b) => a[1] - b[1]);
+    if (!hit.length) return null;
+    let approach = pos.amend >= 0 ? "amend" : pos.international >= 0 ? "international" : hit[0][0];
+    const law = approach === "statute" || approach === "amend";
+    const voluntary = /\b(non-binding|voluntary|not legally binding|advisory)\b/i.test(full);
+    let status, binding;
+    if (INTENT.test(s)) { status = "Announced"; binding = "no"; }
+    else if (law) {
+      if (/\b(rejected|vetoed|withdrawn|lapsed|shelved|struck down|returned it|partial objection)\b/i.test(full)) { status = "Rejected or stalled"; binding = "ifpassed"; }
+      else if (/\b(took effect|takes effect|in force|entered into force|enters into force|came into force|promulgated|signed into law|enacted|gazetted|was published|published on|published in the|passed (it|the (act|law))|adopted the (act|law)|approved the (act|law)|has applied since)\b/i.test(full) && !/\b(bill|draft)\b/i.test(s)) { status = "In force"; binding = "yes"; }
+      else { status = "Proposed"; binding = "ifpassed"; }
+    } else if (approach === "international") { status = "Signed"; binding = /\b(convention|treaty)\b/i.test(s) && /\bratified\b/i.test(s) ? "yes" : "no"; }
+    else { status = /\b(draft|consultation|public comment|proposed)\b/i.test(s) ? "Draft" : "Published"; binding = "no"; }
+    if (voluntary) binding = "no";
+    return [approach, binding, status];
+  }
+
+  // ---- corrections made by hand after reading the coded facts (record id -> codes, or null to leave it out)
+  // Codes are three letters: approach (G guidance, A amend, S statute, I international, P strategy), binding (y, i = if passed, n),
+  // status (F in force, X passed, P proposed, R rejected or stalled, U published, D draft, N announced, S signed, O adopted). "x" = not an instrument.
+  const AP = { G: "guidance", A: "amend", S: "statute", I: "international", P: "strategy" }, BI = { y: "yes", i: "ifpassed", n: "no" };
+  const ST = { F: "In force", X: "Passed", P: "Proposed", R: "Rejected or stalled", U: "Published", D: "Draft", N: "Announced", S: "Signed", O: "Adopted" };
+  const decode = (c) => (c === "x" ? null : [AP[c[0]], BI[c[1]], ST[c[2]]]);
+  const OVERRIDES = {
+    "fact:sg:2024-05-30:imda-and-the-ai-verify-foundation-released-the-model-ai-gove": "GnU",
+    "fact:ee:2026-06-17:on-17-june-2026-the-eesti-ai-advisory-board-agreed-that-esto": "x",
+    "fact:ae:2026-09-02:on-2-september-2026-the-cabinet-launched-a-cabinet-ai-advise": "x",
+    "fact:ae:2025-04-14:on-14-april-2025-the-cabinet-approved-a-regulatory-intellige": "x",
+    "fact:no:2025-06-30:norway-is-implementing-the-eu-ai-act-through-the-eea-but-it-": "IiP",
+    "fact:ie:2026-07-21:the-regulation-of-artificial-intelligence-act-2026-no-31-of-": "SyF",
+    "fact:lt:2025:the-seimas-approved-amendments-making-the-communications-reg": "AyX",
+    "fact:lt:2026:the-ministry-of-economy-and-innovation-drew-up-national-ai-s": "PnU",
+    "fact:ch:2025-02-12:in-february-2025-the-federal-council-decided-to-bring-the-co": "InN",
+    "fact:bh:2025:the-bill-has-not-been-enacted-the-government-has-argued-that": "x",
+    "fact:bt:2023-12:gelephu-mindfulness-city-was-announced-in-december-2023-and-": "x",
+    "fact:cr:2026-11-11:micitt-is-developing-a-national-agent-for-public-services-wi": "x",
+    "fact:se:2026-06-04:on-4-june-2026-the-government-designated-sweden-s-ai-act-aut": "x",
+    "fact:gr:2026-07-16:in-july-2026-parliament-passed-the-digital-governance-minist": "SyX",
+    "fact:gr:2025-12-17:on-17-december-2025-parliament-passed-by-majority-a-digital-": "SyX",
+    "fact:lv:2025-03-06:on-6-march-2025-the-saeima-passed-the-artificial-intelligenc": "SyX",
+    "fact:am:2026-08-06:on-6-august-2026-the-cabinet-approved-a-draft-law-renaming-t": "x",
+    "fact:bn:2026-05-01:aiti-published-a-second-edition-of-the-guide-in-2026-after-a": "GnU",
+    "fact:sv:2025-02-26:on-26-february-2025-the-legislative-assembly-passed-the-law-": "SyX",
+    "fact:do:2026-11-02:president-luis-abinader-signed-decree-787-26-on-2-november-2": "GyF",
+    "fact:be:2025:the-2025-2029-federal-coalition-agreement-plans-to-make-the-": "x",
+    "fact:hu:2025-12-01:hungary-implemented-the-eu-ai-act-through-act-lxxv-of-2025-a": "SyF",
+    "fact:sk:2026-04-08:the-government-set-up-a-government-council-for-digital-trans": "x",
+    "fact:sk:2025-07-04:on-4-july-2025-the-government-approved-resolution-no-368-the": "x",
+    "fact:az:2026-02-27:on-27-february-2026-president-aliyev-signed-a-decree-creatin": "x",
+    "fact:kg:2025-01-27:a-cabinet-resolution-of-january-2025-under-the-digital-trans": "x",
+    "fact:kg:2025-08:parliament-adopted-the-digital-code-on-18-june-2025-and-pres": "SyX",
+    "fact:lb:2026-10-05:a-bill-to-create-a-ministry-of-technology-and-ai-passed-parl": "x",
+    "fact:la:2026-01-27:on-27-january-2026-laos-presented-its-unesco-ai-ethics-readi": "x",
+    "fact:mv:2024-10:in-october-2024-president-muizzu-on-the-cabinet-s-recommenda": "PnN",
+    "fact:hn:2026-06-03:congress-was-set-to-debate-a-reform-of-the-school-bullying-l": "AiP",
+    "fact:bb:2026-11-23:closing-the-bridgetown-summit-prime-minister-mia-mottley-sai": "x",
+    "fact:cg:2026-01-12:in-january-2026-the-telecoms-regulator-arpce-held-a-five-day": "x",
+    "fact:md:2026-04-28:the-ministry-of-economic-development-and-digitalization-bega": "PnN",
+    "fact:by:2026-07:a-senior-official-at-the-national-academy-of-sciences-said-t": "x",
+    "fact:by:2026-05-28:at-the-eurasian-economic-forum-in-may-2026-lukashenko-said-b": "x",
+    "fact:ad:2024-09-05:andorra-was-among-the-first-signatories-of-the-council-of-eu": "InS",
+    "fact:mc:2026-10-05:a-sovereign-ordinance-created-the-interministerial-delegatio": "x",
+    "fact:sm:2024-09-05:san-marino-was-among-the-first-signatories-of-the-council-of": "InS",
+    "fact:sm:2025-04-28:after-italy-s-senate-approved-its-ai-bill-the-political-grou": "x",
+    "fact:tj:2026-08-31:on-31-august-2026-the-un-general-assembly-adopted-resolution": "InO",
+    "fact:tj:2025-07:the-un-general-assembly-adopted-tajikistan-s-resolution-the-": "InO",
+    "fact:pg:2026-05-01:at-the-media-summit-2026-ict-secretary-steven-matainaho-outl": "GnN",
+    "fact:to:2025:on-6-august-2025-the-legislative-assembly-passed-the-privacy": "x",
+    "fact:ag:2025-08-31:prime-minister-gaston-browne-said-his-government-had-prepare": "SnN",
+    "fact:kn:2024-03-11:asked-how-consumers-are-protected-from-ai-the-government-poi": "x",
+    "fact:vu:2026-09:in-september-2026-the-leaders-of-the-pacific-islands-forum-w": "InO",
+    "fact:ws:2026-09:in-september-2026-the-leaders-of-the-pacific-islands-forum-w": "InO",
+    "fact:ki:2026-09:in-september-2026-the-leaders-of-the-pacific-islands-forum-w": "InO",
+    "fact:fm:2026-09:in-september-2026-the-leaders-of-the-pacific-islands-forum-w": "InO",
+    "fact:mh:2026-09:in-september-2026-the-leaders-of-the-pacific-islands-forum-w": "InO",
+    "fact:nr:2026-09:in-september-2026-the-leaders-of-the-pacific-islands-forum-w": "InO",
+    "fact:tv:2026-09:in-september-2026-the-leaders-of-the-pacific-islands-forum-w": "InO",
+    "fact:dm:2026-05:with-technical-assistance-from-natural-resources-canada-domi": "x",
+    "fact:gw:2025-03-28:decree-10-2025-published-in-the-official-gazette-on-28-march": "PnU",
+    "fact:xk:2026:under-a-2026-government-regulation-no-04-2026-responsibility": "x",
+    "fact:va:2025-01-01:guidelines-on-ai-for-vatican-city-state-issued-as-a-decree-o": "GyF",
+    "fact:id:2020:indonesia-s-first-framework-was-the-national-ai-strategy-202": "PnU",
+    "fact:ua:2026-06-15:on-15-june-2026-the-ministry-of-digital-transformation-said-": "SnN",
+    "fact:uz:2026-01-21:on-21-january-2026-president-shavkat-mirziyoyev-signed-law-n": "AyF",
+    "fact:uz:2024-10-14:presidential-resolution-pp-358-of-14-october-2024-approved-t": "PnU",
+    "fact:my:2021:malaysia-s-first-structured-national-ai-framework-was-the-ai": "PnU",
+    "fact:ru:2025-11-19:at-ai-journey-in-november-2025-putin-warned-against-overly-s": "x",
+    "fact:ru:2020-04-24:federal-law-no-123-fz-of-24-april-2020-set-up-a-five-year-ex": "SyF",
+    "fact:ru:2019-10-10:presidential-decree-no-490-of-10-october-2019-approved-the-n": "PnU",
+    "fact:et:2026-03-02:at-its-53rd-regular-session-the-council-of-ministers-approve": "x",
+    "fact:mx:2024-11-28:the-decree-creating-the-digital-transformation-and-telecommu": "x",
+    "fact:jp:2025-09-01:the-ai-strategic-headquarters-was-set-up-when-the-ai-act-cam": "x",
+    "fact:ph:2026-11-12:executive-order-no-131-signed-by-president-ferdinand-marcos-": "GyF",
+    "fact:ph:2024-07-02:the-dti-implements-naisr-2-0-and-cair-under-the-tatak-pinoy-": "x",
+    "fact:ph:2024-02:the-philippines-is-a-founding-member-of-asean-1967-whose-ase": "InO",
+    "fact:vn:2026-05:government-decree-no-142-2026-n-cp-sets-out-detailed-rules-f": "SyF",
+    "fact:vn:2025-12-10:the-national-assembly-passed-the-law-on-artificial-intellige": "SyX",
+    "fact:pe:2026-05-01:ministerial-resolution-152-2026-pcm-published-on-1-may-2026-": "PnU",
+    "fact:mg:2026-01-19:in-january-2026-the-digital-minister-named-a-sovereign-secur": "x",
+    "fact:mg:2025-12-17:undp-s-digital-readiness-assessment-of-madagascar-handed-to-": "x",
+    "fact:ci:2026-06-25:on-25-june-2026-digital-minister-djibril-ouattara-said-the-g": "x",
+    "fact:ci:2026-02-04:on-4-february-2026-the-council-of-ministers-adopted-a-decree": "x",
+    "fact:np:2026-07-06:bills-to-regulate-artificial-intelligence-are-among-the-151-": "SnN",
+    "fact:ve:2026-02-23:the-science-ministry-through-its-directorate-general-for-the": "GnU",
+    "fact:ne:2026-09-25:on-25-september-2026-in-ouagadougou-the-telecoms-regulators-": "x",
+    "fact:au:2026-11-24:on-24-november-2026-the-joint-select-committee-on-artificial": "x",
+    "fact:au:2026-11-10:on-10-november-2026-the-prime-minister-announced-that-mandat": "SnN",
+    "fact:au:2026-07-15:on-15-july-2026-the-prime-minister-announced-that-the-govern": "SnN",
+    "fact:kp:2013:north-korea-set-up-an-artificial-intelligence-research-insti": "x",
+    "fact:sd:2025-11-05:on-5-november-2025-prime-minister-kamil-idris-issued-a-decre": "x",
+    "fact:ug:2026-10-21:in-october-2026-the-ministry-of-ict-and-national-guidance-la": "PnU",
+    "fact:ug:2026-07-06:at-the-un-global-dialogue-on-ai-governance-in-geneva-on-6-ju": "x",
+    "fact:sy:2026-02-04:speaking-at-the-world-government-summit-in-dubai-in-february": "x",
+    "fact:ml:2023-08:ciar-mali-was-created-by-an-ordinance-in-august-2023-as-a-pu": "x",
+    "fact:bf:2025-10-28:on-28-october-2025-the-ministry-of-digital-transition-posts-": "x",
+    "fact:td:2026-04-27:on-27-april-2026-the-digital-minister-installed-a-34-member-": "x",
+    "fact:td:2025-10-21:presidential-decree-no-2690-pr-pm-mtenda-2025-of-21-october-": "x",
+    "fact:kz:2026-01-09:on-9-january-2026-president-tokayev-signed-the-digital-code-": "SyX",
+    "fact:kz:2026-01-06:on-6-january-2026-president-tokayev-signed-a-decree-declarin": "x",
+    "fact:kz:2026-06-09:presidential-decree-no-1311-of-9-june-2026-approved-the-nati": "PnU",
+    "fact:kz:2025-11-17:on-17-november-2025-president-kassym-jomart-tokayev-signed-t": "SyF",
+    "fact:kz:2025-09-18:a-presidential-decree-of-18-september-2025-turned-the-minist": "x",
+    "fact:cl:2026-11-03:by-early-november-2026-the-government-had-not-formally-submi": "x",
+    "fact:cl:2026-05-26:in-may-2026-science-minister-ximena-lincolao-presented-the-s": "SiP",
+    "fact:cl:2025-10-13:on-13-october-2025-the-chamber-of-deputies-passed-the-bill-r": "SiP",
+    "fact:ar:2026-06:by-june-2026-the-government-had-sent-congress-bills-to-refor": "AiP",
+    "fact:ir:2026-09-13:parliament-passed-the-national-artificial-intelligence-devel": "SyX",
+    "fact:ir:2025-10-26:on-26-october-2025-iran-s-parliament-approved-an-amendment-t": "SiP",
+    "fact:ir:2024-11-05:the-supreme-council-of-the-cultural-revolution-chaired-by-pr": "x",
+    "fact:tr:2026-08-18:presidential-circular-2026-9-of-17-august-2026-published-in-": "PnU",
+    "fact:th:2025-07:at-its-meetings-in-2025-the-national-ai-committee-approved-i": "x",
+    "fact:tz:2025-02-24:the-ministry-published-the-digital-economy-strategic-framewo": "PnU",
+    "fact:it:2026-08-04:on-4-august-2026-the-council-of-ministers-gave-final-approva": "SyX",
+    "fact:it:2026-05-06:a-prime-ministerial-decree-of-6-may-2026-signed-by-undersecr": "x",
+    "fact:ke:2026-10:the-artificial-intelligence-bill-2026-senate-bills-no-4-spon": "SiP",
+    "fact:sn:2026-03-03:in-march-2026-the-national-assembly-adopted-bill-no-04-2026-": "SyX",
+    "fact:ec:2026-09-15:on-15-september-2026-the-national-assembly-s-plenary-at-firs": "SiR",
+    "fact:gn:2026-04-15:on-15-april-2026-the-ministry-of-communication-and-digital-e": "x",
+  };
+
+  const factId = (n, f) => `fact:${n.id}:${f.date || ""}:${slug(f.text)}`;
+  const newsId = (n, f) => `news:${n.id}:${f.date || ""}:${slug(f.title)}`;
+  const docId = (n, d) => `doc:${n.id}:${slug(d.t)}:${d.year || ""}`;
+  const collabId = (c) => `collab:${c.id}`;
+  const year = (d) => (String(d || "").match(/\d{4}/) || [""])[0];
+
+  // Every instrument in the data: [{ id, kind, n (country id or ids), title, line, approach, binding, status, year, date, level, href, sources, text }]
+  function build(A) {
+    const out = [];
+    const push = (id, code, rest) => { const c = id in OVERRIDES ? decode(OVERRIDES[id]) : code; if (c) out.push(Object.assign({ id, approach: c[0], binding: c[1], status: c[2] }, rest)); };
+    for (const n of A.nations) {
+      for (const d of (A.docs || {})[n.id] || [])
+        push(docId(n, d), codeDoc(d), { kind: "document", n: [n.id], title: d.t, line: [d.by ? `${d.kind} by ${d.by}` : d.kind, d.note].filter(Boolean).join(". "), year: year(d.year), date: String(d.year || ""), level: null, href: `#${n.id}`, sources: [{ t: d.t, u: d.u }], text: `${d.t} ${d.kind} ${d.by || ""} ${d.note || ""}` });
+      for (const f of n.facts)
+        push(factId(n, f), codeFact(f), { kind: "fact", n: [n.id], title: first(f.text), line: f.text.length > first(f.text).length ? f.text.slice(first(f.text).length).trim() : "", year: year(f.date), date: f.date || "", level: f.level, href: `#${n.id}`, sources: f.sources || [], text: `${f.topic} ${f.text}` });
+    }
+    for (const c of A.collaborations) {
+      const parties = [c.a, c.b, c.hub, ...(c.members || [])].filter((p) => p && A.nations.some((x) => x.id === p));
+      push(collabId(c), codeCollab(c), { kind: "agreement", n: parties, title: c.title, line: c.text, year: year(c.date), date: c.date || "", level: c.level, href: `#collab/${c.id}`, sources: c.sources || [], text: `${c.title} ${c.text}` });
+    }
+    return out;
+  }
+
+  const api = { APPROACHES, BINDING, OVERRIDES, build, codeFact, codeDoc, codeCollab, factId, newsId, docId, collabId, slug, first };
+  if (typeof module !== "undefined" && module.exports) module.exports = api;
+  if (root && root.window) (root.window.ATLAS = root.window.ATLAS || {}).instruments = api;
+  else if (typeof window !== "undefined") (window.ATLAS = window.ATLAS || {}).instruments = api;
+})(typeof globalThis !== "undefined" ? globalThis : this);
