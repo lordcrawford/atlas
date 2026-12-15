@@ -1454,6 +1454,12 @@ svg.globe.off-globe:not(.is-dragging) { cursor: default; }
 .brief-title { font-size: clamp(20px, 2.4vw, 25px); font-weight: 720; letter-spacing: -0.015em; line-height: 1.25; margin: 0 0 var(--s2); max-width: 30em; }
 .brief-meta { font-size: 13px; line-height: 1.55; color: var(--muted); margin: 0; max-width: 78ch; }
 .brief-sec { margin-top: var(--s6); }
+.brief-sec.is-answer { margin-top: var(--s5); }
+.brief-head.is-follow { margin-top: var(--s8); padding-top: var(--s5); box-shadow: inset 0 2px 0 var(--ink); }
+.brief-head.is-follow .brief-title { font-size: clamp(18px, 2vw, 21px); }
+.follow-form { margin-top: var(--s7); }
+.follow-input { font-size: 17px; }
+.follow-limit { margin-top: var(--s6); padding-top: var(--s4); box-shadow: inset 0 1px 0 var(--border); font-size: 14px; color: var(--ink-2); }
 .brief-sec h3, .ref-group h3 { display: flex; align-items: baseline; gap: var(--s2); font-size: 15px; font-weight: 720; letter-spacing: -0.005em; margin: 0 0 var(--s3); padding-top: var(--s3); box-shadow: inset 0 2px 0 var(--ink); }
 .brief-n { font-variant-numeric: tabular-nums; color: var(--muted); font-weight: 600; min-width: 1em; }
 .brief-n:empty { display: none; }
