@@ -32,7 +32,7 @@
     text: "On 20 November 2026 the Labour Ministry tabled a bill in Parliament setting Greece's first rules on AI and algorithms at work. It requires human oversight of significant decisions about workers, tells workers how automated decisions that affect them are made, bans processing data on workers' emotional state or private conversations, and brings the EU Platform Work Directive into Greek law, with a register of people who work through digital platforms.",
     level: "verified",
     sources: grBill,
-    note: "The tabling date is from Greek City Times, citing Parliament's records. The bill went to Cabinet on 2 November and had not been voted on when checked.",
+    note: "The tabling date is from Greek City Times, citing Parliament's records. The bill went to Cabinet on 2 November. Parliament passed it in early December 2026 (see the December 2026 fact).",
   });
   addNews("gr", {
     date: "2026-11-20", title: "Bill on AI and algorithms at work goes to Parliament",

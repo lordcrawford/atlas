@@ -11,9 +11,9 @@
     // ------------------------------------------------------------------ INDIA
     {
       id: "in", name: "India", flag: "🇮🇳", region: "South Asia", group: "Asia-Pacific", geo: [77.21, 28.61], isoN: "356",
-      stance: "Adoption at scale: a funded national AI mission with its own compute, and governance by guidelines that lean on existing law",
+      stance: "Adoption at scale: a funded national AI mission with its own compute, and governance by guidelines that lean on existing law, with binding labelling rules for AI-generated content since 2026",
       summary:
-        "India treats AI as a development and industrial project run from the centre. A 2018 strategy paper by the government's think tank set the '#AIforAll' line, and in March 2024 the Cabinet funded the IndiaAI Mission, including shared computing capacity. In November 2025 the IT ministry published governance guidelines built on principles and existing legislation, and in February 2026 New Delhi hosted the AI Impact Summit, which ended with a declaration endorsed by 88 countries and international organisations.",
+        "India treats AI as a development and industrial project run from the centre. A 2018 strategy paper by the government's think tank set the '#AIforAll' line, and in March 2024 the Cabinet funded the IndiaAI Mission, including shared computing capacity. In November 2025 the IT ministry published governance guidelines built on principles and existing legislation, and in February 2026 New Delhi hosted the AI Impact Summit, which ended with a declaration endorsed by 88 countries and international organisations. Amended IT Rules in force from 20 February 2026 require labels on AI-generated content and faster takedowns. In December 2026 the IT ministry was preparing a consultation paper on a regulatory framework for AI; it had not been published when checked on 14 December 2026.",
       glance: { firstStrategy: "2018 (NITI Aayog strategy paper)", latestStrategy: "2024 (IndiaAI Mission)", newestBody: "AI Governance Group (set out in the 2025 guidelines)", newestBodyDate: "2025-11" },
       stats: { population: { v: 1463865525, year: 2025 }, gdpPerCapita: { v: 2702, year: 2025 }, internet: { v: 70.0, year: 2025 } },
       oxford: { rank: 27, scores: [96.0, 63.31, 64.03, 79.07, 54.85, 59.46] },
@@ -128,7 +128,7 @@
       id: "pk", name: "Pakistan", flag: "🇵🇰", region: "South Asia", group: "Asia-Pacific", geo: [73.05, 33.69], isoN: "586",
       stance: "A first national AI policy with large training targets and funds to draw in private money",
       summary:
-        "Pakistan's federal cabinet approved the National Artificial Intelligence Policy 2025 on 30 July 2025. It aims to train one million AI professionals by 2030 and creates an AI Innovation Fund and an AI Venture Fund, with targets for home-grown AI products and public-service projects. Dawn reported in February 2026 that implementation had stalled, and in June 2026 the IT ministry put out a draft National Data Governance Policy with risk-based rules for government use of AI. No AI law was found.",
+        "Pakistan's federal cabinet approved the National Artificial Intelligence Policy 2025 on 30 July 2025. It aims to train one million AI professionals by 2030 and creates an AI Innovation Fund and an AI Venture Fund, with targets for home-grown AI products and public-service projects. In February 2026 the Prime Minister pledged US$1 billion for AI by 2030, while Dawn reported that implementation of the policy had stalled and its AI Council had not been set up. In June 2026 the IT ministry put out a draft National Data Governance Policy with risk-based rules for government use of AI. No AI law was found.",
       glance: { firstStrategy: "2025 (National AI Policy)", latestStrategy: "2025 (National AI Policy)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 255219554, year: 2025 }, gdpPerCapita: { v: 1596, year: 2025 }, internet: { v: 57.3, year: 2024 } },
       oxford: { rank: 81, scores: [61.5, 41.23, 61.25, 36.51, 36.95, 50.21] },

@@ -133,7 +133,7 @@
       id: "ma", name: "Morocco", flag: "🇲🇦", region: "North Africa", group: "Africa", geo: [-6.84, 34.02], isoN: "504",
       stance: "A minister for AI and a national roadmap: 'AI Made in Morocco', with rules still to come",
       summary:
-        "Morocco launched a national AI roadmap, 'AI Made in Morocco', in January 2026 as part of its Digital Morocco 2030 strategy, with targets for growth, training and jobs and a network of Al-Jazari research institutes. In October 2026 the new government gave AI its own ministerial portfolio under Ahmed Rahhou. Morocco has no AI law; the government has said it is preparing rules.",
+        "Morocco launched a national AI roadmap, 'AI Made in Morocco', in January 2026 as part of its Digital Morocco 2030 strategy, with targets for growth, training and jobs and a network of Al-Jazari research institutes. In October 2026 the new government gave AI its own ministerial portfolio under Ahmed Rahhou. Morocco has no AI law; in December 2026 the minister told parliament the government plans to submit an AI bill in 2027.",
       glance: { firstStrategy: "2026 (AI Made in Morocco roadmap)", latestStrategy: "2026 (AI Made in Morocco roadmap)", newestBody: "Ministry of Artificial Intelligence, Digital Transformation and Administrative Reform", newestBodyDate: "2026-10-16" },
       stats: { population: { v: 38430770, year: 2025 }, gdpPerCapita: { v: 4672, year: 2025 }, internet: { v: 91.2, year: 2024 } },
       oxford: { rank: 86, scores: [23.0, 48.12, 78.75, 34.9, 30.81, 39.78] },
@@ -393,7 +393,7 @@
             S("Ministry of Digital Affairs - 'Polityka rozwoju sztucznej inteligencji w Polsce do 2030 roku' (17 Nov 2025)", "https://www.gov.pl/web/cyfryzacja/polityka-rozwoju-sztucznej-inteligencji-w-polsce-do-2030-roku--bezpieczne-i-odpowiedzialne-wykorzystanie-sztucznej-inteligencji"),
             S("Ministry of Digital Affairs - Projekt uchwały Rady Ministrów w sprawie ustanowienia Polityki rozwoju sztucznej inteligencji w Polsce do 2030 roku (ID260) (16 Apr 2026)", "https://www.gov.pl/web/cyfryzacja/projekt-uchwaly-rady-ministrow-w-sprawie-ustanowienia-polityki-rozwoju-sztucznej-inteligencji-w-polsce-do-2030-roku-id260"),
           ],
-          note: "A draft Council of Ministers resolution to adopt the policy was published on 16 April 2026. Its adoption was not confirmed when checked on 29 Nov 2026.",
+          note: "A draft Council of Ministers resolution to adopt the policy was published on 16 April 2026. Its adoption was not confirmed when checked on 29 Nov 2026 or on 14 Dec 2026; the ministry's page for the draft still shows only the April publication.",
         },
         {
           topic: "Compute & infrastructure", date: "2025-03-12",
@@ -561,7 +561,7 @@
       id: "gh", name: "Ghana", flag: "🇬🇭", region: "West Africa", group: "Africa", geo: [-0.19, 5.6], isoN: "288",
       stance: "A ten-year national AI strategy launched by the president, with AI focal persons in every ministry",
       summary:
-        "President John Mahama launched Ghana's National AI Strategy 2025–2035 in April 2026. Built on eight pillars, it plans a National AI Fund and a Responsible AI Office and projects that AI could add 500 billion cedis to GDP by 2035. The communications ministry has since placed AI focal persons in every ministry and is building a national data exchange for government. There is no AI law.",
+        "President John Mahama launched Ghana's National AI Strategy 2025–2035 in April 2026. Built on eight pillars, it plans a National AI Fund and a Responsible AI Office and projects that AI could add 500 billion cedis to GDP by 2035. The communications ministry has since placed AI focal persons in every ministry and is building a national data exchange for government. There is no AI law; the ministry said in 2026 that it was developing an Emerging Technologies Bill and a new Data Protection Bill that would cover AI.",
       glance: { firstStrategy: "2026 (National AI Strategy 2025–2035)", latestStrategy: "2026 (National AI Strategy 2025–2035)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 35064272, year: 2025 }, gdpPerCapita: { v: 3257, year: 2025 }, internet: { v: 72.2, year: 2024 } },
       oxford: { rank: 78, scores: [53.5, 46.12, 66.25, 53.35, 33.68, 41.81] },

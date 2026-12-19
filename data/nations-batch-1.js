@@ -477,7 +477,7 @@
       id: "jp", name: "Japan", flag: "🇯🇵", region: "East Asia", group: "Asia-Pacific", geo: [139.69, 35.69], isoN: "392",
       stance: "Promotion-first AI law with a Cabinet-level headquarters, annual AI Basic Plans and state AI compute; aligned with the US and signed the Council of Europe AI convention",
       summary:
-        "Japan's AI Act, passed on 28 May 2025, sets out government duties and an AI Strategic Headquarters chaired by the Prime Minister, but carries no penalties. The Cabinet adopted a first AI Basic Plan on 23 December 2025 and a second on 14 July 2026, which stresses agentic AI, compute and an expanded AI Safety Institute. Japan signed the Council of Europe AI convention in February 2025, a technology cooperation memorandum with the US in October 2025 and the US-led Pax Silica declaration in December 2025.",
+        "Japan's AI Act, passed on 28 May 2025, sets out government duties and an AI Strategic Headquarters chaired by the Prime Minister, but carries no penalties. The Cabinet adopted a first AI Basic Plan on 23 December 2025 and a second on 14 July 2026, which stresses agentic AI, compute and an expanded AI Safety Institute. In November 2026 a government working group proposed amending the Act to add duties, state orders and penalties for providers of high-performance AI; its draft report went to the AI strategy expert panel on 7 December, and no bill has been submitted. Japan signed the Council of Europe AI convention in February 2025, a technology cooperation memorandum with the US in October 2025 and the US-led Pax Silica declaration in December 2025.",
       glance: { firstStrategy: "2019 (AI Strategy 2019)", latestStrategy: "2026 (Second AI Basic Plan, Cabinet decision 14 Jul 2026)", newestBody: "AI Strategic Headquarters", newestBodyDate: "2025-09" },
       stats: { population: { v: 123366734, year: 2025 }, gdpPerCapita: { v: 35951, year: 2025 }, internet: { v: 85.5, year: 2024 } },
       oxford: { rank: 14, scores: [70.00, 70.62, 80.46, 72.71, 66.13, 80.75] },
@@ -604,7 +604,7 @@
       facts: [
         {
           topic: "Regulation", date: "2025-01-22",
-          text: "Egypt has no binding AI-specific statute in force. The 2025-2030 strategy says an Egyptian AI law is in its final development phase. No government AI bill before parliament was found when checked on 6 December 2026.",
+          text: "Egypt has no binding AI-specific statute in force. The 2025-2030 strategy says an Egyptian AI law is in its final development phase. No government AI bill before parliament was found when checked on 14 December 2026.",
           level: "single",
           note: "An earlier version of this fact also cited a law firm's guide saying the government was preparing the draft with the House of Representatives' communications committee; that claim was not confirmed by an official or news source and was removed.",
           sources: [
@@ -723,7 +723,7 @@
           text: "The Department of Trade and Industry (DTI), with Asian Development Bank support, launched the National AI Strategy Roadmap 2.0 (NAISR 2.0) on 3 July 2024. It builds on the 2021 roadmap, adds generative AI, and addresses ethics and governance; officials said it would be finalised later in 2024.",
           level: "verified",
           sources: [
-            S("Department of Trade and Industry - DTI launches National AI Strategy Roadmap 2.0 and Center for AI Research, positioning the Philippines as a Center of Excellence in AI R&D (2 Jul 2024)", "https://www.dti.gov.ph/news/dti-launches-national-ai-strategy-roadmap-2-0-center-ai-research-positioning-philippines-center-excellence-ai-rampd/"),
+            S("Department of Trade and Industry - DTI launches National AI Strategy Roadmap 2.0 and Center for AI Research, positioning the Philippines as a Center of Excellence in AI R&D (2 Jul 2024) (Internet Archive copy)", "https://web.archive.org/web/20240720073734/https://www.dti.gov.ph/news/dti-launches-national-ai-strategy-roadmap-2-0-center-ai-research-positioning-philippines-center-excellence-ai-rampd/"),
             S("BusinessWorld - PHL could reap P2.6T annually from AI — Balisacan (3 Jul 2024)", "https://www.bworldonline.com/?p=606010"),
             S("Daily Tribune - AI Roadmap unveiled today (3 Jul 2024)", "https://tribune.net.ph/2024/07/02/ai-roadmap-unveiled-today"),
           ],
@@ -734,7 +734,7 @@
           text: "The DTI's Center for AI Research (CAIR), launched with NAISR 2.0 on 3 July 2024, is meant to be a centre of excellence in AI R&D.",
           level: "single",
           sources: [
-            S("Department of Trade and Industry - DTI launches National AI Strategy Roadmap 2.0 and Center for AI Research, positioning the Philippines as a Center of Excellence in AI R&D (2 Jul 2024)", "https://www.dti.gov.ph/news/dti-launches-national-ai-strategy-roadmap-2-0-center-ai-research-positioning-philippines-center-excellence-ai-rampd/"),
+            S("Department of Trade and Industry - DTI launches National AI Strategy Roadmap 2.0 and Center for AI Research, positioning the Philippines as a Center of Excellence in AI R&D (2 Jul 2024) (Internet Archive copy)", "https://web.archive.org/web/20240720073734/https://www.dti.gov.ph/news/dti-launches-national-ai-strategy-roadmap-2-0-center-ai-research-positioning-philippines-center-excellence-ai-rampd/"),
           ],
           note: "Reported collaborations with Amazon Web Services and AI Singapore were cut in the 6 Dec 2026 audit: the only source was the US-ASEAN Business Council, a trade lobby.",
         },
@@ -752,7 +752,7 @@
           text: "The DTI implements NAISR 2.0 and CAIR under the Tatak Pinoy (Proudly Filipino) Act, Republic Act No. 11981, not under an AI-specific law.",
           level: "single",
           sources: [
-            S("Department of Trade and Industry - DTI launches National AI Strategy Roadmap 2.0 and Center for AI Research, positioning the Philippines as a Center of Excellence in AI R&D (2 Jul 2024)", "https://www.dti.gov.ph/news/dti-launches-national-ai-strategy-roadmap-2-0-center-ai-research-positioning-philippines-center-excellence-ai-rampd/"),
+            S("Department of Trade and Industry - DTI launches National AI Strategy Roadmap 2.0 and Center for AI Research, positioning the Philippines as a Center of Excellence in AI R&D (2 Jul 2024) (Internet Archive copy)", "https://web.archive.org/web/20240720073734/https://www.dti.gov.ph/news/dti-launches-national-ai-strategy-roadmap-2-0-center-ai-research-positioning-philippines-center-excellence-ai-rampd/"),
           ],
         },
         {

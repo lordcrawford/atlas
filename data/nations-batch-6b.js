@@ -507,9 +507,9 @@
     // ------------------------------------------------------------------ CHILE
     {
       id: "cl", name: "Chile", flag: "🇨🇱", region: "South America", group: "Americas", geo: [-70.67, -33.45], isoN: "152",
-      stance: "Policy since 2021, law still in the Senate: a risk-based AI bill that the new government wants to rewrite, and a regional open model",
+      stance: "Policy since 2021, law still in the Senate: the new government has filed a substitute text that replaces the risk-based AI bill with a lighter framework law; a regional open model",
       summary:
-        "Chile adopted a National AI Policy in 2021 and updated it in 2024. A risk-based AI bill passed the Chamber of Deputies in October 2025; in 2026 the new government's science minister, Ximena Lincolao, proposed a lighter framework, and the Senate committee approved the bill in general on 26 October 2026 while waiting for the government's substitute text. In February 2026 Chile's national AI centre, CENIA, released Latam-GPT, an open model for Latin America.",
+        "Chile adopted a National AI Policy in 2021 and updated it in 2024. A risk-based AI bill passed the Chamber of Deputies in October 2025; in 2026 the new government's science minister, Ximena Lincolao, proposed a lighter framework, and the Senate committee approved the bill in general on 26 October 2026. On 4 December 2026 the government filed its substitute text in the Senate: a 23-article framework law that drops the risk classification and sets no AI-specific fines. It has not been voted on. In February 2026 Chile's national AI centre, CENIA, released Latam-GPT, an open model for Latin America.",
       glance: { firstStrategy: "2021 (National AI Policy)", latestStrategy: "2024 (National AI Policy update)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 19859921, year: 2025 }, gdpPerCapita: { v: 17995, year: 2025 }, internet: { v: 95.6, year: 2024 } },
       oxford: { rank: 50, scores: [92.5, 57.77, 53.54, 70.76, 45.26, 56.46] },

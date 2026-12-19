@@ -335,8 +335,8 @@ window.ATLAS.nations.push(
     id: "is", name: "Iceland", flag: "🇮🇸", region: "Northern Europe (EEA)", group: "Europe", geo: [-21.94, 64.15], isoN: "352",
     stance: "Language-first: making sure AI speaks Icelandic",
     summary:
-      "With fewer than 400,000 people, Iceland's central AI worry is language. After investing more than ISK 2 billion in Icelandic language technology, it partnered with OpenAI on GPT-4's Icelandic. It adopted a national AI policy in 2021. Like Norway, it follows the EU AI Act through the EEA.",
-    glance: { firstStrategy: "2021", latestStrategy: "2021 (AI policy)", newestBody: "—", newestBodyDate: "" },
+      "With fewer than 400,000 people, Iceland's central AI worry is language. After investing more than ISK 2 billion in Icelandic language technology, it partnered with OpenAI on GPT-4's Icelandic. It adopted a national AI policy in 2021 and published its first AI Action Plan, for 2025–2027, in July 2025. Like Norway, it is due to follow the EU AI Act through the EEA, but the Act had not been incorporated into the EEA Agreement by December 2026.",
+    glance: { firstStrategy: "2021", latestStrategy: "2025 (AI Action Plan 2025–2027)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 392404, year: 2025 }, gdpPerCapita: { v: 98323, year: 2025 }, internet: { v: 98.2, year: 2024 } },
     oxford: { rank: 44, scores: [77.0, 58.43, 65.27, 66.61, 43.0, 76.53] },
     msAdoption: null,
@@ -375,7 +375,7 @@ window.ATLAS.nations.push(
     id: "lt", name: "Lithuania", flag: "🇱🇹", region: "Northern Europe (EU)", group: "Europe", geo: [25.28, 54.69], isoN: "440",
     stance: "Fast AI Act implementer with an early sandbox and home-grown Lithuanian language models",
     summary:
-      "Lithuania's Seimas approved amendments making the Communications Regulatory Authority (RRT) its AI Act regulator. It also runs an early regulatory sandbox. Open Lithuanian-language models are coming from industry, universities and the state. New 2026–2035 strategic guidelines aim to move from scattered projects to nationwide AI deployment.",
+      "Lithuania's Seimas approved amendments making the Communications Regulatory Authority (RRT) its AI Act regulator, and on 5 November 2026 adopted a law implementing the EU AI Act. It also runs an early regulatory sandbox. Open Lithuanian-language models are coming from industry, universities and the state. New 2026–2035 strategic guidelines aim to move from scattered projects to nationwide AI deployment.",
     glance: { firstStrategy: "2019", latestStrategy: "2026 (Strategic Guidelines 2026–2035)", newestBody: "RRT (AI Act authority)", newestBodyDate: "2025" },
     stats: { population: { v: 2888774, year: 2025 }, gdpPerCapita: { v: 32959, year: 2025 }, internet: { v: 89.2, year: 2024 } },
     oxford: { rank: 29, scores: [80.5, 55.11, 91.67, 84.3, 45.56, 57.02] },
@@ -419,7 +419,6 @@ window.ATLAS.nations.push(
         summary: "The sandbox offers AI Act guidance, testing and access to high-performance compute, with specialised consultations from early 2026.",
         level: "single",
         sources: [
-          { t: "Walless - Regulatory AI sandbox in Lithuania: what businesses should know", u: "https://walless.com/news/regulatory-ai-sandbox-in-lithuania-what-businesses-working-with-ai-should-know/" },
           { t: "Interreg Europe - AI regulatory sandbox in Lithuania (good practice)", u: "https://www.interregeurope.eu/good-practices/creation-implementation-of-artificial-intelligence-regulatory-sandbox-in-lithuania-0" },
         ],
       },
@@ -445,7 +444,7 @@ window.ATLAS.nations.push(
           { t: "Gov.si - 193rd regular session of the Government (5 Mar 2026)", u: "https://www.gov.si/en/news/2026-03-05-193rd-regular-session-of-the-government-of-the-republic-of-slovenia/" },
           { t: "ICE (Italian Trade Agency) - Slovenia approves national AI strategy to 2030 (11 Mar 2026)", u: "https://www.ice.it/it/news/notizie-dal-mondo/300687" },
         ],
-        note: "Added in the 14 Oct 2026 re-audit; the page previously listed this strategy as unconfirmed.",
+        note: "Added in the 14 Oct 2026 re-audit; the page previously listed this strategy as unconfirmed. The nine months for the action plan ran out in early December 2026; the government's strategy page (last updated 14 July 2026) listed no action plan when checked on 14 Dec 2026.",
       },
       {
         topic: "Research & models", date: "2021-03-29",
@@ -718,7 +717,7 @@ window.ATLAS.nations.push(
     id: "bh", name: "Bahrain", flag: "🇧🇭", region: "Middle East / Gulf", group: "Middle East", geo: [50.58, 26.23], isoN: "048",
     stance: "First Gulf state to pass a standalone AI bill through a chamber, now stalled",
     summary:
-      "In April 2024 Bahrain's Shura Council unanimously passed a 38-article AI law with prison terms and fines. The government has since argued that existing laws already cover much of it, and the bill has not been enacted. Meanwhile, in July 2025 the e-government authority launched a National Policy for the Use of AI.",
+      "In April 2024 Bahrain's Shura Council unanimously passed a 38-article AI law with prison terms and fines. The government has since argued that existing laws already cover much of it, and the bill has not been enacted. Meanwhile, in July 2025 the e-government authority launched a National Policy for the Use of AI. In 2026 the Shura Council rejected its members' proposal for a deepfake offence, and five MPs tabled a separate bill with heavier penalties.",
     glance: { firstStrategy: "2025 (gov. AI policy)", latestStrategy: "2025 (National Policy for the Use of AI)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 1600366, year: 2025 }, gdpPerCapita: { v: 30597, year: 2025 }, internet: { v: 100, year: 2024 } },
     oxford: { rank: 48, scores: [46.5, 58.04, 72.5, 83.37, 48.5, 49.08] },
@@ -826,7 +825,7 @@ window.ATLAS.nations.push(
     id: "nz", name: "New Zealand", flag: "🇳🇿", region: "Oceania", group: "Asia-Pacific", geo: [174.78, -41.29], isoN: "554",
     stance: "Light-touch, adoption-first: no AI law, principles-based guidance",
     summary:
-      "New Zealand published its first national AI strategy in July 2025, relatively late for a wealthy country. The strategy deliberately takes a 'light-touch', principles-based approach that focuses on business adoption and rules out a standalone AI act for now. The public sector follows a non-binding AI framework issued in January 2025 and a public-service AI work programme to 2027. Labour promised to replace the light-touch approach, but the 7 November 2026 election left no bloc with a majority, and talks on a new government were still under way in late November.",
+      "New Zealand published its first national AI strategy in July 2025, relatively late for a wealthy country. The strategy deliberately takes a 'light-touch', principles-based approach that focuses on business adoption and rules out a standalone AI act for now. The public sector follows a non-binding AI framework issued in January 2025 and a public-service AI work programme to 2027. Labour promised to replace the light-touch approach, but the 7 November 2026 election left no bloc with a majority, and talks on a new government were still under way in mid-December.",
     glance: { firstStrategy: "2025", latestStrategy: "2025 (Investing with confidence)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 5324700, year: 2025 }, gdpPerCapita: { v: 49591, year: 2025 }, internet: { v: 93.5, year: 2024 } },
     oxford: { rank: 37, scores: [92.0, 57.24, 71.88, 64.32, 49.33, 64.3] },
@@ -859,7 +858,7 @@ window.ATLAS.nations.push(
           date: "2026-10-12", title: "AI regulation splits National and Labour before the election",
           summary: "Prime Minister Christopher Luxon said AI carries 'serious dangers and evils' but is keeping the government's light-touch strategy. Labour has promised to drop that strategy if elected.",
           level: "single",
-          note: "Election result: final results declared on 27 November 2026 left National, ACT and New Zealand First one seat short of a majority, with the Opportunity Party holding the balance (Al Jazeera, 27 Nov 2026: https://www.aljazeera.com/news/2026/11/27/new-zealand-election-results-set-up-tricky-talks-for-conservative-incumbent). No report of a new government's formation was found on 6 Dec 2026.",
+          note: "Election result: final results declared on 27 November 2026 left National, ACT and New Zealand First one seat short of a majority, with the Opportunity Party holding the balance (Al Jazeera, 27 Nov 2026: https://www.aljazeera.com/news/2026/11/27/new-zealand-election-results-set-up-tricky-talks-for-conservative-incumbent). No government had been formed by 10 December 2026: National was still in separate talks with ACT, New Zealand First and Opportunity (RNZ, 10 Dec 2026: https://www.rnz.co.nz/news/politics_election-2026/3134426/government-talks-take-big-step-with-lengthy-coalition-meetings). Labour's promise is set out in its September 2026 plan, AI in New Zealand's Interests, which proposes an Office of AI in the Department of the Prime Minister and Cabinet.",
           sources: [
             { t: "RNZ - Taking a light touch with AI's 'dangers and evils' (12 Oct 2026)", u: "https://www.rnz.co.nz/news/science-and-technology/1852139/taking-a-light-touch-with-ai-s-dangers-and-evils" },
           ],

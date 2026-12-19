@@ -60,7 +60,7 @@
   // ---- Paraguay: AI bills in Congress (record gap)
   addFacts("py", {
     topic: "Regulation", date: "2025-05",
-    text: "Two AI bills were filed in May 2025. Congress president Basilio Núñez filed a risk-based bill in the Senate, modelled on the EU approach, with banned uses, stricter rules for high-risk systems and rights to an explanation and to challenge automated decisions; it went to six Senate committees. Separately, five deputies filed a 20-article bill to promote AI that names the ICT ministry, MITIC, as enforcing authority with a national register of AI systems. In June 2025 ICT minister Gustavo Villate told a Senate hearing that a personal data protection law should come before AI rules.",
+    text: "Two AI bills were filed in May 2025. Congress president Basilio Núñez filed a risk-based bill in the Senate, drawing on laws from the EU, the United States and China, with banned uses, stricter rules for high-risk systems and rights to an explanation and to challenge automated decisions; it went to six Senate committees. Separately, five deputies filed a 20-article bill to promote AI that names the ICT ministry, MITIC, as enforcing authority with a national register of AI systems. In June 2025 ICT minister Gustavo Villate told a Senate hearing that a personal data protection law should come before AI rules.",
     level: "single",
     sources: [
       S("Última Hora - Proyecto que regula la inteligencia artificial ya tuvo entrada en el Senado (13 May 2025)", "https://www.ultimahora.com/proyecto-que-regula-la-inteligencia-artificial-ya-tuvo-entrada-en-el-senado"),
@@ -76,7 +76,7 @@
     text: "By early November 2026 the government had not formally submitted its substitute text for the AI bill. La Tercera reported that the draft, written largely by Science Minister Ximena Lincolao, was being revised by the presidency's legal teams (Segpres), who had until 4 December to agree a final version. It would drop the bill's four-tier risk classification for less prescriptive rules based on context and actual impacts, with updatable technical standards, voluntary certification and sandboxes. The finance ministry objected to a 100% accelerated depreciation incentive for tech firms. On 1 September the government had lowered the bill's urgency to 'simple'.",
     level: "single",
     sources: [S("La Tercera - La ley de IA que Ximena Lincolao \"reescribió sola\" y que ahora Segpres intenta corregir antes de enviarla al Congreso (3 Nov 2026)", "https://www.latercera.com/nacional/noticia/la-ley-de-ia-que-ximena-lincolao-reescribio-sola-y-que-ahora-segpres-intenta-corregir-antes-de-enviarla-al-congreso/")],
-    note: "Whether the text was submitted by 4 December was not found; the Senate's site blocks automated reading (checked 6 Dec 2026).",
+    note: "The text was filed in the Senate on 4 December 2026; see the later fact. The tax incentive was left out of the filed text.",
   });
 
   // ---- Saint Kitts and Nevis: VoiceIt legal assistant (record gap)

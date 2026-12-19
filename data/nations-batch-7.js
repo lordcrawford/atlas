@@ -685,9 +685,10 @@
         {
           date: "2026-03-14", title: "Mnangagwa launches Zimbabwe's AI strategy",
           summary: "The president urged the private sector to invest in AI and promised incentives for firms that adopt it.",
-          level: "single",
+          level: "corroborated",
           sources: [
             S("NewZimbabwe - Zimbabwe launches National Artificial Intelligence Strategy: private sector urged to invest in technology (14 Mar 2026)", "https://www.newzimbabwe.com/zimbabwe-launches-national-artificial-intelligence-strategy-private-sector-urged-to-invest-in-technology/"),
+            S("United Nations Zimbabwe - Zimbabwe Unveils 2026–2030 AI Strategy to Advance Inclusive Digital Transformation (14 Mar 2026)", "https://zimbabwe.un.org/en/node/311859"),
           ],
         },
       ],

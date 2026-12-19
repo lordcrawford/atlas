@@ -37,7 +37,8 @@
     {
       date: "2026-11-05", title: "GovTech to build GovHarness for government AI agents",
       summary: "Senior Minister of State Tan Kiat How told GovTech's STACK conference that GovTech is developing GovHarness, shared infrastructure for building and running AI agents across government, with deployment, tool connections, monitoring, evaluation and common guardrails. Agents will follow GovTech's Agentic Risk and Capability framework, which ties an agent's powers to safeguards such as human approval for financial transactions, official communications and data deletion.",
-      level: "verified",
+      level: "corroborated",
+      note: "The MDDI and GovTech pages carry the same speech, so they count as one source.",
       sources: [
         S("MDDI - Opening address by SMS Tan Kiat How at GovTech's STACK Conference 2026 (5 Nov 2026)", "https://www.mddi.gov.sg/newsroom/opening-address-by-sms-mr-tan-kiat-how-at-govtech-stack-conference-2026-on-5-nov/"),
         S("GovTech - Opening address by SMS Tan Kiat How at STACK Conference 2026 Day 2", "https://www.tech.gov.sg/media/opening-address-by-sms-tan-kiat-how-at-govtech-stack-conference-2026-day-2/"),

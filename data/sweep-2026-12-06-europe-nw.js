@@ -36,6 +36,7 @@
   const seFace = [
     S("Sveriges riksdag - Police may use AI for real-time facial recognition (26 May 2026)", "https://www.riksdagen.se/en/news/articles/2026/may/26/police-may-use-ai-for-real-time-facial-recognition_cmsa0978678-2e7a-420e-9b39-5f36158aae2aen/"),
     S("Government Offices of Sweden - AI-ansiktsigenkänning i realtid ökar trycket mot gängen (4 Mar 2026)", "https://arkiv.regeringen.se/pressmeddelanden/2026/03/ai-ansiktsigenkanning-i-realtid-okar-trycket-mot-gangen/"),
+    S("Sveriges riksdag - Lag (2026:806) om användning av AI-system för ansiktsigenkänning i realtid för brottsbekämpande ändamål (28 May 2026)", "https://data.riksdagen.se/dokument/sfs-2026-806.text"),
   ];
   addNews("se", {
     date: "2026-05-26", title: "Riksdag lets police use real-time AI facial recognition",

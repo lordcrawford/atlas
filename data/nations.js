@@ -13,7 +13,7 @@
 
 window.ATLAS = {
   meta: {
-    asOf: "2026-12-06",
+    asOf: "2026-12-14",
     pillars: [
       "Policy Capacity",
       "AI Infrastructure",
@@ -462,7 +462,7 @@ window.ATLAS = {
       region: "Middle East / Gulf",
       stance: "Top-down national programme with world-leading usage and massive compute build-out",
       summary:
-        "The UAE appointed the world's first AI minister in 2017. It pairs a 2031 national strategy with very large investment in compute (Stargate UAE) and US tech partnerships. It now leads the world in everyday AI use: Microsoft estimates 73% of working-age residents use generative AI. Governance is centralised: a 2024 ethics charter, AI-assisted lawmaking, and a new federal AI & Data Authority in 2026.",
+        "The UAE appointed the world's first AI minister in 2017. It pairs a 2031 national strategy with very large investment in compute (Stargate UAE) and US tech partnerships. It now leads the world in everyday AI use: Microsoft estimates 73% of working-age residents use generative AI. Governance is centralised: a 2024 ethics charter, AI-assisted lawmaking, a new federal AI & Data Authority in 2026, and a federal decree-law of December 2026 that sets rules for AI use by federal entities.",
       stats: {
         population: { v: 11513149, year: 2025 },
         gdpPerCapita: { v: 50274, year: 2024 },
@@ -547,7 +547,7 @@ window.ATLAS = {
             { t: "The Tech Capital - First 200MW will come online in 2026, says G42 chief", u: "https://thetechcapital.com/first-200mw-of-stargate-uae-will-come-online-in-2026-says-g42-chief/" },
             { t: "Gulf Construction Online - G42's AI infrastructure cluster set for 2026 handover", u: "https://gulfconstructiononline.com/ArticleTA/329356/g42-s-prime-ai-infrastructure-cluster-set-for-2026-handover" },
           ],
-          note: "As of this research date, no authoritative go-live announcement for the first 200 MW was found (the latest stated target was Q3 2026). Chip-count estimates in the press conflict widely.",
+          note: "As of this research date, no authoritative go-live announcement for the first 200 MW was found (the latest stated target was Q3 2026). On 8 December 2026 Khazna said construction of the first two buildings, for the first 200 MW, was complete and commissioning had begun; no go-live date was given (see the later fact). Chip-count estimates in the press conflict widely.",
         },
         {
           topic: "Institutions",

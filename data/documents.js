@@ -148,7 +148,7 @@ window.ATLAS.docs = {
     { t: "National Digital Strategy 2023–2030", kind: "Strategy", year: "2023", by: "Government of Suriname", u: "https://gov.sr/wp-content/uploads/2023/09/Suriname-National-Digital-Strategy-2023-2030.pdf", from: { t: "Government of Suriname", u: "https://gov.sr/" } },
   ],
   pg: [
-    { t: "Draft National Sovereign Digital Transformation and AI Strategy (consultation)", kind: "Draft strategy", year: "2026", by: "Department of ICT", u: "https://www.ict.gov.pg/png-releases-draft-national-sovereign-digital-transformation-and-ai-strategy-for-public-consultation/", note: "The draft itself is not posted; this is the department's consultation notice." },
+    { t: "Draft National Sovereign Digital Transformation and AI Strategy (consultation)", kind: "Draft strategy", year: "2026", by: "Department of ICT", u: "https://www.ict.gov.pg/png-releases-draft-national-sovereign-digital-transformation-and-ai-strategy-for-public-consultation/", note: "This is the department's consultation notice. The 48-page draft is posted at https://www.ict.gov.pg/wp-content/uploads/2026/03/National-Sovereign-AI-Strategy-v15.pdf. The revised draft National AI Policy of November 2026 supersedes it." },
   ],
   ad: [
     { t: "Council of Europe Framework Convention on AI (CETS No. 225)", kind: "Treaty", year: "2024", by: "Council of Europe", u: "https://rm.coe.int/1680afae3c", note: "Andorra was among the first signatories.", from: { t: "Council of Europe: The Framework Convention on AI", u: "https://www.coe.int/en/web/artificial-intelligence/the-framework-convention-on-artificial-intelligence" } },

@@ -133,13 +133,17 @@
             S("Samoa Ministry of Communications and IT - Official launch of the National ICT Policy and National Cybersecurity Strategy (17 Apr 2026)", "https://mcit.gov.ws/official-launch-of-the-national-ict-policy-national-cybersecurity-strategy/"),
             S("Samoa Ministry of Communications and IT - National ICT Policy 2026 (PDF)", "https://mcit.gov.ws/wp-content/uploads/2026/04/Samoa-National-ICT-Policy-2026.pdf"),
           ],
-          note: "Both sources are the ministry's own, so they count as one.",
+          note: "Both sources are the ministry's own, so they count as one. The policy file was read in full on 14 Dec 2026: the commitments are its priorities 3.2, 4.4 and 5.4, and its implementation table lists the regulatory work (4.4) as not started.",
         },
         {
-          topic: "Society & ethics", date: "2025",
-          text: "In 2025 the Ministry of Communications and Information Technology and UNDP held a workshop on AI trust and safety. According to UNDP, it raised questions of digital sovereignty, such as how Samoa can keep ownership of its digital technology and data.",
+          topic: "Society & ethics", date: "2025-11-13",
+          text: "In 2025 the Ministry of Communications and Information Technology and UNDP held a workshop on AI trust and safety, in Apia on 13 and 14 November. It covered AI-linked risks such as cyberattacks, fraud and misinformation. According to UNDP, it raised questions of digital sovereignty, such as how Samoa can keep ownership of its digital technology and data.",
           level: "single",
-          sources: [S("UNDP Samoa - Samoa in the age of AI (24 Feb 2026)", "https://www.undp.org/samoa/stories/samoa-age-ai")],
+          note: "The ministry and UNDP organised the workshop together, so their pages count as one source.",
+          sources: [
+            S("UNDP Samoa - Samoa in the age of AI (24 Feb 2026)", "https://www.undp.org/samoa/stories/samoa-age-ai"),
+            S("Samoa Ministry of Communications and IT - Strengthening Samoa's readiness for AI risks (Nov 2025)", "https://mcit.gov.ws/?p=8794"),
+          ],
         },
         pifFact("Samoa"),
       ],
@@ -191,7 +195,7 @@
       id: "fm", name: "Micronesia", flag: "🇫🇲", region: "Pacific", group: "Asia-Pacific", geo: [158.16, 6.92], isoN: "583",
       stance: "No AI policy yet; new connectivity and a regional AI position",
       summary:
-        "The Federated States of Micronesia has no published AI strategy, AI law or AI body. Its main recent digital step is connectivity: the East Micronesia Cable reached the state of Kosrae in 2025. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
+        "The Federated States of Micronesia has no published AI strategy, AI law or AI body. Its main recent digital step is connectivity: the East Micronesia Cable reached the state of Kosrae in 2025. A national Digital Transformation Committee was working with UN agencies on a draft digital transformation strategy in 2024. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 113683, year: 2025 }, gdpPerCapita: { v: 4414, year: 2025 }, internet: { v: 39.5, year: 2024 } },
       oxford: { rank: 172, scores: [19.92, 28.66, 7.64, 8.87, 22.16, 34.3] },
@@ -212,8 +216,8 @@
       id: "mh", name: "Marshall Islands", flag: "🇲🇭", region: "Pacific", group: "Asia-Pacific", geo: [171.38, 7.09], isoN: "584",
       stance: "No AI policy yet; digital government built through a World Bank programme",
       summary:
-        "The Marshall Islands has no published AI strategy, AI law or AI body. Its digital groundwork runs through the World Bank's US$30 million Digital RMI project, approved in 2021 to widen internet access and lay foundations for digital government. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
-      glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
+        "The Marshall Islands has no published AI strategy, AI law or AI body. Its digital groundwork runs through the World Bank's US$30 million Digital RMI project, approved in 2021 to widen internet access and lay foundations for digital government. A 2025 law set up a Digital Transformation Unit in the Office of the Chief Secretary and a framework for electronic identity. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
+      glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Digital Transformation Unit (digital government, not AI-specific)", newestBodyDate: "2025-04" },
       stats: { population: { v: 36282, year: 2025 }, gdpPerCapita: { v: 8489, year: 2025 }, internet: { v: 65.9, year: 2024 } },
       oxford: { rank: 177, scores: [0.0, 40.45, 1.39, 6.74, 18.48, 29.7] },
       msAdoption: null,
@@ -238,7 +242,7 @@
       id: "nr", name: "Nauru", flag: "🇳🇷", region: "Pacific", group: "Asia-Pacific", geo: [166.92, -0.55], isoN: "520",
       stance: "No AI policy yet; first submarine cable and a regional AI position",
       summary:
-        "Nauru has no published AI strategy, AI law or AI body. Its main recent digital step is connectivity: the East Micronesia Cable landed in August 2025, Nauru's first submarine fibre link. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
+        "Nauru has no published AI strategy, AI law or AI body. Its National Digital Transformation Strategy 2025–2030 sets out 16 initiatives on connectivity, digital government and skills and does not mention AI. The East Micronesia Cable landed in August 2025, Nauru's first submarine fibre link. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 12025, year: 2025 }, gdpPerCapita: { v: 14640, year: 2025 }, internet: { v: 83.0, year: 2024 } },
       oxford: { rank: 160, scores: [0.0, 41.71, 8.02, 17.81, 21.0, 29.32] },
@@ -259,7 +263,7 @@
       id: "tv", name: "Tuvalu", flag: "🇹🇻", region: "Pacific", group: "Asia-Pacific", geo: [179.19, -8.52], isoN: "798",
       stance: "A 'Digital Nation' to preserve statehood online; no AI policy",
       summary:
-        "Tuvalu has no AI strategy or AI law. Its digital agenda is the 'Digital Nation' project, a response to sea-level rise that is scanning the islands into a digital twin, building a cloud archive of the country's culture and moving government services online. Its first submarine cable was switched on in October 2025.",
+        "Tuvalu has no AI strategy or AI law. Its National ICT Policy, approved by Cabinet in October 2023, names AI among the emerging technologies it wants frameworks for. Its digital agenda is the 'Digital Nation' project, a response to sea-level rise that is scanning the islands into a digital twin, building a cloud archive of the country's culture and moving government services online. Its first submarine cable was switched on in October 2025.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 9492, year: 2025 }, gdpPerCapita: { v: 6041, year: 2025 }, internet: { v: 35.2, year: 2017 } },
       oxford: { rank: 169, scores: [0.0, 39.47, 2.02, 9.69, 25.0, 29.97] },
@@ -288,7 +292,7 @@
       id: "tm", name: "Turkmenistan", flag: "🇹🇲", region: "Central Asia", group: "Asia-Pacific", geo: [58.38, 37.95], isoN: "795",
       stance: "Drafting a first national AI strategy for 2026–2028 with UNDP",
       summary:
-        "Turkmenistan has no AI law. Its Ministry of Communications is preparing a first National AI Strategy for 2026–2028 with UNDP support: a seminar in March 2026 assessed the digital ecosystem and a workshop in May reviewed the draft's findings. A UN course in July 2026 trained officials in Ashgabat on AI governance.",
+        "Turkmenistan has no AI law. In January 2026 the President approved proposals to draw up rules for the AI sector. The Ministry of Communications is preparing a first National AI Strategy for 2026–2028 with UNDP support: a seminar in March 2026 assessed the digital ecosystem and a workshop in May reviewed the draft's findings. A UN course in July 2026 trained officials in Ashgabat on AI governance.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 7618847, year: 2025 }, gdpPerCapita: { v: 6540, year: 2025 }, internet: { v: 18.0, year: 2016 } },
       oxford: { rank: 159, scores: [11.5, 32.61, 23.79, 8.13, 22.51, 27.83] },
@@ -496,7 +500,7 @@
       id: "cf", name: "Central African Republic", flag: "🇨🇫", region: "Central Africa", group: "Africa", geo: [18.56, 4.39], isoN: "140",
       stance: "No AI policy; AI shows up as a political and disinformation issue",
       summary:
-        "The Central African Republic has no AI strategy or AI law and ranks 192nd of 195 in the Oxford Insights readiness index. AI has surfaced mainly as a political issue: in 2026 the media regulator went after satirical AI-generated videos of leaders, and an AI company reported that its model had been misused in Bangui for a pro-Russian influence operation.",
+        "The Central African Republic has no AI strategy or AI law and ranks 192nd of 195 in the Oxford Insights readiness index. AI has surfaced mainly as a political issue: in 2026 the media regulator went after satirical AI-generated videos of leaders, and an AI company reported that its model had been misused in Bangui for a pro-Russian influence operation. In December 2026 the economy ministry was advancing an agreement with the start-up Amini to digitise the mining, land and forest registers with AI.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 5513282, year: 2025 }, gdpPerCapita: { v: 556, year: 2025 }, internet: { v: 13.8, year: 2024 } },
       oxford: { rank: 192, scores: [11.5, 22.64, 2.25, 13.91, 9.56, 11.77] },
@@ -592,7 +596,7 @@
       id: "xk", name: "Kosovo", flag: "🇽🇰", region: "Western Balkans", group: "Europe", geo: [21.17, 42.67], isoN: "XKX",
       stance: "Starting from zero: an EU AI Act gap analysis and a new digital ministry",
       summary:
-        "Kosovo has no AI law, no national AI strategy and no designated AI authority. An EU AI Act readiness assessment, published with the Prime Minister's Office in April 2026, mapped the gaps; personal data law is the main safeguard so far. A new Ministry of Digitalization and Public Administration, created in 2026, is the lead for future AI work. Kosovo is not covered by the Oxford Insights index.",
+        "Kosovo has no AI law, no national AI strategy and no designated AI authority. An EU AI Act readiness assessment dated April 2026, posted on the Prime Minister's Office website, mapped the gaps; personal data law is the main safeguard so far. A new Ministry of Digitalization and Public Administration, created in 2026, is the lead for future AI work. Kosovo is not covered by the Oxford Insights index.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Ministry of Digitalization and Public Administration", newestBodyDate: "2026" },
       stats: { population: { v: 1576876, year: 2025 }, gdpPerCapita: { v: 7899, year: 2025 }, internet: { v: 89.4, year: 2018 } },
       oxford: null,
@@ -600,7 +604,7 @@
       facts: [
         {
           topic: "Regulation", date: "2026-04",
-          text: "An EU AI Act readiness assessment published in April 2026, prepared with the Office of the Prime Minister, the Ministry of Digitalization and Public Administration and the Information and Privacy Agency with German (GIZ) support, found that Kosovo had no dedicated AI law, no national AI strategy and no authority designated for AI systems. Existing safeguards rest mainly on the personal data protection law (Law No. 06/L-082).",
+          text: "An EU AI Act readiness assessment dated April 2026, prepared with the Office of the Prime Minister, the Ministry of Digitalization and Public Administration and the Information and Privacy Agency with German (GIZ) support, found that Kosovo had no dedicated AI law, no national AI strategy and no authority designated for AI systems. Existing safeguards rest mainly on the personal data protection law (Law No. 06/L-082).",
           level: "single",
           sources: [S("Office of the Prime Minister of Kosovo - EU AI Act Readiness Assessment: The Republic of Kosovo (April 2026, Word document)", "https://kryeministri.rks-gov.net/wp-content/uploads/2026/06/EU-AI-Act-Readiness-Assessment-Republic-of-Kosovo_ENG.docx")],
         },
@@ -619,8 +623,8 @@
       id: "va", name: "Holy See (Vatican City)", flag: "🇻🇦", region: "Southern Europe", group: "Europe", geo: [12.45, 41.90], isoN: "336",
       stance: "A global moral voice on AI, with its own AI rules for the city-state",
       summary:
-        "The Holy See has made AI a central theme. Pope Leo XIV's first encyclical, Magnifica Humanitas (May 2026), is on safeguarding the human person in the age of AI, following the January 2025 note Antiqua et Nova. Vatican City State has had its own AI guidelines since January 2025, banning uses that violate human dignity or manipulate people, and setting up a commission on AI. It is not covered by the Oxford Insights index or World Bank data.",
-      glance: { firstStrategy: "2025 (Vatican City State AI guidelines)", latestStrategy: "2025 (Vatican City State AI guidelines)", newestBody: "—", newestBodyDate: "" },
+        "The Holy See has made AI a central theme. Pope Leo XIV's first encyclical, Magnifica Humanitas (May 2026), is on safeguarding the human person in the age of AI, following the January 2025 note Antiqua et Nova. Vatican City State has had its own AI guidelines since January 2025, banning uses that violate human dignity or manipulate people, and setting up a commission on AI. In May 2026 the Pope also approved an Inter-Dicasterial Commission on AI to coordinate the Holy See's own work and policies on AI. It is not covered by the Oxford Insights index or World Bank data.",
+      glance: { firstStrategy: "2025 (Vatican City State AI guidelines)", latestStrategy: "2025 (Vatican City State AI guidelines)", newestBody: "Inter-Dicasterial Commission on Artificial Intelligence", newestBodyDate: "2026-05-16" },
       stats: { population: null, gdpPerCapita: null, internet: null },
       oxford: null,
       msAdoption: null,

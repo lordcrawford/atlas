@@ -179,7 +179,7 @@
       id: "dj", name: "Djibouti", flag: "🇩🇯", region: "East Africa", group: "Africa", geo: [43.15, 11.59], isoN: "262",
       stance: "Hub ambitions: a first AI strategy for 2026–2030 drafted with UN help, framed as an accelerator for Vision 2035",
       summary:
-        "Djibouti began drafting its first national AI strategy in January 2026 with support from UNESCO and the UN's ESCWA, starting from a UNESCO readiness assessment. At the country's first National AI Forum on 2–3 September 2026, President Ismail Omar Guelleh said Djibouti aims to become East Africa's regional AI hub, and the government presented the outline of a National AI Strategy for 2026–2030.",
+        "Djibouti began drafting its first national AI strategy in January 2026 with support from UNESCO and the UN's ESCWA, starting from a UNESCO readiness assessment. At the country's first National AI Forum on 2–3 September 2026, President Ismail Omar Guelleh said Djibouti aims to become East Africa's regional AI hub, and the government presented the outline of a National AI Strategy for 2026–2030, which is not yet adopted. In July 2026 the government signed a $1.35 billion memorandum with the investor LinkWise that includes a 100 MW computing centre for AI.",
       glance: { firstStrategy: "2026–2030 strategy (presented, not yet adopted)", latestStrategy: "National AI Strategy 2026–2030 (draft)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 1184076, year: 2025 }, gdpPerCapita: { v: 3906, year: 2025 }, internet: { v: 65.3, year: 2024 } },
       oxford: { rank: 148, scores: [11.5, 37.67, 12.26, 26.8, 22.81, 23.89] },
@@ -235,7 +235,7 @@
       id: "sz", name: "Eswatini", flag: "🇸🇿", region: "Southern Africa", group: "Africa", geo: [31.13, -26.31], isoN: "748",
       stance: "Early stage: a national AI strategy in drafting, with AI starting to appear in public-sector plans",
       summary:
-        "Eswatini has no AI law or published AI strategy. It held its first AI Indaba in late 2024 with the UN, and the government has announced work on a national AI strategy alongside a Fourth Industrial Revolution strategy. The Auditor-General's strategic plan for 2026–2030 brings AI and digital tools into public-sector auditing.",
+        "Eswatini has no AI law or published AI strategy. It held its first AI Indaba in late 2024 with the UN, and the government has announced work on a national AI strategy alongside a Fourth Industrial Revolution strategy. The Auditor-General's strategic plan for 2026–2030 brings AI and digital tools into public-sector auditing, and in October 2026 the national standards body launched an AI Safety and Standards Centre of Excellence.",
       glance: { firstStrategy: "In development", latestStrategy: "National AI Strategy in development", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 1256174, year: 2025 }, gdpPerCapita: { v: 4108, year: 2025 }, internet: { v: 63.4, year: 2024 } },
       oxford: { rank: 137, scores: [16.0, 35.45, 42.99, 34.88, 10.61, 29.06] },

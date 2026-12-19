@@ -28,18 +28,19 @@
   // ---- El Salvador: special procurement regime for national AI projects
   const svProcure = [
     S("El Diario de Hoy - Proyectos de IA tendrán contratación directa en El Salvador y son declarados de utilidad pública (24 Sep 2026)", "https://www.elsalvador.com/noticias/nacional/proyectos-inteligencia-artificial-robotica/1295059/2026/"),
+    S("Diario El Mundo - Excluyen de la Ley de Compras Públicas las adquisiciones en proyectos nacionales de inteligencia artificial (23 Sep 2026)", "https://diario.elmundo.sv/politica/excluyen-de-la-ley-de-compras-publicas-las-adquisiciones-en-proyectos-nacionales-de-inteligencia-artificial"),
   ];
   addFacts("sv", {
     topic: "Regulation", date: "2026-09-23",
     text: "On 23 September 2026 the Legislative Assembly approved special provisions, proposed by the President through the economy minister, for national projects in AI and robotics. Projects that the National AI Agency (ANIA) designates as national projects, including data centres and computing infrastructure, are declared of public utility and may use direct contracting in some cases, and foreign specialists working for ANIA may be exempted from having their degrees recognised.",
-    level: "single",
+    level: "corroborated",
     sources: svProcure,
-    note: "The report does not give a decree number or vote count.",
+    note: "Diario El Mundo gives the vote as 57 in favour and 3 against, and says these purchases are excluded from the public procurement law. Neither report gives a decree number.",
   });
   addNews("sv", {
     date: "2026-09-23", title: "Assembly allows direct contracting for national AI projects",
     summary: "Special provisions let projects designated by the National AI Agency skip ordinary procurement in some cases and declare them of public utility.",
-    level: "single",
+    level: "corroborated",
     sources: svProcure,
   });
 

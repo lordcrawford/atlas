@@ -146,8 +146,8 @@
       id: "hu", name: "Hungary", flag: "🇭🇺", region: "Central Europe (EU)", group: "Europe", geo: [19.04, 47.5], isoN: "348",
       stance: "Early implementer: AI Act authorities set in law since December 2025",
       summary:
-        "Hungary adopted a National AI Strategy for 2020–2030 in 2020. Act LXXV of 2025, which implements the EU AI Act, took effect on 1 December 2025, making Hungary one of the first member states with its AI Act authorities set in law. It also created a Hungarian AI Council to give strategic guidance.",
-      glance: { firstStrategy: "2020", latestStrategy: "2020 (National AI Strategy 2020–2030)", newestBody: "Hungarian AI Council (Act LXXV of 2025)", newestBodyDate: "2025-12-01" },
+        "Hungary adopted a National AI Strategy for 2020–2030 in 2020 and published a renewed AI Strategy for 2025–2030 in September 2025. Act LXXV of 2025, which implements the EU AI Act, took effect on 1 December 2025, making Hungary one of the first member states with its AI Act authorities set in law. It also created a Hungarian AI Council to give strategic guidance, which first met on 15 December 2025.",
+      glance: { firstStrategy: "2020", latestStrategy: "2025 (AI Strategy 2025–2030)", newestBody: "Hungarian AI Council (Act LXXV of 2025)", newestBodyDate: "2025-12-15" },
       stats: { population: { v: 9514251, year: 2025 }, gdpPerCapita: { v: 25907, year: 2025 }, internet: { v: 93.8, year: 2024 } },
       oxford: { rank: 35, scores: [77.0, 56.02, 82.31, 82.61, 45.24, 54.17] },
       msAdoption: { h1_2025: 27.9, h2_2025: 29.8, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -221,9 +221,9 @@
     // ------------------------------------------------------------------ SLOVAKIA
     {
       id: "sk", name: "Slovakia", flag: "🇸🇰", region: "Central Europe (EU)", group: "Europe", geo: [17.11, 48.15], isoN: "703",
-      stance: "Building institutions: an AI plenipotentiary, a digital and AI council and the Perun supercomputer, while its AI Act law is finalised",
+      stance: "Building institutions: an AI plenipotentiary, a digital and AI council and the Perun supercomputer, with an AI Act law passed in December 2026 that makes the informatisation ministry the supervisor",
       summary:
-        "Slovakia's AI policy sits within its Digital Transformation Strategy 2030. In 2025 the government created the post of Government Plenipotentiary for AI, and in April 2026 it set up a Government Council for Digital Transformation and AI. The national supercomputer Perun, suited to training AI models, went into full operation on 31 March 2026. A dedicated law on AI Act supervision was still going through the legislative process in 2026.",
+        "Slovakia's AI policy sits within its Digital Transformation Strategy 2030. In 2025 the government created the post of Government Plenipotentiary for AI, and in April 2026 it set up a Government Council for Digital Transformation and AI. The national supercomputer Perun, suited to training AI models, went into full operation on 31 March 2026. On 8 December 2026 the National Council passed a law on state administration of AI and EU data rules, which makes the investment and informatisation ministry (MIRRI) the general AI Act market supervisor from 1 January 2027.",
       glance: { firstStrategy: "2019 (Digital Transformation Strategy 2030)", latestStrategy: "2019 (Digital Transformation Strategy 2030)", newestBody: "Government Council for Digital Transformation and AI", newestBodyDate: "2026-04-08" },
       stats: { population: { v: 5413813, year: 2025 }, gdpPerCapita: { v: 28544, year: 2025 }, internet: { v: 89.8, year: 2024 } },
       oxford: { rank: 73, scores: [19.0, 55.8, 72.5, 62.12, 31.39, 46.62] },
@@ -766,7 +766,7 @@
       id: "na", name: "Namibia", flag: "🇳🇦", region: "Southern Africa", group: "Africa", geo: [17.08, -22.56], isoN: "516",
       stance: "Capacity first: a national AI institute opened in 2026, with a strategy and an AI bill still in the works",
       summary:
-        "Namibia's research commission, NCRST, leads work on a national AI strategy. On 23 September 2026 it opened a National AI Institute in Windhoek, with centres matched to gaps found in the country's 2025 AI readiness assessment. An AI bill has been in drafting since 2025, alongside data protection and cybercrime bills.",
+        "Namibia's research commission, NCRST, leads work on a national AI strategy. On 23 September 2026 it opened a National AI Institute in Windhoek, with centres matched to gaps found in the country's 2025 AI readiness assessment. An AI bill was reported in drafting in 2025, alongside data protection and cybercrime bills; in August 2026 the ICT minister said the strategy would be finished before any AI legislation is introduced.",
       glance: { firstStrategy: "In development", latestStrategy: "National AI Strategy in development (NCRST)", newestBody: "National AI Institute", newestBodyDate: "2026-09-23" },
       stats: { population: { v: 3092816, year: 2025 }, gdpPerCapita: { v: 4876, year: 2025 }, internet: { v: 64.9, year: 2024 } },
       oxford: { rank: 110, scores: [19.5, 34.85, 52.88, 44.8, 28.21, 47.15] },
@@ -808,7 +808,7 @@
       id: "cv", name: "Cabo Verde", flag: "🇨🇻", region: "West Africa", group: "Africa", geo: [-23.51, 14.93], isoN: "132",
       stance: "Data first: national data and AI strategies for public administration started in 2026",
       summary:
-        "Cabo Verde began work on its first National Data Strategy in 2025. On 28 April 2026 it formally started drafting a Data Strategy for Public Administration together with a national AI strategy, which the government says will ensure ethical and responsible use of AI.",
+        "Cabo Verde began work on its first National Data Strategy in 2025. On 28 April 2026 it formally started drafting a Data Strategy for Public Administration together with a national AI strategy, which the government of the day said would ensure ethical and responsible use of AI. A new government took office after the 2026 election; its programme of July 2026 names AI among the technologies it will promote but does not mention the AI strategy, and none had been adopted by mid-December 2026.",
       glance: { firstStrategy: "In development (2026)", latestStrategy: "National AI Strategy in development", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 527326, year: 2025 }, gdpPerCapita: { v: 5796, year: 2025 }, internet: { v: 74.7, year: 2024 } },
       oxford: { rank: 122, scores: [15.5, 35.0, 35.49, 66.55, 11.59, 36.58] },
@@ -1001,7 +1001,7 @@
       id: "hn", name: "Honduras", flag: "🇭🇳", region: "Central America", group: "Americas", geo: [-87.21, 14.07], isoN: "340",
       stance: "First steps through digital government and a bill on AI-enabled cyberbullying",
       summary:
-        "In June 2026 President Nasry Asfura's government and the Inter-American Development Bank agreed to develop an AI tool to review government procedures and cut red tape. Congress is also set to debate a reform to criminalise AI-enabled cyberbullying in schools.",
+        "In June 2026 President Nasry Asfura's government and the Inter-American Development Bank agreed to develop an AI tool to review government procedures and cut red tape. In June 2026 Congress was set to debate a reform to criminalise AI-enabled cyberbullying in schools. In October 2026 the government said about 60,000 teachers would be trained to use AI under a programme with Google.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 11005850, year: 2025 }, gdpPerCapita: { v: 3598, year: 2025 }, internet: { v: 58.6, year: 2024 } },
       oxford: { rank: 157, scores: [4.0, 36.49, 38.67, 18.23, 10.87, 21.85] },
@@ -1145,10 +1145,10 @@
     // ------------------------------------------------------------------ BAHAMAS
     {
       id: "bs", name: "Bahamas", flag: "🇧🇸", region: "Caribbean", group: "Americas", geo: [-77.35, 25.05], isoN: "044",
-      stance: "Policy in preparation: an AI white paper for Cabinet and a labour-market skills push",
+      stance: "Law in preparation: an AI Governance Act and a permanent AI authority promised, with drafting under way",
       summary:
-        "In June 2025 the government said it was preparing an AI white paper and policy for Cabinet, aiming to be a first mover in the Caribbean. In June 2026 the labour minister set out a plan to build an AI-literate workforce with skills training and regulatory safeguards.",
-      glance: { firstStrategy: "—", latestStrategy: "AI white paper in preparation", newestBody: "—", newestBodyDate: "" },
+        "The Bahamas has no AI law or adopted AI policy. A white paper for Cabinet was announced in June 2025 and an expert committee on a national AI policy that September; the committee's status was unclear by May 2026. The May 2026 Speech from the Throne promised an Artificial Intelligence Governance Act with a national AI commission, and in June 2026 the innovation minister said a National AI Committee would help draft the first AI legislation, which would create a permanent AI Authority. In August 2026 the data protection commissioner said drafting was under way.",
+      glance: { firstStrategy: "—", latestStrategy: "— (AI white paper announced 2025; AI Governance Act being drafted)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 403033, year: 2025 }, gdpPerCapita: { v: 39455, year: 2024 }, internet: { v: 92.5, year: 2024 } },
       oxford: { rank: 123, scores: [8.0, 40.26, 53.62, 42.14, 14.55, 23.19] },
       msAdoption: null,
@@ -1188,7 +1188,7 @@
       id: "gy", name: "Guyana", flag: "🇬🇾", region: "South America (Caribbean)", group: "Americas", geo: [-58.16, 6.8], isoN: "328",
       stance: "Sector by sector: AI plans in health and policing",
       summary:
-        "Government AI work in Guyana is happening sector by sector: in April 2026 the health minister set out plans for AI-supported predictive healthcare, and in May 2026 President Irfaan Ali announced a move to AI-powered, data-driven policing.",
+        "Government AI work in Guyana is happening sector by sector: in April 2026 the health minister set out plans for AI-supported predictive healthcare, and in May 2026 President Irfaan Ali announced a move to AI-powered, data-driven policing. In December 2026 he said the government was moving to set up a national framework of safeguards against AI misuse; no bill has been published.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 835986, year: 2025 }, gdpPerCapita: { v: 32414, year: 2025 }, internet: { v: 83.0, year: 2024 } },
       oxford: { rank: 146, scores: [15.5, 35.62, 39.29, 19.69, 12.27, 31.02] },

@@ -89,14 +89,14 @@
     summary: "Parliament moved the government's bill on state administration of AI and EU data rules to second reading. It makes the investment and informatisation ministry the main AI market supervisor and is meant to take effect on 1 January 2027.",
     level: "single",
     sources: skBill,
-    note: "Both reports are by TASR. The bill's later progress was not confirmed when checked on 29 Nov 2026.",
+    note: "Both reports are by TASR. The National Council passed the bill on 8 December 2026 (see the December 2026 entry).",
   });
   addFacts("sk", {
     topic: "Regulation", date: "2026-09-17",
     text: "On 26 August 2026 the government approved a bill on state administration in artificial intelligence and European data regulation, which sets national powers, controls and sanctions under the EU AI Act, the Data Governance Act and the Data Act. On 17 September 2026 the National Council passed it to second reading. The Ministry of Investments, Regional Development and Informatization (MIRRI) would be the general AI market supervisor and single point of contact, with the National Security Authority, the data protection office, the Inspection Service Office and the justice ministry supervising selected areas, and would run an AI regulatory sandbox. A planned Digital Integrity Office was dropped for budget reasons. Data-rule fines reach €10 million or 4% of turnover, and the law is meant to apply from 1 January 2027.",
     level: "single",
     sources: skBill,
-    note: "Real-time biometric identification for law enforcement is left to the Interior Ministry. The parliament's bill pages could not be read (access refused), so the print number and later readings are unconfirmed.",
+    note: "Real-time biometric identification for law enforcement is left to the Interior Ministry. The parliament's bill pages could not be read (access refused), so the print number is unconfirmed. The National Council passed the bill on 8 December 2026 (see the December 2026 entry).",
   });
 
   // ---- Bulgaria: opposition AI bill rejected in committee

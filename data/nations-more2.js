@@ -9,10 +9,10 @@
     // ------------------------------------------------------------------ SWEDEN
     {
       id: "se", name: "Sweden", flag: "🇸🇪", region: "Northern Europe (EU)", group: "Europe", geo: [18.07, 59.33], isoN: "752",
-      stance: "Commission-led catch-up: a 2026 strategy aiming for the global top ten, with PTS proposed to lead AI Act supervision",
+      stance: "Commission-led catch-up: a 2026 strategy aiming for the global top ten, with PTS leading AI Act supervision by government decision until a law is passed",
       summary:
         "Sweden had a short AI 'national approach' from 2018 but was widely seen as falling behind. A government AI Commission delivered a roadmap of 75 proposals, and in February 2026 the government published a national AI strategy that aims to put Sweden among the world's top ten AI nations. In October 2025 a government inquiry proposed AI Act legislation with the telecoms regulator PTS as the main market-surveillance authority; in June 2026, pending that law, the government named PTS and four other agencies as its AI Act authorities by decision until the end of 2026.",
-      glance: { firstStrategy: "2018", latestStrategy: "2026 (National AI Strategy)", newestBody: "PTS proposed as main AI Act authority", newestBodyDate: "2025-10-06" },
+      glance: { firstStrategy: "2018", latestStrategy: "2026 (National AI Strategy)", newestBody: "PTS named main AI Act authority (by government decision)", newestBodyDate: "2026-06-04" },
       stats: { population: { v: 10596620, year: 2025 }, gdpPerCapita: { v: 63133, year: 2025 }, internet: { v: 95.8, year: 2025 } },
       oxford: { rank: 23, scores: [89.04, 67.49, 81.52, 73.81, 57.03, 61.17] },
       msAdoption: { h1_2025: 31.2, h2_2025: 33.3, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -103,10 +103,10 @@
     // ------------------------------------------------------------------ PORTUGAL
     {
       id: "pt", name: "Portugal", flag: "🇵🇹", region: "Southern Europe (EU)", group: "Europe", geo: [-9.14, 38.72], isoN: "620",
-      stance: "Language sovereignty: a fully open national LLM for European Portuguese",
+      stance: "Language sovereignty: a fully open national LLM for European Portuguese, with a National AI Agenda for 2026 to 2030",
       summary:
-        "Portugal's flagship AI project is Amália, an open large language model for European Portuguese. It was announced by the Prime Minister in November 2024 and released openly in July 2026. In September 2025 the government said it would name ANACOM, the communications regulator, as its main EU AI Act market-surveillance authority.",
-      glance: { firstStrategy: "2019", latestStrategy: "2019 (AI Portugal 2030)", newestBody: "ANACOM (AI Act authority)", newestBodyDate: "2025-09" },
+        "Portugal's flagship AI project is Amália, an open large language model for European Portuguese. It was announced by the Prime Minister in November 2024 and released openly in July 2026. In January 2026 the government approved a National AI Agenda (ANIA) with an action plan for 2026 to 2030 and more than €400 million of investment, mostly from EU funds. In September 2025 the government said it would name ANACOM, the communications regulator, as its main EU AI Act market-surveillance authority.",
+      glance: { firstStrategy: "2019", latestStrategy: "2026 (National AI Agenda, ANIA)", newestBody: "ANACOM (AI Act authority)", newestBodyDate: "2025-09" },
       stats: { population: { v: 10804871, year: 2025 }, gdpPerCapita: { v: 32082, year: 2025 }, internet: { v: 88.5, year: 2024 } },
       oxford: { rank: 28, scores: [57.5, 55.38, 93.55, 81.87, 52.86, 69.68] },
       msAdoption: { h1_2025: 22.4, h2_2025: 24.2, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -170,7 +170,7 @@
       id: "gr", name: "Greece", flag: "🇬🇷", region: "Southern Europe (EU)", group: "Europe", geo: [23.73, 37.98], isoN: "300",
       stance: "Partnership-driven: OpenAI in schools, an EU AI Factory and a new national supercomputer, with a national AI Act law passed in 2026",
       summary:
-        "Greece signed one of the first national education deals with OpenAI in 2025, bringing ChatGPT Edu into secondary schools. It hosts 'Pharos', one of the EU's first seven AI Factories, built around the new Daedalus national supercomputer. In July 2026 Parliament passed a law applying the EU AI Act, with the data protection authority as the main market-surveillance body, and in late 2026 it debated a Labour Ministry bill setting rules for AI and algorithms at work.",
+        "Greece signed one of the first national education deals with OpenAI in 2025, bringing ChatGPT Edu into secondary schools. It hosts 'Pharos', one of the EU's first seven AI Factories, built around the new Daedalus national supercomputer. In July 2026 Parliament passed a law applying the EU AI Act, with the data protection authority as the main market-surveillance body, and in early December 2026 it passed a Labour Ministry bill setting rules for AI and algorithms at work and protecting platform workers.",
       glance: { firstStrategy: "2024", latestStrategy: "2024 (AI Blueprint)", newestBody: "Pharos AI Factory", newestBodyDate: "2024-12" },
       stats: { population: { v: 10413962, year: 2025 }, gdpPerCapita: { v: 26948, year: 2025 }, internet: { v: 86.3, year: 2024 } },
       oxford: { rank: 42, scores: [76.5, 52.39, 75.53, 78.76, 41.5, 62.47] },
@@ -277,8 +277,8 @@
       id: "al", name: "Albania", flag: "🇦🇱", region: "Southeast Europe", group: "Europe", geo: [19.82, 41.33], isoN: "008",
       stance: "Headline experiment: an AI 'minister' for public procurement",
       summary:
-        "In September 2025 Prime Minister Edi Rama presented Diella, an AI system shown as an avatar, as a member of his new cabinet responsible for public procurement, a sector long flagged for corruption. Diella had already worked as a virtual assistant on the e-Albania services portal. In May 2026 the information society agency put a draft AI law modelled on the EU AI Act out for consultation.",
-      glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Diella (AI procurement 'minister')", newestBodyDate: "2025-09-11" },
+        "In September 2025 Prime Minister Edi Rama presented Diella, an AI system shown as an avatar, as a member of his new cabinet responsible for public procurement, a sector long flagged for corruption. Diella had already worked as a virtual assistant on the e-Albania services portal. The information society agency put a draft national AI strategy for 2025–2030 out for consultation in August 2025 and a draft AI law modelled on the EU AI Act in May 2026; neither is on record as adopted.",
+      glance: { firstStrategy: "—", latestStrategy: "2025 (draft National AI Strategy 2025–2030, consultation)", newestBody: "Diella (AI procurement 'minister')", newestBodyDate: "2025-09-11" },
       stats: { population: { v: 2349580, year: 2025 }, gdpPerCapita: { v: 12998, year: 2025 }, internet: { v: 85.9, year: 2024 } },
       oxford: { rank: 85, scores: [23.0, 51.21, 51.67, 68.95, 24.35, 41.6] },
       msAdoption: { h1_2025: 15.8, h2_2025: 16.5, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -457,7 +457,7 @@
       id: "om", name: "Oman", flag: "🇴🇲", region: "Middle East / Gulf", group: "Middle East", geo: [58.41, 23.59], isoN: "512",
       stance: "Programme-driven: national AI programme (2024–2026) feeding a new digital-economy roadmap",
       summary:
-        "Oman's Ministry of Transport, Communications and IT launched a National Programme for AI and Advanced Digital Technologies in 2024 under Vision 2040. It ran government pilots in health, justice and procurement, and planned an Omani language model. A 2026–2030 digital-economy roadmap followed in March 2026.",
+        "Oman's Ministry of Transport, Communications and IT launched a National Programme for AI and Advanced Digital Technologies in 2024 under Vision 2040. It ran government pilots in health, justice and procurement, and planned an Omani language model. A 2026–2030 digital-economy roadmap followed in March 2026, and a royal decree of April 2026 created an Artificial Intelligence Special Zone in Muscat.",
       glance: { firstStrategy: "2022 (executive programme)", latestStrategy: "2024 (National AI Programme 2024–2026)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 5494691, year: 2025 }, gdpPerCapita: { v: 19947, year: 2025 }, internet: { v: 95.3, year: 2024 } },
       oxford: { rank: 61, scores: [88.5, 47.22, 72.0, 71.0, 40.29, 41.09] },
@@ -615,7 +615,7 @@
       id: "bw", name: "Botswana", flag: "🇧🇼", region: "Southern Africa", group: "Africa", geo: [25.91, -24.65], isoN: "072",
       stance: "Policy in final drafting after a UNESCO readiness assessment",
       summary:
-        "Botswana has been finalising its first National AI Policy after a UNESCO readiness assessment, but none had been published by early December 2026.",
+        "Botswana has been finalising its first National AI Policy after a UNESCO readiness assessment, but none had been adopted by mid-December 2026; in July 2026 a draft was reported to be under debate by stakeholders. A draft National Data Policy and a Data Strategy for 2027–2032 were under review in late 2026, and a state-run Tier III national data centre opened in November 2025.",
       glance: { firstStrategy: "—", latestStrategy: "Draft National AI Policy (2025–26)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 2562122, year: 2025 }, gdpPerCapita: { v: 7778, year: 2025 }, internet: { v: 57.5, year: 2024 } },
       oxford: { rank: 109, scores: [19.5, 40.13, 60.63, 39.11, 27.83, 32.04] },
@@ -623,7 +623,7 @@
       facts: [
         {
           topic: "Strategy & readiness", date: "2025-08-13",
-          text: "In August 2025 the government said it was finalising a National AI Policy following an AI readiness assessment carried out with UNESCO. Assistant Minister of Communications and Innovation Shawn Nthaile said so at the Botswana Tech Summit.",
+          text: "In August 2025 the government said it was finalising a National AI Policy following an AI readiness assessment carried out with UNESCO. Assistant Minister of Communications and Innovation Shawn Ntlhaile said so at the Botswana Tech Summit.",
           level: "single",
           sources: [
             S("Daily News (Botswana Government) - Artificial Intelligence Policy in final stage (13 Aug 2025) (Internet Archive copy)", "https://web.archive.org/web/20261017042303/https://dailynews.gov.bw/news-detail/88106"),

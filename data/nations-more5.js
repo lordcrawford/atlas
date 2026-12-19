@@ -64,7 +64,7 @@
       id: "mk", name: "North Macedonia", flag: "🇲🇰", region: "Western Balkans", group: "Europe", geo: [21.43, 42.0], isoN: "807",
       stance: "AI inside a digital strategy: no standalone AI strategy, but an EU-funded national AI centre linked to Greece's AI Factory",
       summary:
-        "North Macedonia has no AI law, AI regulator or adopted national AI strategy; a working group set up in 2021 to draft one has barely met. AI is instead a pillar of its SMART/MK 2030 ICT strategy. In October 2025 the digital ministry launched Vezilka, a roughly €6 million National Centre for AI funded largely by the EU and affiliated with the Pharos AI Factory in Greece.",
+        "North Macedonia has no AI law, AI regulator or adopted national AI strategy; a working group set up in 2021 to draft one has barely met. In October 2026 the digital minister said a draft strategy would be published within days and adopted by the end of the year; neither had been confirmed by mid-December. AI is instead a pillar of its SMART/MK 2030 ICT strategy. In October 2025 the digital ministry launched Vezilka, a roughly €6 million National Centre for AI funded largely by the EU and affiliated with the Pharos AI Factory in Greece.",
       glance: { firstStrategy: "—", latestStrategy: "SMART/MK 2030 (ICT strategy with AI pillar)", newestBody: "Vezilka National Centre for AI", newestBodyDate: "2025-10-14" },
       stats: { population: { v: 1820909, year: 2025 }, gdpPerCapita: { v: 10490, year: 2025 }, internet: { v: 93.1, year: 2025 } },
       oxford: { rank: 107, scores: [34.5, 41.12, 45.0, 46.55, 24.85, 38.98] },
@@ -367,8 +367,8 @@
       id: "tj", name: "Tajikistan", flag: "🇹🇯", region: "Central Asia", group: "Asia-Pacific", geo: [68.78, 38.56], isoN: "762",
       stance: "Diplomatic leader: a 2040 AI strategy at home and the UN's first regional AI resolution abroad",
       summary:
-        "Tajikistan adopted a national AI strategy to 2040 in 2022, aiming for up to 5% of GDP from AI-related activity. In 2025 the UN General Assembly adopted Tajikistan's resolution on AI for sustainable development in Central Asia, the UN's first regional AI resolution, which proposes a Regional AI Centre in Dushanbe. The president has also proposed a National AI Corporation.",
-      glance: { firstStrategy: "2022 (AI Strategy to 2040)", latestStrategy: "2022 (AI Strategy to 2040)", newestBody: "—", newestBodyDate: "" },
+        "Tajikistan adopted a national AI strategy to 2040 in 2022, aiming for up to 5% of GDP from AI-related activity; an official said in September 2026 that the strategy is being revised. An AI Council under the Ministry of Industry and New Technologies coordinates projects under it. In 2025 the UN General Assembly adopted Tajikistan's resolution on AI for sustainable development in Central Asia, the UN's first regional AI resolution, which proposes a Regional AI Centre in Dushanbe. The president has also proposed a National AI Corporation.",
+      glance: { firstStrategy: "2022 (AI Strategy to 2040)", latestStrategy: "2022 (AI Strategy to 2040; revision under way in 2026)", newestBody: "AI Council (Ministry of Industry and New Technologies)", newestBodyDate: "" },
       stats: { population: { v: 10786734, year: 2025 }, gdpPerCapita: { v: 1637, year: 2025 }, internet: { v: 55.8, year: 2024 } },
       oxford: { rank: 130, scores: [54.0, 20.68, 38.79, 23.69, 21.23, 38.34] },
       msAdoption: { h1_2025: 5.1, h2_2025: 5.6, q1_2026: null, q2_2026: null, rankLatest: null, regional: true, regionLabel: "Central Asia" },
@@ -386,11 +386,13 @@
         {
           topic: "Strategy & readiness", date: "2022",
           text: "Tajikistan's 2022 National AI Strategy sets a target of up to 5% of GDP from AI-related economic activity by 2040.",
-          level: "single",
+          level: "verified",
           sources: [
             S("News Central Asia - Tajikistan's pioneering AI leadership (Oct 2025)", "https://www.newscentralasia.net/2025/10/28/tajikistans-pioneering-ai-leadership-in-central-asia-and-beyond/"),
+            S("The Times of Central Asia - Tajikistan aims to employ AI to achieve 5% of GDP by 2040 (5 Aug 2024)", "https://timesca.com/tajikistan-aims-to-employ-ai-to-achieve-5-of-gdp-by-2040/"),
+            S("ITU - Regional Office for the CIS news: UN Expertise on Demand deployment in Tajikistan (7 Oct 2026)", "https://www.itu.int/en/ITU-D/Regional-Presence/CIS/Pages/News/20260918.aspx"),
           ],
-          note: "Qazinform reported in April 2026 that Tajikistan 'has adopted' its 2040 AI strategy, announced at an SCO ministers' meeting; this may refer to a revised version.",
+          note: "Khovar and Qazinform reported in April 2026 that Tajikistan 'has adopted' its 2040 AI strategy, in a speech to SCO ministers; Khovar's report gives no adoption date and the Times of Central Asia dates the strategy to 2022, so this is read as the 2022 document. The ITU page confirms the 5% target and the 2040 horizon but not the year of adoption.",
         },
         {
           topic: "Institutions", date: "2025-12",
@@ -445,8 +447,10 @@
         {
           topic: "Public sector", date: "2026-03",
           text: "A government AI adoption framework, built on modular and sovereign architecture, was opened for consultation.",
-          level: "single",
+          level: "corroborated",
+          note: "The acting ICT minister announced the draft, titled DG × DPI ^ AI, on 24 February 2026 and said it would be published on 27 February. It was superseded by the revised draft National AI Policy of November 2026.",
           sources: [
+            S("DICT PNG - Acting ICT Minister announce release of draft AI Adoption Framework for public consultation (25 Feb 2026)", "https://www.ict.gov.pg/acting-ict-minister-announce-release-of-draft-ai-adoption-framework-for-public-consultation/"),
             S("Biometric Update - Next steps in PNG's DPI rollout include AI adoption (3 Mar 2026)", "https://www.biometricupdate.com/202603/next-steps-in-papua-new-guineas-dpi-rollout-include-digital-id-for-kyc-ai-adoption"),
           ],
         },
@@ -511,7 +515,7 @@
           text: "UNESCO selected EDiSON, an AI-supported disaster risk management system developed by SAP Japan and an Oita University venture, for use in Solomon Islands.",
           level: "single",
           sources: [
-            S("SAP News - SAP and UNESCO launch AI-assisted disaster risk system in Solomon Islands (19 Nov 2025)", "https://news.sap.com/2025/11/sap-unesco-launch-ai-assisted-disaster-risk-management-system-solomon-islands/"),
+            S("Le Monde Informatique - Avec l'IA, l'Unesco anticipe et gère les catastrophes naturelles (3 Dec 2025)", "https://www.lemondeinformatique.fr/donnees-ia/2025-12-03-avec-l-ia-l-unesco-anticipe-et-gere-les-catastrophes-naturelles"),
           ],
         },
       ],
@@ -521,7 +525,7 @@
           summary: "EDiSON merges real-time and historical data to help authorities act during cyclones and floods.",
           level: "single",
           sources: [
-            S("SAP News", "https://news.sap.com/2025/11/sap-unesco-launch-ai-assisted-disaster-risk-management-system-solomon-islands/"),
+            S("Le Monde Informatique - Avec l'IA, l'Unesco anticipe et gère les catastrophes naturelles (3 Dec 2025)", "https://www.lemondeinformatique.fr/donnees-ia/2025-12-03-avec-l-ia-l-unesco-anticipe-et-gere-les-catastrophes-naturelles"),
           ],
         },
       ],
@@ -540,10 +544,12 @@
       facts: [
         {
           topic: "Institutions", date: "2026-04",
-          text: "President Surangel Whipps Jr signed an executive order creating an Office of Applied Technology and Strategy within the Office of the President, to strengthen cybersecurity, streamline government systems and push e-government after cyberattacks on key institutions.",
-          level: "single",
+          text: "President Surangel Whipps Jr signed an executive order creating an Office of Applied Technology and Strategy within the Office of the President, to strengthen cybersecurity, streamline government systems and push e-government after cyberattacks on key institutions. The office is headed by a Chief Technology Officer appointed by the president; it advises on major technology matters, reviews procurement and sets government-wide standards.",
+          level: "corroborated",
+          note: "Island Times reported on Friday 10 April 2026 that the order was signed that day. Announcing it, the president listed how to use AI among the questions the office will handle.",
           sources: [
             S("PINA - Palau is stepping up its digital defences (13 Apr 2026)", "https://pina.com.fj/2026/04/13/palau-is-stepping-up-its-digital-defences/"),
+            S("Island Times - Whipps establishes Office of Applied Technology and Strategy to bolster cybersecurity, e-government (10 Apr 2026)", "https://islandtimes.org/whipps-establishes-office-of-applied-technology-and-strategy-to-bolster-cybersecurity-e-government/"),
           ],
         },
       ],
@@ -551,9 +557,10 @@
         {
           date: "2026-04", title: "Palau creates presidential technology office",
           summary: "The new office will coordinate cybersecurity, e-government and AI use across government.",
-          level: "single",
+          level: "corroborated",
           sources: [
-            S("PINA", "https://pina.com.fj/2026/04/13/palau-is-stepping-up-its-digital-defences/"),
+            S("PINA - Palau is stepping up its digital defences (13 Apr 2026)", "https://pina.com.fj/2026/04/13/palau-is-stepping-up-its-digital-defences/"),
+            S("Island Times - Whipps establishes Office of Applied Technology and Strategy to bolster cybersecurity, e-government (10 Apr 2026)", "https://islandtimes.org/whipps-establishes-office-of-applied-technology-and-strategy-to-bolster-cybersecurity-e-government/"),
           ],
         },
       ],
@@ -564,8 +571,8 @@
       id: "ps", name: "Palestine", flag: "🇵🇸", region: "Levant", group: "Middle East", geo: [35.2, 31.9], isoN: "275",
       stance: "Building under occupation: AI skills targets and a new digital economy council, with war and access limits as constraints",
       summary:
-        "The Palestinian Ministry of Telecommunications and Digital Economy launched a public policy document for the telecoms and IT sectors for 2026–2028. In April 2026, at the launch of Palestine AI Week and a technology park, Prime Minister Mohammad Mustafa announced a National Council for Digital Economy and targets to train 10,000 young people in AI-related skills and make half of key government transactions paperless within 18 months.",
-      glance: { firstStrategy: "—", latestStrategy: "Telecoms and IT public policy 2026–2028", newestBody: "National Council for Digital Economy (announced)", newestBodyDate: "2026-04-27" },
+        "A national AI team formed by the Council of Ministers in 2021 produced a National AI Strategy, launched in 2023 according to the US Commerce Department; no official text was found online. The Ministry of Telecommunications and Digital Economy also launched a public policy document for the telecoms and IT sectors for 2026–2028, which touches on AI. In April 2026, at the launch of Palestine AI Week and a technology park, Prime Minister Mohammad Mustafa announced a National Council for Digital Economy and targets to train 10,000 young people in AI-related skills and make half of key government transactions paperless within 18 months.",
+      glance: { firstStrategy: "2023 (National AI Strategy, text not found online)", latestStrategy: "2023 (National AI Strategy); telecoms and IT public policy 2026–2028 touches on AI", newestBody: "National Council for Digital Economy (announced)", newestBodyDate: "2026-04-27" },
       stats: { population: { v: 5413596, year: 2025 }, gdpPerCapita: { v: 3171, year: 2025 }, internet: { v: 86.6, year: 2023 } },
       oxford: { rank: 115, scores: [42.5, 43.53, 17.42, 44.58, 37.58, 17.1] },
       msAdoption: null,
@@ -573,9 +580,11 @@
         {
           topic: "Skills & education", date: "2026-04-27",
           text: "Prime Minister Mohammad Mustafa announced a National Council for Digital Economy and set targets including training 10,000 young people in AI-related skills, employing 1,000 graduates a year in the field, and digitising 50% of key government transactions within 18 months.",
-          level: "single",
+          level: "corroborated",
+          note: "Al-Quds gives the digitisation target as 50% of government services by 2028 and adds a goal of cutting the time for official transactions by up to 40%.",
           sources: [
             S("Sada News - Mustafa at launch of Palestine Week for AI 2026 (27 Apr 2026)", "https://www.sadanews.ps/en/news/297124.html"),
+            S("Al-Quds - Mustafa launches national plan to boost AI and digital economy in Palestine (28 Apr 2026)", "https://alquds.com/en/posts/237334"),
           ],
         },
         {
@@ -680,7 +689,7 @@
       id: "bz", name: "Belize", flag: "🇧🇿", region: "Central America", group: "Americas", geo: [-88.77, 17.25], isoN: "084",
       stance: "Courts first: a judicial rule on generative AI and regional digital leadership",
       summary:
-        "Belize's Senior Courts issued a practice direction on the ethical use of generative AI in court proceedings in August 2025, requiring disclosure of AI use. In July 2026 Belize took the six-month presidency of the Central American (SICA) regional digital strategy group, with cybersecurity and AI among its priorities. The e-governance ministry backs 'augmented' AI that supports rather than replaces public officers.",
+        "Belize's Senior Courts issued a practice direction on the ethical use of generative AI in court proceedings in August 2025, requiring disclosure of AI use. In July 2026 Belize took the six-month presidency of the Central American (SICA) regional digital strategy group, with cybersecurity and AI among its priorities. In June 2026 the government said it intends to develop a national AI policy and has asked the Inter-American Development Bank for help. The e-governance ministry backs 'augmented' AI that supports rather than replaces public officers.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 422924, year: 2025 }, gdpPerCapita: { v: 7865, year: 2025 }, internet: { v: 80.0, year: 2024 } },
       oxford: { rank: 158, scores: [7.5, 35.58, 23.08, 19.19, 13.59, 32.95] },
@@ -689,9 +698,10 @@
         {
           topic: "International", date: "2026-07",
           text: "Belize took the July–December 2026 presidency of the group implementing the Central American Integration System's Regional Digital Strategy, with cybersecurity and AI among its focus areas.",
-          level: "single",
+          level: "corroborated",
           sources: [
             S("Greater Belize Media - Belize takes regional digital leadership (4 Jul 2026)", "https://www.greaterbelize.com/belize-takes-regional-digital-leadership-sets-sights-on-cybersecurity-and-ai/"),
+            S("Government of Belize Press Office - Belize Assumes Pro Tempore Presidency of ERDI (2 Jul 2026)", "https://www.pressoffice.gov.bz/?p=18207"),
           ],
         },
         {
@@ -708,9 +718,10 @@
         {
           date: "2026-07", title: "Belize leads SICA digital strategy group",
           summary: "Belize's six-month presidency prioritises cybersecurity, electronic signatures and locally tailored AI.",
-          level: "single",
+          level: "corroborated",
           sources: [
             S("Greater Belize Media", "https://www.greaterbelize.com/belize-takes-regional-digital-leadership-sets-sights-on-cybersecurity-and-ai/"),
+            S("Government of Belize Press Office - Belize Assumes Pro Tempore Presidency of ERDI (2 Jul 2026)", "https://www.pressoffice.gov.bz/?p=18207"),
           ],
         },
       ],
@@ -810,9 +821,9 @@
     // ------------------------------------------------------------------ SAINT LUCIA
     {
       id: "lc", name: "Saint Lucia", flag: "🇱🇨", region: "Caribbean", group: "Americas", geo: [-60.99, 14.01], isoN: "662",
-      stance: "Early stage: AI debated in schools and productivity policy",
+      stance: "Early stage: consultants sought in 2026 to write a first AI policy and law",
       summary:
-        "The government of Saint Lucia has pushed AI for productivity since 2024, and in January 2026 the education and digital transformation minister raised concerns about AI use in Caribbean exam coursework.",
+        "Saint Lucia has no AI law or AI policy. In spring 2026 the government sought a consulting firm, under the World Bank-financed Caribbean Digital Transformation Project, to develop its first national AI policy and legislative framework. It has pushed AI for productivity since 2024, and in January 2026 the education and digital transformation minister raised concerns about AI use in Caribbean exam coursework.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 180149, year: 2025 }, gdpPerCapita: { v: 14746, year: 2025 }, internet: { v: 68.2, year: 2024 } },
       oxford: { rank: 142, scores: [4.0, 40.16, 34.38, 37.0, 13.0, 22.66] },
@@ -852,7 +863,7 @@
       id: "ag", name: "Antigua and Barbuda", flag: "🇦🇬", region: "Caribbean", group: "Americas", geo: [-61.85, 17.12], isoN: "028",
       stance: "Draft law, no strategy: the prime minister says AI legislation is drafted, with AI scholarships and health and school plans",
       summary:
-        "Antigua and Barbuda has no AI law or national AI strategy. In August 2025 Prime Minister Gaston Browne said draft legislation had been prepared to guard against misuse of AI, and that the government had funded dozens of scholarships in AI and computer science. Earlier in 2025 he set out plans to use AI in health care and education.",
+        "Antigua and Barbuda has no AI law or national AI strategy. In August 2025 Prime Minister Gaston Browne said draft legislation had been prepared to guard against misuse of AI, and that the government had funded dozens of scholarships in AI and computer science. Earlier in 2025 he set out plans to use AI in health care and education. In May 2026 the government released a national AI readiness assessment report.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 94209, year: 2025 }, gdpPerCapita: { v: 24819, year: 2025 }, internet: { v: 72.7, year: 2024 } },
       oxford: { rank: 147, scores: [23.0, 32.23, 48.38, 12.71, 12.68, 23.49] },

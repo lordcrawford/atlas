@@ -158,8 +158,8 @@
       id: "tr", name: "Türkiye", flag: "🇹🇷", region: "Southeast Europe", group: "Europe", geo: [32.85, 39.93], isoN: "792",
       stance: "Presidential AI plans: a 2021–2025 strategy followed by an AI Action Plan for 2026–2030, with access to European AI computing",
       summary:
-        "Türkiye's National Artificial Intelligence Strategy 2021–2025 was issued by presidential circular in August 2021, with six priorities and a steering board chaired by the Vice President. Its action plan was updated for 2024–2025, and in August 2026 a presidential circular put in place the Türkiye AI Action Plan 2026–2030, coordinated by the Ministry of Industry and Technology. Through TÜBİTAK, Türkiye is a partner in the EuroHPC AI Factory at the Barcelona Supercomputing Center.",
-      glance: { firstStrategy: "2021 (National AI Strategy 2021–2025)", latestStrategy: "2026 (Türkiye AI Action Plan 2026–2030)", newestBody: "AI Strategy Steering Board", newestBodyDate: "2021-08" },
+        "Türkiye's National Artificial Intelligence Strategy 2021–2025 was issued by presidential circular in August 2021, with six priorities and a steering board chaired by the Vice President. Its action plan was updated for 2024–2025, and in August 2026 a presidential circular put in place the Türkiye AI Action Plan 2026–2030, coordinated by the Ministry of Industry and Technology. It has no AI law; a parliamentary commission's draft report in January 2026 called for one and for a national AI authority. Through TÜBİTAK, Türkiye is a partner in the EuroHPC AI Factory at the Barcelona Supercomputing Center.",
+      glance: { firstStrategy: "2021 (National AI Strategy 2021–2025)", latestStrategy: "2026 (Türkiye AI Action Plan 2026–2030)", newestBody: "Public AI Directorate General (Presidency) and the industry ministry's National Technology and AI directorate", newestBodyDate: "2025-12" },
       stats: { population: { v: 85878556, year: 2025 }, gdpPerCapita: { v: 18599, year: 2025 }, internet: { v: 89.8, year: 2025 } },
       oxford: { rank: 53, scores: [77.0, 52.76, 68.18, 77.59, 45.7, 47.27] },
       msAdoption: { h1_2025: 13.4, h2_2025: 14.6, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -190,7 +190,7 @@
             S("Resmî Gazete - Ulusal Yapay Zekâ Stratejisi (2021-2025) ile ilgili 2021/18 sayılı Cumhurbaşkanlığı Genelgesi (20 Aug 2021) (PDF)", "https://www.resmigazete.gov.tr/eskiler/2021/08/20210820-22.pdf"),
             S("Presidency of the Republic of Türkiye Digital Transformation Office - Ulusal Yapay Zekâ Stratejisi 2021-2025 (Internet Archive copy, 6 Mar 2025)", "http://web.archive.org/web/20250306121646/https://cbddo.gov.tr/uyzs"),
           ],
-          note: "Whether a strategy for the period after 2025 has been adopted was not confirmed when checked on 29 Nov 2026.",
+          note: "The strategy was followed by the Türkiye AI Action Plan 2026–2030, put in place by Presidential Circular 2026/9 in August 2026 (see the 2026 fact).",
         },
       ],
       news: [

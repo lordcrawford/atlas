@@ -124,7 +124,7 @@
     topic: "Regulation", date: "2026-11-23",
     text: "The Ministry of Digital Technologies has approved AI ethics rules as an internal ministerial directive: AI systems should serve people's interests, avoid discrimination, be transparent, protect personal data and meet safety standards, with humans kept involved in AI-assisted decisions. On 23 November 2026 the minister said the ministry would work to give the rules the force of law.",
     level: "single",
-    note: "The date the rules were approved was not given.",
+    note: "The rules were registered by the Ministry of Justice in March 2026 and took effect on 17 June 2026 (see the separate fact).",
     sources: uzEthics,
   });
 

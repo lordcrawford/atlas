@@ -51,7 +51,7 @@
     text: "In July 2026 the Ministry of Digital Economy and Society and ETDA published a draft Act on Artificial Intelligence for public hearing, Thailand's first proposed central AI law. It takes a risk-based approach: some uses are banned (such as large-scale unfair discrimination or covert manipulation), high-risk uses are set by a national committee and overseen by sector regulators, and AI-generated content must be labelled. Foreign providers without a Thai office would need a local coordinator, and the draft adds sandboxes, civil liability and administrative penalties. After the hearing it is to go to the Council of State, the Cabinet and the House; the government aimed to start the legislative process by September 2026.",
     level: "corroborated",
     sources: thAiAct,
-    note: "No Cabinet approval or tabling in the House was found when checked on 6 Dec 2026. The exact hearing dates were not given in the sources read.",
+    note: "No Cabinet approval or tabling in the House was found when checked on 6 Dec 2026. The exact hearing dates were not given in the sources read. The public hearing, the next steps and the September 2026 target are from Thai PBS only. No Cabinet approval was found when checked again on 14 Dec 2026.",
   });
 
   // ---- Malaysia: AI Governance Bill complete
@@ -92,8 +92,12 @@
     {
       topic: "Strategy & readiness", date: "2026-02-07",
       text: "Dawn reported in February 2026 that implementation of the National AI Policy had stalled more than six months after approval: no province had formally responded to the federal request for input, and the government was delaying the AI Council to change its membership, which officials called too bureaucratic.",
-      level: "single",
-      sources: [S("Dawn - Implementation of AI policy falters months after approval (7 Feb 2026)", "https://www.dawn.com/news/1971560")],
+      level: "corroborated",
+      sources: [
+        S("Dawn - Implementation of AI policy falters months after approval (7 Feb 2026)", "https://www.dawn.com/news/1971560"),
+        S("The Express Tribune - Foreign experts to join AI council (7 Feb 2026)", "https://tribune.com.pk/story/2591173/foreign-experts-to-join-ai-council"),
+      ],
+      note: "The Express Tribune, citing unnamed sources, says the council had not been notified and that local and international AI experts were to be added. No report of the council being notified was found when checked on 14 Dec 2026.",
     },
   );
 
