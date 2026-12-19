@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Archipelago: search visuals (demo)</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../search-viz.css" />
+  <style>
+    body { background: var(--page); }
+    #view { max-width: 824px; padding-top: 32px; padding-bottom: 96px; }
+    .demo-h { margin: 56px 0 4px; font-size: 21px; }
+    .demo-h:first-child { margin-top: 0; }
+    .demo-k { margin: 28px 0 10px; font-size: 12.5px; font-weight: 650; color: var(--muted); }
+    .demo-log { position: fixed; left: 16px; bottom: 16px; z-index: 5; max-width: 70vw; padding: 8px 12px; font-size: 12.5px; background: var(--ink); color: var(--page); border-radius: 9px; }
+    .demo-log:empty { display: none; }
+    @media (max-width: 640px) { #view { padding-left: 16px; padding-right: 16px; } }
+  </style>
+</head>
+<body>
+  <!-- A harness for search-viz.js: every visual, drawn from the real data files, without app.js (which would
+       try to route this page). tools/viz-demo.js supplies the small part of the bridge the visuals use.
+       ?only=timeline,bars  shows some sections   ?lens=nz  sets the reader's country ("none" for no lens)   ?bare=1  leaves out ctx.open -->
+  <main class="wrap" id="view"></main>
+  <script src="../vendor/d3-array.min.js"></script>
+  <script src="../vendor/d3-geo.min.js"></script>
+  <script src="../vendor/topojson-client.min.js"></script>
+  <script src="../vendor/countries-110m.js"></script>
+  <script src="../vendor/countries-small.js"></script>
+  <script src="../data/nations.js?v=20261206c"></script>
+  <script src="../data/nations-more.js?v=20261206c"></script>
+  <script src="../data/nations-more2.js?v=20261206c"></script>
+  <script src="../data/nations-more3.js?v=20261206c"></script>
+  <script src="../data/nations-more4.js?v=20261206c"></script>
+  <script src="../data/nations-more5.js?v=20261206c"></script>
+  <script src="../data/nations-more6.js?v=20261204a"></script>
+  <script src="../data/nations-more7.js?v=20261206c"></script>
+  <script src="../data/collaborations.js?v=20261206c"></script>
+  <script src="../data/documents.js?v=20261206c"></script>
+  <script src="../data/models.js?v=20261206c"></script>
+  <script src="../data/news-images.js?v=20261204a"></script>
+  <script src="../data/glossary.js?v=20261206c"></script>
+  <script src="../data/scope.js?v=20261204e"></script>
+  <script src="../data/peers.js?v=20261214a"></script>
+  <script src="../data/instruments.js?v=20261214b"></script>
+  <script src="../data/updates-2026-11.js?v=20261206c"></script>
+  <script src="../data/updates-2026-11b.js?v=20261204b"></script>
+  <script src="../data/nations-batch-4.js?v=20261206c"></script>
+  <script src="../data/nations-batch-1.js?v=20261206c"></script>
+  <script src="../data/updates-2026-11c.js?v=20261204a"></script>
+  <script src="../data/nations-batch-5.js?v=20261206c"></script>
+  <script src="../data/nations-batch-3.js?v=20261206c"></script>
+  <script src="../data/nations-batch-6.js?v=20261204a"></script>
+  <script src="../data/nations-batch-6b.js?v=20261206c"></script>
+  <script src="../data/nations-batch-3b.js?v=20261206c"></script>
+  <script src="../data/nations-batch-2.js?v=20261206c"></script>
+  <script src="../data/nations-batch-7.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-europe1.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-europe2.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-africa1.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-africa2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-asiapac1.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-asiapac2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-americas.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-mideast.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-europe1-b.js?v=20261206a"></script>
+  <script src="../data/sweep-2026-11-29-europe2-b.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-americas-b.js?v=20261206a"></script>
+  <script src="../data/sweep-2026-11-29-asiapac-b.js?v=20261206a"></script>
+  <script src="../data/sweep-2026-11-29-africa-b.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-agreements.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-europe-nw.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-europe-se.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-europe-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-mena-ca.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-mena-ca-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-asia.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-asia-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-pacific.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-africa-es.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-africa-wc.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-americas.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-americas-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-collab.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-collab-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-collab-3.js?v=20261206d"></script>
+  <script src="../data/sweep-2026-12-06-docs.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-14-europe-nw.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-europe-se.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-mena-ca.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-asia.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-pacific.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-africa-es.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-africa-wc.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-americas.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-europe-b.js?v=20261214b"></script>
+  <script src="../data/sweep-2026-12-14-americas-b.js?v=20261214b"></script>
+  <script src="../data/sweep-2026-12-14-africa-b.js?v=20261214b"></script>
+  <script src="../data/sweep-2026-12-14-islands-gulf-b.js?v=20261214b"></script>
+  <script src="../data/sweep-2026-12-14-collab.js?v=20261214b"></script>
+  <script src="../search-viz.js"></script>
+  <script src="viz-demo.js"></script>
+</body>
+</html>

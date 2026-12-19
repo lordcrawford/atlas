@@ -2625,7 +2625,11 @@
     return JSON.parse(await new Response(new Blob([u8]).stream().pipeThrough(new DecompressionStream("deflate-raw"))).text());
   }
 
+  // The Search page is drawn by search.js (with search-viz.js and search-preview.js) when it has loaded; it gets
+  // this page's helpers through the bridge below. The older page underneath stays as the fallback.
+  const ARCH = (window.ARCH = { D, N, view, el, byId, go, href, fmtDate, dateValue, domain, compact, pageHead, pageKey, CLEAN, isDark, Lens, peerSet, peerAttrs, peerMatch, searchData, searchMatch, searchIntent, searchNarrowing, pack, unpack, newsImage, badge, shortName });
   function renderAsk() {
+    if (window.ArchSearch && typeof window.ArchSearch.render === "function") return window.ArchSearch.render(ARCH);
     const I = D.instruments;
     let lens = Lens.read();
     // An address can carry the question (/ask?q=…), the reader's country for a first visit (&as=nz), or a saved brief (#b=…).
@@ -2896,6 +2900,7 @@
     const li = (...kids) => el("li", {}, ...kids);
     // The audit history, kept short and folded away; METHODOLOGY.md in the project holds the full record.
     const audits = [
+      ["19 Dec 2026", "Search rebuilt as a conversation. Answers fit their length to the question, stream sentence by sentence with every citation checked, and can be followed up five times. One chart per answer where it helps, with every date, count and status filled from the records. Every source opens a preview; key documents show as cards linking to the official file."],
       ["14 Dec 2026", "Eleventh audit. News searched for 7 to 14 December; 34 news items and 86 facts added for 65 countries, and 41 summaries updated. Last week's additions were checked against their sources. 1,616 links requested: 1,437 opened, 114 behind bot checks or rate limits that are not bypassed, 43 gave no answer, 2 not found. Georgia, Pakistan and Lesotho added to WAICO, and a Spain–Andorra memorandum added."],
       ["6 Dec 2026", "Tenth audit. News searched for all 186 countries and every record re-read; 55 summaries updated. 86 links to law firms, consultancies, PR wires and a trade lobby replaced, and OECD.AI is no longer cited. 1,562 links requested: 1,398 opened, 90 behind bot checks that are not bypassed, 44 gave no answer, 2 dead and replaced by archive copies. Ten agreements added, nine corrected."],
       ["29 Nov 2026", "Ninth audit. 1,132 links requested; one dead page replaced by its archive copy. OECD.AI citations removed from 13 claims and 2 key documents; eight badges lowered. Pending bills and strategies re-checked in 12 countries."],

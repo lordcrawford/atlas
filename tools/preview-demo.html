@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Preview demo: sources, documents and links</title>
+  <meta name="robots" content="noindex" />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="../search-preview.css" />
+  <style>
+    /* Stands in for the Search page's layout (search.js owns the real one): a 760px thread that makes room for the docked panel. */
+    .pd { max-width: 760px; margin: 0 auto; padding: var(--s6) 0 var(--s8); transition: transform .22s ease-out; }
+    @media (min-width: 1100px) { html.sp-docked .pd { transform: translateX(calc(var(--sp-width) / -2 + 40px)); } }
+    @media (prefers-reduced-motion: reduce) { .pd { transition: none; } }
+    .pd h1 { font-size: 26px; letter-spacing: -0.02em; margin-bottom: var(--s2); }
+    .pd-sec { margin-top: var(--s7); }
+    .pd-label { font-size: 12.5px; font-weight: 650; color: var(--muted); margin-bottom: var(--s3); }
+    .pd-prose p { font-size: 17px; line-height: 1.65; max-width: 68ch; }
+    .pd-prose p + p { margin-top: var(--s4); }
+    .pd-btns { display: flex; flex-wrap: wrap; gap: var(--s2); }
+    .pd-btns button { font: inherit; font-size: 13px; font-weight: 650; padding: 8px 14px; min-height: 40px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--ink); cursor: pointer; }
+    .pd-chips { display: flex; flex-wrap: wrap; gap: var(--s2); }
+    @media (max-width: 820px) { .wrap { padding: 0 var(--s4); } }
+  </style>
+</head>
+<body>
+  <header class="topbar"><div class="wrap topbar-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span class="brand-name">Archipelago</span></a></div></header>
+  <main class="wrap" id="view" tabindex="-1"></main>
+  <script src="../data/nations.js?v=20261206c"></script>
+  <script src="../data/nations-more.js?v=20261206c"></script>
+  <script src="../data/nations-more2.js?v=20261206c"></script>
+  <script src="../data/nations-more3.js?v=20261206c"></script>
+  <script src="../data/nations-more4.js?v=20261206c"></script>
+  <script src="../data/nations-more5.js?v=20261206c"></script>
+  <script src="../data/nations-more6.js?v=20261204a"></script>
+  <script src="../data/nations-more7.js?v=20261206c"></script>
+  <script src="../data/collaborations.js?v=20261206c"></script>
+  <script src="../data/documents.js?v=20261206c"></script>
+  <script src="../data/models.js?v=20261206c"></script>
+  <script src="../data/news-images.js?v=20261204a"></script>
+  <script src="../data/glossary.js?v=20261206c"></script>
+  <script src="../data/scope.js?v=20261204e"></script>
+  <script src="../data/peers.js?v=20261214a"></script>
+  <script src="../data/instruments.js?v=20261214b"></script>
+  <script src="../data/updates-2026-11.js?v=20261206c"></script>
+  <script src="../data/updates-2026-11b.js?v=20261204b"></script>
+  <script src="../data/nations-batch-4.js?v=20261206c"></script>
+  <script src="../data/nations-batch-1.js?v=20261206c"></script>
+  <script src="../data/updates-2026-11c.js?v=20261204a"></script>
+  <script src="../data/nations-batch-5.js?v=20261206c"></script>
+  <script src="../data/nations-batch-3.js?v=20261206c"></script>
+  <script src="../data/nations-batch-6.js?v=20261204a"></script>
+  <script src="../data/nations-batch-6b.js?v=20261206c"></script>
+  <script src="../data/nations-batch-3b.js?v=20261206c"></script>
+  <script src="../data/nations-batch-2.js?v=20261206c"></script>
+  <script src="../data/nations-batch-7.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-europe1.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-europe2.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-africa1.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-africa2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-asiapac1.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-asiapac2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-americas.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-mideast.js?v=20261205a"></script>
+  <script src="../data/sweep-2026-11-29-europe1-b.js?v=20261206a"></script>
+  <script src="../data/sweep-2026-11-29-europe2-b.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-americas-b.js?v=20261206a"></script>
+  <script src="../data/sweep-2026-11-29-asiapac-b.js?v=20261206a"></script>
+  <script src="../data/sweep-2026-11-29-africa-b.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-11-29-agreements.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-europe-nw.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-europe-se.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-europe-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-mena-ca.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-mena-ca-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-asia.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-asia-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-pacific.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-africa-es.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-africa-wc.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-americas.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-americas-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-collab.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-collab-2.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-06-collab-3.js?v=20261206d"></script>
+  <script src="../data/sweep-2026-12-06-docs.js?v=20261206c"></script>
+  <script src="../data/sweep-2026-12-14-europe-nw.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-europe-se.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-mena-ca.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-asia.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-pacific.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-africa-es.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-africa-wc.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-americas.js?v=20261214a"></script>
+  <script src="../data/sweep-2026-12-14-europe-b.js?v=20261214b"></script>
+  <script src="../data/sweep-2026-12-14-americas-b.js?v=20261214b"></script>
+  <script src="../data/sweep-2026-12-14-africa-b.js?v=20261214b"></script>
+  <script src="../data/sweep-2026-12-14-islands-gulf-b.js?v=20261214b"></script>
+  <script src="../data/sweep-2026-12-14-collab.js?v=20261214b"></script>
+  <script src="../search-preview.js"></script>
+  <script src="preview-demo.js"></script>
+</body>
+</html>
