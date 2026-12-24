@@ -58,7 +58,7 @@
     text: "The consultation draft for implementing the Council of Europe AI Convention, which the Federal Council had asked for by the end of 2026, is now to be prepared in spring 2027 by the justice, environment and communications, and foreign affairs departments. It is to cover transparency, data protection, non-discrimination and oversight.",
     level: "single",
     sources: [S("KMU-Portal (SECO) - Bis Anfang 2027 soll ein Vorentwurf zur KI-Regulierung ausgearbeitet werden (23 Sep 2026)", "https://www.kmu.admin.ch/de/bis-anfang-2027-soll-ein-vorentwurf-zur-ki-regulierung-ausgearbeitet-werden")],
-    note: "The headline says early 2027 and the text says spring 2027. The Federal Office of Justice's own page still gives the original end-2026 deadline.",
+    note: "The headline says early 2027 and the text says spring 2027. The Federal Office of Justice's own page still gives the original end-2026 deadline. The Federal Council's release of 28 October 2026 says the consultation is planned to open in spring 2027 (see the October 2026 entry).",
   });
 
   // ---- Slovakia: MPs' deepfake bill

@@ -16,13 +16,13 @@
     summary: "The East African Community launched regional Digital Transformation and Artificial Intelligence strategies at the East Africa Digital Leaders Forum, held with Tanzania's second AI forum. Tanzania presented Jamii LLM, a Kiswahili language model, with a Jamii app and payment service.",
     level: "corroborated",
     sources: tzEac,
-    note: "The EAC release does not give the strategies' text, period or the date the partner states adopted them; TanzaniaInvest gives the period as 2026–2031.",
+    note: "The EAC's ministers for education, science and technology had adopted both strategies at a sectoral council in Kampala on 27–31 October 2026. The EAC releases do not give the strategies' text or period; TanzaniaInvest gives the period as 2026–2031.",
   });
   addFacts("tz", {
     topic: "International", date: "2026-12-07",
     text: "On 7–8 December 2026 the East African Community launched a regional Digital Transformation Strategy and a regional Artificial Intelligence Strategy at the East Africa Digital Leaders Forum in Dar es Salaam, convened by the East African Science and Technology Commission with Tanzania's Ministry of Communication and Information Technology and the ICT Commission, and held jointly with the second Tanzania AI and Cybersecurity Forum. An EAC AI Alliance is to coordinate AI investment, and a pilot EAC AI Observatory was shown. Tanzania presented Jamii LLM, Jamii App and Jamii Pay as national digital public infrastructure.",
     level: "corroborated", sources: tzEac,
-    note: "The strategies' text was not found online, and the release does not say when the partner states adopted them. Tanzania's own national AI strategy was not reported as adopted; checked 14 Dec 2026.",
+    note: "The strategies' text was not found online. EAC ministers had adopted them at the 21st Sectoral Council in Kampala on 27–31 October 2026 (see the fact dated 31 October). Tanzania's own national AI strategy was not reported as adopted; checked 14 Dec 2026.",
   });
 
   // ---- Namibia: strategy before legislation (August 2026, missed earlier)

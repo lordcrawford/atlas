@@ -202,7 +202,7 @@
       id: "uz", name: "Uzbekistan", flag: "🇺🇿", region: "Central Asia", group: "Asia-Pacific", geo: [69.24, 41.3], isoN: "860",
       stance: "A presidential AI strategy to 2030, a first AI law and a national Uzbek-language corpus",
       summary:
-        "Uzbekistan's AI policy is set by presidential decree: a Strategy for the development of AI technologies to 2030, approved in October 2024, targets $1.5 billion of AI software and services and a national language model. In January 2026 the president signed a law that defines AI in legislation, bars relying solely on AI for legally significant decisions and fines unlawful processing of personal data with AI. With the UAE it runs a programme to train five million people in AI by 2030.",
+        "Uzbekistan's AI policy is set by presidential decree: a Strategy for the development of AI technologies to 2030, approved in October 2024, targets $1.5 billion of AI software and services and a national language model. In January 2026 the president signed a law that defines AI in legislation, bars relying solely on AI for legally significant decisions and fines unlawful processing of personal data with AI. With the UAE it runs a programme to train five million people in AI by 2030, and a December 2026 resolution puts AI lessons into schools from 2027/2028.",
       glance: { firstStrategy: "2024 (Strategy for AI development to 2030)", latestStrategy: "2024 (Strategy for AI development to 2030)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 37053428, year: 2025 }, gdpPerCapita: { v: 3968, year: 2025 }, internet: { v: 89.5, year: 2024 } },
       oxford: { rank: 62, scores: [80.5, 47.05, 79.13, 64.42, 43.83, 38.04] },

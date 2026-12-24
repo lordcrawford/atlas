@@ -9,7 +9,7 @@ window.ATLAS.nations.push(
     id: "dk", name: "Denmark", flag: "🇩🇰", region: "Northern Europe (EU)", group: "Europe", geo: [12.57, 55.68], isoN: "208",
     stance: "Public-sector AI at scale, foundation-funded sovereign compute, and a novel deepfake law",
     summary:
-      "Denmark combines a 2019 national strategy with a 2024 'strategic approach' that targets large-scale AI use in the public sector. Gefion, a sovereign AI supercomputer funded by the Novo Nordisk Foundation, opened in 2024. Denmark is also testing a new idea in law: using copyright to give people rights over deepfakes of their face and voice.",
+      "Denmark combines a 2019 national strategy with a 2024 'strategic approach' that targets large-scale AI use in the public sector. Gefion, a sovereign AI supercomputer funded by the Novo Nordisk Foundation, opened in 2024. The four-party government formed in June 2026 gave AI its own chapter in its platform, with a fund to speed up public-sector AI and a target of freeing at least 30,000 full-time posts. Denmark is also testing a new idea in law: using copyright to give people rights over deepfakes of their face and voice.",
     glance: { firstStrategy: "2019", latestStrategy: "2024 (Strategic Approach to AI)", newestBody: "Digital Taskforce for AI", newestBodyDate: "2024" },
     stats: { population: { v: 6009169, year: 2025 }, gdpPerCapita: { v: 76970, year: 2025 }, internet: { v: 99.8, year: 2024 } },
     oxford: { rank: 11, scores: [92.5, 59.51, 94.02, 85.26, 58.91, 90.01] },
@@ -272,7 +272,7 @@ window.ATLAS.nations.push(
     id: "lu", name: "Luxembourg", flag: "🇱🇺", region: "Western Europe (EU)", group: "Europe", geo: [6.13, 49.61], isoN: "442",
     stance: "Sovereignty-first: national AI factory on EuroHPC compute, data-protection authority as AI regulator",
     summary:
-      "Luxembourg's May 2025 strategy, 'Accelerating digital sovereignty 2030', pairs AI with data and quantum. At its centre is a national AI Factory built around the MeluXina-AI supercomputer, co-funded with the EU. Its AI Act bill would make the data-protection authority (CNPD) the main AI regulator; the Council of State gave its opinion in July 2026, with one formal objection, and parliament has not yet adopted it.",
+      "Luxembourg's May 2025 strategy, 'Accelerating digital sovereignty 2030', pairs AI with data and quantum. At its centre is a national AI Factory built around the MeluXina-AI supercomputer, co-funded with the EU. Its AI Act bill would make the data-protection authority (CNPD) the main AI regulator; the Council of State gave its opinion in July 2026, with one formal objection, and the bill was still in committee on 24 December 2026.",
     glance: { firstStrategy: "2019", latestStrategy: "2025 (Accelerating digital sovereignty 2030)", newestBody: "Luxembourg AI Factory", newestBodyDate: "2026" },
     stats: { population: { v: 686970, year: 2025 }, gdpPerCapita: { v: 147252, year: 2025 }, internet: { v: 99.1, year: 2025 } },
     oxford: { rank: 33, scores: [81.0, 57.65, 81.52, 75.46, 46.26, 66.54] },
@@ -825,7 +825,7 @@ window.ATLAS.nations.push(
     id: "nz", name: "New Zealand", flag: "🇳🇿", region: "Oceania", group: "Asia-Pacific", geo: [174.78, -41.29], isoN: "554",
     stance: "Light-touch, adoption-first: no AI law, principles-based guidance",
     summary:
-      "New Zealand published its first national AI strategy in July 2025, relatively late for a wealthy country. The strategy deliberately takes a 'light-touch', principles-based approach that focuses on business adoption and rules out a standalone AI act for now. The public sector follows a non-binding AI framework issued in January 2025 and a public-service AI work programme to 2027. Labour promised to replace the light-touch approach, but the 7 November 2026 election left no bloc with a majority, and talks on a new government were still under way in mid-December.",
+      "New Zealand published its first national AI strategy in July 2025, relatively late for a wealthy country. The strategy deliberately takes a 'light-touch', principles-based approach that focuses on business adoption and rules out a standalone AI act for now. The public sector follows a non-binding AI framework issued in January 2025 and a public-service AI work programme to 2027. Labour promised to replace the light-touch approach, but the 7 November 2026 election left no bloc with a majority, and no coalition deal had been reached by 24 December; a caretaker government under Christopher Luxon remains in office, with talks due to resume after Christmas.",
     glance: { firstStrategy: "2025", latestStrategy: "2025 (Investing with confidence)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 5324700, year: 2025 }, gdpPerCapita: { v: 49591, year: 2025 }, internet: { v: 93.5, year: 2024 } },
     oxford: { rank: 37, scores: [92.0, 57.24, 71.88, 64.32, 49.33, 64.3] },
@@ -858,7 +858,7 @@ window.ATLAS.nations.push(
           date: "2026-10-12", title: "AI regulation splits National and Labour before the election",
           summary: "Prime Minister Christopher Luxon said AI carries 'serious dangers and evils' but is keeping the government's light-touch strategy. Labour has promised to drop that strategy if elected.",
           level: "single",
-          note: "Election result: final results declared on 27 November 2026 left National, ACT and New Zealand First one seat short of a majority, with the Opportunity Party holding the balance (Al Jazeera, 27 Nov 2026: https://www.aljazeera.com/news/2026/11/27/new-zealand-election-results-set-up-tricky-talks-for-conservative-incumbent). No government had been formed by 10 December 2026: National was still in separate talks with ACT, New Zealand First and Opportunity (RNZ, 10 Dec 2026: https://www.rnz.co.nz/news/politics_election-2026/3134426/government-talks-take-big-step-with-lengthy-coalition-meetings). Labour's promise is set out in its September 2026 plan, AI in New Zealand's Interests, which proposes an Office of AI in the Department of the Prime Minister and Cabinet.",
+          note: "Election result: final results declared on 27 November 2026 left National, ACT and New Zealand First one seat short of a majority, with the Opportunity Party holding the balance (Al Jazeera, 27 Nov 2026: https://www.aljazeera.com/news/2026/11/27/new-zealand-election-results-set-up-tricky-talks-for-conservative-incumbent). No government had been formed by 10 December 2026: National was still in separate talks with ACT, New Zealand First and Opportunity (RNZ, 10 Dec 2026: https://www.rnz.co.nz/news/politics_election-2026/3134426/government-talks-take-big-step-with-lengthy-coalition-meetings). On 24 December caretaker Prime Minister Christopher Luxon said there was still no deal and that talks would resume the week after Christmas (RNZ, 24 Dec 2026: https://www.rnz.co.nz/news/politics/3337920/real-progress-but-no-coalition-deal-before-christmas). Labour's promise is set out in its September 2026 plan, AI in New Zealand's Interests, which proposes an Office of AI in the Department of the Prime Minister and Cabinet.",
           sources: [
             { t: "RNZ - Taking a light touch with AI's 'dangers and evils' (12 Oct 2026)", u: "https://www.rnz.co.nz/news/science-and-technology/1852139/taking-a-light-touch-with-ai-s-dangers-and-evils" },
           ],
@@ -888,7 +888,7 @@ window.ATLAS.nations.push(
     facts: [
       {
         topic: "Strategy & readiness", date: "2025",
-        text: "GovTech published a 'National AI Strategy 2025' aimed at advancing Gross National Happiness. It names eight focus areas, including agriculture, tourism, green energy, education and health, and three enablers. It was awaiting formal approval by the GovTech Commission.",
+        text: "GovTech published a 'National AI Strategy 2025' aimed at advancing Gross National Happiness. It names eight focus areas, including agriculture, tourism, green energy, education and health, and seven enablers. It was awaiting formal approval by the GovTech Commission.",
         level: "corroborated",
         sources: [
           { t: "GovTech Bhutan - National AI Strategy 2025 (PDF)", u: "https://tech.gov.bt/wp-content/uploads/2025/10/National-AI-Strategy-2025.pdf" },
@@ -936,7 +936,7 @@ window.ATLAS.nations.push(
     id: "mu", name: "Mauritius", flag: "🇲🇺", region: "Indian Ocean (Africa)", group: "Africa", geo: [57.5, -20.16], isoN: "480",
     stance: "Africa's small-island AI hub bid: new strategy, ethics guidelines, AI at the top of the budget",
     summary:
-      "Mauritius adopted a 2025–2029 National AI Strategy and FAIR ethics guidelines, launched in April 2026 with UNDP support. It also created a dedicated AI Unit, and its 2026–27 budget made AI the first of seven economic pillars, with a pledge to train 50,000 people in AI skills. On 30 November 2026 the IT minister launched a national AI learning portal and said the government intends to introduce an AI Act; no bill has been published.",
+      "Mauritius adopted a 2025–2029 National AI Strategy and FAIR ethics guidelines, launched in April 2026 with UNDP support. It also created a dedicated AI Unit, and its 2026–27 budget made AI the first of seven economic pillars, with a pledge to train 50,000 people in AI skills. On 30 November 2026 the IT minister launched a national AI learning portal and said the government intends to introduce an AI Act. He had told parliament in July that an AI law was being worked out with the Attorney General for 2027; no bill has been published.",
     glance: { firstStrategy: "2018", latestStrategy: "2026 (AIM strategy 2025–2029)", newestBody: "AI Unit (MITCI)", newestBodyDate: "2025" },
     stats: { population: { v: 1243741, year: 2025 }, gdpPerCapita: { v: 12991, year: 2025 }, internet: { v: 73.3, year: 2024 } },
     oxford: { rank: 67, scores: [65.5, 48.72, 72.5, 65.63, 38.52, 36.76] },

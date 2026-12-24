@@ -10,6 +10,7 @@
   const aeDecreeLaw = [
     S("Khaleej Times - UAE issues law regulating use of AI systems in government entities (8 Dec 2026)", "https://www.khaleejtimes.com/uae-issues-law-regulating-use-of-ai-systems-in-government-entities"),
     S("Gulf News - UAE issues federal decree-law regulating use of AI in government entities (8 Dec 2026)", "https://gulfnews.com/uae/government/uae-issues-federal-decree-law-regulating-use-of-ai-in-government-entities-1.500775412"),
+    S("The National - UAE issues new rules for AI use in federal government (8 Dec 2026)", "https://www.thenationalnews.com/news/uae/2026/12/08/uae-issues-new-rules-for-ai-use-in-federal-government/"),
   ];
   const aeCampus = [
     S("Khaleej Times - UAE-US AI Campus: Construction of first 200MW completed, commissioning phase begins (8 Dec 2026)", "https://www.khaleejtimes.com/uae-us-ai-campus-construction-of-first-200mw-completed-commissioning-phase-begins"),
@@ -19,8 +20,8 @@
     {
       date: "2026-12-08", title: "Federal decree-law sets rules for AI in government",
       summary: "The UAE issued a federal decree-law on the use of AI systems by federal entities. AI may support analysis and recommendations but may not replace an entity or exercise its discretionary powers. Entities must assess risks, keep human oversight, and tell people when AI played a material part in a decision that affects them.",
-      level: "corroborated",
-      note: "Neither report gives the decree-law's number or the date it takes effect. The Cabinet is to issue the detailed regulations.",
+      level: "verified",
+      note: "None of the reports gives the decree-law's number or the date it takes effect. The Cabinet is to issue the detailed regulations.",
       sources: aeDecreeLaw,
     },
     {
@@ -35,8 +36,8 @@
     {
       topic: "Regulation", date: "2026-12-08",
       text: "On 8 December 2026 the UAE issued a federal decree-law on the use of AI systems by federal entities. It lets entities use AI in their statutory functions without amending individual laws, but AI may not replace an entity or exercise discretionary powers. Entities must assess and classify risks before and during use, keep human oversight matched to the risk, protect data, and tell people when AI played a material part in a decision affecting them. Rights to object, appeal and seek review are kept. The Cabinet is to issue general and sector rules.",
-      level: "corroborated",
-      note: "Neither report gives the decree-law's number or the date it takes effect. It covers federal government bodies, not private companies.",
+      level: "verified",
+      note: "None of the reports gives the decree-law's number or the date it takes effect. According to The National it covers federal entities, their committees and others entrusted with government functions, not private-sector or free-zone companies, and it does not cover tools that only generate content, analyse information or make suggestions without being able to act on their own.",
       sources: aeDecreeLaw,
     },
     {

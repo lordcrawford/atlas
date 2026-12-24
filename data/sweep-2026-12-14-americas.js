@@ -10,18 +10,19 @@
   const clSub = [
     S("Diario Financiero - Ministra Lincolao sobre indicación sustitutiva al proyecto de ley de IA que ingresó al Senado: 'Consagra la libertad para innovar' (7 Dec 2026)", "https://www.df.cl/df-lab/tech-empresas/ministra-lincolao-sobre-indicacion-sustitutiva-al-proyecto-de-ley-de-ia-que"),
     S("Diario Financiero - Expertos valoran libertad para innovar de indicación sustitutiva de IA, pero advierten que hay vacíos (10 Dec 2026)", "https://www.df.cl/df-lab/tech-empresas/expertos-valoran-libertad-para-innovar-de-indicacion-sustitutiva-de-ia"),
+    S("Radio Agricultura - Regulación de la IA: expertos y parlamentarios analizan los desafíos de la legislación (18 Dec 2026)", "https://www.radioagricultura.cl/noticias/nacional/regulacion-de-la-ia-expertos-y-parlamentarios-analizan-los-desafios-de-la-legislacion_20261218/"),
   ];
   addFacts("cl", {
     topic: "Regulation", date: "2026-12-04",
     text: "On 4 December 2026 the government filed its substitute text for the AI bill in the Senate. It has 23 articles in five titles and four transitional articles. It drops the earlier bill's risk classification and replaces it with a framework law built on 'freedom to innovate', with no prior authorisation to develop or test AI systems. It sets no AI-specific fines and leaves sanctions to existing sectoral and general laws. It provides for regulatory sandboxes and an AI action plan led by the science ministry within 60 days of the law's approval. Tax incentives in an earlier draft were left out. The text had not been voted on.",
-    level: "single",
+    level: "corroborated",
     sources: clSub,
-    note: "Both reports are from Diario Financiero, which gives the filing day as 'last Friday'. The Senate's own page blocks automated reading (checked 14 Dec 2026).",
+    note: "Diario Financiero gives the filing day as 'last Friday' and the article count; Radio Agricultura gives the date as 4 December. The Senate's own record was not read (checked 24 Dec 2026).",
   });
   addNews("cl", {
     date: "2026-12-04", title: "Government files its substitute text for the AI bill",
     summary: "The 23-article text sent to the Senate drops the risk classification for a framework law with sandboxes and no AI-specific fines. It has not been voted on.",
-    level: "single",
+    level: "corroborated",
     sources: clSub,
   });
 

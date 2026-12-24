@@ -188,10 +188,10 @@
     // ------------------------------------------------------------------ CROATIA
     {
       id: "hr", name: "Croatia", flag: "🇭🇷", region: "Southern Europe (EU)", group: "Europe", geo: [15.98, 45.81], isoN: "191",
-      stance: "Late mover: no adopted AI strategy yet, with a €932 million plan to 2032 published for consultation in October 2026",
+      stance: "Late mover: a first National AI Plan to 2032, worth about €936 million, adopted in December 2026",
       summary:
-        "Croatia has no adopted national AI strategy; its AI policy has run through the Digital Croatia Strategy 2032. In October 2026 the digital transformation minister presented a draft National Plan for the Development of AI to 2032, with €932.1 million of planned investment, and a first action plan to 2028, and put them to a 30-day public consultation.",
-      glance: { firstStrategy: "—", latestStrategy: "2026 (draft National AI Plan to 2032, consultation)", newestBody: "—", newestBodyDate: "" },
+        "Croatia had no national AI strategy until December 2026; its AI policy ran through the Digital Croatia Strategy 2032. A draft National Plan for the Development of AI to 2032 went to public consultation in October 2026, and on 17 December 2026 the government adopted the plan, with €936.1 million of planned funding, and a first action plan of 34 measures to 2028.",
+      glance: { firstStrategy: "2026", latestStrategy: "2026 (National AI Plan to 2032)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 3876200, year: 2025 }, gdpPerCapita: { v: 27104, year: 2025 }, internet: { v: 83.6, year: 2024 } },
       oxford: { rank: 72, scores: [34.5, 52.04, 70.64, 71.67, 29.92, 45.04] },
       msAdoption: { h1_2025: 21.8, h2_2025: 23.7, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -714,7 +714,7 @@
       id: "mv", name: "Maldives", flag: "🇲🇻", region: "South Asia", group: "Asia-Pacific", geo: [73.51, 4.18], isoN: "462",
       stance: "Plan announced, not yet adopted: an AI masterplan since 2024, a UNESCO readiness baseline and a new national AI lab",
       summary:
-        "In October 2024 President Mohamed Muizzu, on the Cabinet's advice, ordered a national AI masterplan for economic development, including a legal framework for AI; it is still being drafted. In mid-2025 the Maldives published a UNESCO AI Readiness Assessment. In May 2026 MindCo and the Bank of Maldives launched a National AI and Data Competency Center, the Maldives AI Lab.",
+        "In October 2024 President Mohamed Muizzu, on the Cabinet's advice, ordered a national AI masterplan for economic development, including a legal framework for AI; it is still being drafted. In April 2026 he said an AI regulation bill would be sent to parliament; it had not been reported there by early December 2026. In mid-2025 the Maldives published a UNESCO AI Readiness Assessment. In May 2026 MindCo and the Bank of Maldives launched a National AI and Data Competency Center, the Maldives AI Lab.",
       glance: { firstStrategy: "Masterplan ordered 2024 (draft)", latestStrategy: "National AI Masterplan (draft)", newestBody: "Maldives AI Lab", newestBodyDate: "2026-05-18" },
       stats: { population: { v: 529676, year: 2025 }, gdpPerCapita: { v: 14615, year: 2025 }, internet: { v: 85.2, year: 2024 } },
       oxford: { rank: 143, scores: [8.0, 39.43, 22.43, 29.58, 18.83, 32.24] },
@@ -766,7 +766,7 @@
       id: "na", name: "Namibia", flag: "🇳🇦", region: "Southern Africa", group: "Africa", geo: [17.08, -22.56], isoN: "516",
       stance: "Capacity first: a national AI institute opened in 2026, with a strategy and an AI bill still in the works",
       summary:
-        "Namibia's research commission, NCRST, leads work on a national AI strategy. On 23 September 2026 it opened a National AI Institute in Windhoek, with centres matched to gaps found in the country's 2025 AI readiness assessment. An AI bill was reported in drafting in 2025, alongside data protection and cybercrime bills; in August 2026 the ICT minister said the strategy would be finished before any AI legislation is introduced.",
+        "Namibia's research commission, NCRST, leads work on a national AI strategy. On 23 September 2026 it opened a National AI Institute in Windhoek, with centres matched to gaps found in the country's 2025 AI readiness assessment. An AI bill was reported in drafting in 2025, alongside data protection and cybercrime bills; in August 2026 the ICT minister said the strategy would be finished before any AI legislation is introduced, and in September the commission said the strategy was at the national validation stage, ahead of Cabinet.",
       glance: { firstStrategy: "In development", latestStrategy: "National AI Strategy in development (NCRST)", newestBody: "National AI Institute", newestBodyDate: "2026-09-23" },
       stats: { population: { v: 3092816, year: 2025 }, gdpPerCapita: { v: 4876, year: 2025 }, internet: { v: 64.9, year: 2024 } },
       oxford: { rank: 110, scores: [19.5, 34.85, 52.88, 44.8, 28.21, 47.15] },
@@ -888,7 +888,7 @@
       id: "gm", name: "Gambia", flag: "🇬🇲", region: "West Africa", group: "Africa", geo: [-16.58, 13.45], isoN: "270",
       stance: "Early stage: AI ambitions inside a digital economy master plan, no AI law",
       summary:
-        "The Gambia has no AI law or national AI strategy. Its National Digital Economy Master Plan 2023–2033 aims to build AI capability and recommends a National AI Research Centre. In 2024 the communications and digital economy ministry picked the UAE AI firm Presight to support its digital transformation.",
+        "The Gambia has no AI law or national AI strategy. Its National Digital Economy Master Plan 2023–2033 aims to build AI capability and recommends a National AI Research Centre. In May 2024 the communications and digital economy ministry signed a memorandum with the UAE AI firm Presight covering digital government services, digital identity and a national data centre.",
       glance: { firstStrategy: "—", latestStrategy: "2023 (Digital Economy Master Plan 2023–2033)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 2822093, year: 2025 }, gdpPerCapita: { v: 919, year: 2025 }, internet: { v: 49.5, year: 2024 } },
       oxford: { rank: 153, scores: [15.5, 32.99, 37.79, 15.32, 10.31, 33.01] },
@@ -903,11 +903,12 @@
           ],
         },
         {
-          topic: "Public sector", date: "2024",
-          text: "The Ministry of Communications and Digital Economy chose Presight, an Abu Dhabi AI and analytics company, to support its digital transformation.",
+          topic: "Public sector", date: "2024-05-30",
+          text: "The Ministry of Communications and Digital Economy signed a memorandum of understanding with Presight, an Abu Dhabi AI and analytics company, on 30 May 2024 at GITEX Africa in Marrakech, to support its digital transformation. A first phase covers digital government services, a national digital identity initiative and a national data centre; a second covers a national security operations centre and a digital supply-chain security laboratory.",
+          note: "A memorandum, not a contract; no value was given. No report of work delivered under it was found when checked on 24 Dec 2026.",
           level: "single",
           sources: [
-            S("Presight - Chosen to propel digital transformation by Gambia's MoCDE", "https://www.presight.ai/news/presight-chosen-to-propel-digital-transformation-by-gambias-ministry-of-communications-and-digital-economy"),
+            S("Agence Ecofin (via Osiris) - La Gambie choisit Presight pour accélérer sa transformation numérique (31 May 2024)", "https://osiris.sn/la-gambie-choisit-presight-pour-accelerer-sa-transformation-numerique.html"),
           ],
         },
         {
@@ -1052,7 +1053,7 @@
       id: "tt", name: "Trinidad and Tobago", flag: "🇹🇹", region: "Caribbean", group: "Americas", geo: [-61.52, 10.65], isoN: "780",
       stance: "A dedicated AI ministry, with a national AI readiness assessment before policy",
       summary:
-        "In May 2025 Trinidad and Tobago merged two ministries into a Ministry of Public Administration and Artificial Intelligence, led by Senator Dominic Smith, often described as the Caribbean's first AI ministry. In November 2025 it launched a national AI readiness assessment with UNESCO and UNDP to inform a national AI policy.",
+        "In May 2025 Trinidad and Tobago merged two ministries into a Ministry of Public Administration and Artificial Intelligence, led by Senator Dominic Smith, often described as the Caribbean's first AI ministry. In November 2025 it launched a national AI readiness assessment with UNESCO and UNDP to inform a national AI policy. In December 2026 the minister said a first National AI Strategy is targeted for 2027, after public consultations.",
       glance: { firstStrategy: "—", latestStrategy: "National AI policy in development", newestBody: "Ministry of Public Administration and AI", newestBodyDate: "2025-05-23" },
       stats: { population: { v: 1367764, year: 2025 }, gdpPerCapita: { v: 18967, year: 2025 }, internet: { v: 82.2, year: 2024 } },
       oxford: { rank: 120, scores: [23.0, 46.63, 40.5, 41.09, 12.66, 33.67] },

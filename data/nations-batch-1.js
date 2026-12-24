@@ -178,7 +178,7 @@
             S("Business Online - Путин подписал закон о регулировании искусственного интеллекта (26 Jul 2026)", "https://www.business-gazeta.ru/news/707603"),
             S("Pravo.ru - Путин подписал закон об искусственном интеллекте (27 Jul 2026)", "https://pravo.ru/news/264955/"),
           ],
-          note: "The 1 billion parameter threshold is from Pravo.ru; the 1 September 2026 start date from Business Online. The law's number was not confirmed from an official page; checked 29 Nov 2026.",
+          note: "The 1 billion parameter threshold is from Pravo.ru; the 1 September 2026 start date from Business Online. The law is Federal Law No. 243-FZ of 26 July 2026, as listed by Parlamentskaya Gazeta, the Federal Assembly's newspaper (read 24 Dec 2026: pnp.ru/law/2026/07/26/federalnyy-zakon-243-fz.html).",
         },
         {
           topic: "Institutions", date: "2026-02-26",
@@ -477,7 +477,7 @@
       id: "jp", name: "Japan", flag: "🇯🇵", region: "East Asia", group: "Asia-Pacific", geo: [139.69, 35.69], isoN: "392",
       stance: "Promotion-first AI law with a Cabinet-level headquarters, annual AI Basic Plans and state AI compute; aligned with the US and signed the Council of Europe AI convention",
       summary:
-        "Japan's AI Act, passed on 28 May 2025, sets out government duties and an AI Strategic Headquarters chaired by the Prime Minister, but carries no penalties. The Cabinet adopted a first AI Basic Plan on 23 December 2025 and a second on 14 July 2026, which stresses agentic AI, compute and an expanded AI Safety Institute. In November 2026 a government working group proposed amending the Act to add duties, state orders and penalties for providers of high-performance AI; its draft report went to the AI strategy expert panel on 7 December, and no bill has been submitted. Japan signed the Council of Europe AI convention in February 2025, a technology cooperation memorandum with the US in October 2025 and the US-led Pax Silica declaration in December 2025.",
+        "Japan's AI Act, passed on 28 May 2025, sets out government duties and an AI Strategic Headquarters chaired by the Prime Minister, but carries no penalties. The Cabinet adopted a first AI Basic Plan on 23 December 2025 and a second on 14 July 2026, which stresses agentic AI, compute and an expanded AI Safety Institute. In November 2026 a government working group proposed amending the Act to add duties, state orders and penalties for providers of high-performance AI; its draft report went to the AI strategy expert panel on 7 December and is open for public comment from 18 December 2026 to 17 January 2027; no bill has been submitted. Japan signed the Council of Europe AI convention in February 2025, a technology cooperation memorandum with the US in October 2025 and the US-led Pax Silica declaration in December 2025.",
       glance: { firstStrategy: "2019 (AI Strategy 2019)", latestStrategy: "2026 (Second AI Basic Plan, Cabinet decision 14 Jul 2026)", newestBody: "AI Strategic Headquarters", newestBodyDate: "2025-09" },
       stats: { population: { v: 123366734, year: 2025 }, gdpPerCapita: { v: 35951, year: 2025 }, internet: { v: 85.5, year: 2024 } },
       oxford: { rank: 14, scores: [70.00, 70.62, 80.46, 72.71, 66.13, 80.75] },
@@ -770,9 +770,9 @@
           text: "The DTI launched the Philippines' first National Artificial Intelligence Roadmap in May 2021, aiming to make the country an 'AI Center of Excellence'.",
           level: "single",
           sources: [
-            S("Department of Trade and Industry - Keynote Speech of Secretary Ramon M. Lopez, National Artificial Intelligence Roadmap Launch (5 May 2021)", "https://www.dti.gov.ph/archives/national-artificial-intelligence-roadmap-launch/"),
+            S("The Manila Times - DTI to launch PH AI roadmap (5 May 2021)", "https://www.manilatimes.net/2021/05/05/business/business-top/dti-to-launch-ph-ai-roadmap/869980/"),
           ],
-          note: "DTI speech read via Internet Archive copy of 11 Nov 2024; exact launch day taken from the page's publication date.",
+          note: "The Manila Times reported on 5 May 2021 that the DTI would unveil the roadmap that day. The DTI's own page with the launch speech was removed (not found on 24 Dec 2026).",
         },
       ],
       news: [

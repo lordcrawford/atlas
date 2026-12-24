@@ -20,9 +20,9 @@
   });
   addFacts("sk", {
     topic: "Regulation", date: "2026-12-08",
-    text: "On 8 December 2026 the National Council passed the law on state administration in artificial intelligence and European data regulation, due to take effect on 1 January 2027. MIRRI becomes the general AI Act market-surveillance authority and single point of contact, and a National Centre for AI and Data is to be built up inside the ministry. The National Security Authority, the data protection office, the labour inspectorate and the justice ministry supervise selected areas. The law provides for an AI regulatory sandbox and a 'second chance' that lets firms fix breaches under set conditions without automatically waiving penalties. It is expected to cost €8.24 million and 68 public-sector posts in 2027.",
+    text: "On 8 December 2026 the National Council passed the law on state administration in artificial intelligence and European data regulation, due to take effect on 1 January 2027. MIRRI becomes the general AI Act market-surveillance authority and single point of contact, and a National Centre for AI and Data is to be built up inside the ministry. The National Security Authority, the data protection office, the Inspection Service Office and the justice ministry supervise selected areas. The law provides for an AI regulatory sandbox and a 'second chance' that lets firms fix breaches under set conditions without automatically waiving penalties. It is expected to cost €8.24 million and 68 public-sector posts in 2027.",
     level: "corroborated",
-    note: "The President's signature and publication in the Collection of Laws were not confirmed when checked on 14 December 2026.",
+    note: "The President's signature and publication in the Collection of Laws were not confirmed when checked on 14 December 2026 or again on 24 December 2026.",
     sources: skLaw,
   });
 
