@@ -6,7 +6,7 @@
    Run after changing countries or index.html:   node tools/build-share.js
    Add --images to redraw the preview images too (needs Playwright). */
 const fs = require("fs"), path = require("path"), vm = require("vm");
-const ROOT = path.join(__dirname, ".."), SITE = "https://atlas-iota-ashen.vercel.app";
+const ROOT = path.join(__dirname, ".."), SITE = "https://www.aiarchipelago.com";
 const read = (f) => fs.readFileSync(path.join(ROOT, f), "utf8");
 // index.html without the preview tags this script added last time.
 const index = read("index.html").replace(/\n  <link rel="canonical"[\s\S]*?<meta name="twitter:card"[^>]*>/, "");
