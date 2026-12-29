@@ -58,6 +58,7 @@
   addFacts("se", {
     topic: "Regulation", date: "2026-06-04",
     text: "On 4 June 2026 the government designated Sweden's AI Act authorities by government decision, not by law, until 31 December 2026. PTS is the main market-surveillance authority, single point of contact and host of an AI regulatory sandbox; the data protection authority, Finansinspektionen and the Medical Products Agency supervise their own fields, and Swedac is the notifying authority.",
+    note: "On 10 December 2026 the government extended the assignment to 1 September 2027 (see the December 2026 entry).",
     level: "single",
     sources: [
       S("Government Offices of Sweden - Uppdrag att vara nationella behöriga myndigheter enligt AI-förordningen (decision Fi2026/01365, PDF, 4 Jun 2026)", "https://regeringen.se/contentassets/0377f932c1b74404895c0bbdaa5abb08/uppdrag-att-vara-nationella-behoriga-myndigheter-enligt-ai-forordningen.pdf"),

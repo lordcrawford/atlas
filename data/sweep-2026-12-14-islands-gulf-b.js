@@ -26,7 +26,7 @@
   // ---- Nauru
   addFacts("nr", {
     topic: "Strategy & readiness", date: "2025",
-    text: "The Nauru National Digital Transformation Strategy 2025–2030, with forewords by President David Adeang and the ICT minister, sets ten strategic outcomes and 16 initiatives covering connectivity, digital government services, digital skills, small-business support and environmental monitoring. It plans a review of legislation on digital governance. It does not mention artificial intelligence.",
+    text: "The Nauru National Digital Transformation Strategy 2025–2030, with forewords by President David Adeang and the ICT minister, sets 11 strategic outcomes and 16 initiatives covering connectivity, digital government services, digital skills, small-business support and environmental monitoring. It plans a review of legislation on digital governance. It does not mention artificial intelligence.",
     level: "single",
     note: "Read from the government's file on 14 Dec 2026; the text was searched for 'artificial intelligence', 'AI' and 'machine learning' with no result.",
     sources: [S("Republic of Nauru - Nauru National Digital Transformation Strategy 2025-2030 (PDF)", "https://www.nauru.gov.nr/media/204028/nndts_final_version_2025.pdf")],
@@ -43,10 +43,10 @@
 
   // ---- Micronesia
   addFacts("fm", {
-    topic: "Strategy & readiness", date: "2024-03-05",
-    text: "On 5 March 2024 the FSM Digital Transformation Committee, chaired by the Secretary of Transportation, Communications and Infrastructure, met UN agencies in Pohnpei to discuss a draft Digital Transformation Strategy prepared with the ITU and a digital readiness assessment. The UN said it hoped the government would speed up approval. The UN's account does not mention AI.",
+    topic: "Strategy & readiness", date: "2024-03-04",
+    text: "On 4 March 2024 the FSM Digital Transformation Committee, chaired by the Secretary of Transportation, Communications and Infrastructure, met UN agencies in Pohnpei to discuss a draft Digital Transformation Strategy prepared with the ITU and a digital readiness assessment. The UN said it hoped the government would speed up approval. The UN's account does not mention AI.",
     level: "single",
-    note: "Whether the strategy has since been approved was not confirmed.",
+    note: "The UN release is datelined 5 March 2024 and says the meeting took place the day before. Whether the strategy has since been approved was not confirmed.",
     sources: [S("United Nations in Micronesia - United Nations and Federated States of Micronesia continue building common ground on digital transformation (12 Mar 2024)", "https://micronesia.un.org/en/263110-united-nations-and-federated-states-micronesia-continue-building-common-ground-digital")],
   });
 

@@ -114,7 +114,7 @@
       id: "bf", name: "Burkina Faso", flag: "🇧🇫", region: "West Africa", group: "Africa", geo: [-1.53, 12.37], isoN: "854",
       stance: "Sovereign-AI roadmap: a 2026–2030 AI roadmap validated under the national recovery plan, with language models in national languages",
       summary:
-        "Burkina Faso's digital transition ministry began consultations on an AI action plan in 2025 and validated a national AI roadmap to 2030 at a workshop on 17 June 2026, as part of the RELANCE 2026–2030 recovery plan. It stresses AI suited to local needs and national sovereignty, with work under way on datasets for large language models in Mooré, Dioula, Fulfuldé and Gulmancema. No AI law was found.",
+        "Burkina Faso's digital transition ministry began consultations on an AI action plan in 2025 and validated a national AI roadmap to 2030 at a workshop on 17 June 2026, as part of the RELANCE 2026–2030 recovery plan. It stresses AI suited to local needs and national sovereignty, with work under way on datasets for large language models in Mooré, Dioula, Fulfuldé and Gulmancema. In December 2026 the ministry named a 40-member task force to build a sovereign language model. No AI law was found.",
       glance: { firstStrategy: "2026 (National AI Roadmap 2026–2030, validated)", latestStrategy: "2026 (National AI Roadmap 2026–2030, validated)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 24074580, year: 2025 }, gdpPerCapita: { v: 1148, year: 2025 }, internet: { v: 28.3, year: 2024 } },
       oxford: { rank: 127, scores: [23.0, 23.39, 48.13, 48.35, 15.03, 30.78] },
@@ -441,7 +441,7 @@
       id: "kz", name: "Kazakhstan", flag: "🇰🇿", region: "Central Asia", group: "Asia-Pacific", geo: [71.45, 51.17], isoN: "398",
       stance: "Full stack at speed: Central Asia's first AI law, an AI ministry, a national supercomputer and a 2029 digital-and-AI strategy",
       summary:
-        "Kazakhstan has moved faster than its neighbours. A 2024–2029 AI development concept was followed in 2025 by a national supercomputer built with the UAE's Presight, a Ministry of Artificial Intelligence and Digital Development, and Central Asia's first AI law, which requires labelling of AI-generated content. In June 2026 a presidential decree approved the 'Digital Qazaqstan' strategy to 2029 for large-scale digitalisation and AI.",
+        "Kazakhstan has moved faster than its neighbours. A 2024–2029 AI development concept was followed in 2025 by a national supercomputer built with the UAE's Presight, a Ministry of Artificial Intelligence and Digital Development, and Central Asia's first AI law, which requires labelling of AI-generated content. In June 2026 a presidential decree approved the 'Digital Qazaqstan' strategy to 2029 for large-scale digitalisation and AI. A decree of December 2026 orders urgent cybersecurity measures, including a cyber range to test AI models.",
       glance: { firstStrategy: "2024 (AI Development Concept 2024–2029)", latestStrategy: "2026 (Digital Qazaqstan strategy to 2029)", newestBody: "Ministry of Artificial Intelligence and Digital Development", newestBodyDate: "2025-09-18" },
       stats: { population: { v: 20843754, year: 2025 }, gdpPerCapita: { v: 14692, year: 2025 }, internet: { v: 93.4, year: 2024 } },
       oxford: { rank: 58, scores: [88.0, 53.88, 64.63, 73.59, 39.85, 37.38] },

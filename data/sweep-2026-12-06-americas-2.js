@@ -33,9 +33,9 @@
   });
   addNews("ve", {
     date: "2026-11-20", title: "Rodríguez orders work to unblock AI platforms in Venezuela",
-    summary: "Acting president Delcy Rodríguez said she had told foreign minister Oliver Blanco not to sleep until all AI platforms are fully unblocked for Venezuelan users. The report does not name the platforms or the cause of the limits.",
-    level: "single",
-    sources: [S("La Patilla - Delcy Rodríguez le ordenó a Oliver Blanco \"no dormir\" hasta que las plataformas de IA sean desbloqueadas (20 Nov 2026)", "https://lapatilla.com/2026/11/20/delcy-rodriguez-le-ordeno-a-oliver-blanco-no-dormir-hasta-que-las-plataformas-de-ia-sean-desbloqueadas/")],
+    summary: "Acting president Delcy Rodríguez said she had told foreign minister Oliver Blanco not to sleep until all AI platforms are fully unblocked for Venezuelan users. El Diario says access to ChatGPT and Claude is blocked in the country.",
+    level: "corroborated",
+    sources: [S("El Diario - Delcy Rodríguez ordenó gestionar el desbloqueo de las plataformas de IA en Venezuela (20 Nov 2026)", "https://eldiario.com/2026/11/20/delcy-rodriguez-ordeno-gestionar-el-desbloqueo-de-las-plataformas-de-ia-en-venezuela/"), S("La Patilla - Delcy Rodríguez le ordenó a Oliver Blanco \"no dormir\" hasta que las plataformas de IA sean desbloqueadas (20 Nov 2026)", "https://lapatilla.com/2026/11/20/delcy-rodriguez-le-ordeno-a-oliver-blanco-no-dormir-hasta-que-las-plataformas-de-ia-sean-desbloqueadas/")],
   });
 
   // ---- Uruguay: draft decree on AI in public administration

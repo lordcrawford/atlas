@@ -11,7 +11,7 @@
       id: "se", name: "Sweden", flag: "🇸🇪", region: "Northern Europe (EU)", group: "Europe", geo: [18.07, 59.33], isoN: "752",
       stance: "Commission-led catch-up: a 2026 strategy aiming for the global top ten, with PTS leading AI Act supervision by government decision until a law is passed",
       summary:
-        "Sweden had a short AI 'national approach' from 2018 but was widely seen as falling behind. A government AI Commission delivered a roadmap of 75 proposals, and in February 2026 the government published a national AI strategy that aims to put Sweden among the world's top ten AI nations. In October 2025 a government inquiry proposed AI Act legislation with the telecoms regulator PTS as the main market-surveillance authority; in June 2026, pending that law, the government named PTS and four other agencies as its AI Act authorities by decision until the end of 2026.",
+        "Sweden had a short AI 'national approach' from 2018 but was widely seen as falling behind. A government AI Commission delivered a roadmap of 75 proposals, and in February 2026 the government published a national AI strategy that aims to put Sweden among the world's top ten AI nations. In October 2025 a government inquiry proposed AI Act legislation with the telecoms regulator PTS as the main market-surveillance authority; in June 2026, pending that law, the government named PTS and four other agencies as its AI Act authorities by decision, first until the end of 2026; on 10 December 2026 it extended that to 1 September 2027.",
       glance: { firstStrategy: "2018", latestStrategy: "2026 (National AI Strategy)", newestBody: "PTS named main AI Act authority (by government decision)", newestBodyDate: "2026-06-04" },
       stats: { population: { v: 10596620, year: 2025 }, gdpPerCapita: { v: 63133, year: 2025 }, internet: { v: 95.8, year: 2025 } },
       oxford: { rank: 23, scores: [89.04, 67.49, 81.52, 73.81, 57.03, 61.17] },
@@ -69,9 +69,9 @@
     // ------------------------------------------------------------------ AUSTRIA
     {
       id: "at", name: "Austria", flag: "🇦🇹", region: "Central Europe (EU)", group: "Europe", geo: [16.37, 48.21], isoN: "040",
-      stance: "Strategy since 2021 and an early AI Service Desk at the regulator RTR",
+      stance: "Strategy since 2021 and an AI Service Desk at the regulator RTR, with a draft law of December 2026 to place the AI Act authority there",
       summary:
-        "Austria's AI strategy, 'AIM AT 2030', dates from 2021, with a 2024 implementation plan across twelve ministries. It set up an AI Service Desk at the regulator RTR as an information hub and planned to turn it into a full AI authority. By late November 2026 it had still not named its AI Act single point of contact to the European Commission.",
+        "Austria's AI strategy, 'AIM AT 2030', dates from 2021, with a 2024 implementation plan across twelve ministries. It set up an AI Service Desk at the regulator RTR as an information hub and planned to turn it into a full AI authority. By late November 2026 it had still not named its AI Act single point of contact to the European Commission. On 16 December 2026 the government sent a draft AI implementing law out for consultation until 27 January 2027; it would set up an AI market-surveillance authority at RTR as single point of contact and is meant to take effect on 1 April 2027.",
       glance: { firstStrategy: "2021", latestStrategy: "2021 (AIM AT 2030)", newestBody: "RTR AI Service Desk", newestBodyDate: "2024" },
       stats: { population: { v: 9208163, year: 2025 }, gdpPerCapita: { v: 62930, year: 2025 }, internet: { v: 91.9, year: 2025 } },
       oxford: { rank: 20, scores: [66.0, 61.39, 87.0, 81.6, 58.06, 79.69] },
@@ -93,7 +93,7 @@
             S("RTR - AI Service Desk", "https://www.rtr.at/rtr/service/ki-servicestelle/KI-Servicestelle.en.html"),
             S("European Commission - Market Surveillance Authorities under the AI Act (updated 25 Nov 2026)", "https://digital-strategy.ec.europa.eu/en/policies/market-surveillance-authorities-under-ai-act"),
           ],
-          note: "The government's plan is to upgrade it into a full AI authority. Some third-party sites already describe RTR as the enforcement authority, which official sources do not confirm. The European Commission's list of single points of contact, updated on 25 November 2026, still named no authority for Austria.",
+          note: "The government's plan is to upgrade it into a full AI authority. Some third-party sites already describe RTR as the enforcement authority, which official sources do not confirm. The European Commission's list of single points of contact, updated on 25 November 2026, still named no authority for Austria. On 16 December 2026 the government sent out a draft law that would set up the AI market-surveillance authority at RTR (see the December 2026 entry).",
         },
       ],
       news: [
@@ -324,7 +324,7 @@
       id: "ge", name: "Georgia", flag: "🇬🇪", region: "South Caucasus", group: "Europe", geo: [44.79, 41.72], isoN: "268",
       stance: "Early stage: readiness assessment with the EU and UNESCO, strategy in development",
       summary:
-        "Georgia has no adopted national AI strategy yet. In 2025 an EU- and UNESCO-backed readiness assessment began to identify institutional and regulatory gaps, and in 2026 the country was reported to be developing a strategy.",
+        "Georgia has no adopted national AI strategy yet. In 2025 an EU- and UNESCO-backed readiness assessment began to identify institutional and regulatory gaps, and in 2026 the country was reported to be developing a strategy. Georgia signed the agreement founding the China-based World AI Cooperation Organization in July 2026, and parliament was reported in December to have ratified it.",
       glance: { firstStrategy: "—", latestStrategy: "In development (2026)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 3935766, year: 2025 }, gdpPerCapita: { v: 9692, year: 2025 }, internet: { v: 83.8, year: 2024 } },
       oxford: { rank: 87, scores: [19.0, 49.35, 74.17, 47.44, 27.24, 34.63] },
@@ -361,7 +361,7 @@
       id: "am", name: "Armenia", flag: "🇦🇲", region: "South Caucasus", group: "Europe", geo: [44.51, 40.18], isoN: "051",
       stance: "Compute-first bet: the region's largest NVIDIA AI factory, backed by the government",
       summary:
-        "Armenia's AI story centres on Firebird, a Yerevan- and San Francisco-based company building an NVIDIA-powered AI factory with government backing. It was announced as a $500 million project in June 2025, secured a US export licence for tens of thousands of GPUs in 2026, and opened in Hrazdan in August 2026. Gen-AI use, at around 6.6%, remains among the lowest in this set.",
+        "Armenia's AI story centres on Firebird, a Yerevan- and San Francisco-based company building an NVIDIA-powered AI factory with government backing. It was announced as a $500 million project in June 2025, secured a US export licence for tens of thousands of GPUs in 2026, and opened in Hrazdan in August 2026. The same month parliament voted to rename the high-tech ministry the Ministry of High-Tech Industry and Artificial Intelligence. Gen-AI use, at around 6.6%, remains among the lowest in this set.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Firebird AI factory (Hrazdan)", newestBodyDate: "2026-08-08" },
       stats: { population: { v: 3086700, year: 2025 }, gdpPerCapita: { v: 9474, year: 2025 }, internet: { v: 81.3, year: 2024 } },
       oxford: { rank: 103, scores: [27.0, 41.02, 56.75, 57.4, 24.37, 27.75] },
@@ -457,7 +457,7 @@
       id: "om", name: "Oman", flag: "🇴🇲", region: "Middle East / Gulf", group: "Middle East", geo: [58.41, 23.59], isoN: "512",
       stance: "Programme-driven: national AI programme (2024–2026) feeding a new digital-economy roadmap",
       summary:
-        "Oman's Ministry of Transport, Communications and IT launched a National Programme for AI and Advanced Digital Technologies in 2024 under Vision 2040. It ran government pilots in health, justice and procurement, and planned an Omani language model. A 2026–2030 digital-economy roadmap followed in March 2026, and a royal decree of April 2026 created an Artificial Intelligence Special Zone in Muscat.",
+        "Oman's Ministry of Transport, Communications and IT launched a National Programme for AI and Advanced Digital Technologies in 2024 under Vision 2040. It ran government pilots in health, justice and procurement, and planned an Omani language model. A 2026–2030 digital-economy roadmap followed in March 2026, and a royal decree of April 2026 created an Artificial Intelligence Special Zone in Muscat. In December 2026 another royal decree ratified the agreement founding the China-based World AI Cooperation Organization, which Oman signed in July.",
       glance: { firstStrategy: "2022 (executive programme)", latestStrategy: "2024 (National AI Programme 2024–2026)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 5494691, year: 2025 }, gdpPerCapita: { v: 19947, year: 2025 }, internet: { v: 95.3, year: 2024 } },
       oxford: { rank: 61, scores: [88.5, 47.22, 72.0, 71.0, 40.29, 41.09] },
@@ -649,7 +649,7 @@
       id: "sl", name: "Sierra Leone", flag: "🇸🇱", region: "West Africa", group: "Africa", geo: [-13.23, 8.48], isoN: "694",
       stance: "Problem-first: World Bank-backed readiness work feeding a national AI strategy",
       summary:
-        "Sierra Leone's communications ministry, with the World Bank, began a national AI readiness assessment in October 2025. It is developing a national AI strategy aimed at specific national problems. The readiness assessment was still in progress in November 2026. With about 25% internet use and an AI-readiness rank of 175th, access is the binding constraint.",
+        "Sierra Leone's communications ministry, with the World Bank, began a national AI readiness assessment in October 2025. It is developing a national AI strategy aimed at specific national problems. The World Bank published the resulting Sierra Leone AI Readiness Diagnostic in November 2026, with a sequenced roadmap for government; the strategy itself had not been issued by late December 2026. With about 25% internet use and an AI-readiness rank of 175th, access is the binding constraint.",
       glance: { firstStrategy: "—", latestStrategy: "In development (2026, with World Bank)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 8819794, year: 2025 }, gdpPerCapita: { v: 846, year: 2025 }, internet: { v: 25.1, year: 2024 } },
       oxford: { rank: 175, scores: [27.5, 25.64, 15.92, 15.28, 10.91, 31.16] },

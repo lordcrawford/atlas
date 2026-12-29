@@ -95,6 +95,6 @@
     text: "By June 2026 the government had sent Congress bills to reform the companies law, creating 'automated companies' run by algorithms or AI without employees, and to extend the RIGI large-investment regime to AI data centres, with a 15% income tax rate and no export or import duties.",
     level: "single",
     sources: [S("Chequeado - Cuáles son los proyectos 'pro Silicon Valley' que impulsa el gobierno de Javier Milei (8 Jun 2026)", "https://chequeado.com/nota/cuales-son-los-proyectos-pro-silicon-valley-que-impulsa-el-gobierno-de-javier-milei")],
-    note: "Chequeado gives no filing dates or chamber. Whether either bill has advanced was not checked.",
+    note: "Chequeado gives no filing dates or chamber. The RIGI extension ('Super RIGI') passed the lower house in late June and the Senate, with changes, on 18 December 2026; see the later fact. The companies-law bill was not checked.",
   });
 })();

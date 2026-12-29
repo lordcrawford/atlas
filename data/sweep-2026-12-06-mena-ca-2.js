@@ -75,7 +75,7 @@
       topic: "Institutions", date: "2026-08-06",
       text: "On 6 August 2026 the cabinet approved a draft law renaming the Ministry of High-Tech Industry as the Ministry of High-Tech Industry and Artificial Intelligence and sent it to the National Assembly.",
       level: "single",
-      note: "The ministry's own website carried the new name when checked on 14 Dec 2026 (see the Firebird agreement page). Armenpress and ARKA reports of the National Assembly's final vote sit behind bot checks and could not be read.",
+      note: "The ministry's own website carried the new name when checked on 14 Dec 2026 (see the Firebird agreement page). The National Assembly adopted the change on 28 August 2026 (see the later fact).",
       sources: [S("Caliber.az - Armenia moves to rebrand ministries including AI expansion (6 Aug 2026)", "https://caliber.az/en/post/armenia-moves-to-rebrand-ministries-including-ai-expansion")],
     },
     {
