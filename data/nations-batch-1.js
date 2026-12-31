@@ -382,7 +382,7 @@
       id: "mx", name: "Mexico", flag: "🇲🇽", region: "North America", group: "Americas", geo: [-99.13, 19.43], isoN: "484",
       stance: "State-led AI build-out under a new digital agency, with a public supercomputer under way and no AI law yet",
       summary:
-        "Mexico's Digital Transformation and Telecommunications Agency (ATDT), created in November 2024, published a National AI Plan in April 2026 built around ethics and law, public software and talent, and sovereign infrastructure. The government is paying for Coatlicue, a public supercomputer of about 15,000 GPUs announced in November 2025, and runs an interim supercomputing centre from Barcelona. Congress has several AI bills and constitutional amendments before it, but no general AI law has passed.",
+        "Mexico's Digital Transformation and Telecommunications Agency (ATDT), created in November 2024, published a National AI Plan in April 2026 built around ethics and law, public software and talent, and sovereign infrastructure. The government is paying for Coatlicue, a public supercomputer of about 15,000 GPUs announced in November 2025, and runs an interim supercomputing centre from Barcelona. Congress has several AI bills and constitutional amendments before it, including a general AI law filed by senators from five groups in December 2026, but none has passed.",
       glance: { firstStrategy: "2026 (National AI Plan, ATDT)", latestStrategy: "2026 (National AI Plan, ATDT)", newestBody: "Digital Transformation and Telecommunications Agency (ATDT)", newestBodyDate: "2024-11" },
       stats: { population: { v: 131946900, year: 2025 }, gdpPerCapita: { v: 13889, year: 2025 }, internet: { v: 83.1, year: 2024 } },
       oxford: { rank: 77, scores: [35.00, 52.10, 67.64, 66.11, 34.07, 32.22] },
@@ -477,7 +477,7 @@
       id: "jp", name: "Japan", flag: "🇯🇵", region: "East Asia", group: "Asia-Pacific", geo: [139.69, 35.69], isoN: "392",
       stance: "Promotion-first AI law with a Cabinet-level headquarters, annual AI Basic Plans and state AI compute; aligned with the US and signed the Council of Europe AI convention",
       summary:
-        "Japan's AI Act, passed on 28 May 2025, sets out government duties and an AI Strategic Headquarters chaired by the Prime Minister, but carries no penalties. The Cabinet adopted a first AI Basic Plan on 23 December 2025 and a second on 14 July 2026, which stresses agentic AI, compute and an expanded AI Safety Institute. In November 2026 a government working group proposed amending the Act to add duties, state orders and penalties for providers of high-performance AI; its draft report went to the AI strategy expert panel on 7 December and is open for public comment from 18 December 2026 to 17 January 2027; no bill has been submitted. Japan signed the Council of Europe AI convention in February 2025, a technology cooperation memorandum with the US in October 2025 and the US-led Pax Silica declaration in December 2025.",
+        "Japan's AI Act, passed on 28 May 2025, sets out government duties and an AI Strategic Headquarters chaired by the Prime Minister, but carries no penalties. The Cabinet adopted a first AI Basic Plan on 23 December 2025 and a second on 14 July 2026, which stresses agentic AI, compute and an expanded AI Safety Institute. In November 2026 a government working group proposed amending the Act to add duties, state orders and penalties for providers of high-performance AI; its draft report went to the AI strategy expert panel on 7 December and is open for public comment from 18 December 2026 to 17 January 2027. On 25 December the prime minister asked for faster work towards submitting a bill to the next ordinary Diet session; none has been submitted. Japan signed the Council of Europe AI convention in February 2025, a technology cooperation memorandum with the US in October 2025 and the US-led Pax Silica declaration in December 2025.",
       glance: { firstStrategy: "2019 (AI Strategy 2019)", latestStrategy: "2026 (Second AI Basic Plan, Cabinet decision 14 Jul 2026)", newestBody: "AI Strategic Headquarters", newestBodyDate: "2025-09" },
       stats: { population: { v: 123366734, year: 2025 }, gdpPerCapita: { v: 35951, year: 2025 }, internet: { v: 85.5, year: 2024 } },
       oxford: { rank: 14, scores: [70.00, 70.62, 80.46, 72.71, 66.13, 80.75] },
@@ -604,7 +604,7 @@
       facts: [
         {
           topic: "Regulation", date: "2025-01-22",
-          text: "Egypt has no binding AI-specific statute in force. The 2025-2030 strategy says an Egyptian AI law is in its final development phase. No government AI bill before parliament was found when checked on 14 December 2026.",
+          text: "Egypt has no binding AI-specific statute in force. The 2025-2030 strategy says an Egyptian AI law is in its final development phase. No government AI bill before parliament was found when checked on 31 December 2026.",
           level: "single",
           note: "An earlier version of this fact also cited a law firm's guide saying the government was preparing the draft with the House of Representatives' communications committee; that claim was not confirmed by an official or news source and was removed.",
           sources: [
@@ -614,8 +614,9 @@
         {
           topic: "Institutions", date: "2026-01-14",
           text: "On 14 January 2026 the cabinet approved renaming the National Council for Artificial Intelligence the 'National Council for Artificial Intelligence, Quantum Computing, and Emerging Technologies', widening its remit to quantum computing, biotechnology and other emerging technologies.",
-          level: "single",
+          level: "corroborated",
           sources: [
+            S("Maspero - Government approves renaming the National Council for Artificial Intelligence, in Arabic (14 Jan 2026)", "https://www.maspero.eg/egypt/2026/01/14/920616/%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D8%B9%D9%84%D9%89-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D8%A7%D8%B3%D9%85-%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A"),
             S("Daily News Egypt - Egypt's cabinet approves state land disposal rules, expands AI council mandate (14 Jan 2026) (Internet Archive copy)", "https://web.archive.org/web/20260216055036/https://www.dailynewsegypt.com/2026/01/14/egypts-cabinet-approves-state-land-disposal-rules-expands-ai-council-mandate/"),
           ],
         },
@@ -669,9 +670,10 @@
       ],
       news: [
         {
-          date: "2026-01-14", title: "Cabinet widens national AI council to quantum and emerging tech", level: "single",
+          date: "2026-01-14", title: "Cabinet widens national AI council to quantum and emerging tech", level: "corroborated",
           summary: "The cabinet renamed the National Council for Artificial Intelligence to cover quantum computing and emerging technologies.",
           sources: [
+            S("Maspero - Government approves renaming the National Council for Artificial Intelligence, in Arabic (14 Jan 2026)", "https://www.maspero.eg/egypt/2026/01/14/920616/%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D8%A9-%D8%AA%D9%88%D8%A7%D9%81%D9%82-%D8%B9%D9%84%D9%89-%D8%AA%D8%B9%D8%AF%D9%8A%D9%84-%D8%A7%D8%B3%D9%85-%D8%A7%D9%84%D9%85%D8%AC%D9%84%D8%B3-%D8%A7%D9%84%D9%88%D8%B7%D9%86%D9%8A-%D9%84%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A"),
             S("Daily News Egypt - Egypt's cabinet approves state land disposal rules, expands AI council mandate (14 Jan 2026) (Internet Archive copy)", "https://web.archive.org/web/20260216055036/https://www.dailynewsegypt.com/2026/01/14/egypts-cabinet-approves-state-land-disposal-rules-expands-ai-council-mandate/"),
           ],
         },

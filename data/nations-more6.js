@@ -82,9 +82,9 @@
     // ------------------------------------------------------------------ VANUATU
     {
       id: "vu", name: "Vanuatu", flag: "🇻🇺", region: "Pacific", group: "Asia-Pacific", geo: [168.32, -17.73], isoN: "548",
-      stance: "Commissioning a national AI strategy and pressing for enforceable protection of traditional knowledge",
+      stance: "Permits for AI services under a 2025 digital law, a national AI strategy on the way, and a push to protect traditional knowledge",
       summary:
-        "Vanuatu is procuring the development of a national AI strategy. At the Pacific ICT ministers' meeting in July 2026 it backed the regional AI principles but asked for protection of Pacific cultural and traditional knowledge from use in AI systems without consent to be made enforceable. The Prime Minister, who holds the ICT portfolio, has said ministers will need to legislate on AI regulation.",
+        "Vanuatu has no dedicated AI law, but its Digital Transformation Act, in force since December 2025, requires a yearly permit to provide AI services and tasks the digital transformation department with setting national AI frameworks. A national AI strategy is being procured. At the Pacific ICT ministers' meeting in July 2026 it backed the regional AI principles but asked for protection of Pacific cultural and traditional knowledge from use in AI systems without consent to be made enforceable. The Prime Minister, who holds the ICT portfolio, has said ministers will need to legislate on AI regulation.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 335169, year: 2025 }, gdpPerCapita: { v: 4039, year: 2025 }, internet: { v: 22.4, year: 2015 } },
       oxford: { rank: 132, scores: [15.5, 40.73, 18.64, 29.47, 20.56, 44.65] },
@@ -195,7 +195,7 @@
       id: "fm", name: "Micronesia", flag: "🇫🇲", region: "Pacific", group: "Asia-Pacific", geo: [158.16, 6.92], isoN: "583",
       stance: "No AI policy yet; new connectivity and a regional AI position",
       summary:
-        "The Federated States of Micronesia has no published AI strategy, AI law or AI body. Its main recent digital step is connectivity: the East Micronesia Cable reached the state of Kosrae in 2025. A national Digital Transformation Committee was working with UN agencies on a draft digital transformation strategy in 2024. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
+        "The Federated States of Micronesia has no published AI strategy, AI law or AI body. Its main recent digital step is connectivity: the East Micronesia Cable reached the state of Kosrae in 2025. A national Digital Transformation Committee was working with UN agencies on a draft digital transformation strategy in 2024. A personal data protection bill was before Congress in May 2026. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 113683, year: 2025 }, gdpPerCapita: { v: 4414, year: 2025 }, internet: { v: 39.5, year: 2024 } },
       oxford: { rank: 172, scores: [19.92, 28.66, 7.64, 8.87, 22.16, 34.3] },
@@ -216,7 +216,7 @@
       id: "mh", name: "Marshall Islands", flag: "🇲🇭", region: "Pacific", group: "Asia-Pacific", geo: [171.38, 7.09], isoN: "584",
       stance: "No AI policy yet; digital government built through a World Bank programme",
       summary:
-        "The Marshall Islands has no published AI strategy, AI law or AI body. Its digital groundwork runs through the World Bank's US$30 million Digital RMI project, approved in 2021 to widen internet access and lay foundations for digital government. A 2025 law set up a Digital Transformation Unit in the Office of the Chief Secretary and a framework for electronic identity. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
+        "The Marshall Islands has no published AI strategy, AI law or AI body. Its digital groundwork runs through the World Bank's US$30 million Digital RMI project, approved in 2021 to widen internet access and lay foundations for digital government. A 2025 law set up a Digital Transformation Unit in the Office of the Chief Secretary and a framework for electronic identity. A Personal Data Protection Act covering core government bodies was certified in October 2025, to take effect a year later. As a Pacific Islands Forum member it is covered by the region's AI principles, endorsed in 2026.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Digital Transformation Unit (digital government, not AI-specific)", newestBodyDate: "2025-04" },
       stats: { population: { v: 36282, year: 2025 }, gdpPerCapita: { v: 8489, year: 2025 }, internet: { v: 65.9, year: 2024 } },
       oxford: { rank: 177, scores: [0.0, 40.45, 1.39, 6.74, 18.48, 29.7] },
@@ -292,7 +292,7 @@
       id: "tm", name: "Turkmenistan", flag: "🇹🇲", region: "Central Asia", group: "Asia-Pacific", geo: [58.38, 37.95], isoN: "795",
       stance: "Drafting a first national AI strategy for 2026–2028 with UNDP",
       summary:
-        "Turkmenistan has no AI law. In January 2026 the President approved proposals to draw up rules for the AI sector. The Ministry of Communications is preparing a first National AI Strategy for 2026–2028 with UNDP support: a seminar in March 2026 assessed the digital ecosystem and a workshop in May reviewed the draft's findings. A UN course in July 2026 trained officials in Ashgabat on AI governance.",
+        "Turkmenistan has no AI law. In January 2026 the President approved proposals to draw up rules for the AI sector, and a state programme for the digital economy to 2028 that calls for a national AI strategy. The Ministry of Communications is preparing a first National AI Strategy for 2026–2028 with UNDP support: a seminar in March 2026 assessed the digital ecosystem and a workshop in May reviewed the draft's findings. A UN course in July 2026 trained officials in Ashgabat on AI governance.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 7618847, year: 2025 }, gdpPerCapita: { v: 6540, year: 2025 }, internet: { v: 18.0, year: 2016 } },
       oxford: { rank: 159, scores: [11.5, 32.61, 23.79, 8.13, 22.51, 27.83] },
@@ -465,7 +465,7 @@
       id: "ss", name: "South Sudan", flag: "🇸🇸", region: "East Africa", group: "Africa", geo: [31.58, 4.85], isoN: "728",
       stance: "Near the bottom of every AI index, betting on fibre and regional AI cooperation",
       summary:
-        "South Sudan has no AI strategy or AI law and ranks near the bottom of AI readiness indices. Officials say the priority is infrastructure and skills: fibre optic expansion with World Bank funding and AI training in youth programmes. In April 2026 its ICT minister committed the country to 15 East African resolutions on AI cooperation.",
+        "South Sudan has no AI strategy or AI law and ranks near the bottom of AI readiness indices. Officials say the priority is infrastructure and skills: fibre optic expansion with World Bank funding, a national data centre and AI training in youth programmes. In April 2026 its ICT minister committed the country to 15 East African resolutions on AI cooperation, and in June the Media Authority said newsrooms may use AI if they do so responsibly.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 12188788, year: 2025 }, gdpPerCapita: { v: 1080, year: 2015 }, internet: { v: 6.7, year: 2019 } },
       oxford: { rank: 194, scores: [0.0, 24.39, 4.63, 1.88, 11.43, 22.73] },
@@ -500,7 +500,7 @@
       id: "cf", name: "Central African Republic", flag: "🇨🇫", region: "Central Africa", group: "Africa", geo: [18.56, 4.39], isoN: "140",
       stance: "No AI policy; AI shows up as a political and disinformation issue",
       summary:
-        "The Central African Republic has no AI strategy or AI law and ranks 192nd of 195 in the Oxford Insights readiness index. AI has surfaced mainly as a political issue: in 2026 the media regulator went after satirical AI-generated videos of leaders, and an AI company reported that its model had been misused in Bangui for a pro-Russian influence operation. In December 2026 the economy ministry was advancing an agreement with the start-up Amini to digitise the mining, land and forest registers with AI.",
+        "The Central African Republic has no AI strategy or AI law and ranks 191st of 196 in the Oxford Insights 2026 readiness index. AI has surfaced mainly as a political issue: in 2026 the media regulator went after satirical AI-generated videos of leaders, and an AI company reported that its model had been misused in Bangui for a pro-Russian influence operation. In December 2026 the economy ministry was advancing an agreement with the start-up Amini to digitise the mining, land and forest registers with AI.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 5513282, year: 2025 }, gdpPerCapita: { v: 556, year: 2025 }, internet: { v: 13.8, year: 2024 } },
       oxford: { rank: 192, scores: [11.5, 22.64, 2.25, 13.91, 9.56, 11.77] },
@@ -530,7 +530,7 @@
       id: "er", name: "Eritrea", flag: "🇪🇷", region: "East Africa", group: "Africa", geo: [38.93, 15.32], isoN: "232",
       stance: "No visible AI policy; one of the least connected countries in the world",
       summary:
-        "Eritrea has published no AI strategy, AI law or AI body, and no government AI initiative could be found. Only about one in seven people used the internet at the last World Bank count, and Oxford Insights ranks it 193rd of 195 for AI readiness. Its only AI policy framework is the African Union's Continental AI Strategy.",
+        "Eritrea has published no AI strategy, AI law or AI body, and no government AI initiative could be found. Only about one in seven people used the internet at the last World Bank count, and Oxford Insights ranks it last of 196 governments for AI readiness (2026). Its only AI policy framework is the African Union's Continental AI Strategy.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 3607003, year: 2025 }, gdpPerCapita: { v: 689, year: 2011 }, internet: { v: 14.3, year: 2020 } },
       oxford: { rank: 193, scores: [0.0, 25.35, 6.67, 0.0, 15.96, 13.69] },
@@ -544,7 +544,7 @@
       id: "gw", name: "Guinea-Bissau", flag: "🇬🇼", region: "West Africa", group: "Africa", geo: [-15.6, 11.86], isoN: "624",
       stance: "A first digital transformation strategy that names AI but no AI policy",
       summary:
-        "Guinea-Bissau has no AI strategy or AI law. In March 2025 the government approved its National Digital Transformation Strategy 2025–2030, drafted with UN support, which lists AI among the emerging technologies it wants to support and notes that weak data protection rules limit its safe use.",
+        "Guinea-Bissau has no AI strategy or AI law. In March 2025 the government approved its National Digital Transformation Strategy 2025–2030, drafted with UN support, which lists AI among the emerging technologies it wants to support and notes that weak data protection rules limit its safe use. It is also one of the eight members of the West African Economic and Monetary Union (UEMOA), whose Commission is preparing a regional AI strategy.",
       glance: { firstStrategy: "—", latestStrategy: "2025 (Digital Transformation Strategy, mentions AI)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 2249515, year: 2025 }, gdpPerCapita: { v: 1124, year: 2025 }, internet: { v: 29.8, year: 2024 } },
       oxford: { rank: 195, scores: [4.0, 23.24, 10.11, 2.02, 10.5, 14.66] },
@@ -568,9 +568,9 @@
     // ------------------------------------------------------------------ EQUATORIAL GUINEA
     {
       id: "gq", name: "Equatorial Guinea", flag: "🇬🇶", region: "Central Africa", group: "Africa", geo: [8.78, 3.75], isoN: "226",
-      stance: "No AI policy; fixing the basic telecom network first",
+      stance: "No AI policy yet, but a secretary of state for AI systems; fixing the basic telecom network first",
       summary:
-        "Equatorial Guinea has no AI strategy or AI law and ranks near the bottom of AI readiness indices. Its current digital priority is the basic network: in July 2026 the state operator GETESA hired Huawei for a six-month overhaul of a network troubled by outages and overloaded equipment.",
+        "Equatorial Guinea has no AI strategy or AI law and ranks near the bottom of AI readiness indices. In June 2026 a secretary of state for telecommunications and AI systems was named in the transport and telecommunications ministry. The current digital priority is the basic network: in July 2026 the state operator GETESA hired Huawei for a six-month overhaul of a network troubled by outages and overloaded equipment.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 1938431, year: 2025 }, gdpPerCapita: { v: 6615, year: 2025 }, internet: { v: 63.3, year: 2024 } },
       oxford: { rank: 187, scores: [0.0, 28.09, 18.86, 2.85, 12.67, 27.29] },
@@ -596,7 +596,7 @@
       id: "xk", name: "Kosovo", flag: "🇽🇰", region: "Western Balkans", group: "Europe", geo: [21.17, 42.67], isoN: "XKX",
       stance: "Starting from zero: an EU AI Act gap analysis and a new digital ministry",
       summary:
-        "Kosovo has no AI law, no national AI strategy and no designated AI authority. An EU AI Act readiness assessment dated April 2026, posted on the Prime Minister's Office website, mapped the gaps; personal data law is the main safeguard so far. A new Ministry of Digitalization and Public Administration, created in 2026, is the lead for future AI work. Kosovo is not covered by the Oxford Insights index.",
+        "Kosovo has no AI law, no national AI strategy and no designated AI authority. An EU AI Act readiness assessment dated April 2026, posted on the Prime Minister's Office website, mapped the gaps; personal data law is the main safeguard so far. A new Ministry of Digitalization and Public Administration, created in 2026, is the lead for future AI work. Oxford Insights ranked it for the first time in 2026, at 113th of 196.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Ministry of Digitalization and Public Administration", newestBodyDate: "2026" },
       stats: { population: { v: 1576876, year: 2025 }, gdpPerCapita: { v: 7899, year: 2025 }, internet: { v: 89.4, year: 2018 } },
       oxford: null,

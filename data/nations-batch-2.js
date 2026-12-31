@@ -345,7 +345,7 @@
       id: "tz", name: "Tanzania", flag: "🇹🇿", region: "East Africa", group: "Africa", geo: [35.74, -6.16], isoN: "834",
       stance: "A draft national AI strategy framework, with plans for a national AI data centre and a Swahili language model",
       summary:
-        "Tanzania's Ministry of Communication and Information Technology published a draft National AI Strategy Framework in 2025, aligned with the Development Vision 2050. The minister has said the government is building a national AI data centre and a Swahili language model, and a Korean-funded Digital Technology Institute in Dodoma is to be a centre for AI research.",
+        "Tanzania's Ministry of Communication and Information Technology published a draft National AI Strategy Framework in 2025, aligned with the Development Vision 2050. The minister has said the government is building a national AI data centre and a Swahili language model, and a Korean-funded Digital Technology Institute in Dodoma is to be a centre for AI research. National guidelines cover AI in schools and universities. In July 2026 Tanzania signed the agreement setting up the China-based World AI Cooperation Organization. The national strategy had not been reported as adopted by 31 December 2026.",
       glance: { firstStrategy: "2025 (draft National AI Strategy Framework)", latestStrategy: "2025 (draft National AI Strategy Framework)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 70545865, year: 2025 }, gdpPerCapita: { v: 1319, year: 2025 }, internet: { v: 31.2, year: 2024 } },
       oxford: { rank: 93, scores: [15.5, 34.68, 66.25, 69.24, 29.23, 35.98] },
@@ -372,7 +372,7 @@
             S("Ministry of Communication and Information Technology (Tanzania) - The Tanzania National Artificial Intelligence Strategy Framework, draft (July 2025) (PDF)", "https://www.mawasiliano.go.tz/uploads/documents/sw-1753973562-Final%20Tanzania%20NAI%20Strategic%20Framework%20rev2%20wTC%20-%20AN%20Commented%20-%2031%20July%202025%20(4).pdf"),
             S("Ministry of Communication and Information Technology (Tanzania) - Mikakati (strategies)", "https://www.mawasiliano.go.tz/document-groups/strategies"),
           ],
-          note: "The ministry lists the framework as a draft; whether it has been adopted was not confirmed when checked on 29 Nov 2026.",
+          note: "The ministry lists the framework as a draft; no adoption was found when checked on 31 Dec 2026. A session at the ITU's WSIS Forum in 2026 still described the national strategy as in development.",
         },
         {
           topic: "Strategy & readiness", date: "2025-02-24",
@@ -400,7 +400,7 @@
       id: "za", name: "South Africa", flag: "🇿🇦", region: "Southern Africa", group: "Africa", geo: [28.19, -25.75], isoN: "710",
       stance: "A 2024 policy framework; the first draft national AI policy was withdrawn in 2026 over fictitious citations, with a redraft due in 2027",
       summary:
-        "South Africa's communications department published a National AI Policy Framework in August 2024. A draft National AI Policy, approved by Cabinet for comment and gazetted in April 2026, proposed a National AI Commission, an AI regulator, an ombud and a safety institute. It was withdrawn later that month after fictitious, apparently AI-generated, sources were found in its reference list, and Cabinet confirmed the withdrawal in June so the policy can be reworked. The redraft is aimed at Cabinet by March 2027, and in November 2026 Cabinet backed the President's call for a national AI action plan within 90 days.",
+        "South Africa's communications department published a National AI Policy Framework in August 2024. A draft National AI Policy, approved by Cabinet for comment and gazetted in April 2026, proposed a National AI Commission, an AI regulator, an ombud and a safety institute. It was withdrawn later that month after fictitious, apparently AI-generated, sources were found in its reference list, and Cabinet confirmed the withdrawal in June so the policy can be reworked. The redraft is aimed at Cabinet by March 2027, and in November 2026 Cabinet backed the President's call for a national AI action plan within 90 days. In December the financial regulators and the Reserve Bank opened a discussion paper on AI governance in finance for comment until 26 February 2027.",
       glance: { firstStrategy: "2024 (National AI Policy Framework)", latestStrategy: "2026 (draft National AI Policy, withdrawn)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 64747319, year: 2025 }, gdpPerCapita: { v: 6598, year: 2025 }, internet: { v: 78.4, year: 2024 } },
       oxford: { rank: 65, scores: [43.0, 60.05, 76.58, 64.93, 37.28, 40.81] },
@@ -513,7 +513,7 @@
       id: "ke", name: "Kenya", flag: "🇰🇪", region: "East Africa", group: "Africa", geo: [36.82, -1.29], isoN: "404",
       stance: "A national AI strategy to 2030, a draft AI policy, and a first Senate AI bill sent back by committee",
       summary:
-        "Kenya launched its AI Strategy 2025–2030 in March 2025, and in July 2026 the ICT ministry opened a draft AI and Emerging Technologies Policy for comment, proposing an AI council and a governance act. A Standing Cabinet Committee on AI was set up in June 2026. In mid-December the policy was still being revised after public comment and had not reached Cabinet, with work on a government AI bill planned from January 2027. In November 2026 the data protection regulator published a guidance note applying the Data Protection Act to AI. A Senate AI Bill that would have created an AI Commissioner was rejected by the Senate ICT committee in October 2026 as too heavy-handed. The largest planned AI data centre is a Microsoft and G42 project at Olkaria, run on geothermal power.",
+        "Kenya launched its AI Strategy 2025–2030 in March 2025, and in July 2026 the ICT ministry opened a draft AI and Emerging Technologies Policy for comment, proposing an AI council and a governance act. A Standing Cabinet Committee on AI was set up in June 2026. In mid-December the policy was still being revised after public comment and had not reached Cabinet, with work on a government AI bill planned from January 2027. In November 2026 the data protection regulator published a guidance note applying the Data Protection Act to AI, and in December the central bank barred payment providers from onboarding customers on AI decisions alone. A Senate AI Bill that would have created an AI Commissioner was rejected by the Senate ICT committee in October 2026 as too heavy-handed. A US$1 billion Microsoft and G42 data centre planned at Olkaria has stalled, with the President citing a lack of electricity.",
       glance: { firstStrategy: "2025 (Kenya AI Strategy 2025–2030)", latestStrategy: "2026 (draft AI and Emerging Technologies Policy)", newestBody: "Standing Cabinet Committee on AI", newestBodyDate: "2026-06-30" },
       stats: { population: { v: 57532493, year: 2025 }, gdpPerCapita: { v: 2363, year: 2025 }, internet: { v: 35.0, year: 2024 } },
       oxford: { rank: 68, scores: [69.0, 39.17, 70.63, 62.14, 35.48, 70.74] },
@@ -523,8 +523,8 @@
           topic: "Regulation", date: "2026-10",
           text: "The Artificial Intelligence Bill, 2026 (Senate Bills No. 4), sponsored by Senator Karen Nyamu, was published on 19 February 2026 and read a first time on 2 April 2026. It would regulate AI and create an Office of the Artificial Intelligence Commissioner. In October 2026 the Senate's ICT committee rejected it over fears that it would overregulate the sector.",
           level: "corroborated",
-          sources: keBill,
-          note: "The committee's rejection rests on Techweez; the Senate's own report was not found when checked on 29 Nov 2026.",
+          sources: [...keBill, S("TechTrendsKE - Kenya's data regulator issues AI guidance, treats offshore AI prompts as data transfers (2 Dec 2026)", "https://techtrendske.co.ke/2026/12/02/kenyas-data-regulator-issues-ai-guidance/")],
+          note: "TechTrendsKE says the committee recommended that the bill should not proceed until a national AI policy is in place; Techweez calls it a rejection. The Senate's own report was not found when checked on 29 Nov 2026.",
         },
         {
           topic: "Strategy & readiness", date: "2026-07",
@@ -554,15 +554,16 @@
             S("Microsoft - Microsoft and G42 announce $1 billion comprehensive digital ecosystem initiative for Kenya (22 May 2024)", "https://news.microsoft.com/2024/05/22/microsoft-and-g42-announce-1-billion-comprehensive-digital-ecosystem-initiative-for-kenya/"),
             S("Ministry of Information, Communications and the Digital Economy (Kenya) - Kenya National AI Strategy 2025–2030 Implementation Roadmap (PDF)", "https://ict.go.ke/sites/default/files/2025-12/Kenya%20National%20AI%20Strategy%202025-2030%20Implementation%20Roadmap.pdf"),
           ],
-          note: "Whether construction at Olkaria has started was not confirmed when checked on 29 Nov 2026.",
+          note: "Construction had not started by May 2026, when the project was reported as stalled (see the May 2026 fact).",
         },
       ],
       news: [
         {
           date: "2026-10-16", title: "Senate committee rejects Kenya's first AI bill",
           summary: "The Senate's ICT committee rejected the bill over fears of overregulation; Kenya still has no dedicated AI law.",
-          level: "single",
-          sources: [keBill[1]],
+          level: "corroborated",
+          sources: [keBill[1], S("TechTrendsKE - Kenya's data regulator issues AI guidance, treats offshore AI prompts as data transfers (2 Dec 2026)", "https://techtrendske.co.ke/2026/12/02/kenyas-data-regulator-issues-ai-guidance/")],
+          note: "TechTrendsKE describes the outcome as a recommendation that the bill should not proceed until a national AI policy is in place.",
         },
         {
           date: "2026-07-28", title: "Draft AI policy opens for public comment",

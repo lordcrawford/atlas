@@ -41,19 +41,20 @@
   const mzCnia = [
     S("Forbes África Lusófona - Moçambique cria Comissão Nacional de Inteligência Artificial para orientar economia digital (13 Mar 2026)", "https://forbesafricalusofona.com/?p=169868"),
     S("iAfrica - Mozambique creates National AI Commission and Digital Transformation Agency to drive modernization (20 Mar 2026)", "https://iafrica.com/?p=281945"),
+    S("Plataforma Media (Lusa) - Comissão passa a aconselhar Governo no uso de IA em Moçambique (5 May 2026)", "https://www.plataformamedia.com/2026/05/05/comissao-passa-a-aconselhar-governo-no-uso-de-ia-em-mocambique/"),
   ];
   addNews("mz", {
     date: "2026-03", title: "Council of Ministers creates a National AI Commission",
     summary: "At its 7th ordinary session the Council of Ministers approved a National Artificial Intelligence Commission (CNIA) to advise the government on AI ethics, risks and compliance, alongside a new Agency for Digital Transformation and Innovation.",
-    level: "corroborated",
+    level: "verified",
     sources: mzCnia,
-    note: "The exact date of the session and the decree number were not found. Lusa, as quoted by plataformaMedia (which could not be read), reported the decree in force in April 2026.",
+    note: "The exact date of the session and the decree number were not found. The news agency Lusa, which read the decree, says it entered into force in April 2026.",
   });
   addFacts("mz", {
     topic: "Institutions", date: "2026-03",
-    text: "In March 2026, at its 7th ordinary session, the Council of Ministers approved the creation of a National Artificial Intelligence Commission (CNIA), a consultative and technical advisory body. Its tasks include setting ethical principles for developing and using AI, giving technical opinions and guidance to public and private institutions, assessing AI's social risks and impacts, and checking compliance with national law.",
-    level: "corroborated", sources: mzCnia,
-    note: "The exact date of the session and the decree number were not found; checked 6 Dec 2026.",
+    text: "In March 2026, at its 7th ordinary session, the Council of Ministers approved the creation of a National Artificial Intelligence Commission (CNIA), a consultative and technical advisory body. Its tasks include setting ethical principles for developing and using AI, giving technical opinions and guidance to public and private institutions, assessing AI's social risks and impacts, and checking compliance with national law. The decree entered into force in April 2026. The commission is based in Maputo and answers to the Council of Ministers; the ICT minister chairs it, with the defence and education ministers as vice-chairs.",
+    level: "verified", sources: mzCnia,
+    note: "The exact date of the session and the decree number were not found; checked 31 Dec 2026. The in-force date and membership are from Lusa, which read the decree.",
   });
 
   // Preview pictures: only an og:image seen in the source page itself, keyed by that source URL. No logos.

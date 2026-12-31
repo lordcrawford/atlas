@@ -54,7 +54,7 @@
       id: "ua", name: "Ukraine", flag: "🇺🇦", region: "Eastern Europe", group: "Europe", geo: [30.52, 50.45], isoN: "804",
       stance: "AI as a wartime state project: a draft strategy to 2030, a national language model and AI factory, and an AI law to follow EU rules",
       summary:
-        "Ukraine's Ministry of Digital Transformation runs its AI policy. It chose a 'bottom-up' approach: a roadmap, a white paper and a regulatory sandbox first, and in June 2026 it said a working group would draft a dedicated AI law during the year to bring Ukrainian rules in line with the EU's. A draft Strategy for AI development to 2030 was put out for comment in March 2026, and the state is building an AI factory with NVIDIA and a national language model with Kyivstar.",
+        "Ukraine's Ministry of Digital Transformation runs its AI policy. It chose a 'bottom-up' approach: a roadmap, a white paper and a regulatory sandbox first, and in June 2026 it said a working group would draft a dedicated AI law during the year to bring Ukrainian rules in line with the EU's. A draft Strategy for AI development to 2030 was put out for comment in March 2026 and, revised, in June; its adoption is not confirmed. The state is building an AI factory with NVIDIA and a national language model with Kyivstar.",
       glance: { firstStrategy: "—", latestStrategy: "2026 (draft Strategy for AI development to 2030)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 38980376, year: 2025 }, gdpPerCapita: { v: 5866, year: 2025 }, internet: { v: 82.5, year: 2024 } },
       oxford: { rank: 41, scores: [73.5, 52.4, 83.0, 80.24, 40.34, 58.21] },
@@ -95,7 +95,7 @@
           sources: [
             S("Ministry of Digital Transformation - Шлях розвитку ШІ до 2030 року: знайомтеся з проєктом Стратегії та давайте фідбек (31 Mar 2026)", "https://thedigital.gov.ua/news/shtuchnyy-intelekt/shliakh-rozvytku-shi-do-2030-roku-znayomtesia-z-proyektom-stratehiyi-ta-davayte-fidbek"),
           ],
-          note: "Whether the Cabinet has since adopted the strategy was not confirmed when checked on 29 Nov 2026. Ukraine's earlier Concept for the Development of AI (2020) is not listed because the government's legal pages could not be reached.",
+          note: "A revised draft went to consultation in June 2026, with some targets changed; whether the Cabinet has adopted it was not confirmed on 31 Dec 2026 (see the June 2026 fact). Ukraine's earlier Concept for the Development of AI (2020) is not listed because the government's legal pages could not be reached.",
         },
         {
           topic: "International", date: "2025-10-09",
@@ -133,7 +133,7 @@
       id: "ma", name: "Morocco", flag: "🇲🇦", region: "North Africa", group: "Africa", geo: [-6.84, 34.02], isoN: "504",
       stance: "A minister for AI and a national roadmap: 'AI Made in Morocco', with rules still to come",
       summary:
-        "Morocco launched a national AI roadmap, 'AI Made in Morocco', in January 2026 as part of its Digital Morocco 2030 strategy, with targets for growth, training and jobs and a network of Al-Jazari research institutes. In October 2026 the new government gave AI its own ministerial portfolio under Ahmed Rahhou. Morocco has no AI law; in December 2026 the minister told parliament the government plans to submit an AI bill in 2027.",
+        "Morocco launched a national AI roadmap, 'AI Made in Morocco', in January 2026 as part of its Digital Morocco 2030 strategy, with targets for growth, training and jobs and a network of Al-Jazari research institutes. In October 2026 the new government gave AI its own ministerial portfolio under Ahmed Rahhou. Morocco has no AI law. A draft digital framework law, Digital X.0, which covers data governance and AI use, was still with the government's General Secretariat in September 2026, and in December the minister told parliament the government plans to submit an AI bill in 2027.",
       glance: { firstStrategy: "2026 (AI Made in Morocco roadmap)", latestStrategy: "2026 (AI Made in Morocco roadmap)", newestBody: "Ministry of Artificial Intelligence, Digital Transformation and Administrative Reform", newestBodyDate: "2026-10-16" },
       stats: { population: { v: 38430770, year: 2025 }, gdpPerCapita: { v: 4672, year: 2025 }, internet: { v: 91.2, year: 2024 } },
       oxford: { rank: 86, scores: [23.0, 48.12, 78.75, 34.9, 30.81, 39.78] },
@@ -290,7 +290,7 @@
       id: "sa", name: "Saudi Arabia", flag: "🇸🇦", region: "Middle East / Gulf", group: "Middle East", geo: [46.72, 24.71], isoN: "682",
       stance: "State capital at scale: a data and AI authority under the prime minister, a PIF-owned AI champion and a US technology pact",
       summary:
-        "Saudi Arabia's AI policy runs through the Saudi Data and AI Authority (SDAIA), set up in 2019 and linked to the prime minister, and the National Strategy for Data and AI approved in 2020. The state is investing through HUMAIN, the Public Investment Fund's AI company launched in May 2025, which plans gigawatts of data-centre capacity with NVIDIA chips. In November 2025 the kingdom signed an AI memorandum of understanding with the United States, and the Cabinet named 2026 the Year of Artificial Intelligence. SDAIA's ethics principles guide AI use; there is no AI law, and a draft Global AI Hub Law on hosting foreign data and AI services went to consultation in 2025.",
+        "Saudi Arabia's AI policy runs through the Saudi Data and AI Authority (SDAIA), set up in 2019 and linked to the prime minister, and the National Strategy for Data and AI approved in 2020. The state is investing through HUMAIN, the Public Investment Fund's AI company launched in May 2025, which plans gigawatts of data-centre capacity with NVIDIA chips. In November 2025 the kingdom signed an AI memorandum of understanding with the United States, and the Cabinet named 2026 the Year of Artificial Intelligence. SDAIA's ethics principles, a risk management framework of July 2026 and an 'AI First' policy for public bodies of December 2026 guide AI use; there is no AI law, and a draft Global AI Hub Law on hosting foreign data and AI services went to consultation in 2025.",
       glance: { firstStrategy: "2020 (National Strategy for Data & AI)", latestStrategy: "2020 (National Strategy for Data & AI)", newestBody: "Saudi Data & AI Authority (SDAIA)", newestBodyDate: "2019-08-30" },
       stats: { population: { v: 36973555, year: 2025 }, gdpPerCapita: { v: 34537, year: 2025 }, internet: { v: 100.0, year: 2024 } },
       oxford: { rank: 15, scores: [92.0, 62.93, 93.21, 88.62, 54.48, 57.39] },
@@ -561,7 +561,7 @@
       id: "gh", name: "Ghana", flag: "🇬🇭", region: "West Africa", group: "Africa", geo: [-0.19, 5.6], isoN: "288",
       stance: "A ten-year national AI strategy launched by the president, with AI focal persons in every ministry",
       summary:
-        "President John Mahama launched Ghana's National AI Strategy 2025–2035 in April 2026. Built on eight pillars, it plans a National AI Fund and a Responsible AI Office and projects that AI could add 500 billion cedis to GDP by 2035. The communications ministry has since placed AI focal persons in every ministry and is building a national data exchange for government. There is no AI law; the ministry said in 2026 that it was developing an Emerging Technologies Bill and a new Data Protection Bill that would cover AI.",
+        "President John Mahama launched Ghana's National AI Strategy 2025–2035 in April 2026. Built on eight pillars, it plans a National AI Fund and a Responsible AI Office and projects that AI could add 500 billion cedis to GDP by 2035. The communications ministry has since placed AI focal persons in every ministry and is building a national data exchange for government. There is no AI law; the ministry said in 2026 that it was developing an Emerging Technologies Bill and a new Data Protection Bill that would cover AI. The Bank of Ghana said in October 2026 that it was preparing a directive on AI in the financial sector.",
       glance: { firstStrategy: "2026 (National AI Strategy 2025–2035)", latestStrategy: "2026 (National AI Strategy 2025–2035)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 35064272, year: 2025 }, gdpPerCapita: { v: 3257, year: 2025 }, internet: { v: 72.2, year: 2024 } },
       oxford: { rank: 78, scores: [53.5, 46.12, 66.25, 53.35, 33.68, 41.81] },

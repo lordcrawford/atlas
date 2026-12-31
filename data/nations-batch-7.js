@@ -16,7 +16,7 @@
       id: "so", name: "Somalia", flag: "🇸🇴", region: "East Africa", group: "Africa", geo: [45.32, 2.05], isoN: "706",
       stance: "Early stage: AI sits inside a digital transformation strategy, with no AI strategy or law of its own",
       summary:
-        "Somalia has no adopted national AI strategy and no AI law. AI appears in the Digital Transformation Strategy 2025-2030, validated with the ITU in October 2025, and officials have spoken of an AI governance office and an AI adoption plan without publishing either. In 2026 the Somali National AI Centre moved from the communications ministry to the Somali National University, and the government said it is planning a national data centre.",
+        "Somalia has no adopted national AI strategy and no AI law. AI appears briefly in the Digital Transformation Strategy 2025-2030, validated with the ITU in October 2025, which plans a regulatory sandbox for fintech and AI, and officials have spoken of an AI governance office and an AI adoption plan without publishing either. In 2026 the Somali National AI Centre moved from the communications ministry to the Somali National University, and the government said it is planning a national data centre.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Somali National AI Centre (moved to Somali National University)", newestBodyDate: "2026-07" },
       stats: { population: { v: 19654739, year: 2025 }, gdpPerCapita: { v: 661, year: 2025 }, internet: { v: 27.9, year: 2024 } },
       oxford: { rank: 164, scores: [15.0, 25.1, 25.29, 11.21, 22.33, 29.85] },
@@ -51,12 +51,14 @@
         },
         {
           topic: "Strategy & readiness", date: "2025-10-12",
-          text: "Somalia's Digital Transformation Strategy 2025-2030 was validated at a national workshop on 12-13 October 2025, run by the Ministry of Communications and Technology with the International Telecommunication Union. It includes building citizens' skills in AI.",
-          level: "single",
+          text: "Somalia's Digital Transformation Strategy 2025-2030 was validated at a national workshop on 12-13 October 2025, run by the Ministry of Communications and Technology with the International Telecommunication Union. The published text, dated November 2025, mentions AI only briefly: it plans sandboxes for AI and other new technologies, including a regulatory sandbox for fintech and AI, and a national data centre for public services.",
+          level: "corroborated",
           sources: [
-            S("CoinGeek - Somalia opens consultations for digital transformation (21 Oct 2025)", "https://coingeek.com/somalia-opens-consultations-for-digital-transformation/"),
+            S("National Communications Authority (Somalia) - Digital Transformation Strategy (DTS) for Somalia (Nov 2025, PDF)", "https://nca.gov.so/uploads/documents/strategies/digital-transformation-strategy.pdf"),
+            S("National Communications Authority (Somalia) - Somalia launches national consultation on the Digital Transformation Strategy (2025–2030) (12 Oct 2025)", "https://nca.gov.so/news/somalia-launches-national-consultation-on-the-digital-transformation-strategy-20252030"),
+            S("ITWeb Africa - Somalia engages ITU on digital transformation (13 Oct 2025)", "https://itweb.africa/article/somalia-engages-itu-on-digital-transformation/KPNG8v8ND1XM4mwD"),
           ],
-          note: "The strategy file on the National Communications Authority's site could not be opened by automated checks.",
+          note: "Corrected on 31 December 2026 after the strategy itself was read: an earlier version of this entry said it included building citizens' AI skills, which the text does not say. The strategy was prepared by an ITU expert with the ministry and the regulator.",
         },
         {
           topic: "Society & ethics", date: "2025-06-28",
@@ -370,7 +372,7 @@
       id: "ec", name: "Ecuador", flag: "🇪🇨", region: "South America", group: "Americas", geo: [-78.47, -0.18], isoN: "218",
       stance: "A ministry-issued AI strategy and a regulatory sandbox, with an AI bill before the National Assembly",
       summary:
-        "Ecuador's telecommunications ministry (MINTEL) issued a Strategy for the Development and Ethical and Responsible Use of AI by ministerial agreement in December 2025 and presented it in March 2026, with support from the Inter-American Development Bank and UNESCO. A regulatory sandbox for AI is being designed with UNDP. In September 2026 the National Assembly's plenary archived an earlier AI bill at first debate, and its education committee is now working on a unified AI bill, the Organic Law for the Development, Ethical Use and Governance of AI.",
+        "Ecuador's telecommunications ministry (MINTEL) issued a Strategy for the Development and Ethical and Responsible Use of AI by ministerial agreement in December 2025 and presented it in March 2026, with support from the Inter-American Development Bank and UNESCO. A regulatory sandbox for AI is being designed with UNDP. In February 2026 the data protection superintendency issued a binding norm on personal data in AI systems. In September 2026 the National Assembly's plenary archived an earlier AI bill at first debate, and its education committee is now working on a unified AI bill, the Organic Law for the Development, Ethical Use and Governance of AI.",
       glance: { firstStrategy: "2025 (Strategy for the Development and Ethical and Responsible Use of AI, 2026-2029)", latestStrategy: "2025 (same)", newestBody: "—", newestBodyDate: "—" },
       stats: { population: { v: 18289896, year: 2025 }, gdpPerCapita: { v: 7125, year: 2025 }, internet: { v: 77.2, year: 2024 } },
       oxford: { rank: 66, scores: [76.5, 47.34, 61.63, 79.31, 27.94, 54.32] },
@@ -562,10 +564,10 @@
     // ------------------------------------------------------------------ CAMBODIA
     {
       id: "kh", name: "Cambodia", flag: "🇰🇭", region: "Southeast Asia", group: "Asia-Pacific", geo: [104.92, 11.56], isoN: "116",
-      stance: "A national AI strategy in preparation, a state data centre under construction and a founding seat in China's WAICO",
+      stance: "A first national AI strategy approved in December 2026, a state data centre under construction and a founding seat in China's WAICO",
       summary:
-        "Cambodia has no adopted AI strategy or AI law yet. Two ministries have been preparing a national AI strategy: the science and innovation ministry with UN-ESCAP since 2025, and the post and telecommunications ministry, which reported a draft in August 2025. A National Data Centre is being built with Japanese support, and in July 2026 Prime Minister Hun Manet said Cambodia was among the first signatories of the agreement founding the China-based World AI Cooperation Organisation.",
-      glance: { firstStrategy: "— (national AI strategy in preparation)", latestStrategy: "—", newestBody: "—", newestBodyDate: "—" },
+        "Cambodia's Cabinet approved a National Strategy on Artificial Intelligence 2026–2030 on 25 December 2026; the approved text had not been found by 31 December. The post and telecommunications ministry had held a workshop on a draft in July 2025, while the science and innovation ministry worked on an AI strategy with UN-ESCAP. Cambodia has no AI law. A National Data Centre is being built with Japanese support, and in July 2026 Prime Minister Hun Manet said Cambodia was among the first signatories of the agreement founding the China-based World AI Cooperation Organisation.",
+      glance: { firstStrategy: "2026 (National Strategy on AI 2026–2030)", latestStrategy: "2026 (National Strategy on AI 2026–2030)", newestBody: "—", newestBodyDate: "—" },
       stats: { population: { v: 17847982, year: 2025 }, gdpPerCapita: { v: 2872, year: 2025 }, internet: { v: 68.5, year: 2024 } },
       oxford: { rank: 118, scores: [19.5, 32.77, 53.38, 36.25, 26.19, 37.78] },
       msAdoption: { h1_2025: 4.6, h2_2025: 5.1, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -639,7 +641,7 @@
       id: "zw", name: "Zimbabwe", flag: "🇿🇼", region: "Southern Africa", group: "Africa", geo: [31.05, -17.83], isoN: "716",
       stance: "A presidentially launched AI strategy and a 2026 AI charter, promising new AI institutions and an AI Act",
       summary:
-        "Cabinet approved Zimbabwe's National AI Strategy 2026-2030 in October 2025, and President Emmerson Mnangagwa launched it in March 2026; in November 2026 Cabinet approved a National AI Charter of ethical principles to guide it. Prepared by the ICT ministry, it plans a National AI Council, an AI Strategy Implementation Office, a National Data Agency and an AI Ethics Board, a National AI Act, and an expansion of the existing Centre for High Performance Computing and state data centres. In 2025 Cassava Technologies, founded by Zimbabwean Strive Masiyiwa, chose South Africa rather than Zimbabwe for its first Nvidia-powered AI factory.",
+        "Cabinet approved Zimbabwe's National AI Strategy 2026-2030 in October 2025, and President Emmerson Mnangagwa launched it in March 2026; in November 2026 Cabinet approved a National AI Charter of ethical principles to guide it, which the ICT minister said in December provides for an AI ombudsman and impact assessments for high-risk AI. Prepared by the ICT ministry, it plans a National AI Council, an AI Strategy Implementation Office, a National Data Agency and an AI Ethics Board, a National AI Act, and an expansion of the existing Centre for High Performance Computing and state data centres. In 2025 Cassava Technologies, founded by Zimbabwean Strive Masiyiwa, chose South Africa rather than Zimbabwe for its first Nvidia-powered AI factory.",
       glance: { firstStrategy: "2026 (National AI Strategy 2026-2030)", latestStrategy: "2026 (National AI Strategy 2026-2030)", newestBody: "—", newestBodyDate: "—" },
       stats: { population: { v: 16950795, year: 2025 }, gdpPerCapita: { v: 3021, year: 2025 }, internet: { v: 41.6, year: 2024 } },
       oxford: { rank: 126, scores: [12.0, 29.37, 53.0, 27.63, 23.0, 31.45] },
@@ -652,8 +654,9 @@
           sources: [
             S("NewZimbabwe - Zimbabwe launches National Artificial Intelligence Strategy: private sector urged to invest in technology (14 Mar 2026)", "https://www.newzimbabwe.com/zimbabwe-launches-national-artificial-intelligence-strategy-private-sector-urged-to-invest-in-technology/"),
             S("Ministry of ICT, Postal and Courier Services - Zimbabwe National Artificial Intelligence Strategy 2026-2030 (PDF, copy hosted by Veritas)", "https://www.veritaszim.net/sites/veritas_d/files/Zimbabwe%20National%20Artificial%20Intelligence%20Strategy.pdf"),
+            S("ITWeb Africa - Zimbabwe unveils five-year strategy for AI innovation (16 Mar 2026)", "https://itweb.africa/article/zimbabwe-unveils-five-year-strategy-for-ai-innovation/PmxVEMKELYkvQY85"),
           ],
-          note: "NewZimbabwe, published on Saturday 14 March 2026, says the launch was 'this Friday'. The strategy file was read from a copy hosted by Veritas, a legal information NGO; the ministry's site could not be reached.",
+          note: "NewZimbabwe, published on Saturday 14 March 2026, and ITWeb Africa both put the launch on Friday 13 March. The strategy file was read from a copy hosted by Veritas, a legal information NGO; the ministry's site could not be reached.",
         },
         {
           topic: "Regulation", date: "2026-03-13",
@@ -662,7 +665,7 @@
           sources: [
             S("Ministry of ICT, Postal and Courier Services - Zimbabwe National Artificial Intelligence Strategy 2026-2030 (PDF, copy hosted by Veritas)", "https://www.veritaszim.net/sites/veritas_d/files/Zimbabwe%20National%20Artificial%20Intelligence%20Strategy.pdf"),
           ],
-          note: "No evidence was found that these bodies or the AI Act exist yet. Checked 29 Nov 2026.",
+          note: "No evidence was found that these bodies or the AI Act exist yet. Checked 31 Dec 2026. The AI Charter announced in December 2026 names some of the bodies differently (see the December 2026 fact).",
         },
         {
           topic: "Compute & infrastructure", date: "2026-03-13",
@@ -699,7 +702,7 @@
       id: "gn", name: "Guinea", flag: "🇬🇳", region: "West Africa", group: "Africa", geo: [-13.71, 9.64], isoN: "324",
       stance: "Building foundations with UNDP: a ten-year AI roadmap, with a full strategy and data rules still to come",
       summary:
-        "Guinea ran a UNDP AI landscape assessment in October 2025, the first French-speaking country to use the method, and validated a ten-year AI roadmap for 2026-2035 in December 2025. It hosted Smart Africa's AI-themed Transform Africa Summit in November 2025. A full national AI strategy and a national data governance strategy are in preparation, and state data is held in a Tier III national data centre. There is no AI law.",
+        "Guinea ran a UNDP AI landscape assessment in October 2025, the first French-speaking country to use the method, and validated a ten-year AI roadmap for 2026-2035 in December 2025. It hosted Smart Africa's AI-themed Transform Africa Summit in November 2025. A full national AI strategy is in preparation. A draft national data governance strategy was validated at a workshop in November 2026 and awaits adoption by the Council of Ministers. Guinea has a Tier III national data centre, which was reported as not yet fully operational in September 2026. There is no AI law.",
       glance: { firstStrategy: "2025 (national AI roadmap 2026-2035)", latestStrategy: "2025 (national AI roadmap 2026-2035)", newestBody: "—", newestBodyDate: "—" },
       stats: { population: { v: 15099727, year: 2025 }, gdpPerCapita: { v: 1877, year: 2025 }, internet: { v: 33.3, year: 2024 } },
       oxford: { rank: 183, scores: [4.0, 28.91, 20.63, 6.01, 11.63, 32.79] },
@@ -741,7 +744,7 @@
             S("Guineenews - La Guinée trace sa feuille de route de l'IA : l'atelier AILA débouche sur une stratégie nationale ambitieuse (18 Oct 2025)", "https://guineenews.org/2025/10/18/la-guinee-trace-sa-feuille-de-route-de-lia-latelier-aila-debouche-sur-une-strategie-nationale-ambitieuse/"),
             S("35Nord (via allAfrica) - Transform Africa Summit 2025 : Conakry devient l'épicentre de la coopération numérique en Afrique (13 Nov 2025)", "https://fr.allafrica.com/stories/202511130655.html"),
           ],
-          note: "The date the data centre opened was not found; the date here is the Forbes Afrique interview.",
+          note: "The date here is that of the Forbes Afrique interview. Agence Ecofin reported in December 2026 that the centre, inaugurated about September 2025, was not yet fully operational in September 2026.",
         },
         {
           topic: "International", date: "2025-11-12",

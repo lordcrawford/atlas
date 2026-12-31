@@ -29,13 +29,14 @@
   const svProcure = [
     S("El Diario de Hoy - Proyectos de IA tendrán contratación directa en El Salvador y son declarados de utilidad pública (24 Sep 2026)", "https://www.elsalvador.com/noticias/nacional/proyectos-inteligencia-artificial-robotica/1295059/2026/"),
     S("Diario El Mundo - Excluyen de la Ley de Compras Públicas las adquisiciones en proyectos nacionales de inteligencia artificial (23 Sep 2026)", "https://diario.elmundo.sv/politica/excluyen-de-la-ley-de-compras-publicas-las-adquisiciones-en-proyectos-nacionales-de-inteligencia-artificial"),
+    S("El Diario de Hoy - El Salvador prioriza inteligencia artificial al declarar de utilidad pública proyectos tecnológicos (18 Oct 2026)", "https://www.eldiariodehoy.com/noticias/nacionales/el-salvador-prioriza-inteligencia-artificial-al-declarar-de-utilidad-publica-proyectos-tecnologicos/97251/2026/"),
   ];
   addFacts("sv", {
     topic: "Regulation", date: "2026-09-23",
     text: "On 23 September 2026 the Legislative Assembly approved special provisions, proposed by the President through the economy minister, for national projects in AI and robotics. Projects that the National AI Agency (ANIA) designates as national projects, including data centres and computing infrastructure, are declared of public utility and may use direct contracting in some cases, and foreign specialists working for ANIA may be exempted from having their degrees recognised.",
     level: "corroborated",
     sources: svProcure,
-    note: "Diario El Mundo gives the vote as 57 in favour and 3 against, and says these purchases are excluded from the public procurement law. Neither report gives a decree number.",
+    note: "Diario El Mundo gives the vote as 57 in favour and 3 against, and says these purchases are excluded from the public procurement law. El Diario de Hoy reported on 18 October 2026 that the text is Decree No. 674 and had been published in the Diario Oficial.",
   });
   addNews("sv", {
     date: "2026-09-23", title: "Assembly allows direct contracting for national AI projects",
@@ -95,6 +96,6 @@
     text: "By June 2026 the government had sent Congress bills to reform the companies law, creating 'automated companies' run by algorithms or AI without employees, and to extend the RIGI large-investment regime to AI data centres, with a 15% income tax rate and no export or import duties.",
     level: "single",
     sources: [S("Chequeado - Cuáles son los proyectos 'pro Silicon Valley' que impulsa el gobierno de Javier Milei (8 Jun 2026)", "https://chequeado.com/nota/cuales-son-los-proyectos-pro-silicon-valley-que-impulsa-el-gobierno-de-javier-milei")],
-    note: "Chequeado gives no filing dates or chamber. The RIGI extension ('Super RIGI') passed the lower house in late June and the Senate, with changes, on 18 December 2026; see the later fact. The companies-law bill was not checked.",
+    note: "Chequeado gives no filing dates or chamber. The RIGI extension ('Super RIGI') became law in Congress on 22 December 2026; see the later facts. The companies-law bill was not checked.",
   });
 })();

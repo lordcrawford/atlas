@@ -65,9 +65,9 @@
     {
       date: "2026-11-23", title: "MP tables a bill on AI in education",
       summary: "MP Bassam El-Sawaf of the Egyptian Social Democratic Party submitted a private bill on digital education and AI use in schools and universities. It would set up a national council under the Cabinet, require human review of significant educational decisions and make virtual teaching assistants disclose that they are digital tools.",
-      level: "single",
-      note: "A member's bill, not a government bill. The text was published by Parlmany; no committee action was found.",
-      sources: [S("Parlmany - We publish the text of a draft law on regulating digital education and AI uses (23 Nov 2026)", "https://www.parlmany.com/News/3/621203/%D9%86%D9%86%D8%B4%D8%B1-%D9%86%D8%B5-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A8%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%89-%D9%88%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1")],
+      level: "corroborated",
+      note: "A member's bill, not a government bill. In December 2026 the House was reported to have referred it to a joint committee (see the later item).",
+      sources: [S("Sada El-Balad - Full text of the draft law on regulating digital education and AI uses, in Arabic (22 Nov 2026)", "https://elbalad.news/7189888"),S("Parlmany - We publish the text of a draft law on regulating digital education and AI uses (23 Nov 2026)", "https://www.parlmany.com/News/3/621203/%D9%86%D9%86%D8%B4%D8%B1-%D9%86%D8%B5-%D9%85%D8%B4%D8%B1%D9%88%D8%B9-%D9%82%D8%A7%D9%86%D9%88%D9%86-%D8%A8%D8%B4%D8%A3%D9%86-%D8%AA%D9%86%D8%B8%D9%8A%D9%85-%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85-%D8%A7%D9%84%D8%B1%D9%82%D9%85%D9%89-%D9%88%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85%D8%A7%D8%AA-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1")],
     },
   );
 

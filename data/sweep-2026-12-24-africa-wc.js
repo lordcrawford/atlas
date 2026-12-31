@@ -45,18 +45,20 @@
   });
 
   // ---- Burkina Faso: task force for a sovereign language model (14 Dec)
-  const bfTaskForce = [S("APA News - Burkina : 40 experts pour développer une IA souveraine (15 Dec 2026)", "https://fr.apanews.net/technologies/burkina-40-experts-pour-developper-une-ia-souveraine/")];
+  const bfTaskForce = [S("APA News - Burkina : 40 experts pour développer une IA souveraine (15 Dec 2026)", "https://fr.apanews.net/technologies/burkina-40-experts-pour-developper-une-ia-souveraine/"),
+    S("Sika Finance - Burkina Faso : 40 experts locaux et de la diaspora mobilisés pour concevoir un modèle d'IA indépendant (Dec 2026)", "https://www.sikafinance.com/marches/burkina-faso-40-experts-locaux-et-de-la-diaspora-mobilises-pour-concevoir-un-modele-dia-independant_66411"),
+  ];
   addNews("bf", {
     date: "2026-12-14", title: "Burkina Faso names 40 experts to build a sovereign AI model",
     summary: "The digital ministry said it had picked 40 specialists living in nine countries, out of 152 applicants, for a task force that is to build a language model for the administration and citizens.",
-    level: "single", sources: bfTaskForce,
+    level: "corroborated", sources: bfTaskForce,
   });
   addFacts("bf",
     {
       topic: "Research & models", date: "2026-12-14",
       text: "On 14 December 2026 the Ministry of Digital Transition, Posts and Electronic Communications announced that 40 specialists living in nine countries, some of them Burkinabè abroad, had been chosen from 152 applicants for a task force to develop a sovereign language model for the administration and citizens. They work in five teams: one sets needs and direction, one coordinates the work with the national AI roadmap, one proposes uses, one builds the data corpora and trains, evaluates and deploys the model, and one tests it.",
-      note: "No budget, computing resources or delivery date were given.",
-      level: "single", sources: bfTaskForce,
+      note: "No budget, computing resources or delivery date were given. Sika Finance reports that the team will adapt an existing language model rather than build one from nothing, starting with Mooré and Fulfuldé, and dates the announcement 15 December.",
+      level: "corroborated", sources: bfTaskForce,
     },
     aesFact("Burkina Faso's digital minister, Aminata Zerbo-Sabané, said an action plan would follow."),
   );
@@ -111,7 +113,7 @@
     {
       topic: "Regulation", date: "2025-11-10",
       text: "On 10 November 2025 the Senate and House committees held a one-day public hearing in Abuja on the National Digital Economy and E-Governance Bill 2025, which they had drafted jointly. The committee chairs said both chambers would pass it at third reading that week, and communications minister Bosun Tijani said the President was waiting to sign it.",
-      note: "That timetable was missed: the bill was still at third reading in the Senate in late October 2026, and no passage or assent had been reported when this was checked on 24 December 2026.",
+      note: "That timetable was missed: the bill was still at third reading in the Senate in late October 2026, and no passage or assent had been reported when this was checked on 31 December 2026.",
       level: "single",
       sources: [S("National Assembly Library Trust Fund - Digital Economy Bill Poised for Presidential Assent (11 Nov 2025)", "https://naltf.gov.ng/digital-economy-bill-poised-for-presidential-assent/")],
     },
@@ -160,9 +162,13 @@
   addFacts("cm", {
     topic: "International", date: "2026-07-16",
     text: "On 16 July 2026 in Shanghai, Posts and Telecommunications Minister Minette Libom Li Likeng signed for the government the founding act of the World Organization for Cooperation in AI (WAICO), the China-based intergovernmental body. Cameroon's telecoms regulator describes the country as one of 29 founding member states, ten of them African.",
-    note: "From the regulator's own account; the other African signatories are not named there. Ratification was not reported.",
-    level: "single",
-    sources: [S("Agence de Régulation des Télécommunications (Cameroon) - Cameroon joins the founding states of WAICO: a strategic step toward global AI governance (17 Jul 2026)", "https://art.cm/fr/node/247015")],
+    note: "Ratification was not reported.",
+    level: "corroborated",
+    sources: [
+      S("Agence de Régulation des Télécommunications (Cameroon) - Cameroon joins the founding states of WAICO: a strategic step toward global AI governance (17 Jul 2026)", "https://art.cm/fr/node/247015"),
+      S("Journal du Cameroun - IA : le Cameroun parmi les 29 membres fondateurs de l'organisation internationale WAICO (17 Jul 2026)", "https://fr.journalducameroun.com/ia-le-cameroun-parmi-les-29-membres-fondateurs-de-lorganisation-internationale-waico/"),
+      S("Digital Business Africa - Gouvernance mondiale de l'IA : le Cameroun devient membre fondateur de la WAICO (17 Jul 2026)", "https://www.digitalbusiness.africa/gouvernance-mondiale-de-lia-le-cameroun-devient-membre-fondateur-de-la-waico/"),
+    ],
   });
 
   // Preview pictures: only an og:image you saw in the source page itself, keyed by that source URL. No logos.

@@ -11,7 +11,7 @@
       id: "ba", name: "Bosnia and Herzegovina", flag: "🇧🇦", region: "Western Balkans", group: "Europe", geo: [18.41, 43.86], isoN: "070",
       stance: "Fragmented and early: no AI law or state-level strategy, with the parliament writing its own AI roadmap",
       summary:
-        "Bosnia and Herzegovina has no AI law and no national AI strategy at state level; the Federation entity's 2021–2027 development strategy lists AI among its priorities. Its main AI-relevant law is a GDPR-style data protection law adopted in 2025. In 2026 the state Parliamentary Assembly, with UNDP support, adopted a roadmap for using AI in its own work, the first legislature in the country to do so.",
+        "Bosnia and Herzegovina has no AI law and no national AI strategy at state level; the Federation entity's 2021–2027 development strategy lists AI among its priorities. Its main AI-relevant law is a GDPR-style data protection law adopted in 2025. In 2026 the state Parliamentary Assembly, with UNDP support, adopted a roadmap for using AI in its own work, the first legislature in the country to do so. The country ratified the Council of Europe AI convention in October 2026.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 3140095, year: 2025 }, gdpPerCapita: { v: 10382, year: 2025 }, internet: { v: 86.1, year: 2024 } },
       oxford: { rank: 114, scores: [19.0, 43.26, 51.02, 51.83, 19.43, 26.66] },
@@ -64,7 +64,7 @@
       id: "mk", name: "North Macedonia", flag: "🇲🇰", region: "Western Balkans", group: "Europe", geo: [21.43, 42.0], isoN: "807",
       stance: "AI inside a digital strategy: no standalone AI strategy, but an EU-funded national AI centre linked to Greece's AI Factory",
       summary:
-        "North Macedonia has no AI law, AI regulator or adopted national AI strategy; a working group set up in 2021 to draft one has barely met. In October 2026 the digital minister said a draft strategy would be published within days and adopted by the end of the year; neither had been confirmed by mid-December. AI is instead a pillar of its SMART/MK 2030 ICT strategy. In October 2025 the digital ministry launched Vezilka, a roughly €6 million National Centre for AI funded largely by the EU and affiliated with the Pharos AI Factory in Greece.",
+        "North Macedonia has no AI law, AI regulator or adopted national AI strategy; a working group set up in 2021 to draft one has barely met. In October 2026 the digital minister said a draft strategy would be published within days and adopted by the end of the year; neither had been confirmed by the end of December. It signed the Council of Europe AI convention in May 2026. AI is instead a pillar of its SMART/MK 2030 ICT strategy. In October 2025 the digital ministry launched Vezilka, a roughly €6 million National Centre for AI funded largely by the EU and affiliated with the Pharos AI Factory in Greece.",
       glance: { firstStrategy: "—", latestStrategy: "SMART/MK 2030 (ICT strategy with AI pillar)", newestBody: "Vezilka National Centre for AI", newestBodyDate: "2025-10-14" },
       stats: { population: { v: 1820909, year: 2025 }, gdpPerCapita: { v: 10490, year: 2025 }, internet: { v: 93.1, year: 2025 } },
       oxford: { rank: 107, scores: [34.5, 41.12, 45.0, 46.55, 24.85, 38.98] },
@@ -207,7 +207,7 @@
       id: "li", name: "Liechtenstein", flag: "🇱🇮", region: "Central Europe (EEA)", group: "Europe", geo: [9.52, 47.14], isoN: "438",
       stance: "Waiting on the EEA: a public-sector AI strategy now, with the EU AI Act still to be added to the EEA Agreement",
       summary:
-        "As an EEA member, Liechtenstein is set to be bound by the EU AI Act once it is incorporated into the EEA Agreement, which had not happened by December 2026; its Office for Digital Innovation leads that work. Its only domestic AI instrument is an AI strategy for the public administration, adopted on 14 April 2026.",
+        "As an EEA member, Liechtenstein is set to be bound by the EU AI Act once it is incorporated into the EEA Agreement, which had not happened by December 2026; its Office for Digital Innovation leads that work. Its only domestic AI instrument is an AI strategy for the public administration, adopted on 14 April 2026. In March 2026 the government told parliament that it planned no national rules on deepfakes beyond the EU acts for now.",
       glance: { firstStrategy: "2026 (AI strategy for the public administration)", latestStrategy: "2026 (AI strategy for the public administration)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 41024, year: 2025 }, gdpPerCapita: { v: 220167, year: 2024 }, internet: { v: 98.3, year: 2024 } },
       oxford: { rank: 98, scores: [19.0, 46.92, 48.4, 49.54, 28.68, 46.99] },
@@ -228,10 +228,10 @@
           text: "The EU AI Act is marked as EEA-relevant but is still under scrutiny for incorporation into the EEA Agreement, so it does not yet apply in Liechtenstein. The government's Office for Digital Innovation (Stabsstelle für Digitale Innovation) leads both the incorporation and national implementation.",
           level: "corroborated",
           sources: [
-            S("EFTA - EEA-Lex: Regulation (EU) 2024/1689 on artificial intelligence (read 6 Dec 2026)", "https://www.efta.int/eea-lex/32024R1689"),
+            S("EFTA - EEA-Lex: Regulation (EU) 2024/1689 on artificial intelligence (read 31 Dec 2026)", "https://www.efta.int/eea-lex/32024R1689"),
             S("Government of Liechtenstein - KI-Strategie der Liechtensteinischen Landesverwaltung (Apr 2026, PDF)", "https://www.regierung.li/files/attachments/ki-strategie.pdf"),
           ],
-          note: "Rewritten on 6 December 2026: a law-firm guide was removed, and with it the claims that Liechtenstein attends EU AI Board meetings as an observer and that the office was set up on 1 April 2025, which the remaining sources do not state. EFTA's EEA-Lex entry still listed the act as under scrutiny on 6 December 2026, with no Joint Committee decision.",
+          note: "Rewritten on 6 December 2026: a law-firm guide was removed, and with it the claims that Liechtenstein attends EU AI Board meetings as an observer and that the office was set up on 1 April 2025, which the remaining sources do not state. EFTA's EEA-Lex entry still listed the act as under scrutiny on 31 December 2026, with no Joint Committee decision.",
         },
       ],
       news: [
@@ -251,7 +251,7 @@
       id: "ad", name: "Andorra", flag: "🇦🇩", region: "Southern Europe", group: "Europe", geo: [1.52, 42.51], isoN: "020",
       stance: "Treaty first: an early signatory of the Council of Europe AI convention, with an AI assistant planned for all civil servants",
       summary:
-        "Andorra was among the first signatories of the Council of Europe Framework Convention on AI in September 2024. In April 2026 the digital minister said an AI tool for all public administration staff is planned by 2027.",
+        "Andorra was among the first signatories of the Council of Europe Framework Convention on AI in September 2024. The government reported approving an AI ethics code in 2024, and in April 2026 the digital minister said an AI tool for all public administration staff is planned by 2027.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 82904, year: 2025 }, gdpPerCapita: { v: 54292, year: 2025 }, internet: { v: 94.4, year: 2024 } },
       oxford: { rank: 92, scores: [31.0, 47.96, 54.27, 25.75, 37.69, 49.92] },
@@ -292,7 +292,7 @@
       id: "mc", name: "Monaco", flag: "🇲🇨", region: "Southern Europe", group: "Europe", geo: [7.42, 43.74], isoN: "492",
       stance: "Government-first: AI inside the Extended Monaco digital programme and a new permanent digital delegation",
       summary:
-        "Prince Albert II launched Monaco's national digital programme, Extended Monaco, in April 2019. From 5 October 2026 a new Interministerial Delegation for Digital Affairs (DIN) replaced the digital transition delegation, with a mandate that includes an AI strategy for the administration.",
+        "Prince Albert II launched Monaco's national digital programme, Extended Monaco, in April 2019. From 5 October 2026 a new Interministerial Delegation for Digital Affairs (DIN) replaced the digital transition delegation, with a mandate that includes an AI strategy for the administration. In December 2026 the government was reported to plan AI for public employees within two years through a partnership with Mistral AI.",
       glance: { firstStrategy: "2019 (Extended Monaco)", latestStrategy: "2019 (Extended Monaco)", newestBody: "Interministerial Delegation for Digital Affairs (DIN)", newestBodyDate: "2026-10-05" },
       stats: { population: { v: 38341, year: 2025 }, gdpPerCapita: { v: 288002, year: 2024 }, internet: { v: 99.0, year: 2024 } },
       oxford: { rank: 105, scores: [12.0, 48.02, 57.4, 19.57, 34.95, 51.37] },
@@ -330,9 +330,9 @@
     // ------------------------------------------------------------------ SAN MARINO
     {
       id: "sm", name: "San Marino", flag: "🇸🇲", region: "Southern Europe", group: "Europe", geo: [12.45, 43.94], isoN: "674",
-      stance: "Debate stage: parties urging AI rules after Italy passed its own AI law",
+      stance: "Testing first: a 2026 regulatory sandbox law open to AI projects, but no AI law or strategy",
       summary:
-        "San Marino was among the first signatories of the Council of Europe AI convention in September 2024. After Italy moved ahead with its own AI law in 2025, Sammarinese political groups called for a public debate on AI rules.",
+        "San Marino was among the first signatories of the Council of Europe AI convention in September 2024. It has no AI law or strategy. A general law of February 2026 on regulatory sandboxes lets the government authorise innovation pilots for up to 36 months; ministers present it as a way to attract AI projects. In 2025 a political group called for a public debate on AI rules as Italy moved ahead with its own AI law.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 34109, year: 2025 }, gdpPerCapita: { v: 59871, year: 2023 }, internet: { v: 97.4, year: 2024 } },
       oxford: { rank: 112, scores: [27.0, 41.18, 45.65, 23.86, 33.26, 41.5] },
@@ -367,7 +367,7 @@
       id: "tj", name: "Tajikistan", flag: "🇹🇯", region: "Central Asia", group: "Asia-Pacific", geo: [68.78, 38.56], isoN: "762",
       stance: "Diplomatic leader: a 2040 AI strategy at home and the UN's first regional AI resolution abroad",
       summary:
-        "Tajikistan adopted a national AI strategy to 2040 in 2022, aiming for up to 5% of GDP from AI-related activity; an official said in September 2026 that the strategy is being revised. An AI Council under the Ministry of Industry and New Technologies coordinates projects under it. In 2025 the UN General Assembly adopted Tajikistan's resolution on AI for sustainable development in Central Asia, the UN's first regional AI resolution, which proposes a Regional AI Centre in Dushanbe. The president has also proposed a National AI Corporation.",
+        "Tajikistan adopted a national AI strategy to 2040 in 2022, aiming for up to 5% of GDP from AI-related activity; an official said in September 2026 that the strategy is being revised. An AI Council under the Ministry of Industry and New Technologies coordinates projects under it. In 2025 the UN General Assembly adopted Tajikistan's resolution on AI for sustainable development in Central Asia, the UN's first regional AI resolution, which proposes a Regional AI Centre in Dushanbe. The president has also proposed a National AI Corporation, and in December 2026 he declared 2027 the Year of Artificial Intelligence.",
       glance: { firstStrategy: "2022 (AI Strategy to 2040)", latestStrategy: "2022 (AI Strategy to 2040; revision under way in 2026)", newestBody: "AI Council (Ministry of Industry and New Technologies)", newestBodyDate: "" },
       stats: { population: { v: 10786734, year: 2025 }, gdpPerCapita: { v: 1637, year: 2025 }, internet: { v: 55.8, year: 2024 } },
       oxford: { rank: 130, scores: [54.0, 20.68, 38.79, 23.69, 21.23, 38.34] },
@@ -422,7 +422,7 @@
       id: "pg", name: "Papua New Guinea", flag: "🇵🇬", region: "Pacific", group: "Asia-Pacific", geo: [147.18, -9.44], isoN: "598",
       stance: "Sovereign AI on digital rails: a revised draft AI policy, a planned AI Act and an AI register built on national digital ID",
       summary:
-        "Papua New Guinea has no AI law or adopted AI policy. On 26 November 2026 the ICT department published a revised draft National AI Policy, which supersedes earlier drafts including the March 2026 sovereign digital transformation and AI strategy; consultation details were still to come. The ICT secretary has outlined plans for a National AI Register, sovereign data governance and new laws including a National Artificial Intelligence Act, all built on the SevisPass digital ID and other public digital infrastructure.",
+        "Papua New Guinea has no AI law or adopted AI policy. On 26 November 2026 the ICT department published a revised draft National AI Policy, which supersedes earlier drafts including the March 2026 sovereign digital transformation and AI strategy; consultation dates had not been listed by 31 December. The draft sets three risk levels and would have the telecoms regulator NICTA approve high-risk uses. The ICT secretary has outlined plans for a National AI Register, sovereign data governance and new laws including a National Artificial Intelligence Act, all built on the SevisPass digital ID and other public digital infrastructure.",
       glance: { firstStrategy: "2026 (draft)", latestStrategy: "2026 (revised draft National AI Policy)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 10762817, year: 2025 }, gdpPerCapita: { v: 3020, year: 2025 }, internet: { v: 18.8, year: 2024 } },
       oxford: { rank: 135, scores: [15.5, 31.23, 27.81, 43.01, 19.33, 31.7] },
@@ -472,7 +472,7 @@
       id: "to", name: "Tonga", flag: "🇹🇴", region: "Pacific", group: "Asia-Pacific", geo: [-175.2, -21.14], isoN: "776",
       stance: "Data laws first: new privacy and e-transactions acts in 2025, with no AI-specific rules",
       summary:
-        "Tonga has no AI law or AI-specific framework. In August 2025 its Legislative Assembly passed a Privacy Bill, alongside bills on health information and digital identification, which set ground rules for data-driven systems, including AI. Its parliament has joined regional and global discussions on AI governance.",
+        "Tonga has no AI law or AI-specific framework. In August 2025 its Legislative Assembly passed a Privacy Bill, alongside bills on health information and digital identification, which set ground rules for data-driven systems, including AI. Sources disagree on whether the Privacy Act is in force yet. The communications ministry plans AI chatbots for citizen services. Its parliament has joined regional and global discussions on AI governance.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 103742, year: 2025 }, gdpPerCapita: { v: 6547, year: 2025 }, internet: { v: 67.4, year: 2024 } },
       oxford: { rank: 156, scores: [4.0, 32.5, 7.39, 27.91, 24.07, 32.69] },
@@ -502,9 +502,9 @@
     // ------------------------------------------------------------------ SOLOMON ISLANDS
     {
       id: "sb", name: "Solomon Islands", flag: "🇸🇧", region: "Pacific", group: "Asia-Pacific", geo: [159.95, -9.43], isoN: "090",
-      stance: "Use before rules: AI for disaster management",
+      stance: "AI inside a government digital strategy, with an AI governance framework planned",
       summary:
-        "In November 2025 UNESCO selected EDiSON, an AI-supported disaster risk system built on SAP technology, for use in the country to help authorities respond faster to cyclones and floods.",
+        "Solomon Islands has no AI law or standalone AI strategy. The government's digital strategy for 2026–2030 plans a national AI governance framework, ethical-use guidelines, staff training and pilot projects. In November 2025 UNESCO selected EDiSON, an AI-supported disaster risk system built on SAP technology, for use in the country to help authorities respond faster to cyclones and floods.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 838645, year: 2025 }, gdpPerCapita: { v: 2086, year: 2025 }, internet: { v: 29.0, year: 2024 } },
       oxford: { rank: 162, scores: [4.0, 33.69, 12.64, 20.97, 20.46, 33.05] },
@@ -536,7 +536,7 @@
       id: "pw", name: "Palau", flag: "🇵🇼", region: "Pacific", group: "Asia-Pacific", geo: [134.62, 7.5], isoN: "585",
       stance: "Security-driven: a new presidential technology office after cyberattacks, with AI on its agenda",
       summary:
-        "Palau has no AI law or AI strategy. After cyberattacks on its national hospital, police and banks, President Surangel Whipps Jr signed an executive order in April 2026 creating an Office of Applied Technology and Strategy in the Office of the President to centralise government technology planning, including cybersecurity, e-government and AI.",
+        "Palau has no AI law or AI strategy. After cyberattacks on its national hospital, police and banks, President Surangel Whipps Jr signed an executive order in April 2026 creating an Office of Applied Technology and Strategy in the Office of the President to centralise government technology planning, including cybersecurity, e-government and AI. A Cybersecurity Act signed in July 2026 creates a separate Bureau of Cybersecurity.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Office of Applied Technology and Strategy", newestBodyDate: "2026-04" },
       stats: { population: { v: 17663, year: 2025 }, gdpPerCapita: { v: 19532, year: 2025 }, internet: { v: 83.9, year: 2024 } },
       oxford: { rank: 151, scores: [4.0, 41.48, 5.53, 22.37, 20.0, 38.46] },
@@ -613,7 +613,7 @@
       id: "bo", name: "Bolivia", flag: "🇧🇴", region: "South America", group: "Americas", geo: [-68.15, -16.5], isoN: "068",
       stance: "Bill in limbo: an AI law giving the state tech agency AGETIC oversight passed the Senate but awaits the lower house",
       summary:
-        "Bolivia has no AI law in force. In October 2025 the Senate passed a 31-article bill on the promotion, management and use of AI that would put the state technology agency AGETIC in charge of AI oversight and require a National AI Strategy within 180 days of enactment. The bill went to the Chamber of Deputies.",
+        "Bolivia has no AI law in force. In October 2025 the Senate passed a 31-article bill on the promotion, management and use of AI that would put the state technology agency AGETIC in charge of AI oversight and require a National AI Strategy within 180 days of enactment. The bill went to the Chamber of Deputies, and no vote there has been found.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "AGETIC (proposed AI regulator)", newestBodyDate: "" },
       stats: { population: { v: 12581843, year: 2025 }, gdpPerCapita: { v: 5148, year: 2025 }, internet: { v: 79.7, year: 2024 } },
       oxford: { rank: 139, scores: [0.0, 32.51, 43.5, 44.98, 13.55, 26.92] },
@@ -622,12 +622,13 @@
         {
           topic: "Regulation", date: "2025-10",
           text: "In October 2025 the Senate approved a 31-article bill on the promotion, management and use of AI. It would make the state technology agency AGETIC responsible for AI oversight, give it 90 days to write regulations and 180 days to set technical guidelines and a National AI Strategy. The bill went to the Chamber of Deputies.",
-          level: "corroborated",
+          level: "verified",
           sources: [
+            S("DPL News - Bolivia avanza en regulación de 'buen uso' de la Inteligencia Artificial (27 Oct 2025)", "https://dplnews.com/?p=293932"),
             S("El Deber - Senado aprueba proyecto de ley de uso de IA (23 Oct 2025)", "https://eldeber.com.bo/pais/senado-aprueba-proyecto-ley-uso-inteligencia-artificial-da-prerrogativas-agetic_1761265348"),
             S("CECASEM - Senado aprueba ley que otorga a la Agetic el control de la IA", "https://cecasem.com/notas/senado-aprueba-ley-que-otorga-a-la-agetic-el-control-del-desarrollo-y-uso-de-la-inteligencia-artificial-en-bolivia/"),
           ],
-          note: "Sources date the Senate vote to 22 or 23 October 2025.",
+          note: "The bill is PL 178/2024-2025. Sources date the Senate vote to 22 or 23 October 2025.",
         },
       ],
       news: [
@@ -656,7 +657,7 @@
       id: "ni", name: "Nicaragua", flag: "🇳🇮", region: "Central America", group: "Americas", geo: [-86.25, 12.13], isoN: "558",
       stance: "Aligned with China: joined a Shanghai-based World AI Cooperation Organization, with no national AI law",
       summary:
-        "Nicaragua has no AI law. In 2026 it signed and its National Assembly ratified the agreement establishing the World Organization for Cooperation in Artificial Intelligence, a China-based body, which it joined in Shanghai on 16 July 2026.",
+        "Nicaragua has no AI law. In 2026 it signed and its National Assembly ratified the agreement establishing the World Organization for Cooperation in Artificial Intelligence, a China-based body, which it joined in Shanghai on 16 July 2026. In September 2026 the health ministry and the Pan American Health Organization began assessing how ready the health system is for AI, to prepare a national roadmap for AI in health.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 7007502, year: 2025 }, gdpPerCapita: { v: 3173, year: 2025 }, internet: { v: 61.4, year: 2024 } },
       oxford: { rank: 163, scores: [7.5, 28.9, 41.66, 19.75, 11.9, 20.64] },
@@ -957,7 +958,7 @@
       id: "bi", name: "Burundi", flag: "🇧🇮", region: "East Africa", group: "Africa", geo: [29.36, -3.38], isoN: "108",
       stance: "Strategy validated, funding sought: a 2026–2030 AI strategy built with UNDP, now looking for partners",
       summary:
-        "Burundi validated a National AI Strategy for 2026–2030 at a workshop in Bujumbura on 21–22 April 2026, led by the finance and digital economy ministry with UNDP support and aligned with the country's Vision 2040. It has no AI law. In September 2026 the finance minister presented Burundi's AI priorities at a Korea–Africa conference in Seoul as the country looks for funding.",
+        "Burundi validated a National AI Strategy for 2026–2030 at a workshop in Bujumbura on 21–22 April 2026, led by the finance and digital economy ministry with UNDP support and aligned with the country's Vision 2040. It plans a National AI Commission, a sovereign cloud and training for more than 1,000 officials. Burundi has no AI law. In September 2026 the finance minister presented Burundi's AI priorities at a Korea–Africa conference in Seoul as the country looks for funding.",
       glance: { firstStrategy: "2026 (National AI Strategy 2026–2030)", latestStrategy: "2026 (National AI Strategy 2026–2030)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 14390003, year: 2025 }, gdpPerCapita: { v: 234, year: 2025 }, internet: { v: 8.6, year: 2024 } },
       oxford: { rank: 185, scores: [11.5, 16.63, 11.63, 36.43, 12.19, 16.62] },

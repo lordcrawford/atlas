@@ -42,18 +42,20 @@
   // ---- Egypt: controls on AI use in government bodies
   const egControls = [
     S("Sky News Arabia - Egypt regulates the use of AI in government bodies (مصر تضبط استخدام الذكاء الاصطناعي في الجهات الحكومية) (26 Nov 2026)", "https://www.skynewsarabia.com/technology/1907199-%D9%85%D8%B5%D8%B1-%D8%AA%D8%B6%D8%A8%D8%B7-%D8%A7%D8%B3%D8%AA%D8%AE%D8%AF%D8%A7%D9%85-%D8%A7%D9%84%D8%B0%D9%83%D8%A7%D8%A1-%D8%A7%D9%84%D8%A7%D8%B5%D8%B7%D9%86%D8%A7%D8%B9%D9%8A-%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%AA-%D8%A7%D9%84%D8%AD%D9%83%D9%88%D9%85%D9%8A%D8%A9"),
+    S("Banker News - Responsible AI use policy for government entities, in Arabic (23 Dec 2026)", "https://www.banker.news/170189"),
   ];
   addNews("eg", {
     date: "2026-11-26", title: "Egypt sets rules for AI use in government bodies",
     summary: "The communications ministry approved controls on AI in government bodies: prior approval for chatbots, human review of AI outputs used in official procedures, and risk assessments before buying AI tools. Sensitive national-security data may not be hosted in AI tools' clouds.",
-    level: "single",
+    level: "corroborated",
     sources: egControls,
-    note: "The report gives no formal title or decree number for the controls. A four-level risk classification is attributed to an outside expert, not to the ministry text.",
+    note: "Banker News names the text the Responsible AI Use Policy for government entities; no decree number was reported. A four-level risk classification is attributed to an outside expert, not to the ministry text.",
   });
   addFacts("eg", {
     topic: "Public sector", date: "2026-11-26",
-    text: "In November 2026 the Ministry of Communications and Information Technology approved controls on the use of AI applications in government bodies. They require prior approval for AI chatbots, sign-off by the head of a body before AI tools are linked to government databases, human review of AI outputs before they are used in official procedures, and risk assessments before AI tools are bought, run or renewed. Sensitive data tied to national security may not be hosted in AI tools' cloud environments.",
-    level: "single", sources: egControls,
+    text: "In November 2026 the Ministry of Communications and Information Technology approved controls on the use of AI applications in government bodies. They require prior approval for AI chatbots, sign-off by the head of a body before AI tools are linked to government databases, human review of AI outputs before they are used in official procedures, and risk assessments before AI tools are bought, run or renewed. Sensitive data tied to national security may not be hosted in AI tools' cloud environments. Bodies must keep records of medium- and high-risk uses for at least five years.",
+    level: "corroborated", sources: egControls,
+    note: "Banker News names the text the Responsible AI Use Policy for government entities and is the source for the record-keeping rule; the chatbot approval, database sign-off and purchasing rules are from Sky News Arabia.",
   });
 
   // ---- Algeria: two new state agencies with AI missions

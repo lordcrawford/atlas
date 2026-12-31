@@ -11,7 +11,7 @@
   const SCOPE = D.scope || { frontier: [], exception: { why: "" }, pending: [], source: { t: "", u: "#" } };
   const S = D.meta.sources;
   const PILLARS = D.meta.pillars;
-  const OXFORD_TOTAL = 195;
+  const OXFORD_TOTAL = D.meta.oxfordTotal, OXFORD_YEAR = D.meta.oxfordYear;
   const GROUPS = ["Europe", "Middle East", "Asia-Pacific", "Africa", "Americas"];
   // The ten fact topics, in the order the filter shows them.
   const TOPICS = ["Strategy & readiness", "Regulation", "Institutions", "Compute & infrastructure", "Skills & education", "Public sector", "International", "Economy", "Research & models", "Society & ethics"];
@@ -290,7 +290,7 @@
     try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; }
   }
   const byId = (id) => N.find((n) => n.id === id);
-  // Kosovo and the Holy See are not in the Oxford Insights index; the Holy See has no World Bank data.
+  // The Holy See is not in the Oxford Insights index and has no World Bank data.
   const rankOf = (n) => (n.oxford ? n.oxford.rank : null);
   const rankText = (n) => (n.oxford ? `#${n.oxford.rank}` : "not ranked");
   const byRank = (a, b) => (rankOf(a) ?? 999) - (rankOf(b) ?? 999);
@@ -421,12 +421,13 @@
     return isDark() ? RAMP[RAMP.length - 1 - idx] : RAMP[idx];
   }
 
+  const BEST_RANK = Math.min(...N.filter((n) => n.oxford).map((n) => n.oxford.rank));
   const METRICS = {
     rank: {
       label: "AI readiness rank",
       value: rankOf,
-      t: (n) => (n.oxford ? (195 - n.oxford.rank) / 188 : null), // #7 -> 1, #195 -> 0
-      lo: "#195", hi: "#7", loLabel: "Lower readiness", hiLabel: "Higher readiness",
+      t: (n) => (n.oxford ? (OXFORD_TOTAL - n.oxford.rank) / (OXFORD_TOTAL - BEST_RANK) : null), // best rank here -> 1, last -> 0
+      lo: `#${OXFORD_TOTAL}`, hi: `#${BEST_RANK}`, loLabel: "Lower readiness", hiLabel: "Higher readiness",
       source: "oxford",
     },
   };
@@ -1468,8 +1469,8 @@
     return [
       el("h2", {}, "Where to find the wider data"),
       el("ul", { class: "mt-data" },
-        row("Oxford Insights", "Government AI Readiness Index", "https://oxfordinsights.com/ai-readiness/government-ai-readiness-index-2025/", "Readiness scores for 195 governments.", ["2025 report", S.oxford.u]),
-        row("Microsoft", "AI Diffusion reports", "https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute/", "Share of working-age people using generative AI, by country, each quarter.", ["H2 2025 report", S.msH2.u]),
+        row("Oxford Insights", "Government AI Readiness Index", S.oxford.u, `Readiness scores for ${OXFORD_TOTAL} governments.`, [`${OXFORD_YEAR} rankings`, S.oxford.u]),
+        row("Microsoft", "AI Diffusion reports", "https://www.microsoft.com/en-us/corporate-responsibility/topics/ai-economy-institute/", "Share of working-age people using generative AI, by country, each quarter.", ["Q2 2026 report", S.msQ2.u]),
         row("Stanford HAI", "AI Index", "https://hai.stanford.edu/ai-index", "Yearly report on research, investment, talent and policy.", ["2026 report", S.aiIndex.u]),
         row("OECD", "OECD.AI Policy Observatory", "https://oecd.ai/en/", "National AI strategies and policy initiatives."),
         row("OECD", "Digital Economy Policy Platform", "https://depp.oecd.org/countries", "Country profiles of digital and AI policy."),
@@ -1529,15 +1530,15 @@
       st.population ? figure("Population", compact(st.population.v), `${fmtInt(st.population.v)} in ${st.population.year}`, st.population.src || S.wbPop) : figure("Population", "—", wb, S.wbPop),
       st.gdpPerCapita ? figure("GDP per capita", `$${fmtInt(st.gdpPerCapita.v)}`, `Current US$, ${st.gdpPerCapita.year}`, S.wbGdp) : figure("GDP per capita", "—", wb, S.wbGdp),
       st.internet ? figure("Internet users", `${st.internet.v.toFixed(1)}%`, `Of population, ${st.internet.year}`, S.wbNet) : figure("Internet users", "—", wb, S.wbNet),
-      n.oxford ? figure("AI readiness", `#${n.oxford.rank}`, `Of ${OXFORD_TOTAL}, Oxford Insights 2025`, S.oxford) : figure("AI readiness", "—", "Not in the Oxford Insights index", S.oxford),
+      n.oxford ? figure("AI readiness", `#${n.oxford.rank}`, `Of ${OXFORD_TOTAL}, Oxford Insights ${OXFORD_YEAR}`, S.oxford) : figure("AI readiness", "—", "Not in the Oxford Insights index", S.oxford),
       ms
         ? figure("Uses generative AI", `${(ms.q2_2026 ?? ms.h2_2025).toFixed(1)}%`,
-          ms.regional ? `${ms.regionLabel || "West Africa"} regional estimate, H2 2025` : ms.q2_2026 ? `Working-age, Q2 2026, world #${ms.rankLatest}` : "Working-age, H2 2025",
-          ms.q2_2026 && !ms.regional ? S.msQ2 : S.msH2)
-        : figure("Uses generative AI", "—", "Not reported separately by Microsoft", S.msH2));
+          ms.regional ? `${ms.regionLabel || "West Africa"} regional estimate, ${ms.q2_2026 ? "Q2 2026" : "H2 2025"}` : ms.q2_2026 ? `Working-age, Q2 2026, world #${ms.rankLatest}` : "Working-age, H2 2025",
+          ms.q2_2026 ? S.msQ2 : S.msH2)
+        : figure("Uses generative AI", "—", "Not reported separately by Microsoft", S.msQ2));
   }
 
-  // Up to two key documents per nation (strategies, laws, official guidance), from data/documents.js.
+  // Key documents per nation (strategies, laws, official guidance), from data/documents.js.
   function keyDocuments(n) {
     const docs = (D.docs || {})[n.id] || [];
     // Nothing listed: the block is left out rather than shown empty.
@@ -2501,7 +2502,7 @@
       finding(3, "The smaller and poorer the state, the more its AI policy is written elsewhere, or not at all.",
         el("p", {}, "Nations that lead with their own strategy or rules are larger and richer, and rank higher on government AI readiness, than those that are aligning with outside frameworks. Those with no AI policy yet are the smallest and poorest."),
         el("div", { class: "fd-scroll" }, table(["Approach", "Nations", "Median population", "Median GDP per capita", "Median readiness rank"], sizeRows, [1, 2, 3, 4])),
-        el("p", { class: "muted small fd-src" }, "Population and GDP per capita: World Bank. Readiness rank: Oxford Insights 2025, of ", String(OXFORD_TOTAL), " governments; unranked nations are left out of that median. ", sourceChips([S.wbPop, S.wbGdp, S.oxford]))),
+        el("p", { class: "muted small fd-src" }, `Population and GDP per capita: World Bank. Readiness rank: Oxford Insights ${OXFORD_YEAR}, of `, String(OXFORD_TOTAL), " governments; unranked nations are left out of that median. ", sourceChips([S.wbPop, S.wbGdp, S.oxford]))),
 
       finding(4, "Owning compute is for the rich. The rest share it or bring in a partner.",
         el("p", {}, `${hasCompute.length} nations have an AI computing facility or plan on record. ${cnt("compute", "shared")} share one${allIn("shared", "Europe") ? ", all of them in Europe, through EuroHPC AI Factories or a consortium supercomputer" : ""}. ${cnt("compute", "own")} have a national facility of their own (median GDP per capita ${medGdp("own")}), and ${cnt("compute", "foreign")} rely on a foreign company, government or donor (median ${medGdp("foreign")}).`),
@@ -2900,6 +2901,7 @@
     const li = (...kids) => el("li", {}, ...kids);
     // The audit history, kept short and folded away; METHODOLOGY.md in the project holds the full record.
     const audits = [
+      ["31 Dec 2026", "Thirteenth audit. News searched for 24 to 31 December, with a wider look for older gaps; 47 news items and 198 facts added for 119 countries, and 84 summaries updated. Readiness ranks moved to the 2026 Oxford Insights index, AI use to Microsoft's Q2 2026 figures, and population, income and internet use to the World Bank's latest release. Slovakia's AI law is confirmed as signed and published; Vanuatu's permit rule for AI services was missing and is added. Seven members added to the World AI Cooperation Organization, and 36 key documents added. 2,255 links requested; one was not found and was removed. Ukraine's strategy stays a draft: the European Commission calls it adopted, but no adopted text was found."],
       ["24 Dec 2026", "Twelfth audit. News searched for 14 to 24 December; 36 news items and 72 facts added for 57 countries, and 29 summaries updated. Every new item rests on a page that was opened and read, and a sample was opened a second time. 1,751 links requested: 1,546 opened, 115 behind bot checks or rate limits that are not bypassed, 72 gave no answer, 3 not found and replaced. Fifteen agreements added, among them the Argentina–US memorandum and the New Delhi Declaration, and twelve corrected; fifteen founding members added to WAICO from the published list of 29."],
       ["19 Dec 2026", "Search rebuilt as a conversation. Answers fit their length to the question, stream sentence by sentence with every citation checked, and can be followed up five times. One chart per answer where it helps, with every date, count and status filled from the records. Every source opens a preview; key documents show as cards linking to the official file."],
       ["14 Dec 2026", "Eleventh audit. News searched for 7 to 14 December; 34 news items and 86 facts added for 65 countries, and 41 summaries updated. Last week's additions were checked against their sources. 1,616 links requested: 1,437 opened, 114 behind bot checks or rate limits that are not bypassed, 43 gave no answer, 2 not found. Georgia, Pakistan and Lesotho added to WAICO, and a Spain–Andorra memorandum added."],

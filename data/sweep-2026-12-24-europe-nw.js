@@ -95,7 +95,7 @@
     topic: "International", date: "2025-06-25",
     text: "On 25 June 2025 the Federal Council said it wants Switzerland to host a global AI summit in Geneva in 2027, in the series that began at Bletchley Park in 2023. It asked the environment, transport, energy and communications department and the foreign affairs department to prepare it, working with India as host of the 2026 summit, and to present a detailed budget by early 2026.",
     level: "single",
-    note: "Whether the summit has since been confirmed, and its date, were not checked.",
+    note: "The summit has since been confirmed for 21 and 22 June 2027 (see the August 2026 entry).",
     sources: [S("Federal Office of Justice (Federal Council release) - Die Schweiz möchte einen Gipfel zur künstlichen Intelligenz im Jahr 2027 durchführen (25 Jun 2025)", "https://www.bj.admin.ch/de/newnsb/qewY8BHWPhcMQEYV12fkr")],
   });
 

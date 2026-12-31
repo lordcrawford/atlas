@@ -65,7 +65,7 @@
       id: "cg", name: "Congo", flag: "🇨🇬", region: "Central Africa", group: "Africa", geo: [15.28, -4.27], isoN: "178",
       stance: "Research hub ambitions: hosts a pan-African AI research centre, now drafting a strategy built around local languages",
       summary:
-        "The Republic of the Congo (Congo-Brazzaville) hosts the African Research Centre on Artificial Intelligence (CARIA), launched with the UN Economic Commission for Africa. Its telecoms regulator ARPCE held a seminar on data and AI governance in January 2026, and in May 2026 a technical committee began drafting a national AI strategy with UNDP support, with a focus on digitising the Lingala and Kituba languages.",
+        "The Republic of the Congo (Congo-Brazzaville) hosts the African Research Centre on Artificial Intelligence (CARIA), launched with the UN Economic Commission for Africa. Its telecoms regulator ARPCE held a seminar on data and AI governance in January 2026, and in May 2026 a technical committee began drafting a national AI strategy with UNDP support, with a focus on digitising the Lingala and Kituba languages. The country is a founding member of the China-based World AI Cooperation Organization (WAICO), created in July 2026.",
       glance: { firstStrategy: "In development (2026)", latestStrategy: "National AI strategy in development", newestBody: "CARIA (African Research Centre on AI)", newestBodyDate: "" },
       stats: { population: { v: 6484437, year: 2025 }, gdpPerCapita: { v: 2515, year: 2025 }, internet: { v: 47.3, year: 2024 } },
       oxford: { rank: 178, scores: [12.0, 22.41, 31.49, 3.89, 17.8, 20.39] },
@@ -179,7 +179,7 @@
       id: "dj", name: "Djibouti", flag: "🇩🇯", region: "East Africa", group: "Africa", geo: [43.15, 11.59], isoN: "262",
       stance: "Hub ambitions: a first AI strategy for 2026–2030 drafted with UN help, framed as an accelerator for Vision 2035",
       summary:
-        "Djibouti began drafting its first national AI strategy in January 2026 with support from UNESCO and the UN's ESCWA, starting from a UNESCO readiness assessment. At the country's first National AI Forum on 2–3 September 2026, President Ismail Omar Guelleh said Djibouti aims to become East Africa's regional AI hub, and the government presented the outline of a National AI Strategy for 2026–2030, which is not yet adopted. In July 2026 the government signed a $1.35 billion memorandum with the investor LinkWise that includes a 100 MW computing centre for AI.",
+        "Djibouti began drafting its first national AI strategy in January 2026 with support from UNESCO and the UN's ESCWA, starting from a UNESCO readiness assessment. At the country's first National AI Forum on 2–3 September 2026, President Ismail Omar Guelleh said Djibouti aims to become East Africa's regional AI hub, and the government presented the outline of a National AI Strategy for 2026–2030, which is not yet adopted. It has no AI law; a Digital Code adopted by parliament in June 2025 covers data protection and cybersecurity. In July 2026 the government signed a $1.35 billion memorandum with the investor LinkWise that includes a 100 MW computing centre for AI.",
       glance: { firstStrategy: "2026–2030 strategy (presented, not yet adopted)", latestStrategy: "National AI Strategy 2026–2030 (draft)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 1184076, year: 2025 }, gdpPerCapita: { v: 3906, year: 2025 }, internet: { v: 65.3, year: 2024 } },
       oxford: { rank: 148, scores: [11.5, 37.67, 12.26, 26.8, 22.81, 23.89] },
@@ -188,13 +188,14 @@
         {
           topic: "Strategy & readiness", date: "2026-09-03",
           text: "At Djibouti's first National Forum on AI, on 2–3 September 2026, the government presented the broad directions of its first National AI Strategy for 2026–2030, covering governance, cybersecurity, skills, research, innovation and inclusion. President Guelleh said Djibouti aims to become a regional hub for AI in East Africa.",
-          level: "corroborated",
+          level: "verified",
           sources: [
             S("Djibouti Telecom - Djibouti's first National AI Forum (Sep 2026)", "https://international.djiboutitelecom.dj/djibouti-first-national-ai-forum/"),
             S("Dawan Africa - Djibouti aims to become regional AI hub, Guelleh says (2 Sep 2026)", "https://www.dawan.africa/news/djibouti-aims-to-become-regional-ai-hub-guelleh-says"),
             S("Dawan Africa - Djibouti to hold first national forum on AI (27 Aug 2026)", "https://www.dawan.africa/news/djibouti-to-hold-first-national-forum-on-artificial-intelligence"),
+            S("We Are Tech Africa - Djibouti se dote d'une stratégie d'IA sur fond de préparation encore limitée (4 Sep 2026)", "https://www.wearetech.africa/fr/fils/actualites/tech/djibouti-se-dote-d-une-strategie-d-ia-sur-fond-de-preparation-encore-limitee"),
           ],
-          note: "The outline of the 2026–2030 strategy is reported by Djibouti Telecom, citing the national news agency; the Dawan Africa reports confirm the forum and the President's hub goal.",
+          note: "The outline of the 2026–2030 strategy is reported by Djibouti Telecom, citing the national news agency, and by We Are Tech Africa; the Dawan Africa reports confirm the forum and the President's hub goal. No adoption of the strategy was found when checked on 31 Dec 2026.",
         },
         {
           topic: "Strategy & readiness", date: "2026-01",

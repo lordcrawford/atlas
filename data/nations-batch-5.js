@@ -118,7 +118,7 @@
       id: "mg", name: "Madagascar", flag: "🇲🇬", region: "East Africa (Indian Ocean)", group: "Africa", geo: [47.52,-18.91], isoN: "450",
       stance: "No AI strategy or law yet: a UNDP digital assessment found no AI rules, while ministers court AI forums and plan a sovereign data centre",
       summary:
-        "Madagascar has no national AI strategy or AI law. A digital readiness assessment by UNDP, handed to the digital ministry in December 2025, found no legal text covering AI and no body working on AI or data standards. The digital ministry, led since October 2025 by Mahefa Andriamampiadana, lists a sovereign national data centre among its priorities and has asked for Malagasy to be built into AI tools; the customs service already uses AI to target inspections.",
+        "Madagascar has no national AI strategy or AI law. A digital readiness assessment by UNDP, handed to the digital ministry in December 2025, found no legal text covering AI and no body working on AI or data standards. The digital ministry, led from October 2025 by Mahefa Andriamampiadana and represented by an acting minister in December 2026, lists a sovereign national data centre among its priorities and has asked for Malagasy to be built into AI tools; the customs service already uses AI to target inspections.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 32740678, year: 2025 }, gdpPerCapita: { v: 599, year: 2025 }, internet: { v: 18.7, year: 2024 } },
       oxford: { rank: 168, scores: [0, 27.37, 30.16, 30.87, 11.93, 19.54] },

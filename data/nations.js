@@ -13,7 +13,7 @@
 
 window.ATLAS = {
   meta: {
-    asOf: "2026-12-24",
+    asOf: "2026-12-31",
     pillars: [
       "Policy Capacity",
       "AI Infrastructure",
@@ -215,7 +215,6 @@ window.ATLAS = {
             "Food retailer Bee Cheng Hiang used a generative-AI-written script to send bulk emails. The script left every address visible in each batch, exposing about 95,000 members' emails. The PDPC accepted a voluntary undertaking and classed the incident as human error, not an AI malfunction.",
           level: "verified",
           sources: [
-            { t: "The Edge Malaysia - Singapore sees first data breach linked to AI use (citing The Straits Times)", u: "https://theedgemalaysia.com/node/820012" },
             { t: "eSecurity Planet - Singapore reports first AI-related data breach", u: "https://www.esecurityplanet.com/threats/news-singapore-ai-data-breach-95000-emails-apac/" },
             { t: "Mothership - Bee Cheng Hiang members data breach", u: "https://mothership.sg/2026/10/bee-cheng-hiang-members-data-breach-ai/" },
           ],
@@ -629,7 +628,7 @@ window.ATLAS = {
       region: "East Africa",
       stance: "Policy-first African hub: early national policy, convening power, donor & lab partnerships",
       summary:
-        "Rwanda was among the first African countries with a formal national AI policy (2023). It has made itself a convening hub for the continent: it hosted the 2025 Global AI Summit on Africa and the Africa Declaration on AI. Partnerships with the Gates Foundation and Anthropic fund much of the work. Readiness scores are moderate and AI use remains low (about 6% of working-age people), so 2026's new national AI agency is mostly about execution.",
+        "Rwanda was among the first African countries with a formal national AI policy (2023). It has made itself a convening hub for the continent: it hosted the 2025 Global AI Summit on Africa and the Africa Declaration on AI. Partnerships with the Gates Foundation and Anthropic fund much of the work. Readiness scores are moderate and AI use remains low (about 8% of working-age people), so 2026's new national AI agency is mostly about execution.",
       stats: {
         population: { v: 14569341, year: 2025 },
         gdpPerCapita: { v: 1124, year: 2025 },

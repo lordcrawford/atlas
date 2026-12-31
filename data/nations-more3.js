@@ -11,7 +11,7 @@
       id: "be", name: "Belgium", flag: "🇧🇪", region: "Western Europe (EU)", group: "Europe", geo: [4.35, 50.85], isoN: "056",
       stance: "A 2022 convergence plan refreshed in 2026 around keeping control of AI; BIPT named lead AI Act regulator in the coalition agreement, not yet in law",
       summary:
-        "Belgium adopted its first national AI strategy, the National Convergence Plan, in 2022, while Flanders and Wallonia run their own AI plans. The 2025–2029 federal coalition agreement names the telecoms regulator BIPT as the main AI Act authority, but Belgium missed the August 2025 designation deadline and the role is not yet in statute. In September 2026 the federal government adopted an updated AI strategy built around keeping control of the technology.",
+        "Belgium adopted its first national AI strategy, the National Convergence Plan, in 2022, while Flanders and Wallonia run their own AI plans. The 2025–2029 federal coalition agreement names the telecoms regulator BIPT as the main AI Act authority, but Belgium missed the August 2025 designation deadline and the role is not yet in statute. In September 2026 the federal government adopted an updated AI strategy built around keeping control of the technology, and in December 2026 it approved a preliminary draft law on regulatory sandboxes for testing AI.",
       glance: { firstStrategy: "2022 (National Convergence Plan)", latestStrategy: "2026 (updated national AI strategy)", newestBody: "BIPT named lead AI Act authority (coalition agreement)", newestBodyDate: "2025" },
       stats: { population: { v: 11941781, year: 2025 }, gdpPerCapita: { v: 60750, year: 2025 }, internet: { v: 95.8, year: 2024 } },
       oxford: { rank: 30, scores: [85.0, 58.83, 80.0, 72.0, 49.84, 67.05] },
@@ -221,9 +221,9 @@
     // ------------------------------------------------------------------ SLOVAKIA
     {
       id: "sk", name: "Slovakia", flag: "🇸🇰", region: "Central Europe (EU)", group: "Europe", geo: [17.11, 48.15], isoN: "703",
-      stance: "Building institutions: an AI plenipotentiary, a digital and AI council and the Perun supercomputer, with an AI Act law passed in December 2026 that makes the informatisation ministry the supervisor",
+      stance: "Building institutions: an AI plenipotentiary, a digital and AI council and the Perun supercomputer, with an AI Act law published in December 2026 that makes the informatisation ministry the supervisor from 1 January 2027",
       summary:
-        "Slovakia's AI policy sits within its Digital Transformation Strategy 2030. In 2025 the government created the post of Government Plenipotentiary for AI, and in April 2026 it set up a Government Council for Digital Transformation and AI. The national supercomputer Perun, suited to training AI models, went into full operation on 31 March 2026. On 8 December 2026 the National Council passed a law on state administration of AI and EU data rules, which makes the investment and informatisation ministry (MIRRI) the general AI Act market supervisor from 1 January 2027.",
+        "Slovakia's AI policy sits within its Digital Transformation Strategy 2030. In 2025 the government created the post of Government Plenipotentiary for AI, and in April 2026 it set up a Government Council for Digital Transformation and AI. The national supercomputer Perun, suited to training AI models, went into full operation on 31 March 2026. On 8 December 2026 the National Council passed a law on state administration of AI and EU data rules, published on 19 December as Act No. 343/2026. It makes the investment and informatisation ministry (MIRRI) the general AI Act market supervisor from 1 January 2027.",
       glance: { firstStrategy: "2019 (Digital Transformation Strategy 2030)", latestStrategy: "2019 (Digital Transformation Strategy 2030)", newestBody: "Government Council for Digital Transformation and AI", newestBodyDate: "2026-04-08" },
       stats: { population: { v: 5413813, year: 2025 }, gdpPerCapita: { v: 28544, year: 2025 }, internet: { v: 89.8, year: 2024 } },
       oxford: { rank: 73, scores: [19.0, 55.8, 72.5, 62.12, 31.39, 46.62] },
@@ -349,7 +349,7 @@
       id: "rs", name: "Serbia", flag: "🇷🇸", region: "Western Balkans", group: "Europe", geo: [20.46, 44.79], isoN: "688",
       stance: "Regional early mover: a second AI strategy to 2030, with a first AI law modelled on the EU AI Act in drafting",
       summary:
-        "Serbia adopted its first AI strategy in 2019, one of the first in Southeast Europe, and a second Strategy for the Development of AI for 2025–2030 in January 2025. It has no binding AI law. A working group under the Ministry of Science is drafting one aligned with the EU AI Act, which officials hope to pass by the end of 2026.",
+        "Serbia adopted its first AI strategy in 2019, one of the first in Southeast Europe, and a second Strategy for the Development of AI for 2025–2030 in January 2025. It has no binding AI law. A working group under the Ministry of Science is drafting one aligned with the EU AI Act; officials set December 2026 as the deadline, but no adoption was on record at the end of the month. In May 2026 Serbia launched an AI Factory Antenna funded by the EU's supercomputing body, EuroHPC.",
       glance: { firstStrategy: "2019", latestStrategy: "2025 (Strategy for AI Development 2025–2030)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 6549143, year: 2025 }, gdpPerCapita: { v: 15262, year: 2025 }, internet: { v: 87.7, year: 2024 } },
       oxford: { rank: 40, scores: [100.0, 52.75, 78.64, 83.92, 35.78, 44.42] },
@@ -454,7 +454,7 @@
       id: "az", name: "Azerbaijan", flag: "🇦🇿", region: "South Caucasus", group: "Europe", geo: [49.87, 40.41], isoN: "031",
       stance: "Top-down: a presidential AI strategy for 2025–2028 and a Digital Development Council chaired by the First Vice President",
       summary:
-        "President Ilham Aliyev approved Azerbaijan's AI Strategy for 2025–2028 by decree on 19 March 2025, with priority sectors including agriculture, healthcare, transport and education. In February 2026 another decree created a Digital Development Council, chaired by First Vice President Mehriban Aliyeva, to coordinate policy on digitalisation, e-government, AI and innovation.",
+        "President Ilham Aliyev approved Azerbaijan's AI Strategy for 2025–2028 by decree on 19 March 2025, with priority sectors including agriculture, healthcare, transport and education. In February 2026 another decree created a Digital Development Council, chaired by First Vice President Mehriban Aliyeva, to coordinate policy on digitalisation, e-government, AI and innovation, and the President approved a digital development action plan for 2026–2028 with AI measures for public bodies.",
       glance: { firstStrategy: "2025 (AI Strategy 2025–2028)", latestStrategy: "2025 (AI Strategy 2025–2028)", newestBody: "Digital Development Council", newestBodyDate: "2026-02-27" },
       stats: { population: { v: 10246996, year: 2025 }, gdpPerCapita: { v: 7411, year: 2025 }, internet: { v: 90.8, year: 2025 } },
       oxford: { rank: 69, scores: [53.5, 51.45, 60.0, 66.97, 36.08, 56.35] },
@@ -514,7 +514,7 @@
             S("AKIpress - Kyrgyzstan drafts ethics code for AI (28 Sep 2026)", "https://akipress.com/news:921519"),
             S("Akchabar - Kyrgyzstan proposes new rules for chatbots and neural networks", "https://www.akchabar.kg/en/news/s-vami-govorit-ii-v-kirgizstane-predlagayut-novie-pravila-dlya-chat-botov-i-nejrosetej-dyzizrvsassxpmhh"),
           ],
-          note: "Sources disagree on which body issued the draft: AKIpress names the Ministry of Digital Development and Innovative Technologies, while Akchabar says that ministry was abolished in April 2026.",
+          note: "Sources disagree on which body issued the draft: AKIpress names the Ministry of Digital Development and Innovative Technologies, while Akchabar says that ministry was abolished in April 2026. Economist.kg (28 Sep 2026) also names the digital ministry.",
         },
         {
           topic: "Regulation", date: "2025-08",
@@ -658,7 +658,7 @@
       id: "fj", name: "Fiji", flag: "🇫🇯", region: "Pacific", group: "Asia-Pacific", geo: [178.44, -18.14], isoN: "242",
       stance: "Early stage: AI handled within digital and cybersecurity policy, with no AI law",
       summary:
-        "Fiji has no AI law or standalone AI strategy. Its five-year National Development Plan, launched in 2024, gives AI special attention, and in March 2024 the communications minister said an AI governance framework would be built into the government's cybersecurity and national digital strategy work. In November 2026 the government launched a Civil Service AI Initiative and said a civil service AI policy, competency framework and governance framework were being developed.",
+        "Fiji has no AI law or standalone AI strategy. Its five-year National Development Plan, launched in 2024, gives AI special attention, and in March 2024 the communications minister said an AI governance framework would be built into the government's cybersecurity and national digital strategy work. The National Digital Strategy 2025–2030 plans a National AI Framework by 2027. In November 2026 the government launched a Civil Service AI Initiative and said a civil service AI policy, competency framework and governance framework were being developed.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 933154, year: 2025 }, gdpPerCapita: { v: 6642, year: 2025 }, internet: { v: 74.7, year: 2024 } },
       oxford: { rank: 108, scores: [15.5, 38.16, 27.27, 65.94, 31.16, 44.0] },
@@ -714,7 +714,7 @@
       id: "mv", name: "Maldives", flag: "🇲🇻", region: "South Asia", group: "Asia-Pacific", geo: [73.51, 4.18], isoN: "462",
       stance: "Plan announced, not yet adopted: an AI masterplan since 2024, a UNESCO readiness baseline and a new national AI lab",
       summary:
-        "In October 2024 President Mohamed Muizzu, on the Cabinet's advice, ordered a national AI masterplan for economic development, including a legal framework for AI; it is still being drafted. In April 2026 he said an AI regulation bill would be sent to parliament; it had not been reported there by early December 2026. In mid-2025 the Maldives published a UNESCO AI Readiness Assessment. In May 2026 MindCo and the Bank of Maldives launched a National AI and Data Competency Center, the Maldives AI Lab.",
+        "In October 2024 President Mohamed Muizzu, on the Cabinet's advice, ordered a national AI masterplan for economic development, including a legal framework for AI; it is still being drafted. In April 2026 he said an AI regulation bill would be sent to parliament; it had not been reported there by early December 2026. On 23 December 2026 he ratified laws on data protection, digital identity and digital government. In mid-2025 the Maldives published a UNESCO AI Readiness Assessment. In May 2026 MindCo and the Bank of Maldives launched a National AI and Data Competency Center, the Maldives AI Lab.",
       glance: { firstStrategy: "Masterplan ordered 2024 (draft)", latestStrategy: "National AI Masterplan (draft)", newestBody: "Maldives AI Lab", newestBodyDate: "2026-05-18" },
       stats: { population: { v: 529676, year: 2025 }, gdpPerCapita: { v: 14615, year: 2025 }, internet: { v: 85.2, year: 2024 } },
       oxford: { rank: 143, scores: [8.0, 39.43, 22.43, 29.58, 18.83, 32.24] },
@@ -783,11 +783,13 @@
         },
         {
           topic: "Regulation", date: "2025-06",
-          text: "In June 2025 Namibia was drafting an AI Bill, alongside a Data Protection Bill and a Cybercrime Bill, within a framework that also includes a national AI strategy and an AI council.",
-          level: "single",
+          text: "In June 2025 Namibia was drafting an AI Bill, alongside a Data Protection Bill and a Cybercrime Bill, within a framework that also includes a national AI strategy and an AI council. In September 2025 ICT Minister Emma Theofelus said the country was developing an Artificial Intelligence Act, and a ministry official said a draft bill existed.",
+          level: "corroborated",
           sources: [
             S("iAfrica - Namibia drafts landmark AI laws (17 Jun 2025)", "https://iafrica.com/namibia-drafts-landmark-ai-laws-to-boost-digital-governance-data-protection/"),
+            S("New Era (via allAfrica) - Namibia: AI law on the cards (30 Sep 2025)", "https://allafrica.com/stories/202509300377.html"),
           ],
+          note: "The draft bill was not found published when checked on 31 Dec 2026. In August 2026 the minister said the strategy would come before any AI legislation.",
         },
       ],
       news: [
@@ -888,8 +890,8 @@
       id: "gm", name: "Gambia", flag: "🇬🇲", region: "West Africa", group: "Africa", geo: [-16.58, 13.45], isoN: "270",
       stance: "Early stage: AI ambitions inside a digital economy master plan, no AI law",
       summary:
-        "The Gambia has no AI law or national AI strategy. Its National Digital Economy Master Plan 2023–2033 aims to build AI capability and recommends a National AI Research Centre. In May 2024 the communications and digital economy ministry signed a memorandum with the UAE AI firm Presight covering digital government services, digital identity and a national data centre.",
-      glance: { firstStrategy: "—", latestStrategy: "2023 (Digital Economy Master Plan 2023–2033)", newestBody: "—", newestBodyDate: "" },
+        "The Gambia has no AI law or national AI strategy. Its National Digital Economy Master Plan, published by the ministry as covering 2024–2034, recommends an AI policy and strategy and a National AI Research Centre. In May 2024 the communications and digital economy ministry signed a memorandum with the UAE AI firm Presight covering digital government services, digital identity and a national data centre.",
+      glance: { firstStrategy: "—", latestStrategy: "2024 (Digital Economy Master Plan 2024–2034, mentions AI)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 2822093, year: 2025 }, gdpPerCapita: { v: 919, year: 2025 }, internet: { v: 49.5, year: 2024 } },
       oxford: { rank: 153, scores: [15.5, 32.99, 37.79, 15.32, 10.31, 33.01] },
       msAdoption: { h1_2025: 10.6, h2_2025: 10.9, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -929,8 +931,8 @@
       id: "lr", name: "Liberia", flag: "🇱🇷", region: "West Africa", group: "Africa", geo: [-10.8, 6.3], isoN: "430",
       stance: "Early stage: building AI talent through a national challenge",
       summary:
-        "Liberia has no national AI strategy or AI law on record. In August 2025 it launched a national Artificial Intelligence Challenge under President Joseph Boakai's patronage to build local AI talent, and in November 2025 the government and UNDP began AI training for officials from ministries and public institutions.",
-      glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
+        "Liberia has no national AI strategy or AI law on record. In August 2025 it launched a national Artificial Intelligence Challenge under President Joseph Boakai's patronage to build local AI talent, and in November 2025 the government and UNDP began AI training for officials from ministries and public institutions. An executive order of April 2026 created a technology and digitalisation office under the President; the government's account of it does not mention AI.",
+      glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Office of Technology, Digitalization and Innovation", newestBodyDate: "2026-04-22" },
       stats: { population: { v: 5731206, year: 2025 }, gdpPerCapita: { v: 915, year: 2025 }, internet: { v: 32.2, year: 2024 } },
       oxford: { rank: 189, scores: [8.0, 27.05, 3.5, 24.92, 9.77, 13.85] },
       msAdoption: { h1_2025: 8.7, h2_2025: 9.3, q1_2026: null, q2_2026: null, rankLatest: null, regional: true, regionLabel: "West Africa" },
@@ -1189,7 +1191,7 @@
       id: "gy", name: "Guyana", flag: "🇬🇾", region: "South America (Caribbean)", group: "Americas", geo: [-58.16, 6.8], isoN: "328",
       stance: "Sector by sector: AI plans in health and policing",
       summary:
-        "Government AI work in Guyana is happening sector by sector: in April 2026 the health minister set out plans for AI-supported predictive healthcare, and in May 2026 President Irfaan Ali announced a move to AI-powered, data-driven policing. In December 2026 he said the government was moving to set up a national framework of safeguards against AI misuse; no bill has been published.",
+        "Government AI work in Guyana is happening sector by sector: in April 2026 the health minister set out plans for AI-supported predictive healthcare, and in May 2026 President Irfaan Ali announced a move to AI-powered, data-driven policing. In November 2025 it signed a memorandum with the US company Cerebras for an AI data centre of up to 100 MW. In December 2026 Ali said the government was moving to set up a national framework of safeguards against AI misuse; no bill has been published.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 835986, year: 2025 }, gdpPerCapita: { v: 32414, year: 2025 }, internet: { v: 83.0, year: 2024 } },
       oxford: { rank: 146, scores: [15.5, 35.62, 39.29, 19.69, 12.27, 31.02] },

@@ -43,7 +43,7 @@ const area = (n) => {
 for (const n of A.nations) {
   const c = (A.model.codes || {})[n.id];
   const codes = c ? ` Approach: ${label("posture", c.posture[0])}. Rules: ${label("route", c.route[0])}. Compute: ${label("compute", c.compute[0])}. Bloc: ${label("bloc", c.bloc[0])}.` : "";
-  const ox = n.oxford && n.oxford.rank ? ` Oxford Insights Government AI Readiness Index 2025 rank: ${n.oxford.rank}.` : "";
+  const ox = n.oxford && n.oxford.rank ? ` Oxford Insights Government AI Readiness Index ${A.meta.oxfordYear} rank: ${n.oxford.rank}.` : "";
   const g = n.glance || {};
   const strat = g.firstStrategy || g.latestStrategy ? ` First national AI strategy: ${g.firstStrategy || "none on record"}.${g.latestStrategy ? ` Latest: ${g.latestStrategy}.` : ""}` : "";
   const wide = area(n);

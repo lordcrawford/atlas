@@ -85,18 +85,20 @@
     date: "2026-12-10",
     title: "Government plans AI training for 5,000 civil servants",
     summary: "Civil Service Minister Lutchmanah Raj Pentiah told the National Assembly the government intends to train 5,000 public officers in the responsible and secure use of AI, to raise productivity and the quality of public services.",
-    level: "single",
-    note: "L'Express report, read on allAfrica. No timetable or budget was given.",
+    level: "corroborated",
+    note: "The minister spoke on 8 December 2026; the date shown is that of the L'Express report, read on allAfrica. No timetable or budget was given.",
     sources: [
+      S("National Assembly of Mauritius - Debate No. 35 of 2026, unrevised (8 Dec 2026, PDF)", "https://mauritiusassembly.govmu.org/mauritiusassembly/index.php/download/482/2026/27428/debate-no-35-of-2026-unrevised-tuesday-08-december-2026.pdf"),
       S("L'Express (allAfrica) - Intelligence artificielle : 5 000 fonctionnaires appelés à être formés (10 Dec 2026)", "https://fr.allafrica.com/stories/202612100604.html"),
     ],
   });
   addFacts("mu", {
     topic: "Regulation", date: "2026-07-02",
-    text: "Answering a parliamentary question reported on 2 July 2026, IT Minister Avinash Ramtohul said consultations were under way with the Attorney General to define an AI law for Mauritius by 2027, with the FAIR principles as the basis for AI governance across sectors.",
-    level: "single",
-    note: "L'Express report, read on allAfrica. No bill had been published when checked on 24 Dec 2026.",
+    text: "Answering a parliamentary question reported on 2 July 2026, IT Minister Avinash Ramtohul said that, after discussion with the Attorney General, the government expected to start defining an AI Act for Mauritius in 2027, with the FAIR guidelines as the foundation for AI governance.",
+    level: "corroborated",
+    note: "The minister spoke on 30 June 2026. An earlier version said the law was due by 2027; the official record says work on defining it would start then. No bill had been published when checked on 31 Dec 2026.",
     sources: [
+      S("National Assembly of Mauritius - Debate No. 20 of 2026, unrevised (30 Jun 2026, PDF)", "https://mauritiusassembly.govmu.org/mauritiusassembly/index.php/download/482/2026/26461/debate-no-20-of-2026-unrevised-tuesday-30-june-2026.pdf"),
       S("L'Express (allAfrica) - Intelligence artificielle : Avinash Ramtohul souligne l'importance de protéger les droits des citoyens (2 Jul 2026)", "https://fr.allafrica.com/stories/202607020475.html"),
     ],
   });

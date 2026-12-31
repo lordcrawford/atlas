@@ -15,14 +15,14 @@
     date: "2026-12-08", title: "Parliament passes Slovakia's AI Act implementing law",
     summary: "The National Council gave final approval to the law on state administration of AI and EU data rules. The investment and informatisation ministry (MIRRI) becomes the general AI market supervisor and single point of contact, with a National Centre for AI and Data inside the ministry. The law is due to take effect on 1 January 2027.",
     level: "corroborated",
-    note: "Neither source gives the vote count or says whether the President has signed the law.",
+    note: "Neither source gives the vote count. The law was signed and published on 19 December 2026 as Act No. 343/2026 (see the later entry).",
     sources: skLaw,
   });
   addFacts("sk", {
     topic: "Regulation", date: "2026-12-08",
     text: "On 8 December 2026 the National Council passed the law on state administration in artificial intelligence and European data regulation, due to take effect on 1 January 2027. MIRRI becomes the general AI Act market-surveillance authority and single point of contact, and a National Centre for AI and Data is to be built up inside the ministry. The National Security Authority, the data protection office, the Inspection Service Office and the justice ministry supervise selected areas. The law provides for an AI regulatory sandbox and a 'second chance' that lets firms fix breaches under set conditions without automatically waiving penalties. It is expected to cost €8.24 million and 68 public-sector posts in 2027.",
     level: "corroborated",
-    note: "The President's signature and publication in the Collection of Laws were not confirmed when checked on 14 December 2026 or again on 24 December 2026.",
+    note: "The President signed the law, and it was published on 19 December 2026 as Act No. 343/2026 (see the later entry).",
     sources: skLaw,
   });
 

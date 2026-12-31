@@ -67,6 +67,6 @@
     text: "On 5 May 2026 the National Council moved to second reading a bill by MPs of the coalition SNS party against misuse of AI to imitate people. It would amend the Civil Code, the misdemeanours law and the Criminal Code: AI-made videos would have to be labelled as not genuine, sharing such recordings of a person without consent could be a misdemeanour, and making one to harm someone could be a crime. It would take effect on 1 January 2027 if passed.",
     level: "single",
     sources: [S("TASR (Teraz.sk) - NRSR posunula do 2. čítania zákon ochrany pred zneužívaním AI (5 May 2026)", "https://www.teraz.sk/slovensko/nrsr-posunula-do-2citania-zakon-ochr/960511-clanok.html")],
-    note: "Whether the bill passed its later readings was not confirmed when checked on 6 December 2026.",
+    note: "Whether the bill passed its later readings was not confirmed when checked on 6 December 2026 or again on 31 December 2026.",
   });
 })();

@@ -19,7 +19,7 @@
     },
     {
       topic: "Regulation", date: "2026-02-26",
-      text: "At the 2026 Data Protection Conference in Accra, communications minister Samuel Nartey George said the government was developing a new Data Protection Bill to cover AI systems, automated decision-making and cross-border data transfers, and an Emerging Technologies Bill for oversight of AI systems, advanced analytics, digital assets and new digital platforms. Neither had been reported as laid before Parliament when this was checked on 14 December 2026.",
+      text: "At the 2026 Data Protection Conference in Accra, communications minister Samuel Nartey George said the government was developing a new Data Protection Bill to cover AI systems, automated decision-making and cross-border data transfers, and an Emerging Technologies Bill for oversight of AI systems, advanced analytics, digital assets and new digital platforms. Neither had been reported as laid before Parliament when this was checked on 31 December 2026.",
       level: "single",
       sources: [
         S("Ghana News Agency - Govt to introduce new Data Protection Bill to regulate AI, cross-border data flows (2 Mar 2026)", "https://gna.org.gh/2026/03/govt-to-introduce-new-data-protection-bill-to-regulate-ai-cross-border-data-flows/"),

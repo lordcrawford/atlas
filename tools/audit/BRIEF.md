@@ -80,3 +80,7 @@ A news item that changes the record (a law passed, a strategy adopted) usually g
 - Changes that should alter a country's model codes, with the fact they rest on.
 - False news titles or dates, wrong document links, or items you think should be removed, with evidence.
 - Anything you could not check.
+
+## Shared figures (lead only)
+
+Run `node tools/update-datasets.js` once per audit. It refreshes the readiness ranks, AI use and World Bank figures in `data/datasets.js`. Regional passes leave those figures alone, but should report any summary that quotes an old rank.

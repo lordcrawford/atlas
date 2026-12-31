@@ -114,7 +114,7 @@
       id: "bf", name: "Burkina Faso", flag: "🇧🇫", region: "West Africa", group: "Africa", geo: [-1.53, 12.37], isoN: "854",
       stance: "Sovereign-AI roadmap: a 2026–2030 AI roadmap validated under the national recovery plan, with language models in national languages",
       summary:
-        "Burkina Faso's digital transition ministry began consultations on an AI action plan in 2025 and validated a national AI roadmap to 2030 at a workshop on 17 June 2026, as part of the RELANCE 2026–2030 recovery plan. It stresses AI suited to local needs and national sovereignty, with work under way on datasets for large language models in Mooré, Dioula, Fulfuldé and Gulmancema. In December 2026 the ministry named a 40-member task force to build a sovereign language model. No AI law was found.",
+        "Burkina Faso's digital transition ministry began consultations on an AI action plan in 2025 and validated a national AI roadmap to 2030 at a workshop on 17 June 2026, as part of the RELANCE 2026–2030 recovery plan. It stresses AI suited to local needs and national sovereignty, with work under way on datasets for large language models in Mooré, Dioula, Fulfuldé and Gulmancema. The roadmap has a provisional budget of 30 billion CFA francs. In December 2026 the ministry named a 40-member task force to build a sovereign language model. No AI law was found.",
       glance: { firstStrategy: "2026 (National AI Roadmap 2026–2030, validated)", latestStrategy: "2026 (National AI Roadmap 2026–2030, validated)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 24074580, year: 2025 }, gdpPerCapita: { v: 1148, year: 2025 }, internet: { v: 28.3, year: 2024 } },
       oxford: { rank: 127, scores: [23.0, 23.39, 48.13, 48.35, 15.03, 30.78] },
@@ -191,9 +191,10 @@
         {
           topic: "Strategy & readiness", date: "2026-07-24",
           text: "In July 2026 the government validated Malawi's AI Readiness Assessment Report, prepared with UNESCO's Regional Office for Southern Africa under UNESCO's Readiness Assessment Methodology, at a workshop in Lilongwe organised by the Ministry of Education. It is to guide the national AI strategy.",
-          level: "single",
+          level: "corroborated",
           sources: [
             S("TechAfrica News - Malawi validates AI readiness report to guide national AI adoption (24 Jul 2026)", "https://techafricanews.com/2026/07/24/malawi-validates-ai-readiness-report-to-guide-national-ai-adoption/"),
+            S("ITWeb Africa - Malawi moves to strengthen AI ecosystem (24 Jul 2026)", "https://itweb.africa/article/malawi-moves-to-strengthen-ai-ecosystem/j5alr7QAwoV7pYQk"),
           ],
         },
         {
@@ -223,9 +224,10 @@
         {
           date: "2026-07-24", title: "UNESCO AI readiness report validated",
           summary: "Officials, partners and academics in Lilongwe reviewed the readiness assessment that is to guide Malawi's AI strategy.",
-          level: "single",
+          level: "corroborated",
           sources: [
             S("TechAfrica News - Malawi validates AI readiness report to guide national AI adoption (24 Jul 2026)", "https://techafricanews.com/2026/07/24/malawi-validates-ai-readiness-report-to-guide-national-ai-adoption/"),
+            S("ITWeb Africa - Malawi moves to strengthen AI ecosystem (24 Jul 2026)", "https://itweb.africa/article/malawi-moves-to-strengthen-ai-ecosystem/j5alr7QAwoV7pYQk"),
           ],
         },
         {
@@ -244,7 +246,7 @@
       id: "zm", name: "Zambia", flag: "🇿🇲", region: "Southern Africa", group: "Africa", geo: [28.28, -15.42], isoN: "894",
       stance: "Strategy in place, compute sought abroad: a 2024–2026 AI strategy, and a national AI data centre pursued with Huawei and China",
       summary:
-        "Zambia launched its National AI Strategy for 2024 to 2026 in November 2024, developed with support from Finland and the Tony Blair Institute. In May 2026 the e-government agency SMART Zambia signed a memorandum with Huawei on a national AI data centre and AI services across all 25 ministries, and in November the technology minister asked China for help with an AI-capable data centre as the strategy period ends.",
+        "Zambia launched its National AI Strategy for 2024 to 2026 in November 2024, developed with support from Finland and the Tony Blair Institute. In May 2026 the e-government agency SMART Zambia signed a memorandum with Huawei on a national AI data centre and AI services across all 25 ministries, and in November the technology minister asked China for help with an AI-capable data centre. The strategy's period ends with 2026; officials said in July that a new one was nearing completion, and none had been published by 31 December.",
       glance: { firstStrategy: "2024 (National AI Strategy 2024–2026)", latestStrategy: "2024 (National AI Strategy 2024–2026)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 21913874, year: 2025 }, gdpPerCapita: { v: 1318, year: 2025 }, internet: { v: 17.1, year: 2024 } },
       oxford: { rank: 82, scores: [53.5, 35.25, 61.25, 53.49, 30.08, 50.11] },
@@ -335,7 +337,7 @@
             S("Daily FT - Sri Lanka sets sights on becoming regional AI hub with national strategy approval (30 Aug 2024)", "https://ft.lk/front-page/Sri-Lanka-sets-sights-on-becoming-regional-AI-hub-with-national-strategy-approval/44-766158"),
             S("Newswire - Cabinet nod for implementation of national strategy on AI (27 Aug 2024)", "https://www.newswire.lk/f7j4"),
           ],
-          note: "The Daily FT dates the Cabinet decision to the Monday before the 27 August 2024 briefing. The strategy file on the former technology ministry's site could not be reached when checked on 29 November 2026.",
+          note: "The Daily FT dates the Cabinet decision to the Monday before the 27 August 2024 briefing. The former technology ministry's site is offline. An Internet Archive copy of its strategy file, read on 31 December 2026, is titled 'AI Sri Lanka 2028' and marked as a draft for public consultation, July 2024; no final version was found.",
         },
       ],
       news: [
@@ -361,10 +363,10 @@
     // ------------------------------------------------------------------ CHAD
     {
       id: "td", name: "Chad", flag: "🇹🇩", region: "Central Africa", group: "Africa", geo: [15.04, 12.13], isoN: "148",
-      stance: "Institutions first: an AI directorate in the digital ministry and a 2026–2030 AI strategy in preparation",
+      stance: "Institutions first: an AI directorate in the digital ministry and a first AI strategy at final validation",
       summary:
-        "Chad created a Directorate-General for AI in its digital ministry by decree in October 2025, after training 2,000 young people in AI that August. In April 2026 a committee began rewriting the country's digital laws, including rules for AI, and in October 2026 the ministry began pre-validating a National AI Strategy for 2026 to 2030. Chad signed the Africa Declaration on AI in Kigali in April 2025.",
-      glance: { firstStrategy: "—", latestStrategy: "— (National AI Strategy 2026–2030 in preparation)", newestBody: "Directorate-General for AI", newestBodyDate: "2025-10-21" },
+        "Chad created a Directorate-General for AI in its digital ministry by decree in October 2025, after training 2,000 young people in AI that August. In April 2026 a committee began rewriting the country's digital laws, including rules for AI, and in October 2026 the ministry began pre-validating a National AI Strategy for 2026 to 2030. A workshop to validate the final version opened on 28 December 2026; adoption by the government had not been reported by the end of the year. Chad signed the Africa Declaration on AI in Kigali in April 2025.",
+      glance: { firstStrategy: "—", latestStrategy: "— (National AI Strategy, final validation workshop Dec 2026)", newestBody: "Directorate-General for AI", newestBodyDate: "2025-10-21" },
       stats: { population: { v: 21003705, year: 2025 }, gdpPerCapita: { v: 1022, year: 2025 }, internet: { v: 12.6, year: 2024 } },
       oxford: { rank: 182, scores: [0.0, 20.51, 48.67, 4.53, 10.1, 26.76] },
       msAdoption: { h1_2025: 7.0, h2_2025: 7.8, q1_2026: null, q2_2026: null, rankLatest: null, regional: true, regionLabel: "Central Africa" },
@@ -507,9 +509,9 @@
     // ------------------------------------------------------------------ CHILE
     {
       id: "cl", name: "Chile", flag: "🇨🇱", region: "South America", group: "Americas", geo: [-70.67, -33.45], isoN: "152",
-      stance: "Policy since 2021, law still in the Senate: the new government has filed a substitute text that replaces the risk-based AI bill with a lighter framework law; a regional open model",
+      stance: "Policy since 2021, law still in the Senate: senators approved the AI bill in general in December 2026 and are now amending the government's lighter framework text; a regional open model",
       summary:
-        "Chile adopted a National AI Policy in 2021 and updated it in 2024. A risk-based AI bill passed the Chamber of Deputies in October 2025; in 2026 the new government's science minister, Ximena Lincolao, proposed a lighter framework, and the Senate committee approved the bill in general on 26 October 2026. On 4 December 2026 the government filed its substitute text in the Senate: a 23-article framework law that drops the risk classification and sets no AI-specific fines. It has not been voted on. In February 2026 Chile's national AI centre, CENIA, released Latam-GPT, an open model for Latin America.",
+        "Chile adopted a National AI Policy in 2021 and updated it in 2024. A risk-based AI bill passed the Chamber of Deputies in October 2025; in 2026 the new government's science minister, Ximena Lincolao, proposed a lighter framework, and the Senate committee approved the bill in general on 26 October 2026. On 4 December 2026 the government filed its substitute text in the Senate: a 23-article framework law that drops the risk classification and sets no AI-specific fines. On 22 December 2026 the full Senate approved the bill in general, with amendments due by 8 January 2027. In February 2026 Chile's national AI centre, CENIA, released Latam-GPT, an open model for Latin America.",
       glance: { firstStrategy: "2021 (National AI Policy)", latestStrategy: "2024 (National AI Policy update)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 19859921, year: 2025 }, gdpPerCapita: { v: 17995, year: 2025 }, internet: { v: 95.6, year: 2024 } },
       oxford: { rank: 50, scores: [92.5, 57.77, 53.54, 70.76, 45.26, 56.46] },

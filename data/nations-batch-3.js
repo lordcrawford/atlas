@@ -50,7 +50,7 @@
       id: "co", name: "Colombia", flag: "🇨🇴", region: "South America", group: "Americas", geo: [-74.07, 4.71], isoN: "170",
       stance: "Policy by CONPES: a funded national AI policy to 2030, with a risk-based AI bill back before Congress after the first one lapsed",
       summary:
-        "Colombia sets its AI policy through CONPES documents of the national planning council: a 2019 policy on digital transformation and AI, and in February 2025 a National AI Policy with six axes, more than 100 actions and about 479,000 million pesos to 2030. A government bill to regulate AI by risk was filed in July 2025 but was archived without completing its passage; a successor bill filed in July 2026 had a favourable report for its first debate in October. In February 2026 the ICT ministry signed a memorandum with Chile on AI, supercomputing and a regional language model.",
+        "Colombia sets its AI policy through CONPES documents of the national planning council: a 2019 policy on digital transformation and AI, and in February 2025 a National AI Policy with six axes, more than 100 actions and about 479,000 million pesos to 2030. A government bill to regulate AI by risk was filed in July 2025 but was archived without completing its passage; a successor bill filed in July 2026 had a favourable report for its first debate in October, but the committee had not voted on it by late December. In February 2026 the ICT ministry signed a memorandum with Chile on AI, supercomputing and a regional language model.",
       glance: { firstStrategy: "2019 (CONPES 3975)", latestStrategy: "2025 (CONPES 4144, National AI Policy)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 53425635, year: 2025 }, gdpPerCapita: { v: 8562, year: 2025 }, internet: { v: 79.3, year: 2024 } },
       oxford: { rank: 64, scores: [80.5, 53.74, 67.13, 70.7, 35.33, 50.28] },
@@ -61,7 +61,7 @@
           text: "Bill 025 of 2026 in the House of Representatives, 'to regulate artificial intelligence in Colombia to guarantee its ethical and responsible development', was filed on 21 July 2026 by a group of representatives and senators. It takes up the 2025 government bill and sorts AI systems by risk, from prohibited 'unacceptable risk' uses to 'high impact' systems, under a National AI Authority. On 1 October 2026 the Gaceta del Congreso published a favourable report for its first debate in the House's Sixth Committee.",
           level: "single",
           sources: coBill2026,
-          note: "Read in the published Gaceta (via the Redjurista legal database). Whether the committee has voted on it was not confirmed when checked on 29 Nov 2026.",
+          note: "Read in the published Gaceta (via the Redjurista legal database). The committee had not voted on it by 26 December 2026; see the later fact.",
         },
         {
           topic: "International", date: "2026-02-09",
@@ -120,7 +120,7 @@
       id: "sd", name: "Sudan", flag: "🇸🇩", region: "North Africa", group: "Africa", geo: [32.53, 15.5], isoN: "729",
       stance: "Institutions first, in wartime: a data and AI authority by decree and a draft data and AI law, but no AI strategy",
       summary:
-        "Sudan has no national AI strategy on record. In November 2025, during the war, Prime Minister Kamil Idris created a Sudanese Data and Artificial Intelligence Authority alongside digital transformation and cybersecurity authorities, and in July 2026 the Council of Ministers began reviewing a draft law on data and AI. The same month Sudan's ambassador in Beijing signed the founding agreement of the China-based World AI Cooperation Organization.",
+        "Sudan has no national AI strategy on record. In November 2025, during the war, Prime Minister Kamil Idris created a Sudanese Data and Artificial Intelligence Authority alongside digital transformation and cybersecurity authorities, and in November 2026 the Council of Ministers approved a bill to regulate data and AI, which is not yet law. In July 2026 Sudan's ambassador in Beijing signed the founding agreement of the China-based World AI Cooperation Organization.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Sudanese Data and Artificial Intelligence Authority", newestBodyDate: "2025-11" },
       stats: { population: { v: 51662147, year: 2025 }, gdpPerCapita: { v: 1165, year: 2025 }, internet: { v: 18.6, year: 2017 } },
       oxford: { rank: 186, scores: [0.0, 24.5, 17.36, 14.55, 11.97, 23.02] },
@@ -129,16 +129,16 @@
         {
           topic: "International", date: "2026-07-31",
           text: "On 31 July 2026 Omar Issa Ahmed, Sudan's ambassador to China, signed the founding agreement of the World Artificial Intelligence Cooperation Organization at China's foreign ministry in Beijing, as one of its founding states.",
-          level: "single",
-          sources: sdWaico,
-          note: "Reported by the state news agency SUNA. China's foreign ministry release on the 16 July signing in Shanghai names only six of the first 29 signatories, and Sudan is not among them.",
+          level: "corroborated",
+          sources: [...sdWaico, S("Ministry of Foreign Affairs of China - Assistant Foreign Minister Liu Bin meets foreign representatives signing the WAICO agreement (31 Jul 2026)", "https://www.mfa.gov.cn/eng/xw/wjbxw/202608/t20260804_11998300.html")],
+          note: "Reported by the state news agency SUNA and by China's foreign ministry, which spells the ambassador's name Omer Eisa Ahmed.",
         },
         {
           topic: "Regulation", date: "2026-07-28",
           text: "On 28 July 2026 the Council of Ministers reviewed a draft law on data and artificial intelligence submitted by the Ministry of Digital Transformation and Communications, with draft laws on cybersecurity and on digital transformation. The drafts were to be reviewed further in later sessions before any approval.",
           level: "single",
           sources: sdCabinet,
-          note: "Reported by the state news agency SUNA. No later approval was found when checked on 29 Nov 2026.",
+          note: "Reported by the state news agency SUNA. The Council of Ministers approved the bill in a session reported on 2 November 2026 (see the later fact).",
         },
         {
           topic: "Skills & education", date: "2026-03-30",
@@ -179,7 +179,7 @@
       id: "ug", name: "Uganda", flag: "🇺🇬", region: "East Africa", group: "Africa", geo: [32.58, 0.35], isoN: "800",
       stance: "Strategy in preparation: an AI and emerging technologies strategy drafted after a UNESCO readiness assessment, with a data strategy laid first",
       summary:
-        "Uganda has no adopted AI strategy yet. A Cabinet directive to write an AI policy grew into a National AI and Emerging Technologies Strategy, consulted on in early 2026 and due by mid-2026 but still in development when last reported; a UNESCO AI readiness assessment was validated in May 2026 to inform it. In October 2026 the ICT ministry launched a five-year National Data Strategy as groundwork for AI, and in July Uganda told the UN Global Dialogue on AI Governance that developing countries must help write the rules.",
+        "Uganda has no adopted AI strategy yet. A Cabinet directive to write an AI policy grew into a National AI and Emerging Technologies Strategy, consulted on in early 2026 and due by mid-2026 but still not finished in December 2026, when the ICT ministry spoke of an urgent need for an AI policy and strategy; a UNESCO AI readiness assessment was validated in May 2026 to inform it. In October 2026 the ICT ministry launched a five-year National Data Strategy as groundwork for AI, and in July Uganda told the UN Global Dialogue on AI Governance that developing countries must help write the rules.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 51384894, year: 2025 }, gdpPerCapita: { v: 1206, year: 2025 }, internet: { v: 8.9, year: 2024 } },
       oxford: { rank: 113, scores: [12.0, 33.92, 45.75, 70.84, 20.91, 33.65] },
@@ -223,7 +223,7 @@
             S("Ministry of ICT and National Guidance - Ministry engages stakeholders on Uganda's National AI & Emerging Technologies Strategy (13 Mar 2026)", "https://ict.go.ug/media/news/ministry-engages-stakeholders-on-ugandas-national-emerging-technologies-strategy"),
             S("PC Tech Magazine - Uganda to unveil comprehensive AI and emerging tech roadmap by June (2 Apr 2026)", "https://pctechmag.com/2026/04/uganda-to-unveil-comprehensive-ai-and-emerging-tech-roadmap-by-june/"),
           ],
-          note: "The ministry gave May 2026 as the target, PC Tech Magazine June. No adoption of the strategy was found when checked on 29 Nov 2026; the ministry still described it as in development in June.",
+          note: "The ministry gave May 2026 as the target, PC Tech Magazine June. No adoption of the strategy was found when checked on 31 Dec 2026 (see the December 2026 fact).",
         },
       ],
       news: [

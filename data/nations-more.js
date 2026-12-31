@@ -151,7 +151,7 @@ window.ATLAS.nations.push(
     id: "no", name: "Norway", flag: "🇳🇴", region: "Northern Europe (EEA)", group: "Europe", geo: [10.75, 59.91], isoN: "578",
     stance: "High usage, research-funded, cautious on rules; implementing the EU AI Act via the EEA",
     summary:
-      "Norway published a national AI strategy in 2020 and a 2024 digitalisation strategy that aims to make it the world's most digitalised country by 2030. It has committed at least NOK 1 billion to AI research. It is outside the EU but set to follow the EU AI Act through the EEA; its own AI Act law, with Nkom as coordinator, has slipped, and the minister aims to put it to the Storting in spring 2027. Its Gen-AI use (46%) is among the highest in Europe.",
+      "Norway published a national AI strategy in 2020 and a 2024 digitalisation strategy that aims to make it the world's most digitalised country by 2030. It has committed at least NOK 1 billion to AI research. It is outside the EU but set to follow the EU AI Act through the EEA; its own AI Act law, with Nkom as coordinator, has slipped, and the minister aims to put it to the Storting in spring 2027. A new national AI strategy is in preparation. Its Gen-AI use (46%) is among the highest in Europe.",
     glance: { firstStrategy: "2020", latestStrategy: "2024 (Digitalisation strategy to 2030)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 5610870, year: 2025 }, gdpPerCapita: { v: 94594, year: 2025 }, internet: { v: 99, year: 2024 } },
     oxford: { rank: 10, scores: [88.0, 65.67, 94.02, 84.17, 60.57, 77.5] },
@@ -335,8 +335,8 @@ window.ATLAS.nations.push(
     id: "is", name: "Iceland", flag: "🇮🇸", region: "Northern Europe (EEA)", group: "Europe", geo: [-21.94, 64.15], isoN: "352",
     stance: "Language-first: making sure AI speaks Icelandic",
     summary:
-      "With fewer than 400,000 people, Iceland's central AI worry is language. After investing more than ISK 2 billion in Icelandic language technology, it partnered with OpenAI on GPT-4's Icelandic. It adopted a national AI policy in 2021 and published its first AI Action Plan, for 2025–2027, in July 2025. Like Norway, it is due to follow the EU AI Act through the EEA, but the Act had not been incorporated into the EEA Agreement by December 2026.",
-    glance: { firstStrategy: "2021", latestStrategy: "2025 (AI Action Plan 2025–2027)", newestBody: "—", newestBodyDate: "" },
+      "With fewer than 400,000 people, Iceland's central AI worry is language. After investing more than ISK 2 billion in Icelandic language technology, it partnered with OpenAI on GPT-4's Icelandic. It adopted a national AI policy in 2021 and published its first AI Action Plan, for 2025–2027, in July 2025. A draft plan for 2027–2029 that joins AI and language technology is in consultation until 14 January 2027. Like Norway, it is due to follow the EU AI Act through the EEA, but the Act had not been incorporated into the EEA Agreement by December 2026.",
+    glance: { firstStrategy: "2021", latestStrategy: "2025 (AI Action Plan 2025–2027)", newestBody: "Cross-ministry steering group on AI (approved)", newestBodyDate: "2026-10-09" },
     stats: { population: { v: 392404, year: 2025 }, gdpPerCapita: { v: 98323, year: 2025 }, internet: { v: 98.2, year: 2024 } },
     oxford: { rank: 44, scores: [77.0, 58.43, 65.27, 66.61, 43.0, 76.53] },
     msAdoption: null,
@@ -513,7 +513,7 @@ window.ATLAS.nations.push(
     id: "cy", name: "Cyprus", flag: "🇨🇾", region: "Southern Europe (EU)", group: "Europe", geo: [33.38, 35.17], isoN: "196",
     stance: "Building its AI institutions: a new strategy to 2032, approved in November 2026, and AI Act authorities named",
     summary:
-      "Cyprus set up a National AI Taskforce in January 2025, and the Council of Ministers approved the taskforce's National AI Strategy 2032 on 10 November 2026, after a public consultation in summer 2026. It named its EU AI Act authorities early, with the Commissioner of Communications in the lead, and in August 2026 put a draft law applying the EU AI Act out for consultation. The strategy does not cost its measures; funding is left to a later action plan.",
+      "Cyprus set up a National AI Taskforce in January 2025, and the Council of Ministers approved the taskforce's National AI Strategy 2032 on 10 November 2026, after a public consultation in summer 2026. It named its EU AI Act authorities early, with the Commissioner of Communications in the lead, and in August 2026 put a draft law applying the EU AI Act out for consultation. In March 2026 the House passed a law against deepfakes made without consent. The strategy does not cost its measures; funding is left to a later action plan.",
     glance: { firstStrategy: "2020", latestStrategy: "2026 (draft, to 2032)", newestBody: "National AI Taskforce", newestBodyDate: "2025-01" },
     stats: { population: { v: 1370754, year: 2025 }, gdpPerCapita: { v: 41783, year: 2025 }, internet: { v: 89.6, year: 2024 } },
     oxford: { rank: 47, scores: [73.0, 58.17, 76.52, 81.29, 36.07, 51.81] },
@@ -573,7 +573,7 @@ window.ATLAS.nations.push(
     id: "ch", name: "Switzerland", flag: "🇨🇭", region: "Central Europe (non-EU)", group: "Europe", geo: [7.45, 46.95], isoN: "756",
     stance: "Deliberately not the EU: sector-by-sector rules, Council of Europe treaty, fully open national LLM",
     summary:
-      "Switzerland is not copying the EU AI Act. It will ratify the Council of Europe AI Convention and keep legal changes as sector-specific as possible; the consultation draft, first due by the end of 2026, is now expected in spring 2027. Its research institutions released Apertus, a fully open multilingual LLM. Its low 'Policy Capacity' score (39) reflects the absence of a formal AI strategy, despite strong infrastructure.",
+      "Switzerland is not copying the EU AI Act. It will ratify the Council of Europe AI Convention and keep legal changes as sector-specific as possible; the consultation draft, first due by the end of 2026, is now expected in spring 2027. It will host the next global AI summit in Geneva on 21 and 22 June 2027. Its research institutions released Apertus, a fully open multilingual LLM. It has no formal AI strategy: Oxford Insights' 2026 index ranks it 16th overall but joint 56th on policy capacity.",
     glance: { firstStrategy: "2020 (guidelines)", latestStrategy: "2025 (Federal Council approach)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 9092436, year: 2025 }, gdpPerCapita: { v: 114769, year: 2025 }, internet: { v: 97.3, year: 2025 } },
     oxford: { rank: 26, scores: [39.0, 68.97, 89.2, 73.93, 61.41, 59.84] },
@@ -880,7 +880,7 @@ window.ATLAS.nations.push(
     id: "bt", name: "Bhutan", flag: "🇧🇹", region: "South Asia", group: "Asia-Pacific", geo: [89.64, 27.47], isoN: "064",
     stance: "Gross National Happiness meets hydropower-backed compute",
     summary:
-      "Bhutan's GovTech Agency drafted a National AI Strategy that ties AI to Gross National Happiness, but formal approval had not been confirmed as of this research. Its bigger bet is Gelephu Mindfulness City, a special administrative region set up by Royal Charter in 2024 that is courting hydropower-backed AI data centres; in July 2026 its authority signed a non-binding letter of intent for an AI compute campus. Bhutan ranks 101st in the Oxford Insights readiness index.",
+      "Bhutan's GovTech Agency drafted a National AI Strategy that ties AI to Gross National Happiness, but formal approval had not been confirmed as of this research. Its bigger bet is Gelephu Mindfulness City, a special administrative region set up by Royal Charter in 2024 that is courting hydropower-backed AI data centres; in July 2026 its authority signed a non-binding letter of intent for an AI compute campus. Bhutan ranks 92nd of 196 in the Oxford Insights 2026 readiness index.",
     glance: { firstStrategy: "2025 (draft)", latestStrategy: "2025 (National AI Strategy, pending approval)", newestBody: "—", newestBodyDate: "" },
     stats: { population: { v: 796682, year: 2025 }, gdpPerCapita: { v: 4493, year: 2025 }, internet: { v: 91.3, year: 2024 } },
     oxford: { rank: 101, scores: [12.0, 36.49, 51.04, 73.11, 28.24, 33.79] },
@@ -936,7 +936,7 @@ window.ATLAS.nations.push(
     id: "mu", name: "Mauritius", flag: "🇲🇺", region: "Indian Ocean (Africa)", group: "Africa", geo: [57.5, -20.16], isoN: "480",
     stance: "Africa's small-island AI hub bid: new strategy, ethics guidelines, AI at the top of the budget",
     summary:
-      "Mauritius adopted a 2025–2029 National AI Strategy and FAIR ethics guidelines, launched in April 2026 with UNDP support. It also created a dedicated AI Unit, and its 2026–27 budget made AI the first of seven economic pillars, with a pledge to train 50,000 people in AI skills. On 30 November 2026 the IT minister launched a national AI learning portal and said the government intends to introduce an AI Act. He had told parliament in July that an AI law was being worked out with the Attorney General for 2027; no bill has been published.",
+      "Mauritius adopted a 2025–2029 National AI Strategy and FAIR ethics guidelines, launched in April 2026 with UNDP support. It also created a dedicated AI Unit, and its 2026–27 budget made AI the first of seven economic pillars, with a pledge to train 50,000 people in AI skills. On 30 November 2026 the IT minister launched a national AI learning portal and said the government intends to introduce an AI Act. He had told parliament on 30 June that work to define the act would start in 2027; no bill has been published.",
     glance: { firstStrategy: "2018", latestStrategy: "2026 (AIM strategy 2025–2029)", newestBody: "AI Unit (MITCI)", newestBodyDate: "2025" },
     stats: { population: { v: 1243741, year: 2025 }, gdpPerCapita: { v: 12991, year: 2025 }, internet: { v: 73.3, year: 2024 } },
     oxford: { rank: 67, scores: [65.5, 48.72, 72.5, 65.63, 38.52, 36.76] },
@@ -1009,7 +1009,7 @@ window.ATLAS.nations.push(
     id: "bj", name: "Benin", flag: "🇧🇯", region: "West Africa", group: "Africa", geo: [2.63, 6.5], isoN: "204",
     stance: "Early West African strategist; new government created a dedicated AI-led digital ministry",
     summary:
-      "Benin adopted a National AI and Big Data Strategy (SNIAM) in January 2023, with 123 actions over five years. After the May 2026 change of president, the new government under Romuald Wadagni created a Ministry of Digital Transformation and Innovation. It is led by AI researcher Mahuna Akplogan and is explicitly responsible for the AI strategy. Since November 2026 the Council of Ministers has appointed technical advisers on AI in individual ministries.",
+      "Benin adopted a National AI and Big Data Strategy (SNIAM) in January 2023, with 123 actions over five years. After the May 2026 change of president, the new government under Romuald Wadagni created a Ministry of Digital Transformation and Innovation. It is led by AI researcher Mahuna Akplogan and is explicitly responsible for the AI strategy. Since November 2026 the Council of Ministers has appointed technical advisers on AI in individual ministries. In December 2026 the government launched a Pact for Digital and AI to 2033, which aims to mobilise 400 billion CFA francs.",
     glance: { firstStrategy: "2023", latestStrategy: "2023 (SNIAM 2023–2027)", newestBody: "Ministry of Digital Transformation & Innovation", newestBodyDate: "2026-05-26" },
     stats: { population: { v: 14814460, year: 2025 }, gdpPerCapita: { v: 1658, year: 2025 }, internet: { v: 34.0, year: 2024 } },
     oxford: { rank: 90, scores: [61.0, 26.99, 61.25, 63.05, 26.89, 34.9] },
@@ -1108,7 +1108,7 @@ window.ATLAS.nations.push(
     id: "jm", name: "Jamaica", flag: "🇯🇲", region: "Caribbean", group: "Americas", geo: [-76.79, 18.01], isoN: "388",
     stance: "Task-force-driven: UNESCO readiness assessment done, national AI policy being drafted",
     summary:
-      "Jamaica set up a National AI Task Force in 2023, reconstituted it in February 2026 with 23 members, and promised a draft national AI policy by November 2026; in mid-October the task force chair said the policy was still being drafted, with public consultations to follow, and no draft had been published by early December. In November 2026 Cabinet approved an exploratory memorandum with unnamed investors on AI infrastructure. It was the top-ranked Caribbean country in Oxford's 2025 index (99th, up from 122nd). UNESCO's readiness assessment found no AI law, no AI procurement rules and no AI regulator yet.",
+      "Jamaica set up a National AI Task Force in 2023, reconstituted it in February 2026 with 23 members, and promised a draft national AI policy by November 2026; in mid-October the task force chair said the policy was still being drafted, with public consultations to follow, and no draft had been published by early December. In November 2026 Cabinet approved an exploratory memorandum with unnamed investors on AI infrastructure. Oxford Insights' 2026 readiness index ranks it 115th of 196 (99th of 195 in 2025). UNESCO's readiness assessment found no AI law, no AI procurement rules and no AI regulator yet.",
     glance: { firstStrategy: "2026 (draft due)", latestStrategy: "—", newestBody: "National AI Task Force (reconstituted)", newestBodyDate: "2026-02-19" },
     stats: { population: { v: 2837077, year: 2025 }, gdpPerCapita: { v: 8003, year: 2025 }, internet: { v: 90.1, year: 2024 } },
     oxford: { rank: 99, scores: [50.0, 41.13, 64.5, 34.6, 17.41, 55.94] },
@@ -1136,7 +1136,7 @@ window.ATLAS.nations.push(
       },
       {
         topic: "Strategy & readiness", date: "2026-01",
-        text: "In Oxford Insights' 2025 index, Jamaica ranked 99th globally (up from 122nd in 2024), the highest in the Caribbean. Oxford attributes the rise to 'the publication of a new AI strategy'.",
+        text: "In Oxford Insights' 2025 index, Jamaica ranked 99th globally (up from 122nd in 2024), the highest in the English-speaking Caribbean. Oxford attributes the rise to 'the publication of a new AI strategy'.",
         level: "dataset",
         note: "This sits awkwardly with the government's own account: its national AI policy was still in draft in 2026. Oxford may be referring to the Task Force's published recommendations.",
         sources: [{ t: "Oxford Insights - GAIRI 2025 report (validated Jan 2026)", u: "https://oxfordinsights.com/wp-content/uploads/2026/01/2025-Government-AI-Readiness-Index-Report_01_26.pdf" }],

@@ -11,8 +11,8 @@
       id: "se", name: "Sweden", flag: "🇸🇪", region: "Northern Europe (EU)", group: "Europe", geo: [18.07, 59.33], isoN: "752",
       stance: "Commission-led catch-up: a 2026 strategy aiming for the global top ten, with PTS leading AI Act supervision by government decision until a law is passed",
       summary:
-        "Sweden had a short AI 'national approach' from 2018 but was widely seen as falling behind. A government AI Commission delivered a roadmap of 75 proposals, and in February 2026 the government published a national AI strategy that aims to put Sweden among the world's top ten AI nations. In October 2025 a government inquiry proposed AI Act legislation with the telecoms regulator PTS as the main market-surveillance authority; in June 2026, pending that law, the government named PTS and four other agencies as its AI Act authorities by decision, first until the end of 2026; on 10 December 2026 it extended that to 1 September 2027.",
-      glance: { firstStrategy: "2018", latestStrategy: "2026 (National AI Strategy)", newestBody: "PTS named main AI Act authority (by government decision)", newestBodyDate: "2026-06-04" },
+        "Sweden had a short AI 'national approach' from 2018 but was widely seen as falling behind. A government AI Commission delivered a roadmap of 75 proposals, and in February 2026 the government published a national AI strategy that aims to put Sweden among the world's top ten AI nations. In October 2025 a government inquiry proposed AI Act legislation with the telecoms regulator PTS as the main market-surveillance authority; in June 2026, pending that law, the government named PTS and four other agencies as its AI Act authorities by decision, first until the end of 2026; on 10 December 2026 it extended that to 1 September 2027. PTS merges with the digital government agency Digg into Digitaliseringsmyndigheten on 1 January 2027.",
+      glance: { firstStrategy: "2018", latestStrategy: "2026 (National AI Strategy)", newestBody: "Digitaliseringsmyndigheten (merger of PTS and Digg)", newestBodyDate: "2027-01-01" },
       stats: { population: { v: 10596620, year: 2025 }, gdpPerCapita: { v: 63133, year: 2025 }, internet: { v: 95.8, year: 2025 } },
       oxford: { rank: 23, scores: [89.04, 67.49, 81.52, 73.81, 57.03, 61.17] },
       msAdoption: { h1_2025: 31.2, h2_2025: 33.3, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -71,7 +71,7 @@
       id: "at", name: "Austria", flag: "🇦🇹", region: "Central Europe (EU)", group: "Europe", geo: [16.37, 48.21], isoN: "040",
       stance: "Strategy since 2021 and an AI Service Desk at the regulator RTR, with a draft law of December 2026 to place the AI Act authority there",
       summary:
-        "Austria's AI strategy, 'AIM AT 2030', dates from 2021, with a 2024 implementation plan across twelve ministries. It set up an AI Service Desk at the regulator RTR as an information hub and planned to turn it into a full AI authority. By late November 2026 it had still not named its AI Act single point of contact to the European Commission. On 16 December 2026 the government sent a draft AI implementing law out for consultation until 27 January 2027; it would set up an AI market-surveillance authority at RTR as single point of contact and is meant to take effect on 1 April 2027.",
+        "Austria's AI strategy, 'AIM AT 2030', dates from 2021, with a 2024 implementation plan across twelve ministries. It set up an AI Service Desk at the regulator RTR as an information hub and planned to turn it into a full AI authority. By late November 2026 it had still not named its AI Act single point of contact to the European Commission. On 16 December 2026 the government sent a draft AI implementing law out for consultation until 27 January 2027; it would set up an AI market-surveillance authority at RTR as single point of contact and is meant to take effect on 1 April 2027. A new AI agenda, presented in November 2026, is also in consultation and is to lead to a coordinated national strategy in the first half of 2027.",
       glance: { firstStrategy: "2021", latestStrategy: "2021 (AIM AT 2030)", newestBody: "RTR AI Service Desk", newestBodyDate: "2024" },
       stats: { population: { v: 9208163, year: 2025 }, gdpPerCapita: { v: 62930, year: 2025 }, internet: { v: 91.9, year: 2025 } },
       oxford: { rank: 20, scores: [66.0, 61.39, 87.0, 81.6, 58.06, 79.69] },
@@ -170,7 +170,7 @@
       id: "gr", name: "Greece", flag: "🇬🇷", region: "Southern Europe (EU)", group: "Europe", geo: [23.73, 37.98], isoN: "300",
       stance: "Partnership-driven: OpenAI in schools, an EU AI Factory and a new national supercomputer, with a national AI Act law passed in 2026",
       summary:
-        "Greece signed one of the first national education deals with OpenAI in 2025, bringing ChatGPT Edu into secondary schools. It hosts 'Pharos', one of the EU's first seven AI Factories, built around the new Daedalus national supercomputer. In July 2026 Parliament passed a law applying the EU AI Act, with the data protection authority as the main market-surveillance body, and in early December 2026 it passed a Labour Ministry bill setting rules for AI and algorithms at work and protecting platform workers.",
+        "Greece signed one of the first national education deals with OpenAI in 2025, bringing ChatGPT Edu into secondary schools. It hosts 'Pharos', one of the EU's first seven AI Factories, built around the new Daedalus national supercomputer. In July 2026 Parliament passed a law applying the EU AI Act, with the data protection authority as the main market-surveillance body, and Law 5364/2026, in force since 4 December 2026, sets rules for AI and algorithms at work and protects platform workers.",
       glance: { firstStrategy: "2024", latestStrategy: "2024 (AI Blueprint)", newestBody: "Pharos AI Factory", newestBodyDate: "2024-12" },
       stats: { population: { v: 10413962, year: 2025 }, gdpPerCapita: { v: 26948, year: 2025 }, internet: { v: 86.3, year: 2024 } },
       oxford: { rank: 42, scores: [76.5, 52.39, 75.53, 78.76, 41.5, 62.47] },
@@ -225,7 +225,7 @@
       id: "lv", name: "Latvia", flag: "🇱🇻", region: "Northern Europe (EU)", group: "Europe", geo: [24.11, 56.95], isoN: "428",
       stance: "Built a National AI Centre by law; AI Act coordination led by the digital ministry",
       summary:
-        "Latvia passed a law in 2025 creating a National AI Centre that links government, industry and universities and can run a testing sandbox. The Ministry of Smart Administration and Regional Development (VARAM) leads its EU AI Act implementation.",
+        "Latvia passed a law in 2025 creating a National AI Centre that links government, industry and universities and can run a testing sandbox. The Ministry of Smart Administration and Regional Development (VARAM) leads its EU AI Act implementation. Since February 2026 the Ombudsman can ask for AI system documentation and technical testing.",
       glance: { firstStrategy: "2020", latestStrategy: "2020 (update in drafting)", newestBody: "National AI Centre", newestBodyDate: "2025-03" },
       stats: { population: { v: 1847785, year: 2025 }, gdpPerCapita: { v: 26312, year: 2025 }, internet: { v: 92.7, year: 2024 } },
       oxford: { rank: 51, scores: [72.5, 53.07, 82.35, 81.44, 37.18, 47.58] },
@@ -277,8 +277,8 @@
       id: "al", name: "Albania", flag: "🇦🇱", region: "Southeast Europe", group: "Europe", geo: [19.82, 41.33], isoN: "008",
       stance: "Headline experiment: an AI 'minister' for public procurement",
       summary:
-        "In September 2025 Prime Minister Edi Rama presented Diella, an AI system shown as an avatar, as a member of his new cabinet responsible for public procurement, a sector long flagged for corruption. Diella had already worked as a virtual assistant on the e-Albania services portal. The information society agency put a draft national AI strategy for 2025–2030 out for consultation in August 2025 and a draft AI law modelled on the EU AI Act in May 2026; neither is on record as adopted.",
-      glance: { firstStrategy: "—", latestStrategy: "2025 (draft National AI Strategy 2025–2030, consultation)", newestBody: "Diella (AI procurement 'minister')", newestBodyDate: "2025-09-11" },
+        "In September 2025 Prime Minister Edi Rama presented Diella, an AI system shown as an avatar, as a member of his new cabinet responsible for public procurement, a sector long flagged for corruption. Diella had already worked as a virtual assistant on the e-Albania services portal. The information society agency put a draft national AI strategy for 2025–2030 out for consultation in August 2025 and a draft AI law modelled on the EU AI Act in May 2026; neither is on record as adopted. Albania ratified the Council of Europe AI convention in December 2026.",
+      glance: { firstStrategy: "—", latestStrategy: "2026 (draft National AI Strategy 2026–2030)", newestBody: "Diella (AI procurement 'minister')", newestBodyDate: "2025-09-11" },
       stats: { population: { v: 2349580, year: 2025 }, gdpPerCapita: { v: 12998, year: 2025 }, internet: { v: 85.9, year: 2024 } },
       oxford: { rank: 85, scores: [23.0, 51.21, 51.67, 68.95, 24.35, 41.6] },
       msAdoption: { h1_2025: 15.8, h2_2025: 16.5, q1_2026: null, q2_2026: null, rankLatest: null },
@@ -324,7 +324,7 @@
       id: "ge", name: "Georgia", flag: "🇬🇪", region: "South Caucasus", group: "Europe", geo: [44.79, 41.72], isoN: "268",
       stance: "Early stage: readiness assessment with the EU and UNESCO, strategy in development",
       summary:
-        "Georgia has no adopted national AI strategy yet. In 2025 an EU- and UNESCO-backed readiness assessment began to identify institutional and regulatory gaps, and in 2026 the country was reported to be developing a strategy. Georgia signed the agreement founding the China-based World AI Cooperation Organization in July 2026, and parliament was reported in December to have ratified it.",
+        "Georgia has no adopted national AI strategy yet. In 2025 an EU- and UNESCO-backed readiness assessment began to identify institutional and regulatory gaps, and in 2026 the country was reported to be developing a strategy. Georgia signed the agreement founding the China-based World AI Cooperation Organization in July 2026, and parliament ratified it in December.",
       glance: { firstStrategy: "—", latestStrategy: "In development (2026)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 3935766, year: 2025 }, gdpPerCapita: { v: 9692, year: 2025 }, internet: { v: 83.8, year: 2024 } },
       oxford: { rank: 87, scores: [19.0, 49.35, 74.17, 47.44, 27.24, 34.63] },
@@ -343,7 +343,7 @@
           topic: "Strategy & readiness", date: "2026-10",
           text: "Georgia was reported in October 2026 to be developing a national AI strategy and seeking closer EU research ties.",
           level: "single",
-          sources: [S("Georgia Today - EU-Georgia collaboration is a win-win for AI research", "https://georgiatoday.ge/eu-georgia-collaboration-is-a-win-win-for-ai-research-and-innovation/")],
+          sources: [S("Georgia Today - EU-Georgia collaboration is a win-win for AI research and innovation (10 Oct 2026)", "https://georgiatoday.ge/eu-georgia-collaboration-is-a-win-win-for-ai-research-and-innovation/")],
         },
       ],
       news: [
@@ -361,7 +361,7 @@
       id: "am", name: "Armenia", flag: "🇦🇲", region: "South Caucasus", group: "Europe", geo: [44.51, 40.18], isoN: "051",
       stance: "Compute-first bet: the region's largest NVIDIA AI factory, backed by the government",
       summary:
-        "Armenia's AI story centres on Firebird, a Yerevan- and San Francisco-based company building an NVIDIA-powered AI factory with government backing. It was announced as a $500 million project in June 2025, secured a US export licence for tens of thousands of GPUs in 2026, and opened in Hrazdan in August 2026. The same month parliament voted to rename the high-tech ministry the Ministry of High-Tech Industry and Artificial Intelligence. Gen-AI use, at around 6.6%, remains among the lowest in this set.",
+        "Armenia's AI story centres on Firebird, a Yerevan- and San Francisco-based company building an NVIDIA-powered AI factory with government backing. It was announced as a $500 million project in June 2025, secured a US export licence for tens of thousands of GPUs in 2026, and opened in Hrazdan in August 2026. The same month parliament voted to rename the high-tech ministry the Ministry of High-Tech Industry and Artificial Intelligence, and in November the government approved a seven-year programme on robotics and physical AI at three universities. Gen-AI use, at around 6.6%, remains among the lowest in this set.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "Firebird AI factory (Hrazdan)", newestBodyDate: "2026-08-08" },
       stats: { population: { v: 3086700, year: 2025 }, gdpPerCapita: { v: 9474, year: 2025 }, internet: { v: 81.3, year: 2024 } },
       oxford: { rank: 103, scores: [27.0, 41.02, 56.75, 57.4, 24.37, 27.75] },
@@ -406,9 +406,9 @@
     // ------------------------------------------------------------------ KUWAIT
     {
       id: "kw", name: "Kuwait", flag: "🇰🇼", region: "Middle East / Gulf", group: "Middle East", geo: [47.98, 29.38], isoN: "414",
-      stance: "No published AI strategy or AI law; adoption led by the government IT agency",
+      stance: "No adopted AI strategy or AI law; adoption led by the government IT agency",
       summary:
-        "Kuwait has no published national AI strategy and no dedicated AI law or regulator. The telecoms regulator CITRA said in November 2025 that it was updating its rules on AI use. Government adoption runs through the Central Agency for Information Technology, which reported more than 40,000 Copilot licences across 79 government entities in November 2026. Infrastructure constraints, including data centres and power, are a recurring concern.",
+        "Kuwait has no adopted national AI strategy, though a draft for 2025–2028 was out by December 2024, and no dedicated AI law or regulator. The telecoms regulator CITRA said in November 2025 that it was updating its rules on AI use, and in 2026 it posted a guide to adopting AI for government and private bodies. Government adoption runs through the Central Agency for Information Technology, which reported more than 40,000 Copilot licences across 79 government entities in November 2026. Infrastructure constraints, including data centres and power, are a recurring concern.",
       glance: { firstStrategy: "—", latestStrategy: "—", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 4865298, year: 2025 }, gdpPerCapita: { v: 32312, year: 2025 }, internet: { v: 100, year: 2025 } },
       oxford: { rank: 83, scores: [35.0, 53.31, 52.63, 51.43, 30.19, 38.01] },
@@ -416,12 +416,13 @@
       facts: [
         {
           topic: "Strategy & readiness", date: "2026-11-09",
-          text: "Kuwait's national AI strategy has not been published. Government AI adoption is led by the Central Agency for Information Technology (CAIT) under the Kuwait Vision 2035 plan: by November 2026 more than 40,000 Microsoft 365 Copilot licences had been activated across 79 government entities.",
+          text: "Kuwait's national AI strategy exists only as a draft for 2025–2028, out by December 2024; no adopted text has been found. Government AI adoption is led by the Central Agency for Information Technology (CAIT) under the Kuwait Vision 2035 plan: by November 2026 more than 40,000 Microsoft 365 Copilot licences had been activated across 79 government entities.",
           level: "single",
           sources: [
             S("Kuwait Times - Kuwait activates over 40,000 Copilot licenses in AI push (9 Nov 2026)", "https://kuwaittimes.com/article/53330/kuwait/kuwait-activates-over-40000-copilot-licenses-in-ai-push/"),
+            S("Library of Congress - FALQs: AI regulations in the Gulf Cooperation Council member states, part two (Dec 2024)", "https://blogs.loc.gov/law/2024/12/falqs-ai-regulations-in-the-gulf-cooperation-council-member-states-part-two/"),
           ],
-          note: "Some secondary sources describe a draft 'National AI Strategy 2025–2028', but no official or news source confirmed it. The Kuwait Times report on the 2026 Kuwait Digital Transformation Conference mentions no strategy. An earlier version of this fact rested on a law firm's blog.",
+          note: "The draft strategy rests on the Library of Congress, which links to a file on CAIT's site that could not be opened when checked on 31 Dec 2026; the licence figures are from the Kuwait Times. The Kuwait Times report on the 2026 Kuwait Digital Transformation Conference mentions no strategy. An earlier version of this fact rested on a law firm's blog.",
         },
         {
           topic: "Regulation", date: "2025-11-16",
@@ -457,7 +458,7 @@
       id: "om", name: "Oman", flag: "🇴🇲", region: "Middle East / Gulf", group: "Middle East", geo: [58.41, 23.59], isoN: "512",
       stance: "Programme-driven: national AI programme (2024–2026) feeding a new digital-economy roadmap",
       summary:
-        "Oman's Ministry of Transport, Communications and IT launched a National Programme for AI and Advanced Digital Technologies in 2024 under Vision 2040. It ran government pilots in health, justice and procurement, and planned an Omani language model. A 2026–2030 digital-economy roadmap followed in March 2026, and a royal decree of April 2026 created an Artificial Intelligence Special Zone in Muscat. In December 2026 another royal decree ratified the agreement founding the China-based World AI Cooperation Organization, which Oman signed in July.",
+        "Oman's Ministry of Transport, Communications and IT launched a National Programme for AI and Advanced Digital Technologies in 2024 under Vision 2040. It ran government pilots in health, justice and procurement, and planned an Omani language model. A public policy on the safe and ethical use of AI, for public and private bodies, was announced in May 2025. A 2026–2030 digital-economy roadmap followed in March 2026, a second phase of the AI programme to 2030 was set out in July, and a royal decree of April 2026 created an Artificial Intelligence Special Zone in Muscat. In December 2026 another royal decree ratified the agreement founding the China-based World AI Cooperation Organization, which Oman signed in July.",
       glance: { firstStrategy: "2022 (executive programme)", latestStrategy: "2024 (National AI Programme 2024–2026)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 5494691, year: 2025 }, gdpPerCapita: { v: 19947, year: 2025 }, internet: { v: 95.3, year: 2024 } },
       oxford: { rank: 61, scores: [88.5, 47.22, 72.0, 71.0, 40.29, 41.09] },
@@ -495,7 +496,7 @@
       id: "mn", name: "Mongolia", flag: "🇲🇳", region: "East Asia", group: "Asia-Pacific", geo: [106.92, 47.92], isoN: "496",
       stance: "A national big data and AI strategy adopted in 2025, plus a home-grown Mongolian-language LLM",
       summary:
-        "Mongolia's digital ministry developed a National Strategy for Big Data and AI with UNDP in 2025, and the government adopted it in September 2025, with 66 measures for 2026–2030. It pitches the country's cold climate and energy mix for data centres. A local start-up, Egune AI, builds Mongolian-language models to keep the language from being sidelined by global AI.",
+        "Mongolia's digital ministry developed a National Strategy for Big Data and AI with UNDP in 2025, and the government adopted it in September 2025, with 66 measures for 2026–2030. A July 2026 amendment to the public information law requires human review when public bodies use AI in decisions that affect people's rights. Mongolia pitches its cold climate and energy mix for data centres. A local start-up, Egune AI, builds Mongolian-language models to keep the language from being sidelined by global AI.",
       glance: { firstStrategy: "2025", latestStrategy: "2025 (National Strategy for Big Data and AI)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 3568978, year: 2025 }, gdpPerCapita: { v: 7108, year: 2025 }, internet: { v: 85.1, year: 2024 } },
       oxford: { rank: 94, scores: [35.0, 44.37, 49.0, 69.4, 20.5, 33.84] },
@@ -536,10 +537,10 @@
     // ------------------------------------------------------------------ BRUNEI
     {
       id: "bn", name: "Brunei", flag: "🇧🇳", region: "Southeast Asia", group: "Asia-Pacific", geo: [114.95, 4.89], isoN: "096",
-      stance: "Voluntary, ASEAN-aligned guidance; data-protection law now in force",
+      stance: "A Data and AI Strategy inside Digital Brunei 2030, with voluntary, ASEAN-aligned guidance and a data-protection law in force",
       summary:
-        "Brunei governs AI through a voluntary Guide on AI Governance and Ethics from the regulator AITI (2025), aligned with the ASEAN guide and updated in a second edition in 2026. Its new Personal Data Protection Order applies to AI that processes personal data from 2026.",
-      glance: { firstStrategy: "2025 (AI governance guide)", latestStrategy: "2026 (guide, 2nd edition)", newestBody: "—", newestBodyDate: "" },
+        "Brunei governs AI through a voluntary Guide on AI Governance and Ethics from the regulator AITI (2025), aligned with the ASEAN guide and updated in a second edition in 2026. Its new Personal Data Protection Order applies to AI that processes personal data from 2026. In June 2026 the Digital Brunei Council launched Digital Brunei 2030, a five-year plan that includes a Data and AI Strategy and plans for an AI-capable data centre, a sovereign cloud and a Brunei language model.",
+      glance: { firstStrategy: "2026 (Data and AI Strategy in Digital Brunei 2030)", latestStrategy: "2026 (Data and AI Strategy in Digital Brunei 2030)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 466330, year: 2025 }, gdpPerCapita: { v: 32235, year: 2025 }, internet: { v: 96.3, year: 2024 } },
       oxford: { rank: 97, scores: [31.0, 47.39, 35.06, 65.14, 25.37, 41.92] },
       msAdoption: null,
@@ -649,7 +650,7 @@
       id: "sl", name: "Sierra Leone", flag: "🇸🇱", region: "West Africa", group: "Africa", geo: [-13.23, 8.48], isoN: "694",
       stance: "Problem-first: World Bank-backed readiness work feeding a national AI strategy",
       summary:
-        "Sierra Leone's communications ministry, with the World Bank, began a national AI readiness assessment in October 2025. It is developing a national AI strategy aimed at specific national problems. The World Bank published the resulting Sierra Leone AI Readiness Diagnostic in November 2026, with a sequenced roadmap for government; the strategy itself had not been issued by late December 2026. With about 25% internet use and an AI-readiness rank of 175th, access is the binding constraint.",
+        "Sierra Leone's communications ministry, with the World Bank, began a national AI readiness assessment in October 2025. It is developing a national AI strategy aimed at specific national problems. The World Bank published the resulting Sierra Leone AI Readiness Diagnostic in November 2026, with a sequenced roadmap for government; the strategy itself had not been issued by late December 2026. With about 25% internet use and an AI-readiness rank of 159th of 196, access is the binding constraint.",
       glance: { firstStrategy: "—", latestStrategy: "In development (2026, with World Bank)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 8819794, year: 2025 }, gdpPerCapita: { v: 846, year: 2025 }, internet: { v: 25.1, year: 2024 } },
       oxford: { rank: 175, scores: [27.5, 25.64, 15.92, 15.28, 10.91, 31.16] },
@@ -693,7 +694,7 @@
       id: "tg", name: "Togo", flag: "🇹🇬", region: "West Africa", group: "Africa", geo: [1.23, 6.13], isoN: "768",
       stance: "Ministry-by-ministry adoption while a national strategy is drafted",
       summary:
-        "Togo is drafting a national AI strategy, starting with AI use in public administration. Meanwhile individual ministries are deploying AI, such as an AI market-fraud platform launched in 2026, and Togo AI Lab is building datasets and tools for Togolese languages.",
+        "Togo is drafting a national AI strategy, starting with AI use in public administration. Meanwhile individual ministries are deploying AI, such as an AI market-fraud platform launched in 2026, and Togo AI Lab is building datasets and tools for Togolese languages. In July 2026 Togo signed the agreement creating the China-based World AI Cooperation Organization (WAICO).",
       glance: { firstStrategy: "—", latestStrategy: "In drafting (2025–26)", newestBody: "—", newestBodyDate: "" },
       stats: { population: { v: 8591626, year: 2025 }, gdpPerCapita: { v: 1384, year: 2025 }, internet: { v: 39.5, year: 2024 } },
       oxford: { rank: 124, scores: [16.0, 32.13, 55.0, 41.04, 12.04, 35.37] },
@@ -727,7 +728,7 @@
       id: "sv", name: "El Salvador", flag: "🇸🇻", region: "Central America", group: "Americas", geo: [-89.19, 13.69], isoN: "222",
       stance: "Deregulatory 'AI sandbox' bet: promotion law, national agency, Big Tech deals",
       summary:
-        "El Salvador passed a Law for the Promotion of AI and Technologies in February 2025, creating a National AI Agency (ANIA) and offering light regulation and tax incentives. It signed a letter of intent with NVIDIA, and in May 2026 published a National AI Strategy that targets a large AI share of GDP. Much of the coverage is government-aligned, and critics question the claims.",
+        "El Salvador passed a Law for the Promotion of AI and Technologies in February 2025, creating a National AI Agency (ANIA) and offering light regulation and tax incentives. A 2025 agency resolution requires those who use AI for consequential decisions, such as credit, hiring or medical diagnosis, to register their systems. The country signed a letter of intent with NVIDIA, and in May 2026 published a National AI Strategy that targets a large AI share of GDP. Much of the coverage is government-aligned, and critics question the claims.",
       glance: { firstStrategy: "2026", latestStrategy: "2026 (National AI Strategy)", newestBody: "National AI Agency (ANIA)", newestBodyDate: "2025-02-26" },
       stats: { population: { v: 6365503, year: 2025 }, gdpPerCapita: { v: 5767, year: 2025 }, internet: { v: 66.5, year: 2024 } },
       oxford: { rank: 104, scores: [12.0, 32.62, 49.75, 64.19, 28.58, 52.9] },

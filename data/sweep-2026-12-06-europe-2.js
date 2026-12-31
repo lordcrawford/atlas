@@ -36,11 +36,12 @@
   addFacts("cy", {
     topic: "Regulation", date: "2026-08-18",
     text: "In August 2026 a draft Artificial Intelligence Law of 2026 went to public consultation on the government's e-Consultation platform until 16 September 2026. It adds no separate Cypriot AI rules: it names the competent authorities, sets up market surveillance and provides for administrative sanctions under the EU AI Act. A separate proposed bill would create an Artificial Intelligence Directorate in the Office of the Commissioner of Communications.",
-    level: "single",
+    level: "corroborated",
     sources: [
       S("Politis - Cyprus moves to implement EU AI rulebook (18 Aug 2026)", "https://en.politis.com.cy/life/tech/1026739/cyprus-moves-to-implement-eu-ai-rulebook"),
+      S("Cyprus Mail - Violators of proposed AI laws could face fines of €35 million (18 Aug 2026)", "https://cyprus-mail.com/2026/08/18/violators-of-proposed-ai-laws-could-face-fines-of-e35-million"),
     ],
-    note: "No report of the bill reaching or passing the House of Representatives was found when checked on 6 December 2026.",
+    note: "No report of the bill reaching or passing the House of Representatives was found when checked on 31 December 2026.",
   });
 
   // ---- Albania: draft AI law aligned with the EU AI Act put to consultation

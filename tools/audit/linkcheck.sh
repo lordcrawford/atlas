@@ -1,9 +1,6 @@
 #!/bin/sh
 # Requests every source link once with a browser user agent. Usage: tools/audit/linkcheck.sh urls.txt > result.txt
 # urls.txt is the file written by `node tools/audit/validate.js --urls urls.txt` (where<TAB>url). Output: code<TAB>where<TAB>url
-while IFS="$(printf '\t')" read -r w u; do
-  case "$u" in *web.archive.org*) continue;; esac
-  ( c=$(curl -s -o /dev/null -L --max-time 25 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36" -w "%{http_code}" "$u"); printf '%s\t%s\t%s\n' "$c" "$w" "$u" ) &
-  n=$((n+1)); [ $((n % 24)) -eq 0 ] && wait
-done < "$1"
-wait
+# 40 requests run at a time; one slow site no longer holds up the rest. Each address is requested once however often it is cited.
+CHECK='c=$(curl -s -o /dev/null -L --connect-timeout 8 --max-time 20 -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36" -w "%{http_code}" "$2"); printf "%s\t%s\t%s\n" "$c" "$1" "$2"'
+grep -v 'web\.archive\.org' "$1" | awk -F'\t' '!seen[$2]++ { printf "%s%c%s%c", $1, 0, $2, 0 }' | xargs -0 -n 2 -P 40 sh -c "$CHECK" check

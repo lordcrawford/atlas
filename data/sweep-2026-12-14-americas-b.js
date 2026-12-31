@@ -77,8 +77,8 @@
       topic: "Strategy & readiness", date: "2026-05-08",
       text: "The government released a National AI Readiness Assessment Report in May 2026, reported as produced with UNESCO and the International Telecommunication Union. It found strong connectivity and digital government services, said AI teaching in secondary and tertiary education needs to speed up, and recommended a National AI Centre of Excellence. Prime Minister Gaston Browne said digital transformation and AI readiness would be central to his new term.",
       level: "single",
-      sources: agRam,
-      note: "One outlet; no UNESCO or government page on the report was found. The report itself was not read.",
+      sources: [...agRam, S("Caribbean Telecommunications Union - Caribbean AI Task Force, Final Report (Jul 2026, PDF)", "https://ctu.int/wp-content/uploads/2026/07/CAITF-Final-Report.pdf")],
+      note: "The findings are from one outlet. The Caribbean AI Task Force's July 2026 report confirms only that Antigua and Barbuda completed the UNESCO assessment. The assessment report itself was not read.",
     },
     {
       topic: "Public sector", date: "2026-01-12",

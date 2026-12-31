@@ -26,8 +26,10 @@
     if (k === "Treaty") return ["international", "yes", "Signed"];
     if (k === "Law") return [/amend/i.test(d.t) ? "amend" : "statute", "yes", "In force"];
     if (k === "Bill") return ["statute", "ifpassed", "Proposed"];
+    if (k === "Rules") return ["statute", "yes", "In force"]; // binding rules made by a court body or regulator
+    if (k === "Consultation") return ["guidance", "no", "Draft"];
     if (k === "Guidance") return ["guidance", "no", "Published"];
-    if (k === "Draft strategy") return ["strategy", "no", "Draft"];
+    if (/^Draft (strategy|policy)$/.test(k)) return ["strategy", "no", "Draft"];
     if (/^(Strategy|Policy|Plan|Programme)$/.test(k)) return ["strategy", "no", "Published"];
     return null;
   }
@@ -74,6 +76,75 @@
   const ST = { F: "In force", X: "Passed", P: "Proposed", R: "Rejected or stalled", U: "Published", D: "Draft", N: "Announced", S: "Signed", O: "Adopted" };
   const decode = (c) => (c === "x" ? null : [AP[c[0]], BI[c[1]], ST[c[2]]]);
   const OVERRIDES = {
+    // 31 December 2026 audit: the new facts, read one by one
+    "fact:ke:2026-12-21:in-december-2026-the-central-bank-of-kenya-issued-a-directiv": "GyF",
+    "fact:is:2026-09:the-government-s-legislative-programme-for-the-2026-2027-ses": "SnN",
+    "fact:ie:2026-12:the-central-bank-of-ireland-s-innovation-sandbox-programme-2": "x",
+    "fact:cy:2026-03-13:in-march-2026-the-house-of-representatives-passed-a-bill-by-": "AyX",
+    "fact:nz:2026-05-27:the-ministry-for-regulation-published-guidance-in-may-2026-t": "GnU",
+    "fact:nz:2025-11-03:the-privacy-commissioner-s-biometric-processing-privacy-code": "GyF",
+    "fact:bj:2026-12-14:on-14-december-2026-in-cotonou-digital-minister-mahuna-akplo": "PnU",
+    "fact:cr:2025-03-24:in-early-2025-the-science-ministry-micitt-opposed-the-ai-bil": "x",
+    "fact:se:2026-12-30:from-1-january-2027-the-post-and-telecom-authority-pts-which": "x",
+    "fact:lv:2026-12-17:on-17-december-2026-the-saeima-voted-to-continue-work-on-ame": "AiP",
+    "fact:lv:2025-09-11:on-11-september-2025-the-saeima-adopted-a-law-on-digital-ope": "SyX",
+    "fact:mn:2026-07-03:a-law-of-3-july-2026-added-rules-on-ai-to-mongolia-s-law-on-": "AyX",
+    "fact:om:2025-05-17:in-may-2025-the-ministry-of-transport-communications-and-inf": "GnU",
+    "fact:sv:2025:resolution-0001-2025-of-the-national-ai-agency-ania-sets-rul": "SyF",
+    "fact:be:2026-12-22:on-22-december-2026-the-council-of-ministers-approved-a-prel": "SiP",
+    "fact:hu:2025-11-04:government-resolution-1405-2025-of-4-november-2025-ordered-a": "PyF",
+    "fact:sk:2026-12-21:on-21-december-2026-the-president-signed-an-amendment-to-the": "AyX",
+    "fact:rs:2026-10-06:in-mid-august-2026-marija-gnjatovi-state-secretary-at-the-mi": "SnN",
+    "fact:me:2026-11-04:in-its-2026-report-the-european-commission-said-montenegro-s": "x",
+    "fact:kg:2026-02-05:chapter-11-of-the-digital-code-on-personal-data-has-applied-": "x",
+    "fact:ly:2026-06-01:libya-s-ai-strategy-for-2026-2030-plans-a-national-ai-author": "PnU",
+    "fact:fj:2025-04:fiji-s-national-digital-strategy-2025-2030-plans-a-national-": "PnU",
+    "fact:mr:2025-12:the-digital-ministry-s-national-digital-transformation-agend": "PnU",
+    "fact:mv:2026-12-23:on-23-december-2026-president-muizzu-ratified-the-data-prote": "x",
+    "fact:ga:2026-12-15:on-15-december-2026-the-council-of-ministers-adopted-a-bill-": "x",
+    "fact:dj:2025-06-30:on-30-june-2025-the-national-assembly-adopted-djibouti-s-fir": "x",
+    "fact:sz:2026-06-11:at-the-international-labour-organization-s-conference-in-gen": "x",
+    "fact:mk:2026-11-04:in-its-2026-report-the-european-commission-said-north-macedo": "x",
+    "fact:mk:2026-05-08:on-8-may-2026-justice-minister-igor-filkov-signed-the-counci": "InS",
+    "fact:ad:2025-03-05:presenting-the-digital-transformation-strategy-2030-to-parli": "x",
+    "fact:tj:2026-12-28:decree-no-1270-signed-by-president-emomali-rahmon-on-28-dece": "PnU",
+    "fact:tm:2026-01-30:a-state-programme-for-the-development-of-the-digital-economy": "PnO",
+    "fact:sb:2025-09:the-government-s-digital-data-people-technology-and-cyber-st": "PnU",
+    "fact:gd:2026:a-presentation-of-grenada-s-digital-transformation-agenda-pu": "x",
+    "fact:bi:2026-04-22:burundi-s-national-ai-strategy-sets-out-work-on-governance-e": "PnU",
+    "fact:gq:2026-06-23:decree-61-2026-of-23-june-2026-named-scar-ondo-ngomo-former-": "x",
+    "fact:xk:2026-11-04:in-its-2026-report-the-european-commission-said-kosovo-shoul": "x",
+    "fact:ng:2026-03-10:on-10-march-2026-the-central-bank-of-nigeria-issued-baseline": "GyF",
+    "fact:br:2026-09-15:law-15-504-of-15-september-2026-created-redata-a-special-tax": "SyF",
+    "fact:br:2026-03-02:on-2-march-2026-the-superior-electoral-court-set-ai-rules-fo": "SyF",
+    "fact:ma:2026-09-09:morocco-s-draft-framework-law-on-digital-matters-known-as-di": "SnD",
+    "fact:uz:2026-07-06:a-presidential-decree-of-6-july-2026-approved-a-roadmap-for-": "PyF",
+    "fact:uz:2025-10-22:presidential-decree-up-189-of-22-october-2025-sets-ai-target": "PyF",
+    "fact:sa:2026-12-27:on-27-december-2026-sdaia-with-the-digital-government-author": "GnU",
+    "fact:sa:2026-08:in-early-august-2026-the-cabinet-approved-the-statute-of-the": "x",
+    "fact:gh:2026-10:in-october-2026-the-governor-of-the-bank-of-ghana-johnson-pa": "GnN",
+    "fact:eg:2026-11-18:on-18-november-2026-the-cabinet-approved-a-draft-prime-minis": "x",
+    "fact:np:2026-07-02:on-2-july-2026-the-supreme-court-s-full-court-endorsed-the-j": "GyF",
+    "fact:au:2026-12-10:since-10-december-2026-organisations-and-commonwealth-agenci": "AyF",
+    "fact:et:2026-09-28:in-september-2026-the-council-of-ministers-sent-a-draft-nati": "x",
+    "fact:co:2024-12-16:agreement-pcsja24-12243-of-the-superior-council-of-the-judic": "GyF",
+    "fact:bf:2026-10-23:on-23-october-2026-yaya-traor-the-digital-ministry-s-permane": "x",
+    "fact:zm:2026-07-17:in-july-2026-kusobile-kamwambi-head-of-the-presidential-deli": "PnN",
+    "fact:td:2026-12-28:on-28-december-2026-digital-minister-haliki-choua-mahamat-op": "PnD",
+    "fact:td:2026-11:the-2027-finance-bill-adopted-by-chad-s-council-of-ministers": "SyX",
+    "fact:ar:2026-12-22:on-22-december-2026-the-chamber-of-deputies-passed-the-super": "SyX",
+    "fact:za:2026-12-01:on-1-december-2026-the-financial-sector-conduct-authority-th": "GnD",
+    "fact:it:2026-12-29:on-29-december-2026-the-senate-gave-final-approval-to-the-20": "SyX",
+    "fact:it:2025-10-10:article-26-of-law-132-2025-added-article-612-quater-to-the-p": "AyF",
+    "fact:ec:2026-02:in-february-2026-the-data-protection-superintendency-issued-": "GyF",
+    "fact:zw:2026-12-02:speaking-at-zimbabwe-ai-and-innovation-week-in-harare-on-2-d": "GnU",
+    "fact:no:2026-12-07:the-government-is-preparing-a-new-national-ai-strategy-to-fo": "PnN",
+    "fact:is:2026-04-10:iceland-s-first-general-industrial-strategy-approved-by-the-": "PnO",
+    "fact:kh:2026-12-25:on-25-december-2026-the-cabinet-approved-the-national-strate": "PnO",
+    "fact:bn:2026-06:in-early-june-2026-the-digital-brunei-council-launched-digit": "PnU",
+    "fact:al:2026-11-04:the-european-commission-s-2026-report-says-albania-s-draft-n": "PnD",
+    "fact:sm:2026-02-04:law-no-17-of-4-february-2026-on-regulatory-sandboxes-approve": "SyF",
+    "fact:gm:2024:the-published-national-digital-economy-master-plan-says-the-": "PnU",
     // 24 December 2026 audit: the new facts, read one by one
     "fact:ae:2026-12-10:a-federal-decree-law-announced-on-10-december-2026-amended-t": "AyF",
     "fact:mu:2026-07-02:answering-a-parliamentary-question-reported-on-2-july-2026-i": "SnN",

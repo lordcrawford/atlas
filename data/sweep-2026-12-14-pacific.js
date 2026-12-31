@@ -61,7 +61,7 @@
     topic: "Compute & infrastructure", date: "2025-05",
     text: "A Tier 3 data centre for the public administration, co-managed by the national digital agency ANADEN and Comores Câble, was due to be inaugurated on 19 May 2025. It is meant to host government and private digital platforms and centralise public data, under the Comores Numérique 2028 strategy.",
     level: "single",
-    note: "The report was published before the planned inauguration and does not mention AI.",
+    note: "The report was published before the planned inauguration and does not mention AI. A later report says the data centre was inaugurated in May 2025.",
     sources: [
       S("OSIRIS (Agence Ecofin) - Comores : inauguration du centre de données de l'administration publique le 19 mai (14 May 2025)", "https://www.osiris.sn/comores-inauguration-du-centre-de-donnees-de-l-administration-publique-le-19.html"),
     ],

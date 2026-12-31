@@ -12,7 +12,7 @@
   "use strict";
   const SVGNS = "http://www.w3.org/2000/svg";
   const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-  const OXFORD_TOTAL = 195; // governments in the Oxford Insights index, as in app.js
+  const OXFORD_TOTAL = window.ATLAS.meta.oxfordTotal; // governments in the Oxford Insights index
   const BIND = { yes: "Binding", ifpassed: "Binding if passed", no: "Non-binding" };
   const BIND_ORDER = ["yes", "ifpassed", "no"];
   const APPROACH = { guidance: "Guidance", amend: "Amending law", statute: "New statute", international: "International", strategy: "Strategy" };

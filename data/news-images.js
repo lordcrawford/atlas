@@ -124,7 +124,6 @@
     "https://teletime.com.br/16/12/2025/pl-de-inteligencia-artificial-fica-para-fevereiro-de-2026/": "https://cdn.teletime.com.br/wp-content/uploads/2024/07/FOTO_Deputado_Reginaldo_Lopes-jpg.webp",
     "https://theaiinsider.tech/2026/08/09/firebird-opens-armenia-ai-factory-plans-70000-plus-nvidia-gpus-by-2027/": "https://theaiinsider.tech/wp-content/uploads/2026/08/firebird-armenia.jpg",
     "https://thebhutanese.bt/gmca-and-sato-sign-loi-for-renewable-energy-powered-ai-data-center-campus/": "https://thebhutanese.bt/wp-content/uploads/2026/07/740903203_122225154902507097_8129856151572493449_nS.jpg",
-    "https://theedgemalaysia.com/node/820012": "https://assets.theedgemarkets.com/20260930_sing_ai_20260930195449_Bloomberg.jpg",
     "https://thenextweb.com/news/norway-temporary-ban-ai-glasses": "https://media.thenextweb.com/2026/07/meta-ray-ban-smart-glasses-.jpg",
     "https://thenextweb.com/news/portugal-open-source-ai-model-amalia": "https://media.thenextweb.com/2026/07/Portugal.jpg",
     "https://tihupe.ee/en/3385/": "https://tihupe.ee/wp-content/uploads/2026/06/55324069408_fe2aeae9fd_o.jpg",
