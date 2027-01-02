@@ -213,7 +213,10 @@
       pop = el("div", { class: "sx-pop" }, find, ul,
         home ? el("p", { class: "sx-pop-note" }, set.length ? `Compared first with ${list(set.slice(0, 3).concat(set.length > 3 ? [`${set.length - 3} more`] : []))}: similar population, same legal tradition.` : "No comparable countries found.") : el("p", { class: "sx-pop-note" }, "Results are then ranked for your country and those most like it."));
       const r = btn.getBoundingClientRect();
-      if (innerHeight - r.bottom < 380 && r.top > innerHeight - r.bottom) pop.classList.add("is-up");
+      const up = innerHeight - r.bottom < 380 && r.top > innerHeight - r.bottom;
+      if (up) pop.classList.add("is-up");
+      // The list takes only the room there is, so the field above it never leaves the screen.
+      ul.style.maxHeight = `${Math.max(110, Math.min(260, (up ? r.top : innerHeight - r.bottom) - 150))}px`;
       box.append(pop); btn.setAttribute("aria-expanded", "true"); closePop = shut; draw();
       document.addEventListener("pointerdown", outside, true);
       find.focus({ preventScroll: true });
@@ -313,7 +316,7 @@
         el("div", { class: "sx-topic-a" },
           el("button", { type: "button", class: "sx-btn", onclick: asQuestion }, "Ask it as a question", ico("go", 14)))),
       groups.map(group),
-      el("p", { class: "sx-trust" }, "Whether something is binding, and where it stands, is this site's reading. Open the source before citing. ", el("a", { href: "#method" }, "Method")));
+      el("p", { class: "sx-trust sx-trust-note" }, "Whether something is binding, and where it stands, is this site's reading. Open the source before citing. ", el("a", { href: "#method" }, "Method")));
   }
 
   // ---------------------------------------------------------------- a conversation

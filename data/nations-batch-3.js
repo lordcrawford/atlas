@@ -322,7 +322,7 @@
   // ---- news pictures (each page's own og:image; site logos left out)
   Object.assign(A.images, {
     "https://www.portafolio.co/tecnologia/mintic-suscribe-memorando-con-chile-para-fortalecer-el-desarrollo-de-inteligencia-artificial-en-america-latina-488099": "https://imagenes.portafolio.co/files/og_thumbnail/uploads/2026/02/11/698c75dfb94f6.jpeg",
-    "https://mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/427528:Nueva-alianza-con-Chile-impulsara-la-inteligencia-artificial-y-la-supercomputacion-en-Latinoamerica": "https://www.mintic.gov.co/portal/715/articles-427528_foto_marquesina.thumb_principal.jpg",
+    "https://mintic.gov.co/portal/inicio/Sala-de-prensa/Noticias/427528:Nueva-alianza-con-Chile-impulsara-la-inteligencia-artificial-y-la-supercomputacion-en-Latinoamerica": "https://www.mintic.gov.co/portal/715/articles-427528_foto_marquesina.jpg",
     "https://www.asuntoslegales.com.co/actualidad/minciencias-presento-un-proyecto-de-ley-para-regular-el-uso-de-inteligencia-artificial-4190719": "https://img.lalr.co/cms/2025/07/28130821/Diseno-sin-titulo-4-2.png?w=1280",
     "https://www.monitor.co.ug/uganda/news/national/government-launches-five-year-data-strategy-ahead-of-ai-adoption-5639746": "https://www.monitor.co.ug/resource/blob/5639748/0e01c97ce6ca3891f74b24101983854d/latest07pix-data.jpg",
   });

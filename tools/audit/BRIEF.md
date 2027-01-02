@@ -53,7 +53,10 @@ Plain, neutral, specific. Short sentences. No hype words ("landmark", "historic"
   addNews("xx", { date: "2026-12-09", title: "...", summary: "...", level: "single", sources: [S("Publisher - Headline (9 Dec 2026)", "https://...")] });
   addFacts("xx", { topic: "Regulation", date: "2026-12-09", text: "...", level: "single", sources: [S("...", "https://...")] });
 
-  // Preview pictures: only an og:image you saw in the source page itself, keyed by that source URL. No logos.
+  // Preview pictures: a photograph from the source page itself, keyed by that source URL. Download the picture and
+  // LOOK at it before adding it. Never a logo, crest, letterhead, banner of text, site default card or icon: a
+  // page's og:image is often one of these (press-release pages commonly give the issuer's logo). When it is,
+  // use the first real photograph in the article body instead; if the page has none, add no picture.
   Object.assign(A.images, { "https://source-page-url": "https://its-og-image-url" });
 })();
 ```

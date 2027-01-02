@@ -57,6 +57,8 @@ fs.mkdirSync(path.join(ROOT, "p"), { recursive: true });
 for (const f of fs.readdirSync(path.join(ROOT, "p"))) if (f.endsWith(".html")) fs.unlinkSync(path.join(ROOT, "p", f));
 for (const p of pages.slice(1)) fs.writeFileSync(path.join(ROOT, "p", `${p.file || p.key}.html`), page(p));
 fs.writeFileSync(path.join(ROOT, "p", "app.html"), page(pages[0]));
+// An address with no page behind it (/zz, /collab/nothing) is answered with 404.html: the same shell, which then says "Page not found".
+fs.writeFileSync(path.join(ROOT, "404.html"), page(pages[0]));
 // The home page carries the same preview tags.
 fs.writeFileSync(path.join(ROOT, "index.html"), page(pages[0], false));
 console.log(`${pages.length - 1} share pages and app.html written to p/`);

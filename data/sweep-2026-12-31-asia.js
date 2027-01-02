@@ -240,8 +240,6 @@
     "https://cambodianess.com/article/cambodia-approves-2026-2030-national-ai-strategy-to-boost-economy": "https://img.cambodianess.com/uploads/article/12-2026/1798274618.jpg",
     "https://presidency.gov.mv/Press/Article/38018": "https://storage.googleapis.com/presidency.gov.mv/Photos/485352_2949b317-1_.jpg",
     "https://fintechnews.sg/138684/ai/mas-ai-guidelines-risk-management-singapore/": "https://fintechnewssg-22e90.kxcdn.com/wp-content/uploads/2026/10/AI-Risk-Management.webp",
-    "https://www.thestar.com.my/aseanplus/aseanplus-news/2026/06/03/digital-brunei-2030-roadmap-launched": "https://apicms.thestar.com.my/uploads/images/2026/06/03/3940280.jpg",
     "https://kathmandupost.com/national/2026/07/03/nepal-s-courts-embrace-ai-keep-judgment-writing-human": "https://assets-cdn.kathmandupost.com/uploads/source/news/2026/third-party/anchornew1783043539-1783051308.png",
-    "https://news.livedoor.com/article/detail/33156985/": "https://image.news.livedoor.com/newsimage/stf/9/f/9f4cf_1796_7d366729_e69274c1.jpg",
   });
 })();

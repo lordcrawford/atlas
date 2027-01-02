@@ -324,14 +324,14 @@
 
   // ---- news pictures (each page's own og:image; site logos left out)
   Object.assign(A.images, {
-    "https://www.wearetech.africa/fr/fils/actualites/gestion-publique/algerie-un-projet-de-centre-de-donnees-dedie-a-l-ia-a-l-etude-avec-la-chine": "https://www.wearetech.africa/media/k2/items/cache/2e44fe8dbe12084f2f549e0b2b9266e7_M.jpg",
+    "https://www.wearetech.africa/fr/fils/actualites/gestion-publique/algerie-un-projet-de-centre-de-donnees-dedie-a-l-ia-a-l-etude-avec-la-chine": "https://www.wearetech.africa/media/k2/items/cache/2e44fe8dbe12084f2f549e0b2b9266e7_XL.jpg",
     "https://news.radioalgerie.dz/en/node/86938": "https://news.radioalgerie.dz/sites/default/data/2026-05/ijtamaaa3_ffff.jpg",
     "https://www.dzair-tube.dz/en/kamel-baddari-launches-implementation-of-algerias-national-artificial-intelligence-strategy/": "https://www.dzair-tube.dz/wp-content/uploads/2026/08/1536x1025-1.jpeg",
     "https://buenosairesherald.com/?p=1084565": "https://buenosairesherald.com/wp-content/uploads/2026/06/pax-silica-1.jpg",
-    "https://chequeado.com/el-explicador/argentina-se-sumo-a-pax-silica-una-coalicion-creada-por-estados-unidos-para-el-desarrollo-de-ia-que-es-y-que-implica-para-nuestro-pais/": "https://chequeado.com/wp-content/uploads/2026/06/edits-5-450x253.webp",
+    "https://chequeado.com/el-explicador/argentina-se-sumo-a-pax-silica-una-coalicion-creada-por-estados-unidos-para-el-desarrollo-de-ia-que-es-y-que-implica-para-nuestro-pais/": "https://chequeado.com/wp-content/uploads/2026/06/edits-5.webp",
     "https://www.bloomberglinea.com/latinoamerica/argentina/argentina-profundiza-vinculos-con-estados-unidos-que-es-pax-silica-la-nueva-alianza-con-foco-en-ia/": "https://www.bloomberglinea.com/resizer/v2/4FE5N56B4CDRLDTMNXEVKKJLTY.jpg?auth=4c1b3fa0c116e34d3467ed46e80b2fa0ce12a87aee2946452419474476075d9a&width=1200&height=630&quality=80&smart=true",
     "https://www.lanacion.com.ar/economia/de-cuanto-es-la-inversion-que-anunciaron-sur-energy-y-openai-para-el-desarrollo-de-un-centro-de-nid10102025/": "https://www.lanacion.com.ar/resizer/v2/ejecutivos-de-ambas-companias-le-presentaron-el-7Z7HB7W32FCJXMBO53VEPHFSGY.jpeg?auth=26ed3af9ebc6a4952751a3e9ed7af4e9438cd9cf9dcf628def7cdf7ff3060299&width=1200&height=800&quality=70&smart=true",
-    "https://chequeado.com/nota/stargate-argentina-a-un-ano-del-anuncio-no-hay-avances-en-la-construccion-del-data-center-de-us-25-000-millones-para-openai": "https://chequeado.com/wp-content/uploads/2025/10/urna-4-450x253.webp",
+    "https://chequeado.com/nota/stargate-argentina-a-un-ano-del-anuncio-no-hay-avances-en-la-construccion-del-data-center-de-us-25-000-millones-para-openai": "https://chequeado.com/wp-content/uploads/2025/10/urna-4.webp",
     "https://shafaq.com/en/Middle-East/Iraq-fast-tracks-AI-in-higher-education": "https://media.shafaq.com/media/arcella/1771234793112.webp",
     "https://enterpriseam.com/ai/2026/10/05/huawei-signs-iraq-data-center-mou-aiq-lands-india-camera-deal/": "https://i0.wp.com/ent.news/2026/10/131.jpg?fit=%2C&ssl=1",
     "https://atlaspress.news/en/?p=7088": "https://atlaspress.news/en/wp-content/uploads/2026/02/vlcsnap-2026-02-17-02h26m30s610.png",
