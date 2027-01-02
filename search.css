@@ -191,6 +191,7 @@
 /* The close of an answer: what it rests on, the switches and their one open section, what to ask next */
 .sx-trust { display: flex; flex-wrap: wrap; align-items: center; margin-top: 10px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 .sx-trust[hidden] { display: none; }
+.sx-trust.sx-trust-note { display: block; white-space: normal; }
 .sx-trust .sx-sep { margin: 0 7px; }
 .sx .sx-trust-b { font-weight: 650; color: var(--ink-2); text-decoration: underline; text-decoration-color: var(--axis); text-underline-offset: 3px; border-radius: 3px; }
 .sx .sx-trust-b:hover { color: var(--ink); text-decoration-color: var(--ink); }

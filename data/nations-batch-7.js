@@ -820,11 +820,10 @@
   });
 
   Object.assign(A.images, {
-    "https://www.dawan.africa/news/somalia-plans-national-data-centre-to-strengthen-digital-infrastructure": "https://www.dawan.africa/news-image?url=https%3A%2F%2Futfs.io%2Ff%2Fv9D9ylrdiyZgdV3Jppkk9rWHXZL7hv1PyG054dJutB2RwAYi",
     "https://iafrica.com/?p=282173": "https://iafrica.com/wp-content/uploads/2026/04/126605-1024x1024-1.webp",
     "https://eurohpc-ju.europa.eu/eurohpc-ju-selects-six-additional-ai-factories-expand-europes-ai-capabilities-2025-10-10_en": "https://www.eurohpc-ju.europa.eu/sites/default/files/styles/ewcms_metatag_image/public/2025-10/AI%20factories%20visuals%203rd%20cut%20off%20v2.png?h=378c1e9e&itok=qaL91Ept",
     "https://senego.com/cloud-souverain-et-ia-le-senegal-impose-faisabilite-et-impact-aux-projets_2000984.html": "https://senego.com/wp-content/uploads/2026/09/tmp9mnuz9zd.jpg",
-    "https://www.wearetech.africa/fr/fils/actualites/tech/le-senegal-signe-un-accord-avec-le-pnud-pour-promouvoir-l-ia-et-l-innovation": "https://www.wearetech.africa/media/k2/items/cache/7c2a144cc52f50f6a4f87f0515a956b6_M.jpg?t=20260416_105824",
+    "https://www.wearetech.africa/fr/fils/actualites/tech/le-senegal-signe-un-accord-avec-le-pnud-pour-promouvoir-l-ia-et-l-innovation": "https://www.wearetech.africa/media/k2/items/cache/7c2a144cc52f50f6a4f87f0515a956b6_XL.jpg?t=20260416_105824",
     "https://www.digitalbusiness.africa/ai-impact-summit-la-declaration-du-senegal-lors-du-gpai-global-partnership-on-artificial-intelligence/": "https://www.digitalbusiness.africa/wp-content/uploads/2026/02/FB_IMG_1771844417917.jpg",
     "https://agn.gt/unesco-e-inap-impulsan-formacion-en-inteligencia-artificial-para-fortalecer-el-servicio-publico": "https://agn.gt/wp-content/uploads/2026/08/INAP-1.jpg",
     "https://www.dutchnews.nl/2026/11/cabinet-sets-out-ai-plan-seeks-partners-beyond-us-and-china/": "https://www.dutchnews.nl/wpcms/wp-content/uploads/2026/11/Humanoid-.jpg",
@@ -832,6 +831,5 @@
     "https://www.akp.gov.kh/post/detail/375937": "https://cloud.vdootech.com/uploads/posts/2026/07/17/2JqBTVSRGzhArTm4DLQyt6AigOp6Drjn3vHOSVan.jpg",
     "https://www.akp.gov.kh/post/detail/371016": "https://cloud.vdootech.com/uploads/posts/2026/05/22/p69ckFZWaGsB0nuTQpMoQl9BLIKPbnMfiamOcZy2.jpg",
     "https://www.newzimbabwe.com/zimbabwe-launches-national-artificial-intelligence-strategy-private-sector-urged-to-invest-in-technology/": "https://s3-eu-west-2.amazonaws.com/newzimlive/wp-content/uploads/2026/03/14051736/IMG-20260314-WA0008.jpg",
-    "https://www.osiris.sn/ia-la-guinee-adopte-une-feuille-de-route-nationale-sur-dix-ans.html": "https://www.osiris.sn/local/cache-vignettes/L1199xH630/4d4e8bf7a053949a9b8a2bf7b99e7f-4fb09.jpg",
   });
 })();

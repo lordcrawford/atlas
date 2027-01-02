@@ -110,7 +110,7 @@
   Object.assign(A.images, {
     "https://madar.mr/mauritanie/mauritania-techghil-employment-agency-launches-ai-job-platforms-four-integration-programmes-20261126": "https://madar.mr/api/karna/media?key=f4a0bb95-7c39-4c3a-9c40-e72e185cfdef.jpg",
     "https://www.tunisienumerique.com/conseil-ministeriel-restreint-consacre-au-suivi-de-lavancement-des-projets-de-transformation-numerique/": "https://www.tunisienumerique.com/wp-content/uploads/2025/11/kasbah-1000x600.jpg",
-    "https://www.wearetech.africa/en/fils-uk/news/public-management/seychelles-plans-sovereign-cloud-two-data-centers-under-digital-strategy": "https://www.wearetech.africa/media/k2/items/cache/40b2af420c02cf3661fc9637b80534e5_M.jpg",
+    "https://www.wearetech.africa/en/fils-uk/news/public-management/seychelles-plans-sovereign-cloud-two-data-centers-under-digital-strategy": "https://www.wearetech.africa/media/k2/items/cache/40b2af420c02cf3661fc9637b80534e5_XL.jpg",
     "https://www.newtimes.co.rw/article/40027/news/technology/national-ai-agency-gets-new-leaders": "https://www.newtimes.co.rw/thenewtimes/uploads/images/2026/10/28/117679.jpeg",
     "https://beninwebtv.bj/benin-pourquoi-le-gouvernement-installe-des-specialistes-de-lintelligence-artificielle-dans-les-ministeres/": "https://beninwebtv.bj/wp-content/uploads/wpwap-preview/og-625466-593438-1779886376.jpg",
   });

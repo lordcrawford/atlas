@@ -159,6 +159,6 @@
     "https://techtrendske.co.ke/2026/11/06/eac-regional-ai-strategy-universities/": "https://techtrendske.co.ke/wp-content/uploads/2026/11/eac-ministers-delegates-regional-ai-strategy-kampala.webp",
     "https://techtrendske.co.ke/2026/12/02/kenyas-data-regulator-issues-ai-guidance/": "https://techtrendske.co.ke/wp-content/uploads/2026/12/Kenyas-Outgoing-Data-Commissioner-Immaculate-Kassait-.jpeg",
     "https://techtrendske.co.ke/2026/12/14/kenya-ai-policy/": "https://techtrendske.co.ke/wp-content/uploads/2026/07/Cabinet-Secretary-for-Information-Communications-and-the-Digital-Economy-William-Kabogo-Gitau.jpeg",
-    "https://africa.com/apo/kenya-advancing-global-cooperation-in-artificial-intelligence-shanghai-china": "https://www.africa-newsroom.com/files/thumb/9f5e44017a4bdaa/800/450",
+    "https://africa.com/apo/kenya-advancing-global-cooperation-in-artificial-intelligence-shanghai-china": "https://www.africa-newsroom.com/files/large/8aee20b4b5b643c",
   });
 })();

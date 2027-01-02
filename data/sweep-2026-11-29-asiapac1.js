@@ -61,7 +61,6 @@
   // Preview pictures: only an og:image seen in the source page itself.
   Object.assign(A.images, {
     "https://eng.khovar.tj/2026/11/tajikistan-invites-un-members-to-mark-international-day-of-safe-and-trustworthy-ai-in-2027/": "https://eng.khovar.tj/wp-content/uploads/2026/11/IMG-2944-1.jpeg",
-    "https://www.interfax.ru/world/1130848": "https://www.interfax.ru/aspimg/1130848.jpg",
     "https://24.kg/article/iskusstvennyj-intellekt-proverit-zakony-kyrgyzstana-na-korrupciyu": "https://24kgr2.bemint.pro/assets/1787907821612-a7698706-214e-4e3c-bb27-8cf395312b96-ii7jpg-optimized.webp",
   });
 })();

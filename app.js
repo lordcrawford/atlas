@@ -48,6 +48,8 @@
   function go(key, replace) {
     const h = "#" + key.replace(/^#/, "");
     if (!CLEAN) { if (replace) history.replaceState(null, "", h); else location.hash = h; return; }
+    // Remember how far down this page was, so Back returns to the same place.
+    if (!replace && href(h) !== location.pathname) { try { history.replaceState(Object.assign({}, history.state, { y: Math.round(scrollY) }), ""); } catch {} }
     if (href(h) !== location.pathname) history[replace ? "replaceState" : "pushState"](null, "", href(h));
     if (!replace) route();
   }
@@ -223,7 +225,7 @@
           return el("button", { type: "button", class: "mp-month", "aria-pressed": String(ym === (value || idle)), disabled: ym < min || ym > max || null, onclick: () => { close(true); onChange(ym); } }, n);
         })),
         // With a default month shown, there is nothing to clear until another month is chosen; then "Reset" goes back to it.
-        idle && !value ? null : el("button", { type: "button", class: "mp-any", onclick: () => { close(true); onChange(""); } }, idle ? "Reset" : "Any month"));
+        ...(idle && !value ? [] : [el("button", { type: "button", class: "mp-any", onclick: () => { close(true); onChange(""); } }, idle ? "Reset" : "Any month")]));
     };
     btn.addEventListener("click", () => {
       if (!pop.hidden) return close(true);
@@ -513,6 +515,8 @@
   // every map. Callers register onDraw to position their own marks: `over` holds lines, `top` holds dots and
   // labels in screen space.
   let GLOBE_SEQ = 0, GRATICULE = null;
+  // Drawing while the map moves: the most canvas pixels across, and how coarsely curves are sampled.
+  const QUICK = { pixels: 1300, precision: 2.5 };
   const DEG = 180 / Math.PI;
   const reducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const narrowScreen = () => matchMedia("(max-width: 700px)").matches;
@@ -530,7 +534,8 @@
     if (!GRATICULE) GRATICULE = d3.geoGraticule10();
     for (const m of MAPS) if (m.seen && !m.svg.isConnected) { if (m.dispose) m.dispose(); MAPS.delete(m); }
     const gid = `globe${++GLOBE_SEQ}`;
-    const cx = W / 2, gy = H / 2, R0 = Math.min(W, H) / 2 - pad;
+    const cx = W / 2;
+    let gy = H / 2, R0 = Math.min(W, H) / 2 - pad; // the globe's centre and unzoomed radius; both follow the frame in full view
     const proj = d3.geoOrthographic().translate([cx, gy]).clipAngle(90).precision(0.5).clipExtent([[-2, -2], [W + 2, H + 2]]);
     // The flat map fills the width; its frame is only as tall as the map needs. `flat0` is the unzoomed map,
     // used to turn places into positions; `flatProj` is the same map at the current zoom and position.
@@ -565,6 +570,7 @@
     const shapes = world.features.map((f) => { const a = (fills && fills(f)) || {}; return { f, id: a.id || null, fill: a.fill || null }; });
     const byIso = new Map(shapes.map((sh) => [sh.f.id, sh]));
     let outlined = null, skipLabels = new Set();
+    const nameW = new Map(); // width of each country name at the base size
     // Canvas cannot read CSS variables, so colours are looked up from the page once per map. Maps are rebuilt
     // when the theme changes, which refreshes them.
     let theme = null;
@@ -588,12 +594,21 @@
 
     const drawFns = [], settleFns = [];
     let frame = 0, settleTimer = 0;
+    // While a finger or a glide is moving the map, frames are drawn with fewer pixels and coarser curves, which
+    // keeps phones and tablets at full frame rate; the sharp picture returns the moment the map is still.
+    let quickUntil = 0, sharpTimer = 0, wasQuick = false;
+    const moving = () => { quickUntil = performance.now() + 160; };
     const draw = () => {
       cancelAnimationFrame(frame); frame = 0;
       if (svg.isConnected) api.seen = true;
       if (!theme) readTheme();
+      const quick = performance.now() < quickUntil;
+      clearTimeout(sharpTimer);
+      if (quick) sharpTimer = setTimeout(() => { quickUntil = 0; if (svg.isConnected) draw(); }, 170);
+      if (quick !== wasQuick) { wasQuick = quick; const pr = quick ? QUICK.precision : 0.5; proj.precision(pr); flatProj.precision(pr); }
       // The canvas is sized to the pixels it covers on screen, so it stays sharp at any width.
-      const scale = ((box.clientWidth || W) / W) * Math.min(window.devicePixelRatio || 1, 2);
+      const shown = box.clientWidth || W, dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const scale = (shown / W) * (quick ? Math.min(dpr, Math.max(1, QUICK.pixels / shown)) : dpr);
       const pw = Math.round(W * scale), ph = Math.round(h * scale);
       if (canvas.width !== pw || canvas.height !== ph) { canvas.width = pw; canvas.height = ph; }
       ctx.setTransform(scale, 0, 0, scale, 0, 0);
@@ -636,14 +651,21 @@
         const fade = Math.max(0, Math.min(1, (view.k - 1.5) / 0.9));
         if (fade > 0.02) {
           ctx.font = `600 ${11 * unit}px Raleway, system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineWidth = 3 * unit;
-          for (const sh of seen) {
+          // Larger countries claim their place first; a name that would cover another, or run off the frame, is left out.
+          const placed = [], hh = 7.5 * unit;
+          for (const sh of seen.slice().sort((a, b) => b.f.cap.r - a.f.cap.r)) {
             const name = sh.f.properties && sh.f.properties.name;
             if (!name || skipLabels.has(sh.f.id)) continue;
             const across = sh.f.cap.r * (flat ? s0 * view.k * 0.87 : R) * 2;
             const a = fade * Math.max(0, Math.min(1, (across - 26) / 30));
             if (a < 0.05) continue;
             const p = point(sh.f.lab);
-            if (p.z <= 0.1 || p.x < 0 || p.x > W || p.y < 0 || p.y > h) continue;
+            if (p.z <= 0.1) continue;
+            if (!nameW.has(name)) nameW.set(name, ctx.measureText(name).width / unit);
+            const hw = (nameW.get(name) * unit) / 2 + 2 * unit;
+            if (p.x - hw < 0 || p.x + hw > W || p.y - hh < 0 || p.y + hh > h) continue;
+            if (placed.some((q) => Math.abs(q.x - p.x) < q.hw + hw && Math.abs(q.y - p.y) < 2 * hh)) continue;
+            placed.push({ x: p.x, y: p.y, hw });
             ctx.globalAlpha = a; ctx.strokeStyle = theme.halo; ctx.strokeText(name, p.x, p.y); ctx.fillStyle = theme.ink2; ctx.fillText(name, p.x, p.y);
           }
           ctx.globalAlpha = 1;
@@ -774,7 +796,7 @@
       const put = (e, k) => {
         const x = from[0] + d[0] * e, y = from[1] + d[1] * e;
         if (flat) { view.lon = x; fv.y = y; } else { view.lon = x; view.lat = y; }
-        view.k = k; clampView(); draw();
+        view.k = k; clampView(); if (e < 1) moving(); draw();
       };
       if (!ms || reducedMotion() || document.hidden) { put(1, k1); return; }
       const far = Math.min(1, flat ? Math.hypot(d[0], (d[1] / s0) * DEG) / 150 : Math.hypot(d[0] * Math.cos(from[1] / DEG), d[1]) / 150);
@@ -809,7 +831,7 @@
         return;
       }
       const far = Math.max(0, ...pts.map((p) => d3.geoDistance(p, c)));
-      const room = Math.min(W, H) / 2 - padPx;
+      const room = Math.min(W, h) / 2 - padPx;
       let k = far > 1.2 ? 1 : Math.min(cap, room / (R0 * Math.max(Math.sin(far), 0.02)));
       if (k < snap) k = 1;
       // Too spread to see at once: face the lead place (an agreement's host) rather than an empty middle.
@@ -858,7 +880,7 @@
         const a = 1 - Math.exp(-dt / 90);
         const part = zoomGoal * a; zoomGoal -= part;
         zoomAt(Math.exp(part), zoomAnchor[0], zoomAnchor[1]);
-        draw();
+        moving(); draw();
         if (Math.abs(zoomGoal) > 0.002 && svg.isConnected) zooming = requestAnimationFrame(step); else { zooming = 0; zoomGoal = 0; }
       };
       zooming = requestAnimationFrame(step);
@@ -879,16 +901,34 @@
       user(); wheelArmed = true;
       pts.set(e.pointerId, toSvg(e));
       moved = 0; last = toSvg(e); vel = [0, 0]; lastT = e.timeStamp;
-      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = { d: Math.hypot(a[0] - b[0], a[1] - b[1]) || 1, k: view.k }; }
+      if (pts.size === 2) pinch0 = pinchOf();
     });
+    // Two fingers: how far apart they are and the point midway between them.
+    const pinchOf = () => { const [a, b] = [...pts.values()]; return { d: Math.max(8, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
+    // Touch. A finger that starts on the map moves the map in every direction. The page keeps a clearly vertical
+    // swipe while the map is at its widest view (and not in full view), so a phone can still scroll past it.
+    let touch0 = null, touchOwn = null;
+    svg.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { touch0 = [e.touches[0].clientX, e.touches[0].clientY]; touchOwn = null; } }, { passive: true });
+    svg.addEventListener("touchmove", (e) => {
+      if (!pts.size) return;
+      if (e.touches.length > 1) touchOwn = true;
+      else if (touchOwn === null) {
+        const t = e.touches[0], ax = touch0 ? Math.abs(t.clientX - touch0[0]) : 1, ay = touch0 ? Math.abs(t.clientY - touch0[1]) : 0;
+        touchOwn = isFull() || view.k > kFloor * 1.03 || ay <= ax * (flat ? 1 : 1.8);
+      }
+      if (touchOwn && e.cancelable) e.preventDefault();
+    }, { passive: false });
     svg.addEventListener("pointermove", (e) => {
       if (!pts.has(e.pointerId)) return;
       const p = toSvg(e);
       pts.set(e.pointerId, p);
       if (pts.size === 2 && pinch0) {
-        const [a, b] = [...pts.values()];
-        view.k = (pinch0.k * Math.hypot(a[0] - b[0], a[1] - b[1])) / pinch0.d;
-        moved += 10; clampView(); invalidate();
+        // The place between the fingers stays between them: the map zooms about that point and follows it.
+        const now = pinchOf();
+        nudge(now.x - pinch0.x, now.y - pinch0.y);
+        zoomAt(now.d / pinch0.d, now.x, now.y);
+        pinch0 = now; vel = [0, 0];
+        moved += 10; moving(); invalidate();
         return;
       }
       const dx = p[0] - last[0], dy = p[1] - last[1];
@@ -900,13 +940,14 @@
       // Blend the velocity over the last few events, so a flick is judged on the whole gesture, not one jittery sample.
       const w = Math.min(1, dt / 40);
       vel = [vel[0] + (dx / dt - vel[0]) * w, vel[1] + (dy / dt - vel[1]) * w]; lastT = e.timeStamp; last = p;
+      if (moved > 5) moving();
       invalidate();
     });
     const release = (e) => {
       if (!pts.has(e.pointerId)) return;
       pts.delete(e.pointerId);
       if (pts.size < 2) pinch0 = null;
-      if (pts.size === 1) last = [...pts.values()][0];
+      if (pts.size === 1) { last = [...pts.values()][0]; lastT = e.timeStamp; vel = [0, 0]; }
       if (pts.size) return;
       svg.classList.remove("is-dragging");
       // A flick keeps the map moving for a moment.
@@ -920,7 +961,7 @@
         // Friction by time, not by frame, so the glide feels the same at any refresh rate.
         const f = Math.exp(-dt / 320);
         vel = [vel[0] * f, vel[1] * f];
-        draw();
+        moving(); draw();
         if (Math.hypot(vel[0], vel[1]) > 0.004) anim = requestAnimationFrame(step);
       };
       anim = requestAnimationFrame(step);
@@ -997,6 +1038,14 @@
     // The frame's height: the globe's own, or for the flat map its natural band, stretched to fill the screen in full view.
     const sizeFrame = () => {
       h = flat ? (isFull() ? Math.max(HF, Math.round((W * window.innerHeight) / Math.max(1, window.innerWidth))) : HF) : H;
+      if (!flat && isFull()) {
+        // The globe's frame takes the shape of the room the screen leaves it, so it fills an upright screen too.
+        const cs = getComputedStyle(stage), px = (v) => parseFloat(v) || 0;
+        const aw = stage.clientWidth - px(cs.paddingLeft) - px(cs.paddingRight), ah = stage.clientHeight - px(cs.paddingTop) - px(cs.paddingBottom);
+        if (aw > 50 && ah > 50) h = Math.max(Math.round(W * 0.45), Math.min(Math.round(W * 2.4), Math.round((W * ah) / aw)));
+      }
+      gy = h / 2; R0 = Math.min(W, flat ? H : h) / 2 - pad;
+      proj.translate([cx, gy]).clipExtent([[-2, -2], [W + 2, h + 2]]);
       flatProj.clipExtent([[-2, -2], [W + 2, h + 2]]);
       svg.setAttribute("viewBox", `0 0 ${W} ${h}`);
       stage.style.setProperty("--ar", `${W}/${h}`);
@@ -1013,7 +1062,7 @@
     };
     // Window and document listeners are dropped once the map has left the page (every visit builds a new one).
     const gone = () => { if (!api.seen || svg.isConnected) return false; api.dispose(); return true; };
-    const onResize = () => { if (gone()) return; if (isFull() && svg.isConnected) { if (flat) sizeFrame(); sizeUnit(); invalidate(); } };
+    const onResize = () => { if (gone()) return; if (isFull() && svg.isConnected) { sizeFrame(); sizeUnit(); invalidate(); } };
     window.addEventListener("resize", onResize);
     const syncFull = () => {
       if (gone()) return;
@@ -1085,7 +1134,7 @@
     const regional = state.region !== "All";
     // "Home" is the whole world (the globe facing Europe and Africa), or the chosen region filling the frame.
     const goHome = (g, ms) => (regional ? g.fitPoints(shown.map((n) => n.geo), { ms, padPx: sq ? 44 : 80, maxK: 6 }) : g.flyTo(HOME, ms));
-    const globe = createGlobe({ W, H, maxK: 14, view0: state.mapView || HOME, home: (g) => goHome(g, 600), onUser: () => { state.globeTouched = true; },
+    const globe = createGlobe({ W, H, maxK: 14, labels: false, view0: state.mapView || HOME, home: (g) => goHome(g, 600), onUser: () => { state.globeTouched = true; },
       label: `Map of the ${shown.length} nations, coloured by ${field ? field.label.toLowerCase() : metric.label}.`,
       fills: (f) => { const n = isoMap.get(f.id); return n && inRegion(n) ? { fill: colorFor(n), id: n.id } : null; } });
     if (!globe) {
@@ -1178,8 +1227,8 @@
     const order = (n) => field.values.findIndex((val) => val.v === codeOf(n, field.key).v);
     box.append(el("div", { class: "chart-foot" },
       tableToggle(box, () => (field
-        ? table(["Nation", "Region", field.label], [...shown].sort((a, b) => order(a) - order(b) || a.name.localeCompare(b.name)).map((n) => [n.name, n.group, codeChip(codeOf(n, field.key))]))
-        : table(["Nation", "Region", "Readiness rank"], [...shown].sort(byRank).map((n) => [n.name, n.group, rankText(n)]), [2]))),
+        ? table(["Nation", "Region", field.label], [...shown].sort((a, b) => order(a) - order(b) || a.name.localeCompare(b.name)).map((n) => [el("a", { href: href(`#${n.id}`) }, n.name), n.group, codeChip(codeOf(n, field.key))]))
+        : table(["Nation", "Region", "Readiness rank"], [...shown].sort(byRank).map((n) => [el("a", { href: href(`#${n.id}`) }, n.name), n.group, rankText(n)]), [2]))),
       el("span", { class: "muted small" }, "· Source:"),
       field ? el("span", { class: "muted small" }, "Archipelago coding of the sourced facts on each nation's page. Rules in ", el("a", { href: "#method" }, "Method"), ".") : sourceChips([S[metric.source]])));
     return box;
@@ -1188,7 +1237,8 @@
   // ---------------------------------------------------------------- charts
   function pillarBars(n) {
     const med = PILLARS.map((_, i) => median(N.filter((x) => x.oxford).map((x) => x.oxford.scores[i])));
-    const labelW = 190, plotW = 440, rowH = 36, barH = 20, T = 6, B = 24;
+    // Drawn narrower on a phone, so its labels are not shrunk to fit.
+    const sq = narrowScreen(), labelW = sq ? 150 : 190, plotW = sq ? 170 : 440, rowH = 36, barH = 20, T = 6, B = 24;
     const W = labelW + plotW + 60, H = T + PILLARS.length * rowH + B;
     const x = (v) => labelW + (v / 100) * plotW;
     const svg = s("svg", { viewBox: `0 0 ${W} ${H}`, width: W, role: "img", "aria-label": `${n.name} Oxford Insights pillar scores versus the median of the nations here` });
@@ -1228,7 +1278,8 @@
   // The country page opens on a wide flat map of the country's surroundings; the summary card overlaps its lower edge.
   function locatorMap(n) {
     const frame = (g, ms) => g.flyTo({ lon: n.geo[0], lat: n.geo[1] - 8, k: 3.4 }, ms);
-    const globe = createGlobe({ W: 1180, H: 340, flatH: 340, pad: 0, maxK: 16, cls: "locator-globe", modeSwitch: false, flatOnly: true, labels: false,
+    const sq = narrowScreen(); // a squarer strip on a phone, so the country is not lost behind the card
+    const globe = createGlobe({ W: sq ? 640 : 1180, H: sq ? 330 : 340, flatH: sq ? 330 : 340, pad: 0, maxK: 16, cls: "locator-globe", modeSwitch: false, flatOnly: true, labels: false,
       view0: { lon: n.geo[0], lat: n.geo[1] - 8, k: 3.4 }, home: (g) => frame(g, 400),
       label: `Map showing where ${n.name} is.`, fills: (f) => (f.id === n.isoN ? { fill: "@home" } : null) });
     if (!globe) return null;
@@ -1394,7 +1445,7 @@
     state.region = "All";
 
     // Finder: type a name or region; Enter opens the first match. With nothing typed, every country is listed by region.
-    const search = el("input", { type: "search", class: "dir-search nations-search", placeholder: `Search ${N.length} countries…`, "aria-label": "Search countries" });
+    const search = el("input", { type: "search", class: "dir-search nations-search", placeholder: matchMedia("(max-width: 380px)").matches ? "Search countries…" : `Search ${N.length} countries…`, "aria-label": "Search countries" });
     const lists = el("div", { class: "nav-groups" });
     let browsing = false;
     const browse = el("button", { type: "button", class: "finder-browse", onclick: () => { browsing = !browsing; drawFinder(); } });
@@ -1585,7 +1636,7 @@
         el("p", { class: "cp-sum" }, item.summary),
         cpNote(item.note),
         el("div", { class: "cp-foot" }, cpSources(item), itemActions(newsKey(item, n), newsSnap(item, n)))));
-    if (pic) art.append(pic);
+    if (pic) art.prepend(pic);
     return art;
   }
   // Facts and news in one dated record, newest first, grouped by year; entries on the same date share one date.
@@ -1907,6 +1958,8 @@
       return { node, samples: globe.arcSamples(n.geo, party(k).geo, c.kind === "bilateral" ? 1 : 0.75) };
     });
     const few = keys.length <= 10;
+    // Places this map names itself get no second name from the map underneath.
+    globe.skipLabels([n, ...(few ? keys.map((k) => party(k)) : [])].map((p) => p && p.isoN).filter(Boolean));
     const mark = (p, isHome) => {
       const g = s("g", { class: "collab-dot" + (isHome ? " is-lit" : p.nation ? "" : " is-outside") });
       const circle = s("circle", { r: isHome ? 6.5 : 4 }, s("title", {}, p.name));
@@ -2182,7 +2235,7 @@
       const c = byCid.get(st.sel);
       drawFullInfo(c);
       // Nothing is selected until the visitor picks an agreement; the panel stays out of the way until then.
-      detail.hidden = !c && shownList().length > 0;
+      detail.hidden = !c; // with nothing to show, the list below says so itself
       if (!c) { detail.replaceChildren(el("p", { class: "muted" }, "No agreements match the search.")); return; }
       detail.replaceChildren(
         el("div", { class: "cx-detail-top" },
@@ -2287,7 +2340,7 @@
       // Ticking several keeps the menu open; the list and map update underneath it without a rebuild.
       const multi = (label, plural, key, options) => multiDropdown({ label, plural, options, values: st[key], onChange: (v) => { st[key] = v; pause(); refresh(true); syncClear(); } });
       const month = (label, key, min, max, idle) => monthPicker({ label, value: st[key], min, max, idle, onChange: (v) => { st[key] = v; pause(); refresh(true); drawFilters(); } });
-      const clear = el("button", { type: "button", class: "cx-clear", onclick: () => { st.q = st.from = st.to = st.kind = ""; st.countries = []; st.regions = []; search.value = ""; refresh(true); drawFilters(); search.focus(); } }, "Clear");
+      const clear = el("button", { type: "button", class: "cx-clear", onclick: () => { st.q = st.from = st.to = st.kind = ""; st.countries = []; st.regions = []; search.value = ""; refresh(true); drawFilters(); if (!matchMedia("(pointer: coarse)").matches) search.focus({ preventScroll: true }); } }, "Clear");
       const syncClear = () => { clear.hidden = !filtersOn(); };
       filters.replaceChildren(
         month("From", "from", FIRST, st.to || LAST, FIRST),
@@ -2380,8 +2433,8 @@
     const globe = createGlobe({ W, H, pad: sq ? 40 : 56, maxK: 8, cls: "spread-map", modeSwitch: false, flatOnly: true, view0: START, onUser: () => { stop(); },
       fills: (f) => { const mk = marks.find((x) => x.n.isoN === f.id); return mk ? { id: mk.n.id } : null; },
       label: "Globe of national AI strategies and agreements over time" });
-    const card = el("div", { class: "card sv-map" });
-    const lineOld = s("path", { class: "sv-line" }), lineNew = s("path", { class: "sv-line is-new" }), rings = s("g", {});
+    const card = el("div", { class: "card spr-map" });
+    const lineOld = s("path", { class: "spr-line" }), lineNew = s("path", { class: "spr-line is-new" }), rings = s("g", {});
     const segs = [];
     if (globe) {
       card.append(globe.node);
@@ -2399,27 +2452,39 @@
         const from = months[Math.max(0, i - 2)];
         rings.replaceChildren(...marks.filter((mk) => ["strategy", "eu", "au"].some((k) => mk[k] && mk[k] >= from && mk[k] <= m)).map((mk) => {
           const p = globe.point(mk.n.geo); if (p.z <= 0.02) return null;
-          return s("circle", { class: "sv-ring", cx: p.x, cy: p.y, r: 7 * globe.unit() });
+          return s("circle", { class: "spr-ring", cx: p.x, cy: p.y, r: 7 * globe.unit() });
         }).filter(Boolean));
       });
     } else card.append(el("p", { class: "muted" }, "Map libraries failed to load."));
 
-    const dateEl = el("div", { class: "sv-date" }), counts = el("div", { class: "sv-counts" }), feed = el("ol", { class: "sv-feed" });
-    const slider = el("input", { type: "range", class: "sv-slider", min: 0, max: months.length - 1, value: i, "aria-label": "Month" });
-    const playBtn = el("button", { type: "button", class: "sv-play" });
+    const dateEl = el("div", { class: "spr-date", "aria-live": "off" }), counts = el("div", { class: "spr-counts" }), feed = el("ol", { class: "spr-feed" });
+    const slider = el("input", { type: "range", class: "spr-slider", min: 0, max: months.length - 1, value: i, "aria-label": "Month" });
+    const playLabel = el("span", {}), playBtn = el("button", { type: "button", class: "spr-play" }, el("i", { class: "spr-play-ico", "aria-hidden": "true" }), playLabel);
+    // Above the slider, one bar per month: how many strategies and agreements are dated to it. Years are marked below.
+    const last = Math.max(1, months.length - 1), monthAt = new Map(months.map((m, j) => [m, j])), load = months.map(() => 0);
+    for (const e of events) if (monthAt.has(e.m)) load[monthAt.get(e.m)]++;
+    const most = Math.max(1, ...load);
+    const bars = load.map((n) => el("i", { style: `height:${n ? Math.max(10, Math.round(Math.sqrt(n / most) * 100)) : 0}%` }));
+    const scrub = el("div", { class: "spr-scrub" },
+      el("div", { class: "spr-hist", "aria-hidden": "true" }, bars),
+      slider,
+      el("div", { class: "spr-years", "aria-hidden": "true" }, months.map((m, j) => (m.endsWith("-01") ? el("span", { style: `left:${(j / last) * 100}%` }, m.slice(0, 4)) : null))));
     const paint = () => {
       const m = months[i];
-      slider.value = i;
+      slider.value = i; slider.style.setProperty("--p", `${(i / last) * 100}%`);
+      slider.setAttribute("aria-valuetext", monthLabel(m));
+      bars.forEach((bar, j) => { bar.classList.toggle("is-on", j <= i); bar.classList.toggle("is-now", j === i); });
       dateEl.textContent = monthLabel(m);
-      playBtn.textContent = playing ? "Pause" : i === months.length - 1 ? "Play from 2017" : "Play";
+      playLabel.textContent = playing ? "Pause" : i === months.length - 1 ? "Play from 2017" : "Play";
+      playBtn.classList.toggle("is-playing", playing);
       if (globe) for (const mk of marks) { const k = colourAt(mk, m); globe.setFill(mk.n.isoN, k ? KINDS[k].color : null); }
       const nStrat = marks.filter((mk) => mk.strategy && mk.strategy <= m).length, nDeals = deals.filter((d) => d.m <= m).length;
       counts.replaceChildren(
         el("div", {}, el("b", {}, nStrat), el("span", {}, nStrat === 1 ? "national strategy" : "national strategies")),
         el("div", {}, el("b", {}, nDeals), el("span", {}, nDeals === 1 ? "agreement" : "agreements")));
       const upTo = events.filter((e) => e.m <= m).slice(-8).reverse();
-      feed.replaceChildren(...upTo.map((e) => el("li", { class: `sv-ev is-${e.kind}` },
-        el("time", {}, monthLabel(e.m)), e.href ? el("a", { href: e.href }, e.text) : el("span", {}, e.text), e.sub ? el("span", { class: "sv-sub" }, e.sub) : null)));
+      feed.replaceChildren(...upTo.map((e) => el("li", { class: `spr-ev is-${e.kind}${e.m === m ? " is-now" : ""}` },
+        el("time", {}, monthLabel(e.m)), e.href ? el("a", { href: e.href }, e.text) : el("span", {}, e.text), e.sub ? el("span", { class: "spr-sub" }, e.sub) : null)));
       if (globe) globe.invalidate();
     };
     const stop = () => { playing = false; clearInterval(timer); paint(); };
@@ -2432,16 +2497,19 @@
     };
     playBtn.addEventListener("click", () => (playing ? stop() : play()));
     slider.addEventListener("input", () => { if (playing) { playing = false; clearInterval(timer); } i = +slider.value; paint(); });
-    const key = el("div", { class: "sv-key" }, Object.values(KINDS).map((k) => el("div", { class: "sv-key-i" }, swatch(k.color), el("span", {}, el("span", { class: "lg-label" }, k.label), el("span", { class: "lg-gloss" }, k.gloss)))),
-      el("div", { class: "sv-key-i" }, el("i", { class: "sv-key-line" }), el("span", {}, el("span", { class: "lg-label" }, "Agreement"), el("span", { class: "lg-gloss" }, "Darker in its first six months"))));
+    const key = el("div", { class: "spr-key" }, Object.values(KINDS).map((k) => el("div", { class: "spr-key-i" }, swatch(k.color), el("span", {}, el("span", { class: "lg-label" }, k.label), el("span", { class: "lg-gloss" }, k.gloss)))),
+      el("div", { class: "spr-key-i" }, el("i", { class: "spr-key-line" }), el("span", {}, el("span", { class: "lg-label" }, "Agreement"), el("span", { class: "lg-gloss" }, "Darker in its first six months"))));
     paint();
     view.replaceChildren(
       Object.assign(pageHead("Agreements", "AI policy beyond the frontier"), { className: "page-head is-center" }),
       collabViews("spread"),
-      el("section", { class: "sv" },
-        el("div", { class: "sv-main" }, card,
-          el("div", { class: "sv-controls" }, playBtn, slider, el("span", { class: "sv-ends" }, `${monthLabel(months[0])} – ${monthLabel(end)}`))),
-        el("aside", { class: "sv-side" }, dateEl, counts, key, el("h2", { class: "sv-h" }, "Latest by this date"), feed)));
+      el("section", { class: "spr" },
+        el("div", { class: "spr-main" }, card,
+          el("div", { class: "spr-panel" },
+            el("div", { class: "spr-now" }, playBtn, dateEl, counts),
+            scrub),
+          key),
+        el("aside", { class: "spr-side" }, el("h2", { class: "spr-h" }, "Latest by this date"), feed)));
   }
 
   // ---------------------------------------------------------------- findings (#findings)
@@ -3591,7 +3659,7 @@
       el("a", { class: "nav-item", href: "#saved", onclick: () => close() }, "Saved & reviewed", n ? ` (${n})` : ""),
       el("button", { class: "nav-item linklike", type: "button", onclick: () => { close(); if (Store.isCloud()) Cloud.signOut(); else { Store.signOut(); route(true); } } }, "Sign out"));
     const btn = el("button", { class: "acct-open is-in", type: "button", "aria-expanded": "false", "aria-haspopup": "true", onclick: () => (panel.hidden ? open() : close()) },
-      el("span", { class: "acct-avatar", "aria-hidden": "true" }, Store.displayName().slice(0, 1).toUpperCase()), Store.displayName());
+      el("span", { class: "acct-avatar", "aria-hidden": "true" }, Store.displayName().slice(0, 1).toUpperCase()), el("span", { class: "acct-name" }, Store.displayName()));
     const outside = (e) => { if (!accountEl.contains(e.target)) close(); };
     function open() { panel.hidden = false; btn.setAttribute("aria-expanded", "true"); document.addEventListener("pointerdown", outside); const f = panel.querySelector(".nav-item"); if (f) f.focus(); }
     panel.addEventListener("keydown", (e) => { if (e.key === "Escape") { close(); btn.focus(); } });
@@ -3802,13 +3870,15 @@
     const current = byId(key);
     const isNations = !!current || key === "nations" || key === "overview";
     const isCollab = key === "collab" || (!isNations && !["news", "findings", "method", "ask", "privacy", "terms", "contact"].includes(key) && !(key === "saved" && (Store.user() || ownerMode())));
+    // The section links share one bar; Search is a bar of its own beside it. Method is linked from the footer.
     tabsEl.replaceChildren(
-      el("a", { class: "tab", href: "#collab", "aria-current": isCollab ? "page" : null, "data-label": "Agreements" }, "Agreements"),
-      el("a", { class: "tab", href: "#news", "aria-current": key === "news" ? "page" : null, "data-label": "News" }, "News"),
-      el("a", { class: "tab", href: "#nations", "aria-current": isNations ? "page" : null, "data-label": "Nations" }, "Nations"),
-      el("a", { class: "tab", href: "#method", "aria-current": key === "method" ? "page" : null, "data-label": "Method" }, "Method"),
+      el("div", { class: "tabs-main" },
+        el("a", { class: "tab", href: "#collab", "aria-current": isCollab ? "page" : null, "data-label": "Agreements" }, "Agreements"),
+        el("a", { class: "tab", href: "#news", "aria-current": key === "news" ? "page" : null, "data-label": "News" }, "News"),
+        el("a", { class: "tab", href: "#nations", "aria-current": isNations ? "page" : null, "data-label": "Nations" }, "Nations")),
       el("a", { class: "tab", href: "#ask", "aria-current": key === "ask" ? "page" : null, "data-label": "Search" }, el("span", { class: "tab-ico", "aria-hidden": "true" }), "Search"));
   }
+  let routed = false;
   function route(keepScroll) {
     if (document.documentElement.classList.contains("is-locked")) return;
     hideTip();
@@ -3834,9 +3904,21 @@
     else if (key === "terms") { renderTerms(); document.title = "Terms of Service — Archipelago"; }
     else if (key === "contact") { renderContact(); document.title = "Contact — Archipelago"; }
     else if (key === "collab/spread") { renderSpread(); document.title = "How AI policy spread — Archipelago"; }
-    // Collaborations is the landing page, and unknown addresses fall back to it.
-    else { renderCollab(key.startsWith("collab/") ? key.slice(7) : ""); document.title = "Archipelago"; }
-    if (keepScroll !== true) scrollTo(0, 0);
+    // Collaborations is the landing page. An address that names nothing gets a short page saying so.
+    else if (["collab", "saved", "findings", "signin"].includes(key) || (head === "collab" && sub && !key.slice(7).includes("/") && (D.collaborations || []).some((c) => c.id === sub))) { renderCollab(key.startsWith("collab/") ? key.slice(7) : ""); document.title = "Archipelago"; }
+    else {
+      renderTabs("");
+      view.replaceChildren(el("article", { class: "method notfound" }, el("h1", { class: "notfound-h" }, "Page not found"),
+        el("p", {}, "Nothing on this site has that address. It may have been mistyped, or the page may have moved."),
+        el("p", {}, el("a", { href: href("#collab") }, "Agreements"), " · ", el("a", { href: href("#news") }, "News"), " · ", el("a", { href: href("#nations") }, "Nations"), " · ", el("a", { href: href("#ask") }, "Search"))));
+      document.title = "Page not found — Archipelago";
+    }
+    if (keepScroll !== true) {
+      scrollTo(0, 0);
+      // Move keyboard and screen-reader focus to the new page, unless the page has already placed it.
+      if (routed && !view.contains(document.activeElement)) view.focus({ preventScroll: true });
+    }
+    routed = true;
     trackPage(key, !!n);
   }
   // Pages are rebuilt on every visit, so the browser's remembered scroll position would land somewhere arbitrary.
@@ -3888,7 +3970,12 @@
     });
   }
   window.atlasGate.ready(() => {
-    addEventListener(CLEAN ? "popstate" : "hashchange", () => route());
+    addEventListener(CLEAN ? "popstate" : "hashchange", (e) => {
+      route();
+      // Back and Forward return to where the reader was on that page.
+      const y = e.state && e.state.y;
+      if (y) requestAnimationFrame(() => scrollTo(0, y));
+    });
     renderAccount();
     route();
     Backup.init();
