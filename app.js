@@ -906,7 +906,7 @@
     // Two fingers: how far apart they are and the point midway between them.
     const pinchOf = () => { const [a, b] = [...pts.values()]; return { d: Math.max(8, Math.hypot(a[0] - b[0], a[1] - b[1])), x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }; };
     // Touch. A finger that starts on the map moves the map in every direction. The page keeps a clearly vertical
-    // swipe while the map is at its widest view (and not in full view), so a phone can still scroll past it.
+    // swipe (except in full view), so a phone can always scroll past the map, zoomed in or not.
     let touch0 = null, touchOwn = null;
     svg.addEventListener("touchstart", (e) => { if (e.touches.length === 1) { touch0 = [e.touches[0].clientX, e.touches[0].clientY]; touchOwn = null; } }, { passive: true });
     svg.addEventListener("touchmove", (e) => {
@@ -914,7 +914,9 @@
       if (e.touches.length > 1) touchOwn = true;
       else if (touchOwn === null) {
         const t = e.touches[0], ax = touch0 ? Math.abs(t.clientX - touch0[0]) : 1, ay = touch0 ? Math.abs(t.clientY - touch0[1]) : 0;
-        touchOwn = isFull() || view.k > kFloor * 1.03 || ay <= ax * (flat ? 1 : 1.8);
+        // One rule at every zoom: a straight up-or-down swipe belongs to the page, anything else to the map
+        // (which then moves freely, up and down included). Full view has no page behind it, so the map takes all.
+        touchOwn = isFull() || ay <= ax * (flat && view.k <= kFloor * 1.03 ? 1 : 1.8);
       }
       if (touchOwn && e.cancelable) e.preventDefault();
     }, { passive: false });
